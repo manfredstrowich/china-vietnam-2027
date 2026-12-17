@@ -320,8 +320,12 @@
 
   <!-- FLOATING LIQUID GLASS POI DETAIL CARD (Opens when tapping ANY Pin on Map — ZERO Text Clutter!) -->
   <div id="poi-popup-card"
-       class="hidden fixed left-3 right-3 lg:left-[448px] lg:right-auto lg:w-[360px] z-[450] liquid-glass rounded-3xl p-3.5 text-xs transition"
+       class="hidden fixed left-3 right-3 lg:left-[448px] lg:right-auto lg:w-[360px] z-[450] liquid-glass rounded-3xl overflow-hidden text-xs transition"
        style="bottom: calc(44dvh + 18px);">
+    <div id="poi-photo-wrap" class="hidden relative w-full h-28 bg-slate-200 overflow-hidden">
+      <img id="poi-photo" src="" alt="" class="w-full h-full object-cover block" loading="lazy" />
+    </div>
+    <div class="p-3.5">
     <div class="flex items-start justify-between gap-2.5">
       <div class="min-w-0">
         <div class="flex items-center gap-1.5">
@@ -339,6 +343,7 @@
         <input id="poi-toggle-cb" type="checkbox" />
         <span class="ios-slider"></span>
       </label>
+    </div>
     </div>
   </div>
 
@@ -549,9 +554,9 @@
           { id: 'hkg-peak', title: 'Victoria Peak & Star Ferry', must: true, effort: 0.5, time: 'Abends', cost: 10, tip: 'Sonnenuntergang am Peak, dann Fähre zurück', lat: 22.2759, lon: 114.1455 },
           { id: 'hkg-kowloon', title: 'Mong Kok & Temple Street', must: true, effort: 0.5, time: 'Abends', cost: 0, tip: 'Neon-Schilder & Streetfood vor der Tür', lat: 22.3193, lon: 114.1694 },
           { id: 'hkg-central', title: 'Central, Mid-Levels & Tram', must: true, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Doppeldecker-Tram durch HK Island', lat: 22.2819, lon: 114.1588 },
-          { id: 'hkg-cat', title: 'Katzencafé (Catfe / Mong Kok)', must: false, effort: 0.25, time: 'Nachm.', cost: 12, tip: '~30 Rescue-Katzen mit Outdoor-Bereich', lat: 22.3168, lon: 114.1705 },
+          { id: 'hkg-cat', title: 'Katzencafé (Catfe / Mong Kok)', must: false, effort: 0.25, time: 'Nachm.', cost: 12, tip: '~30 Rescue-Katzen mit Outdoor-Bereich', lat: 22.3168, lon: 114.1705 , photo: wmImg('Tabby_Cat_at_a_Cat_Cafe_(Taipei).jpg') },
           { id: 'hkg-shop', title: 'Adidas Causeway Bay (CNY)', must: false, effort: 0.25, time: 'Flexibel', cost: 0, tip: 'Nach China-Exclusives schauen', lat: 22.2800, lon: 114.1850 },
-          { id: 'hkg-peng', title: 'Insel Peng Chau (Cat Garden)', must: false, effort: 0.5, time: 'Vorm.', cost: 6, tip: '30 Min. Fähre ab Central Pier 6', lat: 22.2855, lon: 114.0410 }
+          { id: 'hkg-peng', title: 'Insel Peng Chau (Cat Garden)', must: false, effort: 0.5, time: 'Vorm.', cost: 6, tip: '30 Min. Fähre ab Central Pier 6', lat: 22.2855, lon: 114.0410 , photo: wmImg('Peng_Chau_Ferry_Pier_(Hong_Kong).jpg') }
         ]
       },
       {
@@ -576,9 +581,9 @@
           { id: 'szx-robo', title: 'Robotaxis (Apollo Go / Pony.ai)', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Nanshan/Qianhai + fahrerlose Metro 12', lat: 22.5300, lon: 113.9020 },
           { id: 'szx-dji', title: 'DJI Flagship & NIO Power Swap', must: true, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'OCT Harbour & 3-Min.-Akkuwechsel live', lat: 22.5240, lon: 113.9880 },
           { id: 'szx-led', title: 'LED-Show Futian Civic Center', must: true, effort: 0.25, time: 'Abends', cost: 0, tip: 'Meist Fr/Sa Abends (Zeiten prüfen)', lat: 22.5435, lon: 114.0595 },
-          { id: 'szx-cat', title: 'Katzencafé (Futian / Haiyue)', must: false, effort: 0.25, time: 'Nachm.', cost: 8, tip: 'Ruhige lokale Katzencafés', lat: 22.4970, lon: 113.9320 },
+          { id: 'szx-cat', title: 'Katzencafé (Futian / Haiyue)', must: false, effort: 0.25, time: 'Nachm.', cost: 8, tip: 'Ruhige lokale Katzencafés', lat: 22.4970, lon: 113.9320 , photo: wmImg('Cat_Cafe_(Cat_Caffe).jpg') },
           { id: 'szx-shop', title: 'Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Brille in 60 Min. fertig; Friseur ~8 €', lat: 22.5355, lon: 114.0540 },
-          { id: 'szx-gz', title: 'Guangzhou: Moon Cat City', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: '1,5–2h ab SZ; Mo–Fr, Tierschutz abwägen', lat: 23.2220, lon: 113.3010 }
+          { id: 'szx-gz', title: 'Guangzhou: Moon Cat City', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: '1,5–2h ab SZ; Mo–Fr, Tierschutz abwägen', lat: 23.2220, lon: 113.3010 , photo: wmImg('Nekocafe.0814.img.jpg') }
         ]
       },
       {
@@ -600,7 +605,7 @@
           { id: 'gln-pingan', title: 'Ping’an: Seven Stars & Nine Dragons', must: true, effort: 0.65, time: 'Vorm.', cost: 12, tip: 'Terrassen-Eintritt ~95 CNY; beste Sicht morgens', lat: 25.7610, lon: 110.1180 },
           { id: 'gln-dazhai', title: 'Dazhai / Golden Buddha Peak', must: true, effort: 0.6, time: 'Nachm.', cost: 5, tip: 'Kamm-Wanderung zwischen den Dörfern', lat: 25.8150, lon: 110.1580 },
           { id: 'gln-dorf', title: 'Holzdorf & Bambusreis', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Lokale Yao-/Zhuang-Küche im Holzhaus', lat: 25.7730, lon: 110.1320 },
-          { id: 'gln-sunrise', title: 'Sonnenaufgang über Terrassen', must: false, effort: 0.25, time: 'Frühmorgens', cost: 0, tip: '15 Min. Fußweg zum Aussichtspunkt', lat: 25.7880, lon: 110.1100 }
+          { id: 'gln-sunrise', title: 'Sonnenaufgang über Terrassen', must: false, effort: 0.25, time: 'Frühmorgens', cost: 0, tip: '15 Min. Fußweg zum Aussichtspunkt', lat: 25.7880, lon: 110.1100 , photo: wmImg('Longsheng_Rice_Terraces_November_2017_014.jpg') }
         ]
       },
       {
@@ -626,7 +631,7 @@
           { id: 'zjj-whip', title: 'Forest Park Tag 2: Golden Whip', must: true, effort: 1.0, time: 'Ganztags', cost: 0, tip: 'Im Parkticket inkl.; Affen am Flussweg', lat: 29.3220, lon: 110.4480 },
           { id: 'zjj-tianmen', title: 'Tianmen Mountain & Himmelstor', must: true, effort: 0.75, time: 'Ganztags', cost: 35, tip: 'Seilbahn, 999 Stufen & Klippen-Glasweg', lat: 29.0510, lon: 110.4790 },
           { id: 'zjj-furong', title: 'Furong Town: Wasserfall-Abend', must: true, effort: 0.5, time: 'Abends', cost: 14, tip: 'Genau 1 Nacht; Abends beleuchtet', lat: 28.7440, lon: 109.9410 },
-          { id: 'zjj-glass', title: 'Grand Canyon Glasbrücke', must: false, effort: 0.5, time: 'Nachm.', cost: 25, tip: 'Option (synchron mit Budget-Schalter)', lat: 29.3990, lon: 110.6950, linkedOption: 'glassBridge' }
+          { id: 'zjj-glass', title: 'Grand Canyon Glasbrücke', must: false, effort: 0.5, time: 'Nachm.', cost: 25, tip: 'Option (synchron mit Budget-Schalter)', lat: 29.3990, lon: 110.6950, linkedOption: 'glassBridge' , photo: wmImg('Glass_Bridge_in_Zhangjiajie_China.jpg') }
         ]
       },
       {
@@ -649,8 +654,8 @@
           { id: 'hgh-zen', title: 'Lingyin- & Faxi-Tempel (Zen)', must: true, effort: 0.5, time: 'Morgens', cost: 10, tip: 'Früh für Stille + Tempelküche', lat: 30.2408, lon: 120.0975 },
           { id: 'hgh-lake', title: 'Westsee & Pagode (Sunset)', must: true, effort: 0.5, time: 'Abends', cost: 5, tip: 'Su Causeway zu Fuß oder per Leihrad', lat: 30.2460, lon: 120.1410 },
           { id: 'hgh-hema', title: 'Hema Fresh & ZJU-Roboter', must: true, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'Decken-Förderbänder + Cainiao-Roboter', lat: 30.3040, lon: 120.0860 },
-          { id: 'hgh-ali', title: 'Alibaba Digital Park / Binjiang', must: false, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'Heimat von Unitree & DeepSeek', lat: 30.2050, lon: 120.2100 },
-          { id: 'hgh-cat', title: 'Katzencafé Jiannuo Coffee', must: false, effort: 0.25, time: 'Nachm.', cost: 6, tip: '~20 Katzen nahe Westsee', lat: 30.2430, lon: 120.1680 },
+          { id: 'hgh-ali', title: 'Alibaba Digital Park / Binjiang', must: false, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'Heimat von Unitree & DeepSeek', lat: 30.2050, lon: 120.2100 , photo: wmImg('Alibaba_Binjiang_Park.jpg') },
+          { id: 'hgh-cat', title: 'Katzencafé Jiannuo Coffee', must: false, effort: 0.25, time: 'Nachm.', cost: 6, tip: '~20 Katzen nahe Westsee', lat: 30.2430, lon: 120.1680 , photo: wmImg('Cat_cafe.jpg') },
           { id: 'hgh-shop', title: 'Adidas Store Hubin (CNY)', must: false, effort: 0.25, time: 'Abends', cost: 0, tip: 'Ostseite Westsee', lat: 30.2550, lon: 120.1630 }
         ]
       },
@@ -674,8 +679,8 @@
           { id: 'sha-factory', title: 'Factory Tour: Baosteel / SAIC VW', must: true, effort: 0.75, time: 'Vorm.', cost: 15, tip: 'Mo–Fr per WeChat (Reisepass!)', lat: 31.4150, lon: 121.4650, linkedOption: 'factoryTour' },
           { id: 'sha-bund', title: 'The Bund, Pudong & Maglev', must: true, effort: 0.5, time: 'Abends', cost: 7, tip: 'Beleuchtete Skyline & 430 km/h Zug', lat: 31.2400, lon: 121.4905 },
           { id: 'sha-ffc', title: 'French Concession & Yu Garden', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Platanen-Alleen, Cafés & Altstadt', lat: 31.2130, lon: 121.4620 },
-          { id: 'sha-auto', title: 'Auto Museum + Robotaxi (Backup)', must: false, effort: 0.5, time: 'Nachm.', cost: 10, tip: 'Falls WeChat-Slot voll ist', lat: 31.2810, lon: 121.1890 },
-          { id: 'sha-cat', title: 'Katzencafé Qi Le / Bliss', must: false, effort: 0.25, time: 'Nachm.', cost: 8, tip: 'Direkt in deiner Schlaf-Zone', lat: 31.2290, lon: 121.4510 },
+          { id: 'sha-auto', title: 'Auto Museum + Robotaxi (Backup)', must: false, effort: 0.5, time: 'Nachm.', cost: 10, tip: 'Falls WeChat-Slot voll ist', lat: 31.2810, lon: 121.1890 , photo: wmImg('Shanghai_Automobile_Museum.jpg') },
+          { id: 'sha-cat', title: 'Katzencafé Qi Le / Bliss', must: false, effort: 0.25, time: 'Nachm.', cost: 8, tip: 'Direkt in deiner Schlaf-Zone', lat: 31.2290, lon: 121.4510 , photo: wmImg('Catsrepublic.jpg') },
           { id: 'sha-shop', title: 'Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Int. Glasses City nahe Railway Station', lat: 31.2490, lon: 121.4560 }
         ]
       },
@@ -702,7 +707,7 @@
           { id: 'pek-wall', title: 'Große Mauer (Mutianyu)', must: true, effort: 1.0, time: 'Ganztags', cost: 18, tip: 'Entspannter als Badaling; Rodelbahn optional', lat: 40.4319, lon: 116.5603 },
           { id: 'pek-temple', title: 'Himmelstempel & Hutongs', must: true, effort: 0.5, time: 'Nachm.', cost: 6, tip: 'Morgens Tai-Chi im Park + Lama-Tempel', lat: 39.8822, lon: 116.4066 },
           { id: 'pek-hist', title: 'Nationalmuseum (WK2/Revolution)', must: true, effort: 0.25, time: 'Vorm.', cost: 0, tip: 'Kostenlos mit Reisepass vorab reservieren', lat: 39.9055, lon: 116.4014 },
-          { id: 'pek-xiaomi', title: 'Xiaomi EV Super Factory', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'App-Lotterie 4–6 Wochen vorher (Mo–Fr)', lat: 39.7760, lon: 116.5550 },
+          { id: 'pek-xiaomi', title: 'Xiaomi EV Super Factory', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'App-Lotterie 4–6 Wochen vorher (Mo–Fr)', lat: 39.7760, lon: 116.5550 , photo: wmImg('20241007_Xiaomi_SU7_Max.jpg') },
           { id: 'pek-shop', title: 'Adidas Sanlitun & Peking-Ente', must: false, effort: 0.25, time: 'Abends', cost: 15, tip: 'Perfekter China-Abschlussabend', lat: 39.9365, lon: 116.4545 }
         ]
       },
@@ -725,8 +730,8 @@
           { id: 'han-old', title: 'Old Quarter & Egg Coffee', must: true, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Cafe Giang am Hoan-Kiem-See', lat: 21.0288, lon: 105.8525 },
           { id: 'han-hoalo', title: 'Hoa-Lo-Gefängnis (Geschichte)', must: true, effort: 0.5, time: 'Nachm.', cost: 2, tip: 'Kolonial- & Vietnamkriegs-Ausstellung', lat: 21.0253, lon: 105.8465 },
           { id: 'han-train', title: 'Train Street & Streetfood', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Bún Chả, Phở & Zugzeiten checken', lat: 21.0298, lon: 105.8442 },
-          { id: 'han-lit', title: 'Literaturtempel & Westsee', must: false, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Historische Anlage von 1070', lat: 21.0285, lon: 105.8355 },
-          { id: 'han-puppet', title: 'Wasserpuppentheater', must: false, effort: 0.25, time: 'Abends', cost: 6, tip: 'Direkt am Hoan-Kiem-See', lat: 21.0316, lon: 105.8535 }
+          { id: 'han-lit', title: 'Literaturtempel & Westsee', must: false, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Historische Anlage von 1070', lat: 21.0285, lon: 105.8355 , photo: wmImg('Hanoi_Temple_of_Literature.jpg') },
+          { id: 'han-puppet', title: 'Wasserpuppentheater', must: false, effort: 0.25, time: 'Abends', cost: 6, tip: 'Direkt am Hoan-Kiem-See', lat: 21.0316, lon: 105.8535 , photo: wmImg('Water_Puppet_Theatre_Vietnam(2).jpg') }
         ]
       },
       {
@@ -753,7 +758,7 @@
           { id: 'hlb-yentu', title: 'Yên Tử Zen-Berg (1.068 m)', must: true, effort: 1.0, time: 'Ganztags', cost: 5, tip: 'Bambuswald & Pagoden (Seilbahn optional)', lat: 21.1580, lon: 106.7180 },
           { id: 'hlb-moto', title: 'Roller-Inselrunde & Cannon Fort', must: true, effort: 0.75, time: 'Nachm.', cost: 8, tip: 'Sonnenuntergang über der Karst-Bucht', lat: 20.7330, lon: 107.0320 },
           { id: 'hlb-chill', title: 'Strand- & Bucht-Tag (Cat Co)', must: true, effort: 0.75, time: 'Flexibel', cost: 0, tip: 'Cat Co 1–3 fußläufig erreichbar', lat: 20.7180, lon: 107.0530 },
-          { id: 'hlb-tea', title: 'Hải Hà Teeplantagen (~2h)', must: false, effort: 1.0, time: 'Ganztags', cost: 20, tip: 'Optionales Tee-Extra im Norden', lat: 21.4350, lon: 107.7250 }
+          { id: 'hlb-tea', title: 'Hải Hà Teeplantagen (~2h)', must: false, effort: 1.0, time: 'Ganztags', cost: 20, tip: 'Optionales Tee-Extra im Norden', lat: 21.4350, lon: 107.7250 , photo: wmImg('Tea_hill_in_Thai_Nguyen.jpg') }
         ]
       },
       {
@@ -780,7 +785,7 @@
           { id: 'pqc-market', title: 'Nachtmarkt Duong Dong', must: true, effort: 0.5, time: 'Abends', cost: 10, tip: 'Seafood & Sonnenuntergang', lat: 10.2150, lon: 103.9600 },
           { id: 'pqc-north', title: 'Nord-Insel: Dschungel & Pfeffer', must: true, effort: 0.75, time: 'Ganztags', cost: 6, tip: 'Nationalpark, Pfefferfarm & Starfish Beach', lat: 10.3550, lon: 103.9950 },
           { id: 'pqc-relax', title: 'Strand- & Badezeit (Akku laden)', must: true, effort: 1.0, time: 'Flexibel', cost: 0, tip: 'Bewusst Luft nach 3,5 Wochen China', lat: 10.1550, lon: 103.9720 },
-          { id: 'pqc-cable', title: 'Hon Thom 3S-Seilbahn', must: false, effort: 0.5, time: 'Nachm.', cost: 24, tip: 'Längste 3S-Seilbahn der Welt ab An Thoi', lat: 9.9750, lon: 104.0180 }
+          { id: 'pqc-cable', title: 'Hon Thom 3S-Seilbahn', must: false, effort: 0.5, time: 'Nachm.', cost: 24, tip: 'Längste 3S-Seilbahn der Welt ab An Thoi', lat: 9.9750, lon: 104.0180 , photo: wmImg('Hòn_Thơm_cable_car_above_the_An_Thới_township.jpg') }
         ]
       },
       {
@@ -803,8 +808,8 @@
           { id: 'sgn-tea', title: 'Lotustee (Di Phat Tea House)', must: true, effort: 0.5, time: 'Nachm.', cost: 10, tip: 'Traditionelles Teehaus direkt in Saigon', lat: 10.7680, lon: 106.6880 },
           { id: 'sgn-city', title: 'District 1, Cholon & Streetfood', must: true, effort: 0.75, time: 'Abends', cost: 8, tip: 'Altes Postamt, Buchstraße & Märkte', lat: 10.7798, lon: 106.7000 },
           { id: 'sgn-cuchi', title: 'Cu-Chi-Tunnel Ausflug', must: true, effort: 0.75, time: 'Vorm.', cost: 18, tip: 'Morgens vor der Hitze starten', lat: 11.1425, lon: 106.4620 },
-          { id: 'sgn-cat', title: 'Katzencafé Méo Meo / Kin Neko', must: false, effort: 0.25, time: 'Nachm.', cost: 6, tip: 'Méo Meo zentral mit 30+ Katzen', lat: 10.8020, lon: 106.7340 },
-          { id: 'sgn-nui', title: 'Núi Bà Đen & Cao-Dai-Tempel', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: 'Optionaler Tagesausflug nordwestl.', lat: 11.3730, lon: 106.1740 }
+          { id: 'sgn-cat', title: 'Katzencafé Méo Meo / Kin Neko', must: false, effort: 0.25, time: 'Nachm.', cost: 6, tip: 'Méo Meo zentral mit 30+ Katzen', lat: 10.8020, lon: 106.7340 , photo: wmImg('Cat_cafe_vilnius_01.jpg') },
+          { id: 'sgn-nui', title: 'Núi Bà Đen & Cao-Dai-Tempel', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: 'Optionaler Tagesausflug nordwestl.', lat: 11.3730, lon: 106.1740 , photo: wmImg('Cao_Dai_Temple_Tay_Ninh.JPG') }
         ]
       }
     ];
@@ -1215,6 +1220,13 @@
     function openActivityCard(stop, act) {
       selectedPoi = { type: 'act', stopId: stop.id, actId: act.id };
       const card = document.getElementById('poi-popup-card');
+      const pw = document.getElementById('poi-photo-wrap');
+      if (act.photo) {
+        document.getElementById('poi-photo').src = act.photo;
+        pw.classList.remove('hidden');
+      } else {
+        pw.classList.add('hidden');
+      }
       const badge = document.getElementById('poi-badge');
       badge.textContent = act.must ? 'Pflicht' : 'Optional';
       badge.style.cssText = act.must ? 'background:rgba(255,59,48,0.16);color:#d70015;' : 'background:rgba(255,149,0,0.18);color:#c96a00;';
@@ -1230,6 +1242,8 @@
 
     function openSleepCard(stop) {
       selectedPoi = { type: 'sleep', stopId: stop.id };
+      document.getElementById('poi-photo').src = stop.photo;
+      document.getElementById('poi-photo-wrap').classList.remove('hidden');
       const card = document.getElementById('poi-popup-card');
       const badge = document.getElementById('poi-badge');
       badge.textContent = 'Schlaf-Zone';
@@ -1244,6 +1258,7 @@
 
     function openHubCard(stop, hub) {
       selectedPoi = { type: 'hub', stopId: stop.id };
+      document.getElementById('poi-photo-wrap').classList.add('hidden');
       const card = document.getElementById('poi-popup-card');
       const badge = document.getElementById('poi-badge');
       badge.textContent = hub.kind === 'air' ? 'Flughafen' : hub.kind === 'port' ? 'Hafen' : 'Schnellzug';
@@ -1487,8 +1502,9 @@
         const checked = !!state.activeActs[stop.id][a.id];
         return `
           <div class="liquid-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2.5 transition ${checked ? '' : 'opacity-55'}">
-            <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
-              <input type="checkbox" data-act-toggle="${a.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[#007aff] cursor-pointer shrink-0" />
+            <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+              <input type="checkbox" data-act-toggle="${a.id}" ${checked ? 'checked' : ''} class="accent-[#007aff] cursor-pointer shrink-0" />
+              ${a.photo ? `<img src="${a.photo}" alt="${a.title}" loading="lazy" class="w-11 h-11 rounded-xl object-cover shrink-0 bg-slate-200 border border-white/70" />` : ''}
               <div class="min-w-0">
                 <div class="font-bold text-xs truncate ${checked ? '' : 'line-through'}">${a.title}</div>
                 <div class="text-[11px] opacity-70 tabular-nums">${a.must ? '★ Pflicht' : 'Optional'} · ${a.effort.toString().replace('.', ',')} T. · ${a.time} · ${a.cost > 0 ? '~' + a.cost + ' €' : '0 €'}</div>
