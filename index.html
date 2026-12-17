@@ -257,6 +257,46 @@
     }
 
     #limit-toast { transition: opacity 0.25s ease, transform 0.25s ease; }
+
+    /* Transfer Connector & Verified Train Selector */
+    .leg-connector {
+      position: relative;
+      margin: -2px 0 -2px 14px;
+      padding: 8px 10px 8px 12px;
+      border-left: 2.5px dashed rgba(0, 122, 255, 0.35);
+    }
+    .leg-connector.rail { border-left-color: rgba(255, 59, 48, 0.42); }
+    .leg-connector.shuttle { border-left-color: rgba(52, 199, 89, 0.48); }
+    .leg-chip {
+      padding: 4px 8px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      background: rgba(255, 255, 255, 0.52);
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+      text-align: left;
+    }
+    .leg-chip:hover { background: rgba(255, 255, 255, 0.85); }
+    .leg-chip.active {
+      background: #007aff;
+      color: #ffffff;
+      border-color: #007aff;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.28);
+    }
+    .leg-chip.rail.active {
+      background: #d70015;
+      border-color: #d70015;
+      box-shadow: 0 2px 8px rgba(215, 0, 21, 0.25);
+    }
+    .leg-chip.shuttle.active {
+      background: #15803d;
+      border-color: #15803d;
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+    }
   </style>
 </head>
 <body>
@@ -461,6 +501,14 @@
 
           <div class="pt-2 border-t border-black/10">
             <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold">Echte Netto-Zeit vor Ort <span class="font-normal opacity-65">(08–21 Uhr)</span></span>
+              <span id="detail-net-time-val" class="font-extrabold tabular-nums" style="color:#007aff;"></span>
+            </div>
+            <div id="detail-net-breakdown" class="grid grid-cols-3 gap-1.5 text-[10.5px] tabular-nums"></div>
+          </div>
+
+          <div class="pt-2 border-t border-black/10">
+            <div class="flex items-center justify-between text-xs mb-1">
               <span class="font-semibold">Auslastung <span class="font-normal opacity-65">(100 % optimal)</span></span>
               <span id="detail-score-label" class="font-bold tabular-nums"></span>
             </div>
@@ -499,8 +547,8 @@
           <div id="detail-activities" class="space-y-1.5"></div>
         </div>
 
-        <!-- Compact Next Leg -->
-        <div id="detail-next-leg" class="liquid-card rounded-2xl p-3 text-xs flex items-center justify-between gap-2"></div>
+        <!-- Interactive Next Leg / Train Selector -->
+        <div id="detail-next-leg" class="liquid-card rounded-2xl p-3 text-xs space-y-2"></div>
       </div>
 
       <!-- TAB 3: BUDGET & OPTIONS -->
@@ -613,7 +661,7 @@
         id: 'gln', name: 'Guilin / Longji', shortName: 'Longji', country: 'china',
         lat: 25.7620, lon: 110.1250,
         photo: wmImg('LongshengRiceTerrace.jpg'),
-        whyTags: ['Goldgrüne Reisterrassen', 'Holzdörfer', '1 Dorf-Leer-Tag'],
+        whyTags: ['Goldgrüne Reisterrassen', 'Bambusfloß Li-Fluss', '1 Dorf-Leer-Tag'],
         defaultDays: 3, defaultRest: 1, minDays: 0, maxDays: 6, transferDeduction: 0.4,
         hotelPerNightPP: 10, foodPerDayPP: 10, localTransportPerDayPP: 3,
         sleepZone: {
@@ -622,39 +670,80 @@
           reason: 'Direkt im Holzdorf über den Reisterrassen statt in Guilin-Stadt.',
           lat: 25.7750, lon: 110.1350, radiusM: 3500
         },
-        nextLeg: { mode: 'rail', to: 'zjj', label: 'Schnellzug → Zhangjiajie', duration: '~7h', cost: 45 },
-        hubs: [{ name: 'Guilin Bahnhof (~2h Shuttle)', lat: 25.2736, lon: 110.2900, kind: 'rail' }],
+        nextLeg: { mode: 'rail', to: 'zjj', label: 'Schnellzug → Zhangjiajie', duration: '6h 46m', cost: 45 },
+        hubs: [{ name: 'Guilin North HSR (~2h Shuttle)', lat: 25.3292, lon: 110.3025, kind: 'rail' }],
         activities: [
           { id: 'gln-pingan', title: 'Ping’an: Seven Stars & Nine Dragons', must: true, effort: 0.65, time: 'Vorm.', cost: 12, tip: 'Terrassen-Eintritt ~95 CNY; beste Sicht morgens', lat: 25.7610, lon: 110.1180 , photo: wmImg('LongshengRiceTerrace.jpg') },
           { id: 'gln-dazhai', title: 'Dazhai / Golden Buddha Peak', must: true, effort: 0.6, time: 'Nachm.', cost: 5, tip: 'Kamm-Wanderung zwischen den Dörfern', lat: 25.8150, lon: 110.1580 , photo: wmImg('Dragon\'s_Backbone_Rice_Terraces_(Longsheng)_-_panoramio_(1).jpg') },
+          { id: 'gln-raft', title: 'Bambusfloß-Fahrt (Li- / Yulong-Fluss)', must: true, effort: 0.5, time: 'Nachm.', cost: 25, tip: 'Karstberge vom Floß aus (Xingping / Yulong, ~160–220 CNY)', lat: 24.9220, lon: 110.5280 , photo: wmImg('Man_on_Raft_Yangshuo_(12051725226).jpg') },
           { id: 'gln-dorf', title: 'Holzdorf & Bambusreis', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Lokale Yao-/Zhuang-Küche im Holzhaus', lat: 25.7730, lon: 110.1320 , photo: wmImg('Housing_at_Longsheng_Rice_Terraces.jpg') },
           { id: 'gln-sunrise', title: 'Sonnenaufgang über Terrassen', must: false, effort: 0.25, time: 'Frühmorgens', cost: 0, tip: '15 Min. Fußweg zum Aussichtspunkt', lat: 25.7880, lon: 110.1100 , photo: wmImg('Longsheng_Rice_Terraces_November_2017_014.jpg') }
         ]
       },
       {
-        id: 'zjj', name: 'Zhangjiajie + Furong', shortName: 'Zhangjiajie', country: 'china',
+        id: 'zjj', name: 'Zhangjiajie', shortName: 'Zhangjiajie', country: 'china',
         lat: 29.2200, lon: 110.3800,
         photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg'),
-        whyTags: ['Avatar-Felsen', 'Tianmen Glasweg', 'Furong Wasserfall'],
-        defaultDays: 4, defaultRest: 0, minDays: 2, maxDays: 7, transferDeduction: 0.5,
+        whyTags: ['Avatar-Felsen', 'Tianmen Glasweg', '3 Park-Tage'],
+        defaultDays: 3, defaultRest: 0, minDays: 2, maxDays: 6, transferDeduction: 0.5,
         hotelPerNightPP: 11, foodPerDayPP: 11, localTransportPerDayPP: 3,
         sleepZone: {
-          title: 'Wulingyuan Tor + 1 N. Furong',
+          title: 'Wulingyuan Nationalpark-Tor',
           priceLabel: '~11 € p. P./N.',
-          reason: 'Direkt am Nationalpark-Tor (spart 1h/Tag) + 1 Nacht im Wasserfall-Dorf.',
+          reason: 'Direkt am Nationalpark-Tor (spart 1h/Tag); ~45 Min. zum HSR-Bahnhof.',
           lat: 29.3490, lon: 110.5500, radiusM: 3800
         },
-        nextLeg: { mode: 'rail', to: 'hgh', label: 'Schnellzug → Hangzhou', duration: '6h 30m', cost: 50 },
+        nextLeg: { mode: 'rail', to: 'wxv', label: 'Schnellzug → Shangrao (Wangxian)', duration: '6h 11m', cost: 52 },
         hubs: [
-          { name: 'Zhangjiajie West HSR', lat: 29.1560, lon: 110.4590, kind: 'rail' },
-          { name: 'Furong Town HSR (23m)', lat: 28.7420, lon: 109.9460, kind: 'rail' }
+          { name: 'Zhangjiajie West HSR', lat: 29.1560, lon: 110.4590, kind: 'rail' }
         ],
         activities: [
           { id: 'zjj-avatar', title: 'Forest Park Tag 1: Avatar-Felsen', must: true, effort: 1.0, time: 'Ganztags', cost: 35, tip: 'Yuanjiajie, Bailong-Lift & Tianzi (4-T.-Ticket)', lat: 29.3540, lon: 110.4340 , photo: wmImg('Avatar_World_38058-Zhangjiajie_(49046813673).jpg') },
           { id: 'zjj-whip', title: 'Forest Park Tag 2: Golden Whip', must: true, effort: 1.0, time: 'Ganztags', cost: 0, tip: 'Im Parkticket inkl.; Affen am Flussweg', lat: 29.3220, lon: 110.4480 , photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg') },
           { id: 'zjj-tianmen', title: 'Tianmen Mountain & Himmelstor', must: true, effort: 0.75, time: 'Ganztags', cost: 35, tip: 'Seilbahn, 999 Stufen & Klippen-Glasweg', lat: 29.0510, lon: 110.4790 , photo: wmImg('Tianmen_Mountain_38303-Zhangjiajie_(48757565201).jpg') },
-          { id: 'zjj-furong', title: 'Furong Town: Wasserfall-Abend', must: true, effort: 0.5, time: 'Abends', cost: 14, tip: 'Genau 1 Nacht; Abends beleuchtet', lat: 28.7440, lon: 109.9410 , photo: wmImg('Furongzhen_nuit.jpg') },
           { id: 'zjj-glass', title: 'Grand Canyon Glasbrücke', must: false, effort: 0.5, time: 'Nachm.', cost: 25, tip: 'Option (synchron mit Budget-Schalter)', lat: 29.3990, lon: 110.6950, linkedOption: 'glassBridge' , photo: wmImg('Glass_Bridge_in_Zhangjiajie_China.jpg') }
+        ]
+      },
+      {
+        id: 'frg', name: 'Furong Town (Optional)', shortName: 'Furong', country: 'china',
+        lat: 28.7440, lon: 109.9410,
+        photo: wmImg('Furongzhen_nuit.jpg'),
+        whyTags: ['Wasserfall-Altstadt', '23 Min. ab ZJJ', 'Optional (0 T.)'],
+        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 2, transferDeduction: 0.3,
+        hotelPerNightPP: 12, foodPerDayPP: 10, localTransportPerDayPP: 2, isOptionalStop: true,
+        sleepZone: {
+          title: 'Furong Altstadt am Wasserfall',
+          priceLabel: '~12 € p. P./N.',
+          reason: 'Direkt an der beleuchteten Schlucht; 10 Min. Taxi ab Furongzhen HSR.',
+          lat: 28.7440, lon: 109.9410, radiusM: 1200
+        },
+        nextLeg: { mode: 'rail', to: 'wxv', label: 'Schnellzug → Shangrao (Wangxian)', duration: '5h 46m', cost: 50 },
+        hubs: [{ name: 'Furongzhen HSR (23m ab ZJJ)', lat: 28.7420, lon: 109.9460, kind: 'rail' }],
+        activities: [
+          { id: 'frg-waterfall', title: 'Wasserfall-Abend & Lichtshow', must: true, effort: 0.5, time: 'Abends', cost: 14, tip: 'Eintritt ~108 CNY; ab Dämmerung voll beleuchtet', lat: 28.7445, lon: 109.9412 , photo: wmImg('Furongzhen_nuit.jpg') },
+          { id: 'frg-town', title: 'Tujia-Pfahlbauten & Stege', must: true, effort: 0.35, time: 'Vorm.', cost: 0, tip: 'Morgens vor den Tagesgruppen durch die Gassen', lat: 28.7432, lon: 109.9400 , photo: wmImg('Furongzhen_nuit.jpg') }
+        ]
+      },
+      {
+        id: 'wxv', name: 'Wangxian Valley (Shangrao)', shortName: 'Wangxian', country: 'china',
+        lat: 28.5986, lon: 118.1444,
+        photo: 'https://images.chinahighlights.com/allpicture/2025/12/1afd2ccd6b8d41e0a9823e2e344d730d_cut_600x550_446_1773915681.jpg',
+        whyTags: ['Klippenhäuser', 'Lichtshow 18:30', 'Wasserfall-Canyon'],
+        defaultDays: 1, defaultRest: 0, minDays: 0, maxDays: 4, transferDeduction: 0.4,
+        hotelPerNightPP: 16, foodPerDayPP: 11, localTransportPerDayPP: 4,
+        sleepZone: {
+          title: 'Wangxian Tal-Eingang / Klippen-Minsu',
+          priceLabel: '~16 € p. P./N.',
+          reason: 'Direkt am Tal-Tor für Abend-Lichtshow & leeren Nebel-Morgen (~1h Shuttle ab Shangrao HSR).',
+          lat: 28.5975, lon: 118.1430, radiusM: 1600
+        },
+        nextLeg: { mode: 'rail', to: 'hgh', label: 'Shuttle + Schnellzug → Hangzhou', duration: '1h 50m', cost: 24 },
+        hubs: [{ name: 'Shangrao HSR (~1h Shuttlebus)', lat: 28.4931, lon: 118.0044, kind: 'rail' }],
+        activities: [
+          { id: 'wxv-cliff', title: 'Klippenhäuser & Lichtshow (18:30)', must: true, effort: 0.5, time: 'Nachm./Abend', cost: 18, tip: 'Eintritt ~140 CNY; Beleuchtung ab ~18:30 Uhr — ab 15 Uhr rein', lat: 28.5992, lon: 118.1450 , photo: 'https://images.chinahighlights.com/allpicture/2025/12/1afd2ccd6b8d41e0a9823e2e344d730d_cut_600x550_446_1773915681.jpg' },
+          { id: 'wxv-canyon', title: 'Schlucht-Wanderweg & Wasserfälle', must: true, effort: 0.35, time: 'Morgens/Nachm.', cost: 0, tip: 'Im Ticket inkl.; morgens ruhig mit Talnebel', lat: 28.6015, lon: 118.1480 , photo: wmImg('19190-SanQingShan_(45434925915).jpg') },
+          { id: 'wxv-raft', title: 'Canyon-Rafting & Glassteg', must: false, effort: 0.25, time: 'Nachm.', cost: 18, tip: 'Optional bei gutem Wetter im Tal', lat: 28.5970, lon: 118.1465 , photo: wmImg('19190-SanQingShan_(45434925915).jpg') },
+          { id: 'wxv-sanqing', title: 'Ausflug Mount Sanqing (UNESCO)', must: false, effort: 1.0, time: 'Ganztags', cost: 32, tip: 'Nur bei ≥ 2 Nächten; ~1,5h Fahrt ab Tal', lat: 28.9120, lon: 118.0620 , photo: wmImg('19190-SanQingShan_(45434925915).jpg') }
         ]
       },
       {
@@ -848,9 +937,181 @@
     ];
 
     // =========================================================================
+    // 1B. VERIFIED TRAIN / FLIGHT / SHUTTLE SCHEDULES (12306 / TRIP.COM / QR)
+    // =========================================================================
+    const DAY_START_MIN = 8 * 60;  // 08:00 Uhr Sightseeing-Start
+    const DAY_END_MIN   = 21 * 60; // 21:00 Uhr Sightseeing-Ende (13 Std. = 1,0 voller Tag)
+    const FULL_DAY_H    = (DAY_END_MIN - DAY_START_MIN) / 60; // 13.0 Std.
+
+    const LEG_CATALOG = {
+      'hkg->szx': {
+        mode: 'rail', cost: 10, fromHub: 'HK West Kowloon', toHub: 'Shenzhen North',
+        preBufferMin: 75, postBufferMin: 35,
+        bufferNote: '75m Co-Location Grenze + 35m Metro/Hotel',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G5626', dep: '08:17', arr: '08:35', durMin: 18, note: 'Direkt · ganzer Tag in Shenzhen' },
+          { id: 'aft',   slot: 'Nachm.', train: 'G5622', dep: '15:06', arr: '15:24', durMin: 18, note: 'Direkt · halber Tag noch in HKG', recommended: true },
+          { id: 'eve',   slot: 'Abend', train: 'G5614', dep: '18:43', arr: '19:07', durMin: 24, note: 'Direkt · voller letzter HKG-Tag' }
+        ]
+      },
+      'szx->gln': {
+        mode: 'rail', cost: 30, fromHub: 'Shenzhen North', toHub: 'Guilin North (+2h Shuttle)',
+        preBufferMin: 60, postBufferMin: 135,
+        bufferNote: '60m Bahnhof + ~2h Shuttle nach Longji',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G2902', dep: '08:05', arr: '11:11', durMin: 186, note: 'Direkt · ~13:30 in Longji', recommended: true },
+          { id: 'mid',   slot: 'Vorm.', train: 'G2964', dep: '10:30', arr: '13:18', durMin: 168, note: 'Schnellster Zug · ~15:35 in Longji' },
+          { id: 'noon',  slot: 'Mittag', train: 'G2904', dep: '11:41', arr: '14:38', durMin: 177, note: 'Direkt · ~16:55 in Longji' },
+          { id: 'aft',   slot: 'Nachm.', train: 'G2908', dep: '12:59', arr: '15:56', durMin: 177, note: 'Direkt · ~18:10 in Longji' }
+        ]
+      },
+      'szx->zjj': {
+        mode: 'rail', cost: 62, fromHub: 'Shenzhen North', toHub: 'Zhangjiajie West',
+        preBufferMin: 60, postBufferMin: 50,
+        bufferNote: '60m Bahnhof + 50m nach Wulingyuan',
+        options: [
+          { id: 'mid', slot: 'Mittag', train: 'G6066', dep: '12:30', arr: '18:39', durMin: 369, note: 'Direkt · abends in Wulingyuan', recommended: true },
+          { id: 'aft', slot: 'Nachm.', train: 'G6062', dep: '14:21', arr: '20:52', durMin: 391, note: 'Direkt · halber Tag noch in SZ' }
+        ]
+      },
+      'gln->zjj': {
+        mode: 'rail', cost: 45, fromHub: 'Guilin North (ab Longji)', toHub: 'Zhangjiajie West',
+        preBufferMin: 150, postBufferMin: 50,
+        bufferNote: '2h Shuttle ab Longji + 50m Wulingyuan',
+        options: [
+          { id: 'early', slot: 'Vorm.', train: 'D3970', dep: '09:43', arr: '16:29', durMin: 406, note: 'Direkt · abends entspannt in ZJJ', recommended: true },
+          { id: 'aft',   slot: 'Nachm.', train: 'D3968', dep: '14:55', arr: '22:07', durMin: 432, note: 'Direkt · Vormittag noch in Longji' }
+        ]
+      },
+      'zjj->frg': {
+        mode: 'rail', cost: 6, fromHub: 'Zhangjiajie West', toHub: 'Furongzhen HSR',
+        preBufferMin: 60, postBufferMin: 20,
+        bufferNote: '45m ab Wulingyuan + 15m Altstadt',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G3647', dep: '07:39', arr: '08:02', durMin: 23, note: 'Direkt · ganzer Tag Furong' },
+          { id: 'aft',   slot: 'Nachm.', train: 'G1473', dep: '13:40', arr: '14:03', durMin: 23, note: 'Direkt · ideal für Lichtshow', recommended: true },
+          { id: 'eve',   slot: 'Abend', train: 'G6433', dep: '19:20', arr: '19:43', durMin: 23, note: 'Direkt · voller Park-Tag ZJJ' }
+        ]
+      },
+      'zjj->wxv': {
+        mode: 'rail', cost: 52, fromHub: 'Zhangjiajie West', toHub: 'Shangrao (+1h Shuttle)',
+        preBufferMin: 65, postBufferMin: 75,
+        bufferNote: '65m ab Wulingyuan + 1h Shuttlebus ins Tal',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G1367', dep: '07:28', arr: '13:39', durMin: 371, note: 'Direkt · ~15:00 im Tal (18:30 Lichtshow!)', recommended: true },
+          { id: 'mid',   slot: 'Vorm.', train: 'via Changsha', dep: '09:45', arr: '16:15', durMin: 390, note: '1× Umstieg Changsha · ~17:30 im Tal' },
+          { id: 'aft',   slot: 'Nachm.', train: 'G1473', dep: '13:40', arr: '20:27', durMin: 407, note: 'Direkt · erst ~21:45 im Tal (spät!)' }
+        ]
+      },
+      'frg->wxv': {
+        mode: 'rail', cost: 50, fromHub: 'Furongzhen HSR', toHub: 'Shangrao (+1h Shuttle)',
+        preBufferMin: 35, postBufferMin: 75,
+        bufferNote: '35m Bahnhof + 1h Shuttlebus ins Tal',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G1367', dep: '07:53', arr: '13:39', durMin: 346, note: 'Direkt ab Furong · ~15:00 im Tal', recommended: true },
+          { id: 'aft',   slot: 'Nachm.', train: 'G1473', dep: '14:05', arr: '20:27', durMin: 382, note: 'Direkt · erst ~21:45 im Tal' }
+        ]
+      },
+      'zjj->hgh': {
+        mode: 'rail', cost: 68, fromHub: 'Zhangjiajie West', toHub: 'Hangzhou East',
+        preBufferMin: 65, postBufferMin: 40,
+        bufferNote: '65m ab Wulingyuan + 40m Westsee',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G1370', dep: '07:28', arr: '15:31', durMin: 483, note: 'Direkt · Abend am Westsee', recommended: true },
+          { id: 'aft',   slot: 'Nachm.', train: 'G1473', dep: '13:40', arr: '22:10', durMin: 510, note: 'Direkt · halber Tag noch in ZJJ' }
+        ]
+      },
+      'frg->hgh': {
+        mode: 'rail', cost: 65, fromHub: 'Furongzhen HSR', toHub: 'Hangzhou East',
+        preBufferMin: 35, postBufferMin: 40,
+        bufferNote: '35m Bahnhof + 40m Westsee',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G1370', dep: '07:53', arr: '15:31', durMin: 458, note: 'Direkt ab Furong', recommended: true }
+        ]
+      },
+      'wxv->hgh': {
+        mode: 'rail', cost: 24, fromHub: 'Shangrao (1h Shuttle ab Tal)', toHub: 'Hangzhou East',
+        preBufferMin: 90, postBufferMin: 40,
+        bufferNote: '1h Shuttle ab Tal + 30m Check-in · 40m Westsee',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G1382', dep: '08:48', arr: '10:27', durMin: 99,  note: 'Direkt · ab ~11:10 in Hangzhou' },
+          { id: 'mid',   slot: 'Mittag', train: 'G1352', dep: '11:55', arr: '13:45', durMin: 110, note: 'Direkt · ruhiger Nebel-Morgen im Tal', recommended: true },
+          { id: 'aft',   slot: 'Nachm.', train: 'G1370', dep: '13:41', arr: '15:31', durMin: 110, note: 'Direkt · ab ~16:10 in Hangzhou' },
+          { id: 'late',  slot: 'Spät', train: 'G646', dep: '15:35', arr: '17:26', durMin: 111, note: 'Direkt · ganzer Vormittag im Tal' }
+        ]
+      },
+      'hgh->sha': {
+        mode: 'rail', cost: 10, fromHub: 'Hangzhou East', toHub: 'Shanghai Hongqiao',
+        preBufferMin: 50, postBufferMin: 40,
+        bufferNote: '50m Metro/Check-in + 40m Metro Jing’an',
+        options: [
+          { id: 'mid',  slot: 'Mittag', train: 'G256', dep: '12:32', arr: '13:17', durMin: 45, note: '45m Express · halber Tag in Shanghai' },
+          { id: 'aft',  slot: 'Nachm.', train: 'G246', dep: '14:18', arr: '15:03', durMin: 45, note: '45m Express · entspannt nach Mittag', recommended: true },
+          { id: 'late', slot: 'Spät',   train: 'G242', dep: '16:07', arr: '16:54', durMin: 47, note: '47m Express · fast ganzer Tag Hangzhou' }
+        ]
+      },
+      'sha->pek': {
+        mode: 'rail', cost: 80, fromHub: 'Shanghai Hongqiao', toHub: 'Beijing South',
+        preBufferMin: 60, postBufferMin: 45,
+        bufferNote: '60m Metro/Check-in + 45m Hutongs',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G8',  dep: '09:00', arr: '13:27', durMin: 267, note: '350 km/h Fuxing · Nachmittag in Peking' },
+          { id: 'mid',   slot: 'Vorm.', train: 'G12', dep: '10:00', arr: '14:24', durMin: 264, note: 'Schnellster Zug (4h 24m)', recommended: true },
+          { id: 'aft',   slot: 'Nachm.', train: 'G18', dep: '14:00', arr: '18:35', durMin: 275, note: '350 km/h · Vormittag noch in Shanghai' },
+          { id: 'eve',   slot: 'Abend', train: 'G22', dep: '16:00', arr: '20:37', durMin: 277, note: '350 km/h · fast ganzer Tag Shanghai' }
+        ]
+      },
+      'pek->han': {
+        mode: 'flight', cost: 130, fromHub: 'PEK / PKX', toHub: 'Hanoi (HAN)',
+        preBufferMin: 150, postBufferMin: 65,
+        bufferNote: '2,5h Airport + 65m Immigration/Old Quarter',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'CA741', dep: '08:40', arr: '11:35', durMin: 235, note: 'Air China Nonstop · Nachmittag Hanoi' },
+          { id: 'aft',   slot: 'Nachm.', train: 'VN513', dep: '15:45', arr: '18:35', durMin: 230, note: 'Vietnam Airlines Nonstop · Vorm. Peking', recommended: true }
+        ]
+      },
+      'pek->hlb': {
+        mode: 'flight', cost: 142, fromHub: 'PEK / PKX', toHub: 'HAN + Shuttle Cát Bà',
+        preBufferMin: 150, postBufferMin: 180,
+        bufferNote: '2,5h Airport + 3h Immigration & Direkt-Shuttle Cát Bà',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'CA741', dep: '08:40', arr: '11:35', durMin: 235, note: 'Nonstop · ~14:35 auf Cát Bà', recommended: true },
+          { id: 'aft',   slot: 'Nachm.', train: 'VN513', dep: '15:45', arr: '18:35', durMin: 230, note: 'Nonstop · Ankunft Cát Bà erst ~21:35' }
+        ]
+      },
+      'han->hlb': {
+        mode: 'shuttle', cost: 12, fromHub: 'Hanoi Old Quarter', toHub: 'Cát Bà Town',
+        preBufferMin: 20, postBufferMin: 15,
+        bufferNote: 'Abholung Hotel + Fähre/Bus',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'Shuttle', dep: '08:00', arr: '10:30', durMin: 150, note: 'Direkt-Shuttle · Nachmittag Strand', recommended: true },
+          { id: 'mid',   slot: 'Mittag', train: 'Shuttle', dep: '12:30', arr: '15:00', durMin: 150, note: 'Direkt-Shuttle · Vormittag Hanoi' }
+        ]
+      },
+      'hlb->pqc': {
+        mode: 'flight', cost: 55, fromHub: 'Haiphong (HPH)', toHub: 'Phú Quốc (PQC)',
+        preBufferMin: 120, postBufferMin: 45,
+        bufferNote: '45m Transfer + Check-in · 45m Long Beach',
+        options: [
+          { id: 'mid', slot: 'Vorm.', train: 'VJ731',  dep: '10:15', arr: '12:20', durMin: 125, note: 'Nonstop · Nachmittag am Strand', recommended: true },
+          { id: 'aft', slot: 'Nachm.', train: 'VN1187', dep: '15:20', arr: '17:25', durMin: 125, note: 'Nonstop · Vormittag noch Cát Bà' }
+        ]
+      },
+      'pqc->sgn': {
+        mode: 'flight', cost: 48, fromHub: 'Phú Quốc (PQC)', toHub: 'Saigon (SGN)',
+        preBufferMin: 105, postBufferMin: 45,
+        bufferNote: 'Check-in + 45m Grab nach District 1',
+        options: [
+          { id: 'mid', slot: 'Mittag', train: 'VN1822', dep: '11:30', arr: '12:35', durMin: 65, note: 'Nonstop · Nachmittag Saigon', recommended: true },
+          { id: 'aft', slot: 'Nachm.', train: 'VJ324',  dep: '16:15', arr: '17:20', durMin: 65, note: 'Nonstop · letzter Strand-Vormittag' }
+        ]
+      }
+    };
+
+    // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (MAX 43 TOTAL / MAX 28 CHINA)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v4';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v5';
 
     function createDefaultState() {
       const days = {}, rest = {}, activeActs = {};
@@ -862,7 +1123,12 @@
       });
       const options = {};
       SB_OPTIONS_MASTER.forEach(o => { options[o.id] = o.defaultOn; });
-      return { days, rest, activeActs, options, selectedStopId: 'szx', activeTab: 'route', priceMode: 'pp' };
+      const legChoice = {};
+      Object.entries(LEG_CATALOG).forEach(([k, spec]) => {
+        const rec = spec.options.find(o => o.recommended) || spec.options[0];
+        legChoice[k] = rec.id;
+      });
+      return { days, rest, activeActs, options, legChoice, selectedStopId: 'wxv', activeTab: 'route', priceMode: 'pp' };
     }
 
     function loadState() {
@@ -876,6 +1142,7 @@
           days: { ...def.days, ...(parsed.days || {}) },
           rest: { ...def.rest, ...(parsed.rest || {}) },
           options: { ...def.options, ...(parsed.options || {}) },
+          legChoice: { ...def.legChoice, ...(parsed.legChoice || {}) },
           activeActs: Object.fromEntries(
             STOPS_MASTER.map(s => [s.id, { ...def.activeActs[s.id], ...((parsed.activeActs && parsed.activeActs[s.id]) || {}) }])
           )
@@ -949,13 +1216,85 @@
     }
 
     // =========================================================================
-    // 3. CALCULATIONS
+    // 3. CALCULATIONS (DYNAMIC LEGS & REAL ON-SITE NET TIME)
     // =========================================================================
     function addDays(date, n) { const d = new Date(date.getTime()); d.setDate(d.getDate() + n); return d; }
     function fmtDate(d) { return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`; }
     const WEEKDAYS_DE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
     function fmtDateShort(d) { return `${WEEKDAYS_DE[d.getDay()]} ${fmtDate(d)}`; }
     function fmtEur(val) { return val.toLocaleString('de-DE') + ' €'; }
+
+    function parseHM(hm) {
+      const [h, m] = hm.split(':').map(Number);
+      return h * 60 + m;
+    }
+    function fmtHM(totalMin) {
+      const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+    function fmtDur(min) {
+      const h = Math.floor(min / 60);
+      const m = min % 60;
+      return h > 0 ? (m > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${h}h`) : `${m}m`;
+    }
+
+    function getLegSpec(fromStop, toStop) {
+      const key = `${fromStop.id}->${toStop.id}`;
+      if (LEG_CATALOG[key]) return { key, from: fromStop, to: toStop, ...LEG_CATALOG[key] };
+      const mode = (fromStop.country !== toStop.country) ? 'flight' : (fromStop.country === 'china' ? 'rail' : 'flight');
+      return {
+        key, from: fromStop, to: toStop,
+        mode, cost: fromStop.nextLeg ? fromStop.nextLeg.cost : 45,
+        fromHub: fromStop.shortName, toHub: toStop.shortName,
+        preBufferMin: mode === 'flight' ? 120 : 60,
+        postBufferMin: mode === 'flight' ? 60 : 45,
+        bufferNote: 'Geschätzter Transfer-Puffer',
+        options: [
+          { id: 'early', slot: 'Früh', train: mode === 'rail' ? 'HSR' : 'Flug', dep: '08:30', arr: '13:30', durMin: 300, note: 'Direkt/Kombi', recommended: true },
+          { id: 'aft',   slot: 'Nachm.', train: mode === 'rail' ? 'HSR' : 'Flug', dep: '14:00', arr: '19:00', durMin: 300, note: 'Direkt/Kombi' }
+        ]
+      };
+    }
+
+    function getActiveLegs() {
+      const active = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0);
+      const legs = [];
+      for (let i = 0; i < active.length - 1; i++) {
+        const spec = getLegSpec(active[i], active[i + 1]);
+        const chosenId = state.legChoice[spec.key];
+        const opt = spec.options.find(o => o.id === chosenId) || spec.options.find(o => o.recommended) || spec.options[0];
+        const doorDepMin = parseHM(opt.dep) - spec.preBufferMin;
+        const doorArrMin = parseHM(opt.arr) + spec.postBufferMin;
+        legs.push({ ...spec, selected: opt, doorDepMin, doorArrMin });
+      }
+      return legs;
+    }
+
+    function computeOnSiteTime(stopId, activeLegsCache) {
+      const days = state.days[stopId] || 0;
+      if (days <= 0) {
+        return { days: 0, netHours: 0, netDays: 0, arrUsableH: 0, midDays: 0, depUsableH: 0, doorArrMin: null, doorDepMin: null, inLeg: null, outLeg: null };
+      }
+      const legs = activeLegsCache || getActiveLegs();
+      const inLeg = legs.find(l => l.to.id === stopId) || null;
+      const outLeg = legs.find(l => l.from.id === stopId) || null;
+
+      // Start of trip (HKG): QR 816 arrives 21:55 -> Hotel ~23:15
+      // End of trip (SGN): QR 971 departs 20:00 -> Hotel leave ~17:00
+      const doorArrMin = inLeg ? inLeg.doorArrMin : (stopId === 'hkg' ? 23 * 60 + 15 : 12 * 60);
+      const doorDepMin = outLeg ? outLeg.doorDepMin : (stopId === 'sgn' ? 17 * 60 : 17 * 60);
+
+      const arrUsableMin = Math.max(0, Math.min(DAY_END_MIN - DAY_START_MIN, DAY_END_MIN - Math.max(DAY_START_MIN, doorArrMin)));
+      const depUsableMin = Math.max(0, Math.min(DAY_END_MIN - DAY_START_MIN, Math.min(DAY_END_MIN, doorDepMin) - DAY_START_MIN));
+      const midDays = Math.max(0, days - 1);
+
+      const arrUsableH = arrUsableMin / 60;
+      const depUsableH = depUsableMin / 60;
+      const netHours = arrUsableH + midDays * FULL_DAY_H + depUsableH;
+      const netDays = netHours / FULL_DAY_H;
+
+      return { days, netHours, netDays, arrUsableH, midDays, depUsableH, doorArrMin, doorDepMin, inLeg, outLeg };
+    }
 
     function computeSchedule() {
       let cursor = new Date(FIXED_ARRIVAL_DATE.getTime());
@@ -971,12 +1310,14 @@
         cursor = end;
         if (s.country === 'china') chinaNights += d; else vietnamNights += d;
       });
+      const activeLegs = getActiveLegs();
+      const chinaRailMin = activeLegs.filter(l => l.mode === 'rail').reduce((acc, l) => acc + l.selected.durMin, 0);
       const chinaExitDate = addDays(FIXED_ARRIVAL_DATE, chinaNights);
       const totalNights = chinaNights + vietnamNights;
-      return { schedule, chinaNights, vietnamNights, totalNights, freeNights: TOTAL_TARGET_NIGHTS - totalNights, chinaExitDate };
+      return { schedule, chinaNights, vietnamNights, totalNights, freeNights: TOTAL_TARGET_NIGHTS - totalNights, chinaExitDate, activeLegs, chinaRailMin };
     }
 
-    function computeStopScore(stop) {
+    function computeStopScore(stop, activeLegsCache) {
       const days = state.days[stop.id] || 0;
       const rest = Math.min(state.rest[stop.id] || 0, days);
       let selectedEffort = 0, mustEffort = 0, activityCost = 0;
@@ -984,15 +1325,16 @@
         if (a.must) mustEffort += a.effort;
         if (state.activeActs[stop.id][a.id]) { selectedEffort += a.effort; activityCost += a.cost; }
       });
-      if (days === 0) return { days: 0, rest: 0, available: 0, selectedEffort, mustEffort, score: 0, label: 'Inaktiv', color: '#8e8e93', bg: 'rgba(142,142,147,0.16)', activityCost: 0 };
-      const available = Math.max(0.25, days - rest - stop.transferDeduction);
+      const onSite = computeOnSiteTime(stop.id, activeLegsCache);
+      if (days === 0) return { days: 0, rest: 0, available: 0, selectedEffort, mustEffort, score: 0, label: 'Inaktiv', color: '#8e8e93', bg: 'rgba(142,142,147,0.16)', activityCost: 0, onSite };
+      const available = Math.max(0.25, onSite.netDays - rest);
       const score = Math.round((selectedEffort / available) * 100);
       let label, color, bg;
       if (score <= 65) { label = 'Entspannt'; color = '#007aff'; bg = 'rgba(0,122,255,0.16)'; }
       else if (score <= 100) { label = 'Optimal'; color = '#15803d'; bg = 'rgba(52,199,89,0.20)'; }
       else if (score <= 125) { label = 'Zu voll'; color = '#c96a00'; bg = 'rgba(255,149,0,0.20)'; }
       else { label = 'Überladen'; color = '#d70015'; bg = 'rgba(255,59,48,0.18)'; }
-      return { days, rest, available, selectedEffort, mustEffort, score, label, color, bg, activityCost };
+      return { days, rest, available, selectedEffort, mustEffort, score, label, color, bg, activityCost, onSite };
     }
 
     function computeBudget(sched) {
@@ -1005,10 +1347,13 @@
           hotelsPP += d * (s.hotelPerNightPP * 0.9);
           foodPP += d * (s.foodPerDayPP * 0.9);
           localTransPP += d * (s.localTransportPerDayPP * 0.65);
-          activitiesPP += computeStopScore(s).activityCost * 0.72;
+          activitiesPP += computeStopScore(s, sched.activeLegs).activityCost * 0.72;
         }
-        if (s.nextLeg && s.nextLeg.mode === 'rail') railPP += (s.id === 'gln' && d === 0) ? 34 : s.nextLeg.cost * 0.9;
-        else if (s.nextLeg && s.nextLeg.mode === 'shuttle') localTransPP += s.nextLeg.cost;
+      });
+      sched.activeLegs.forEach(l => {
+        if (l.mode === 'rail') railPP += l.cost * 0.9;
+        else if (l.mode === 'shuttle') localTransPP += l.cost;
+        else if (l.key === 'pek->hlb') localTransPP += 12; // Direkt-Shuttle HAN -> Cat Ba
       });
       const transportTotalPP = Math.round(railPP + localTransPP);
       let optionsExtraPP = (state.options.yentuCable ? 15 : 0) + (state.options.wallCable ? 18 : 0) + (state.options.privateBoat ? 30 : 0) + (state.options.szxGuided ? 55 : 0);
@@ -1121,31 +1466,25 @@
       overviewLayer.clearLayers();
       detailLayer.clearLayers();
 
-      // 1. Route Lines (Rail, Flight, Shuttle)
-      for (let i = 0; i < STOPS_MASTER.length - 1; i++) {
-        const from = STOPS_MASTER[i];
-        let to = STOPS_MASTER[i + 1];
-        if ((state.days[from.id] || 0) === 0 && from.id !== 'han') continue;
-        if ((state.days[to.id] || 0) === 0 && to.id !== 'han') {
-          const nextAct = STOPS_MASTER.slice(i + 2).find(s => (state.days[s.id] || 0) > 0);
-          if (nextAct) to = nextAct;
-        }
-        const mode = from.nextLeg.mode;
-        const pts = [[from.lat, from.lon], [to.lat, to.lon]];
-        if (mode === 'rail') {
+      const activeLegs = getActiveLegs();
+
+      // 1. Route Lines (Dynamic Active Rail, Flight, Shuttle)
+      activeLegs.forEach(leg => {
+        const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
+        if (leg.mode === 'rail') {
           L.polyline(pts, { color: '#ffffff', weight: 6.5, opacity: 0.9 }).addTo(routeLayer);
           L.polyline(pts, { color: '#ff3b30', weight: 3.4, opacity: 0.92 }).addTo(routeLayer);
-        } else if (mode === 'flight') {
+        } else if (leg.mode === 'flight') {
           L.polyline(pts, { color: '#007aff', weight: 2.5, dashArray: '7, 7', opacity: 0.85 }).addTo(routeLayer);
         } else {
           L.polyline(pts, { color: '#ffffff', weight: 5, opacity: 0.9 }).addTo(routeLayer);
           L.polyline(pts, { color: '#34c759', weight: 2.8, opacity: 0.92 }).addTo(routeLayer);
         }
-      }
+      });
 
       // 2. Overview City Pills (Clean, Zero Activity Clutter!)
       STOPS_MASTER.forEach((s, idx) => {
-        const sc = computeStopScore(s);
+        const sc = computeStopScore(s, activeLegs);
         const isSel = state.selectedStopId === s.id;
         const isZero = sc.days === 0;
         const numBg = isZero ? '#8e8e93' : (s.country === 'china' ? '#ff3b30' : '#34c759');
@@ -1286,9 +1625,12 @@
       const badge = document.getElementById('poi-badge');
       badge.textContent = hub.kind === 'air' ? 'Flughafen' : hub.kind === 'port' ? 'Hafen' : 'Schnellzug';
       badge.style.cssText = 'background:rgba(0,122,255,0.16);color:#007aff;';
+      const outLeg = getActiveLegs().find(l => l.from.id === stop.id);
       document.getElementById('poi-meta').textContent = stop.shortName;
       document.getElementById('poi-title').textContent = hub.name;
-      document.getElementById('poi-tip').textContent = stop.nextLeg.label + ' (' + stop.nextLeg.duration + ')';
+      document.getElementById('poi-tip').textContent = outLeg
+        ? `${outLeg.selected.train}: ${outLeg.selected.dep} → ${outLeg.selected.arr} (${fmtDur(outLeg.selected.durMin)}) nach ${outLeg.to.shortName}`
+        : (stop.nextLeg.label + ' (' + stop.nextLeg.duration + ')');
       document.getElementById('poi-action-row').classList.add('hidden');
       positionPoiCard();
       card.classList.remove('hidden');
@@ -1358,6 +1700,48 @@
       renderAll();
     }
 
+    function setLegOption(legKey, optId) {
+      state.legChoice[legKey] = optId;
+      saveState();
+      renderAll();
+    }
+
+    function renderLegSelectorHTML(leg, compact = false) {
+      const modeIcon = leg.mode === 'rail' ? '🚄' : leg.mode === 'flight' ? '✈️' : '🚐';
+      const sel = leg.selected;
+      const modeCls = leg.mode;
+      const chips = leg.options.map(o => {
+        const isAct = o.id === sel.id;
+        return `
+          <button type="button" class="leg-chip ${modeCls} ${isAct ? 'active' : ''}" data-leg-key="${leg.key}" data-leg-opt="${o.id}">
+            <div class="font-bold">${o.slot} · ${o.train}</div>
+            <div class="text-[10px] opacity-85 tabular-nums">${o.dep}→${o.arr} (${fmtDur(o.durMin)})</div>
+          </button>`;
+      }).join('');
+
+      return `
+        <div class="${compact ? `leg-connector ${modeCls}` : ''} space-y-1.5" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold truncate">${modeIcon} ${leg.from.shortName} → ${leg.to.shortName}</span>
+            <span class="font-bold tabular-nums shrink-0 opacity-80">${sel.train} · ${fmtDur(sel.durMin)}${leg.cost > 0 ? ' · ~' + leg.cost + ' €' : ''}</span>
+          </div>
+          <div class="text-[10.5px] opacity-75 leading-snug tabular-nums">
+            Hotel ab <strong>~${fmtHM(leg.doorDepMin)}</strong> · ${leg.fromHub} <strong>${sel.dep} → ${sel.arr}</strong> · vor Ort <strong>~${fmtHM(leg.doorArrMin)}</strong>
+            <span class="opacity-80">(${sel.note})</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-0.5">${chips}</div>
+        </div>`;
+    }
+
+    function bindLegChipHandlers(rootEl) {
+      rootEl.querySelectorAll('[data-leg-key][data-leg-opt]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLegOption(btn.getAttribute('data-leg-key'), btn.getAttribute('data-leg-opt'));
+        });
+      });
+    }
+
     function renderTopBarAndAlerts(sched, budget) {
       document.getElementById('pill-nights').textContent = `${sched.totalNights}/${TOTAL_TARGET_NIGHTS} N.`;
       document.getElementById('pill-china').textContent = `CN ${sched.chinaNights}/${MAX_CHINA_NIGHTS}`;
@@ -1372,6 +1756,7 @@
         const buf = Math.round((GOLDEN_WEEK_START - sched.chinaExitDate) / 86400000);
         alerts.push({ color: '#34c759', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week).` });
       }
+      alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
       if (sched.freeNights > 0) alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 14.10. verfügbar.` });
       const pqcStart = sched.schedule.pqc.start;
       if (pqcStart < new Date(2027, 9, 1)) {
@@ -1398,7 +1783,7 @@
 
     function renderTimeline(sched) {
       const bar = document.getElementById('timeline-bar');
-      const chinaCols = ['#d70015', '#ff3b30', '#ff5b4d', '#e04f3e', '#c83e31', '#b02e24', '#942119'];
+      const chinaCols = ['#d70015', '#ff3b30', '#ff5b4d', '#e04f3e', '#c83e31', '#b02e24', '#942119', '#7a1912'];
       const vnCols = ['#248a3d', '#34c759', '#30b0c7', '#007aff'];
       let ci = 0, vi = 0;
       let html = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0).map(s => {
@@ -1414,15 +1799,23 @@
 
     function renderStopsList(sched) {
       const container = document.getElementById('stops-list');
+      const legsByFrom = Object.fromEntries(sched.activeLegs.map(l => [l.from.id, l]));
+
       container.innerHTML = STOPS_MASTER.map((s, idx) => {
-        const sc = computeStopScore(s);
+        const sc = computeStopScore(s, sched.activeLegs);
         const st = sched.schedule[s.id];
         const isSel = state.selectedStopId === s.id;
         const allowedMax = getAllowedMaxForStop(s.id);
-        const dateStr = sc.days > 0 ? `${fmtDate(st.start)}–${fmtDate(st.end)}` : 'Test-Stopp (0 T.)';
+        const dateStr = sc.days > 0 ? `${fmtDate(st.start)}–${fmtDate(st.end)}` : 'Optional (0 T.)';
+        const netBadge = sc.days > 0
+          ? `<span class="font-bold" style="color:${sc.onSite.netDays < sc.days - 0.55 ? '#c96a00' : '#007aff'};">Netto ${sc.onSite.netDays.toFixed(1).replace('.', ',')} T. (${Math.round(sc.onSite.netHours)}h)</span>`
+          : `<span class="opacity-65">Schieben zum Aktivieren</span>`;
+
+        const outLeg = sc.days > 0 ? legsByFrom[s.id] : null;
+        const connectorHtml = outLeg ? renderLegSelectorHTML(outLeg, true) : '';
 
         return `
-          <div class="stop-row liquid-card rounded-2xl p-2.5 transition cursor-pointer ${isSel ? 'ring-2 ring-[#007aff]' : ''}" data-stop-id="${s.id}">
+          <div class="stop-row liquid-card rounded-2xl p-2.5 transition cursor-pointer ${isSel ? 'ring-2 ring-[#007aff]' : ''} ${sc.days === 0 ? 'opacity-75' : ''}" data-stop-id="${s.id}">
             <div class="flex items-center gap-2.5">
               <img src="${s.photo}" alt="${s.name}" loading="lazy"
                    class="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-200 border border-white/70" />
@@ -1432,14 +1825,14 @@
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums shrink-0"
                         style="background:${sc.bg};color:${sc.color};">${sc.days > 0 ? sc.score + ' %' : '0 T.'}</span>
                 </div>
-                <div class="text-[11px] opacity-70 truncate mt-0.5">${dateStr} · ${s.whyTags.slice(0, 2).join(' · ')}</div>
+                <div class="text-[11px] truncate mt-0.5 tabular-nums"><span class="opacity-70">${dateStr} ·</span> ${netBadge}</div>
               </div>
             </div>
 
             <div class="mt-2 grid grid-cols-2 gap-3 text-xs" onclick="event.stopPropagation()">
               <div>
                 <div class="flex justify-between text-[10.5px] opacity-70 mb-0.5">
-                  <span>Tage</span>
+                  <span>Nächte</span>
                   <span class="font-bold tabular-nums">${sc.days} / ${allowedMax}</span>
                 </div>
                 <input type="range" min="${s.minDays}" max="${s.maxDays}" value="${sc.days}" data-days-slider="${s.id}" class="w-full" />
@@ -1452,7 +1845,7 @@
                 <input type="range" min="0" max="${Math.max(0, Math.min(4, sc.days))}" value="${sc.rest}" data-rest-slider="${s.id}" class="w-full" ${sc.days === 0 ? 'disabled' : ''} />
               </div>
             </div>
-          </div>`;
+          </div>${connectorHtml}`;
       }).join('');
 
       container.querySelectorAll('.stop-row').forEach(row => {
@@ -1476,11 +1869,12 @@
           renderAll();
         });
       });
+      bindLegChipHandlers(container);
     }
 
     function renderStopDetail(sched) {
       const stop = STOPS_MASTER.find(s => s.id === state.selectedStopId) || STOPS_MASTER[0];
-      const sc = computeStopScore(stop);
+      const sc = computeStopScore(stop, sched.activeLegs);
       const st = sched.schedule[stop.id];
       const allowedMax = getAllowedMaxForStop(stop.id);
 
@@ -1526,11 +1920,40 @@
 
       const dSlider = document.getElementById('detail-days-slider');
       dSlider.min = stop.minDays; dSlider.max = stop.maxDays; dSlider.value = sc.days;
-      document.getElementById('detail-days-val').textContent = `${sc.days} / ${allowedMax} T.`;
+      document.getElementById('detail-days-val').textContent = `${sc.days} / ${allowedMax} N.`;
 
       const rSlider = document.getElementById('detail-rest-slider');
       rSlider.max = Math.max(0, Math.min(4, sc.days)); rSlider.value = sc.rest; rSlider.disabled = sc.days === 0;
       document.getElementById('detail-rest-val').textContent = `${sc.rest}`;
+
+      // Real On-Site Net Time Breakdown
+      const os = sc.onSite;
+      const netValEl = document.getElementById('detail-net-time-val');
+      const netBrkEl = document.getElementById('detail-net-breakdown');
+      if (sc.days > 0) {
+        netValEl.textContent = `${os.netDays.toFixed(1).replace('.', ',')} T. (${os.netHours.toFixed(1).replace('.', ',')} Std.)`;
+        const arrLabel = os.inLeg ? `~${fmtHM(os.doorArrMin)} (${os.inLeg.selected.train})` : (stop.id === 'hkg' ? '~23:15 (QR 816)' : '~12:00');
+        const depLabel = os.outLeg ? `~${fmtHM(os.doorDepMin)} (${os.outLeg.selected.train})` : (stop.id === 'sgn' ? '~17:00 (QR 971)' : '~17:00');
+        netBrkEl.innerHTML = `
+          <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
+            <div class="opacity-65 text-[10px]">Ankunft vor Ort</div>
+            <div class="font-bold truncate">${arrLabel}</div>
+            <div class="font-bold" style="color:#15803d;">+${os.arrUsableH.toFixed(1).replace('.', ',')} Std.</div>
+          </div>
+          <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
+            <div class="opacity-65 text-[10px]">Volle Tage</div>
+            <div class="font-bold">${os.midDays} × 13 Std.</div>
+            <div class="font-bold" style="color:#007aff;">+${(os.midDays * FULL_DAY_H).toFixed(0)} Std.</div>
+          </div>
+          <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
+            <div class="opacity-65 text-[10px]">Hotel-Abfahrt</div>
+            <div class="font-bold truncate">${depLabel}</div>
+            <div class="font-bold" style="color:#15803d;">+${os.depUsableH.toFixed(1).replace('.', ',')} Std.</div>
+          </div>`;
+      } else {
+        netValEl.textContent = '0,0 T.';
+        netBrkEl.innerHTML = `<div class="col-span-3 opacity-65">Stopp ist auf 0 Nächte gesetzt (optional).</div>`;
+      }
 
       document.getElementById('detail-score-label').textContent = sc.days > 0 ? `${sc.score} % · ${sc.label}` : 'Inaktiv';
       document.getElementById('detail-score-label').style.color = sc.color;
@@ -1540,8 +1963,8 @@
       bar.style.background = sc.color;
 
       document.getElementById('detail-score-breakdown').innerHTML = sc.days > 0
-        ? `<span>Programm: <strong>${sc.selectedEffort.toFixed(2).replace('.', ',')} T.</strong></span><span>Verfügbar: <strong>${sc.available.toFixed(2).replace('.', ',')} T.</strong></span>`
-        : `<span>Mindestens 1 Tag einstellen</span>`;
+        ? `<span>Programm: <strong>${sc.selectedEffort.toFixed(2).replace('.', ',')} T.</strong></span><span>Netto minus Leer-T.: <strong>${sc.available.toFixed(2).replace('.', ',')} T.</strong></span>`
+        : `<span>Mindestens 1 Nacht einstellen</span>`;
 
       document.getElementById('detail-sleep-area').textContent = stop.sleepZone.title;
       document.getElementById('detail-sleep-cost').textContent = stop.sleepZone.priceLabel;
@@ -1577,10 +2000,15 @@
         });
       });
 
-      const leg = stop.nextLeg;
-      document.getElementById('detail-next-leg').innerHTML = `
-        <span class="font-semibold truncate">${leg.label}</span>
-        <span class="font-bold tabular-nums shrink-0 opacity-80">${leg.duration}${leg.cost > 0 ? ' · ~' + leg.cost + ' €' : ''}</span>`;
+      const nextLegEl = document.getElementById('detail-next-leg');
+      if (os.outLeg) {
+        nextLegEl.innerHTML = `<div class="text-[10.5px] font-bold uppercase tracking-wider opacity-60">Weiterreise zeitlich planen</div>` + renderLegSelectorHTML(os.outLeg, false);
+        bindLegChipHandlers(nextLegEl);
+      } else if (sc.days > 0 && stop.id === 'sgn') {
+        nextLegEl.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-semibold">✈️ Rückflug SGN → BER (Qatar QR 971)</span><span class="font-bold tabular-nums opacity-80">14.10. 20:00</span></div>`;
+      } else {
+        nextLegEl.innerHTML = `<div class="opacity-65">Aktiviere mindestens 1 Nacht, um Zug-/Flugzeiten für diesen Stopp zu planen.</div>`;
+      }
     }
 
     function renderBudgetPanel(sched, budget) {
