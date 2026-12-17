@@ -310,6 +310,12 @@
             title="Gesamtroute" aria-label="Gesamtroute">
       <svg class="w-4 h-4" style="color:#007aff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
     </button>
+
+    <button id="btn-map-style" class="liquid-pill rounded-2xl w-11 h-11 flex flex-col items-center justify-center active:scale-95 transition cursor-pointer text-[9.5px] font-bold leading-none gap-0.5"
+            title="Kartenstil wechseln (Straße / OSM / Satellit)" aria-label="Kartenstil">
+      <svg class="w-4 h-4" style="color:#5856d6;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span id="map-style-lbl">Karte</span>
+    </button>
   </div>
 
   <!-- FLOATING LIQUID GLASS POI DETAIL CARD (Opens when tapping ANY Pin on Map — ZERO Text Clutter!) -->
@@ -990,23 +996,48 @@
     }
 
     // =========================================================================
-    // 4. REAL LEAFLET STREET MAP ENGINE (CARTODB VOYAGER + ZERO OVERLAP PINS)
+    // 4. REAL LEAFLET STREET MAP (ZERO API KEY: ESRI STREET / OSM / SATELLITE)
     // =========================================================================
     const map = L.map('map', {
       zoomControl: false,
       attributionControl: true,
       tap: true,
-      zoomSnap: 0.25,
+      zoomSnap: 0.5,
       wheelPxPerZoomLevel: 90
     }).setView([24.5, 112.5], 5);
 
-    // Apple-Maps-like crisp street tiles (CartoDB Voyager Retina)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 18,
-      minZoom: 4,
-      subdomains: 'abcd',
-      attribution: '&copy; OSM &copy; CARTO'
-    }).addTo(map);
+    const TILE_LAYERS = {
+      street: {
+        label: 'Karte',
+        layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 18, minZoom: 4, attribution: '&copy; Esri'
+        })
+      },
+      osm: {
+        label: 'OSM',
+        layer: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19, minZoom: 4, attribution: '&copy; OpenStreetMap'
+        })
+      },
+      sat: {
+        label: 'Satellit',
+        layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 18, minZoom: 4, attribution: '&copy; Esri Imagery'
+        })
+      }
+    };
+    const STYLE_ORDER = ['street', 'osm', 'sat'];
+    let currentStyleIdx = 0;
+    TILE_LAYERS.street.layer.addTo(map);
+
+    document.getElementById('btn-map-style').addEventListener('click', () => {
+      map.removeLayer(TILE_LAYERS[STYLE_ORDER[currentStyleIdx]].layer);
+      currentStyleIdx = (currentStyleIdx + 1) % STYLE_ORDER.length;
+      const nextKey = STYLE_ORDER[currentStyleIdx];
+      TILE_LAYERS[nextKey].layer.addTo(map);
+      document.getElementById('map-style-lbl').textContent = TILE_LAYERS[nextKey].label;
+      showLimitToast(`Kartenstil: ${TILE_LAYERS[nextKey].label}`);
+    });
 
     const routeLayer = L.layerGroup().addTo(map);
     const overviewLayer = L.layerGroup().addTo(map);
@@ -1014,15 +1045,20 @@
 
     function getMapPadding() {
       const isDesktop = window.innerWidth >= 1024;
+      const sheetH = Math.min(window.innerHeight * 0.46, document.getElementById('sheet').getBoundingClientRect().height || 260);
       return isDesktop
         ? { paddingTopLeft: [445, 70], paddingBottomRight: [60, 40] }
-        : { paddingTopLeft: [24, 72], paddingBottomRight: [56, Math.round(window.innerHeight * 0.45)] };
+        : { paddingTopLeft: [24, 72], paddingBottomRight: [54, Math.round(sheetH + 24)] };
     }
 
-    function fitOverview() {
+    function fitOverview(instant = false) {
       closePoiCard();
       const bounds = L.latLngBounds(STOPS_MASTER.map(s => [s.lat, s.lon]));
-      map.flyToBounds(bounds, { ...getMapPadding(), duration: 0.75 });
+      if (instant) {
+        map.fitBounds(bounds, { ...getMapPadding(), animate: false });
+      } else {
+        map.flyToBounds(bounds, { ...getMapPadding(), duration: 0.7 });
+      }
     }
 
     function zoomToStop(stopId) {
@@ -1562,8 +1598,8 @@
     // =========================================================================
     document.getElementById('btn-status-pill').addEventListener('click', () => document.getElementById('alerts-drawer').classList.toggle('hidden'));
     document.getElementById('btn-close-alerts').addEventListener('click', () => document.getElementById('alerts-drawer').classList.add('hidden'));
-    document.getElementById('btn-overview-pill').addEventListener('click', fitOverview);
-    document.getElementById('btn-map-overview').addEventListener('click', fitOverview);
+    document.getElementById('btn-overview-pill').addEventListener('click', () => fitOverview(false));
+    document.getElementById('btn-map-overview').addEventListener('click', () => fitOverview(false));
     document.getElementById('btn-zoom-in').addEventListener('click', () => map.zoomIn(1));
     document.getElementById('btn-zoom-out').addEventListener('click', () => map.zoomOut(1));
 
@@ -1656,7 +1692,7 @@
 
     // Initial boot
     renderAll();
-    setTimeout(fitOverview, 120);
+    setTimeout(() => fitOverview(true), 80);
   </script>
 </body>
 </html>
