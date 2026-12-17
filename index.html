@@ -3,369 +3,362 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#a9d6f5" />
+  <meta name="theme-color" content="#d4e7f7" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <title>China & Vietnam 2027 — Karten-App</title>
+  <title>China & Vietnam 2027 — Reisekarte</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
+      margin: 0; padding: 0;
+      width: 100%; height: 100%; height: 100dvh;
       overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
-      font-size: 14px;
-      line-height: 1.4;
-      background: var(--background, #f6f4ee);
-      color: var(--foreground, #1d1d1f);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px; line-height: 1.4;
+      background: #dcebf7;
+      color: #111827;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* iOS Liquid Glass Surfaces */
-    .glass-surface {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(30px) saturate(195%);
-      -webkit-backdrop-filter: blur(30px) saturate(195%);
-      border: 1px solid rgba(255, 255, 255, 0.62);
-      box-shadow:
-        0 10px 32px rgba(15, 23, 42, 0.12),
-        0 2px 6px rgba(15, 23, 42, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.54);
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.68);
-      box-shadow:
-        0 6px 20px rgba(15, 23, 42, 0.11),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-    .glass-seg-bg {
-      background: rgba(118, 118, 128, 0.14);
-    }
-    .glass-seg-active {
-      background: rgba(255, 255, 255, 0.94);
-      color: #0f172a;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
-    }
-
-    /* Dark Mode Liquid Glass Adaptation */
-    .is-dark .glass-surface {
-      background: rgba(28, 30, 36, 0.72);
-      border-color: rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-    .is-dark .glass-card {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .is-dark .glass-pill {
-      background: rgba(30, 32, 40, 0.78);
-      border-color: rgba(255, 255, 255, 0.18);
-      box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-    .is-dark .glass-seg-bg {
-      background: rgba(255, 255, 255, 0.10);
-    }
-    .is-dark .glass-seg-active {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.22);
-    }
-
-    /* Native iOS-style Range Slider */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(120, 120, 128, 0.22);
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #ffffff;
-      cursor: pointer;
-      border: 0.5px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), 0 0.5px 1.5px rgba(0, 0, 0, 0.12);
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #ffffff;
-      cursor: pointer;
-      border: 0.5px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-    }
-
-    /* Native iOS Toggle Switch */
-    .ios-switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-    .ios-switch input { opacity: 0; width: 0; height: 0; }
-    .ios-slider {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: rgba(120, 120, 128, 0.28);
-      transition: background 0.22s ease;
-      cursor: pointer;
-    }
-    .ios-slider::before {
-      content: "";
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      left: 2px;
-      top: 2px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
-      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
-    }
-    .ios-switch input:checked + .ios-slider {
-      background: #34c759;
-    }
-    .ios-switch input:checked + .ios-slider::before {
-      transform: translateX(18px);
-    }
-
-    /* Fullscreen Map Stage */
-    #map-container {
+    /* Fullscreen Leaflet Map */
+    #map {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: grab;
       z-index: 1;
+      background: #d4e7f7;
     }
-    #map-container:active { cursor: grabbing; }
+    .leaflet-control-attribution {
+      font-size: 9px !important;
+      background: rgba(255,255,255,0.55) !important;
+      backdrop-filter: blur(8px);
+      border-radius: 8px 0 0 0;
+      padding: 1px 6px !important;
+    }
+
+    /* ============================================================
+       AUTHENTIC iOS 26 LIQUID GLASS SURFACES
+       Translucent specular glass that visibly refracts live map tiles
+       ============================================================ */
+    .liquid-glass {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(248, 251, 255, 0.36) 52%,
+        rgba(255, 255, 255, 0.52) 100%
+      );
+      backdrop-filter: blur(24px) saturate(215%) contrast(104%);
+      -webkit-backdrop-filter: blur(24px) saturate(215%) contrast(104%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.16),
+        0 2px 8px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .liquid-pill {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.66) 0%,
+        rgba(255, 255, 255, 0.40) 60%,
+        rgba(255, 255, 255, 0.58) 100%
+      );
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.14),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 1px rgba(15, 23, 42, 0.04);
+    }
+    .liquid-card {
+      background: rgba(255, 255, 255, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow:
+        0 2px 10px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .liquid-seg-bg {
+      background: rgba(15, 23, 42, 0.08);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    .liquid-seg-active {
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      box-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Native iOS Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      height: 5px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.16);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #ffffff; cursor: pointer;
+      border: 0.5px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24), 0 0.5px 1.5px rgba(15, 23, 42, 0.14);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #ffffff; cursor: pointer;
+      border: 0.5px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24);
+    }
+
+    /* Native iOS Toggle Switch */
+    .ios-switch { position: relative; display: inline-block; width: 44px; height: 26px; flex-shrink: 0; }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .ios-slider {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.20);
+      transition: background 0.22s ease; cursor: pointer;
+    }
+    .ios-slider::before {
+      content: ""; position: absolute; width: 22px; height: 22px; left: 2px; top: 2px;
+      border-radius: 50%; background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.22);
+      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .ios-switch input:checked + .ios-slider { background: #34c759; }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(18px); }
 
     /* Draggable Apple Maps Bottom Sheet (Mobile) & Floating Side Sheet (Desktop) */
     #sheet {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 25;
-      border-radius: 26px 26px 0 0;
-      display: flex;
-      flex-direction: column;
-      will-change: height, transform;
+      left: 8px; right: 8px; bottom: 8px;
+      z-index: 400;
+      border-radius: 28px;
+      display: flex; flex-direction: column;
+      will-change: height;
       transition: height 0.34s cubic-bezier(0.32, 0.72, 0, 1);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    #sheet.dragging {
-      transition: none;
-    }
+    #sheet.dragging { transition: none; }
     @media (min-width: 1024px) {
       #sheet {
-        top: 16px;
-        left: 16px;
-        right: auto;
-        bottom: 16px;
+        top: 16px; left: 16px; right: auto; bottom: 16px;
         width: 416px;
         height: auto !important;
-        border-radius: 26px;
+        border-radius: 28px;
         padding-bottom: 0;
       }
-      #sheet-grabber-area {
-        display: none;
-      }
+      #sheet-grabber-area { display: none; }
     }
 
-    .custom-scroll {
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .custom-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .custom-scroll::-webkit-scrollbar { width: 5px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(120,120,128,0.28); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.18); border-radius: 999px; }
 
-    .route-dash {
-      stroke-dasharray: 6 5;
-      animation: dashFlow 24s linear infinite;
+    /* Custom Leaflet Markers (Clean Apple Maps Style, ZERO Text Overlap) */
+    .city-pill-marker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,255,255,0.68));
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1.5px solid rgba(255,255,255,0.92);
+      box-shadow: 0 4px 14px rgba(15,23,42,0.18);
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -220; }
+    .city-pill-marker.selected {
+      border-color: #007aff;
+      box-shadow: 0 6px 20px rgba(0,122,255,0.34);
+      transform: translate(-50%, -50%) scale(1.06);
     }
-    .pulse-ring {
-      animation: pulseRing 2.4s ease-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
+    .city-num {
+      width: 20px; height: 20px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 11px; font-weight: 800;
     }
-    @keyframes pulseRing {
-      0% { transform: scale(1); opacity: 0.65; }
-      100% { transform: scale(1.9); opacity: 0; }
+    .poi-dot-marker {
+      width: 26px; height: 26px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.28);
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
-    #limit-toast {
-      transition: opacity 0.25s ease, transform 0.25s ease;
+    .poi-dot-marker.selected-poi {
+      transform: translate(-50%, -50%) scale(1.28);
+      box-shadow: 0 0 0 5px rgba(0,122,255,0.28), 0 4px 14px rgba(15,23,42,0.35);
     }
+    .hub-pin-marker {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: #007aff; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0,122,255,0.34);
+      transform: translate(-50%, -50%);
+    }
+    .sleep-pin-marker {
+      width: 30px; height: 30px; border-radius: 999px;
+      background: #5856d6; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(88,86,214,0.45);
+      transform: translate(-50%, -50%);
+    }
+    .leaflet-div-icon { background: transparent !important; border: none !important; }
+
+    /* Hero Photo Card */
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 185px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a, #334155);
+    }
+    .hero-photo-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .hero-photo-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.18) 45%, rgba(15,23,42,0.78) 100%);
+    }
+
+    #limit-toast { transition: opacity 0.25s ease, transform 0.25s ease; }
   </style>
 </head>
 <body>
-  <!-- FULLSCREEN APPLE-MAPS-STYLE INTERACTIVE VECTOR MAP -->
-  <div id="map-container">
-    <svg id="map-svg" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"></svg>
-  </div>
+  <!-- FULLSCREEN REAL STREET MAP (LEAFLET + CARTODB VOYAGER) -->
+  <div id="map"></div>
 
-  <!-- TOP FLOATING LIQUID GLASS STATUS BAR (Apple Maps Search/Trip Pill) -->
-  <div class="fixed top-3 left-3 right-3 lg:left-[448px] lg:right-4 z-20 pointer-events-none flex flex-col gap-2"
+  <!-- TOP FLOATING LIQUID GLASS STATUS BAR -->
+  <div class="fixed top-3 left-3 right-3 lg:left-[448px] lg:right-4 z-[450] pointer-events-none flex flex-col gap-2"
        style="padding-top: env(safe-area-inset-top, 0px);">
     <div class="flex items-center justify-between gap-2">
-      <!-- Compact Trip Status Pill -->
       <button id="btn-status-pill"
-              class="pointer-events-auto glass-pill rounded-full px-3.5 py-2 flex items-center gap-2.5 text-xs cursor-pointer max-w-full transition active:scale-[0.98]">
+              class="pointer-events-auto liquid-pill rounded-full px-3.5 py-2 flex items-center gap-2 text-xs cursor-pointer max-w-full transition active:scale-[0.98]">
         <span id="status-dot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#34c759;"></span>
-        <span class="font-semibold tracking-tight truncate">China &amp; Vietnam</span>
+        <span class="font-bold tracking-tight truncate">China &amp; Vietnam</span>
         <span class="opacity-30">|</span>
         <span id="pill-nights" class="font-semibold tabular-nums shrink-0">43/43 N.</span>
         <span class="hidden sm:inline opacity-30">|</span>
         <span id="pill-china" class="hidden sm:inline tabular-nums opacity-75 shrink-0">CN 25/28</span>
         <span class="opacity-30">|</span>
-        <span id="pill-budget" class="font-semibold tabular-nums shrink-0">2.359 €</span>
-        <svg class="w-3.5 h-3.5 opacity-55 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        <span id="pill-budget" class="font-bold tabular-nums shrink-0">2.359 €</span>
+        <svg class="w-3.5 h-3.5 opacity-60 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
       </button>
 
-      <!-- Zoom Level / Overview Return Pill -->
       <button id="btn-overview-pill"
-              class="hidden pointer-events-auto glass-pill rounded-full px-3 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition active:scale-95 shrink-0"
+              class="hidden pointer-events-auto liquid-pill rounded-full px-3 py-2 text-xs font-bold flex items-center gap-1 cursor-pointer transition active:scale-95 shrink-0"
               style="color:#007aff;">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         <span>Übersicht</span>
       </button>
     </div>
 
-    <!-- Expandable Alerts Popover (Golden Week, Monsoon, Shanghai Mo-Fr) -->
+    <!-- Expandable Alerts Popover -->
     <div id="alerts-drawer"
-         class="hidden pointer-events-auto glass-surface rounded-2xl p-3 text-xs space-y-2 max-w-md">
+         class="hidden pointer-events-auto liquid-glass rounded-3xl p-3.5 text-xs space-y-2.5 max-w-md">
       <div class="flex items-center justify-between">
-        <span class="font-semibold text-[13px]">Reise-Checks (31.08. – 14.10.2027)</span>
-        <button id="btn-close-alerts" class="opacity-60 hover:opacity-100 font-semibold px-1.5 py-0.5 cursor-pointer">Fertig</button>
+        <span class="font-bold text-[13px]">Reise-Checks (31.08. – 14.10.2027)</span>
+        <button id="btn-close-alerts" class="font-semibold px-2 py-0.5 cursor-pointer" style="color:#007aff;">Fertig</button>
       </div>
       <div id="alerts-list" class="space-y-1.5"></div>
-      <div class="pt-1.5 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
+      <div class="pt-2 border-t border-black/10 flex items-center justify-between gap-2">
         <button id="btn-hanoi-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
-                style="background:rgba(52,199,89,0.16);color:#16a34a;">
-          Hanoi (+2 T.) testen
+                style="background:rgba(52,199,89,0.18);color:#15803d;">
+          + Hanoi (2 T.) testen
         </button>
         <button id="btn-reset"
-                class="px-3 py-1.5 rounded-full text-xs font-medium opacity-75 hover:opacity-100 cursor-pointer glass-card">
+                class="px-3 py-1.5 rounded-full text-xs font-semibold opacity-80 hover:opacity-100 cursor-pointer liquid-card">
           SB-Standard
         </button>
       </div>
     </div>
   </div>
 
-  <!-- RIGHT-EDGE FLOATING APPLE MAPS CONTROLS (Compass, Zoom, Pins) -->
-  <div class="fixed right-3 top-16 lg:top-16 z-20 flex flex-col gap-2.5"
+  <!-- RIGHT-EDGE FLOATING LIQUID GLASS MAP CONTROLS -->
+  <div class="fixed right-3 top-16 z-[440] flex flex-col gap-2.5"
        style="padding-top: env(safe-area-inset-top, 0px);">
-    <!-- Stacked Glass Button Group -->
-    <div class="glass-pill rounded-2xl flex flex-col overflow-hidden w-11">
-      <button id="btn-zoom-in" class="h-11 flex items-center justify-center hover:bg-black/5 active:bg-black/10 cursor-pointer" title="Reinzoomen" aria-label="Reinzoomen">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    <div class="liquid-pill rounded-2xl flex flex-col overflow-hidden w-11">
+      <button id="btn-zoom-in" class="h-11 flex items-center justify-center active:bg-black/10 cursor-pointer" aria-label="Reinzoomen">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
       <div class="h-px bg-black/10 mx-2"></div>
-      <button id="btn-zoom-out" class="h-11 flex items-center justify-center hover:bg-black/5 active:bg-black/10 cursor-pointer" title="Rauszoomen" aria-label="Rauszoomen">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
+      <button id="btn-zoom-out" class="h-11 flex items-center justify-center active:bg-black/10 cursor-pointer" aria-label="Rauszoomen">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
       </button>
     </div>
 
-    <!-- Recenter / Overview Compass Button -->
-    <button id="btn-map-overview" class="glass-pill rounded-2xl w-11 h-11 flex items-center justify-center hover:bg-black/5 active:scale-95 transition cursor-pointer"
-            title="Gesamtroute anzeigen" aria-label="Gesamtroute">
+    <button id="btn-map-overview" class="liquid-pill rounded-2xl w-11 h-11 flex items-center justify-center active:scale-95 transition cursor-pointer"
+            title="Gesamtroute" aria-label="Gesamtroute">
       <svg class="w-4 h-4" style="color:#007aff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
     </button>
-
-    <!-- Toggle Pins Always Visible -->
-    <button id="btn-toggle-pins" class="glass-pill rounded-2xl w-11 h-11 flex items-center justify-center hover:bg-black/5 active:scale-95 transition cursor-pointer"
-            title="Aktivitäts-Pins & Schlaf-Zonen umschalten" aria-label="Pins umschalten">
-      <svg id="icon-pins" class="w-4 h-4" style="color:#5856d6;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-    </button>
   </div>
 
-  <!-- FLOATING SLEEP-ZONE PILL WHEN ZOOMED INTO A CITY (Desktop right / Mobile above sheet) -->
-  <div id="floating-sleep-pill"
-       class="hidden fixed left-3 right-16 lg:left-auto lg:right-16 lg:bottom-5 z-20 pointer-events-auto glass-surface rounded-2xl p-3 max-w-sm text-xs transition"
-       style="bottom: 168px;">
-    <div class="flex items-start justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-white" style="background:#5856d6;">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
-        </span>
-        <div class="min-w-0">
-          <div class="font-semibold text-[13px] truncate" id="float-sleep-title">Schlaf-Zone</div>
-          <div class="opacity-70 text-[11px] truncate" id="float-sleep-price"></div>
+  <!-- FLOATING LIQUID GLASS POI DETAIL CARD (Opens when tapping ANY Pin on Map — ZERO Text Clutter!) -->
+  <div id="poi-popup-card"
+       class="hidden fixed left-3 right-3 lg:left-[448px] lg:right-auto lg:w-[360px] z-[450] liquid-glass rounded-3xl p-3.5 text-xs transition"
+       style="bottom: calc(44dvh + 18px);">
+    <div class="flex items-start justify-between gap-2.5">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span id="poi-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
+          <span id="poi-meta" class="opacity-70 tabular-nums font-medium"></span>
         </div>
+        <div id="poi-title" class="font-bold text-[14px] mt-1 leading-snug"></div>
+        <p id="poi-tip" class="opacity-80 mt-0.5 leading-snug"></p>
       </div>
-      <button id="btn-close-sleep-pill" class="opacity-50 hover:opacity-100 p-0.5 cursor-pointer">✕</button>
+      <button id="btn-close-poi" class="w-7 h-7 rounded-full liquid-card flex items-center justify-center shrink-0 font-bold opacity-70 cursor-pointer">✕</button>
     </div>
-    <p id="float-sleep-desc" class="mt-1.5 opacity-80 leading-snug"></p>
+    <div id="poi-action-row" class="mt-2.5 pt-2 border-t border-black/10 flex items-center justify-between">
+      <span class="font-semibold opacity-80">In Tagesplan aufnehmen</span>
+      <label class="ios-switch">
+        <input id="poi-toggle-cb" type="checkbox" />
+        <span class="ios-slider"></span>
+      </label>
+    </div>
   </div>
-
-  <!-- FLOATING MAP PIN POPOVER -->
-  <div id="map-tooltip"
-       class="hidden fixed z-30 max-w-[260px] glass-surface rounded-2xl px-3.5 py-2.5 text-xs pointer-events-none"></div>
 
   <!-- LIMIT FEEDBACK TOAST -->
   <div id="limit-toast"
-       class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 glass-pill rounded-full px-4 py-2 text-xs font-semibold text-center whitespace-nowrap"
-       style="color:#d97706;"></div>
+       class="fixed top-16 left-1/2 -translate-x-1/2 z-[500] pointer-events-none opacity-0 -translate-y-2 liquid-pill rounded-full px-4 py-2 text-xs font-bold text-center whitespace-nowrap"
+       style="color:#c96a00;"></div>
 
-  <!-- APPLE MAPS LIQUID GLASS SHEET (Draggable Bottom Sheet on Mobile · Floating Sidebar on Desktop) -->
-  <aside id="sheet" class="glass-surface" style="height: 44dvh;">
-    <!-- Mobile Grabber Handle -->
-    <div id="sheet-grabber-area" class="pt-2.5 pb-2 flex flex-col items-center cursor-ns-resize touch-none select-none shrink-0">
-      <div class="w-9 h-1.5 rounded-full bg-black/20 dark:bg-white/25"></div>
+  <!-- LIQUID GLASS DRAGGABLE BOTTOM SHEET (Mobile) / FLOATING SIDEBAR (Desktop) -->
+  <aside id="sheet" class="liquid-glass" style="height: 43dvh;">
+    <div id="sheet-grabber-area" class="pt-2.5 pb-1.5 flex flex-col items-center cursor-ns-resize touch-none select-none shrink-0">
+      <div class="w-10 h-1.5 rounded-full bg-black/20"></div>
     </div>
 
-    <!-- Sheet Header + iOS Segmented Control -->
-    <div class="px-4 pt-1 lg:pt-4 pb-3 shrink-0 space-y-2.5">
-      <!-- Segmented Control -->
-      <div class="glass-seg-bg rounded-xl p-1 grid grid-cols-3 text-xs font-semibold">
-        <button id="tab-route" class="py-1.5 rounded-lg transition cursor-pointer">Route</button>
-        <button id="tab-stop" class="py-1.5 rounded-lg transition cursor-pointer">Ort &amp; Score</button>
-        <button id="tab-budget" class="py-1.5 rounded-lg transition cursor-pointer">Budget</button>
+    <!-- Header + iOS Segmented Control -->
+    <div class="px-3.5 pt-1 lg:pt-3.5 pb-2.5 shrink-0 space-y-2">
+      <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-3 text-xs font-semibold">
+        <button id="tab-route" class="py-1.5 rounded-xl transition cursor-pointer">Route</button>
+        <button id="tab-stop" class="py-1.5 rounded-xl transition cursor-pointer">Ort &amp; Foto</button>
+        <button id="tab-budget" class="py-1.5 rounded-xl transition cursor-pointer">Budget</button>
       </div>
 
-      <!-- Compact Timeline Bar (Always visible at top of sheet) -->
-      <div id="sheet-timeline-wrap">
-        <div id="timeline-bar" class="w-full h-2.5 rounded-full overflow-hidden flex bg-black/10"></div>
-        <div class="flex justify-between text-[11px] opacity-65 mt-1 tabular-nums">
+      <!-- Compact Timeline Strip -->
+      <div>
+        <div id="timeline-bar" class="w-full h-2 rounded-full overflow-hidden flex bg-black/10"></div>
+        <div class="flex justify-between text-[10.5px] opacity-70 mt-1 tabular-nums font-medium">
           <span>01.09. HKG</span>
           <span id="timeline-mid">26.09. PEK→HAN</span>
           <span id="timeline-free-txt">43/43 N.</span>
@@ -374,143 +367,142 @@
       </div>
     </div>
 
-    <!-- Scrollable Sheet Content -->
-    <div id="sheet-scroll" class="flex-1 custom-scroll px-4 pb-6 min-h-0">
+    <!-- Scrollable Content -->
+    <div id="sheet-scroll" class="flex-1 custom-scroll px-3.5 pb-5 min-h-0">
 
-      <!-- VIEW 1: ROUTE & SLIDERS -->
-      <div id="view-route" class="space-y-2.5">
-        <div class="flex items-center justify-between text-xs pb-1">
-          <span class="font-semibold opacity-75">11 Ziele · Max. 43 Nächte (China max. 28)</span>
-          <button id="btn-hanoi-inline" class="font-semibold cursor-pointer" style="color:#007aff;">+ Hanoi testen</button>
+      <!-- TAB 1: ROUTE LIST WITH THUMBNAIL PHOTOS & SLIDERS -->
+      <div id="view-route" class="space-y-2">
+        <div class="flex items-center justify-between text-xs pb-0.5">
+          <span class="font-semibold opacity-75">Tippe auf Ort → Foto &amp; Straßenkarte</span>
+          <button id="btn-hanoi-inline" class="font-bold cursor-pointer" style="color:#007aff;">+ Hanoi testen</button>
         </div>
         <div id="stops-list" class="space-y-2"></div>
       </div>
 
-      <!-- VIEW 2: SELECTED STOP INSPECTOR -->
-      <div id="view-stop" class="hidden space-y-3.5">
-        <!-- Stop Title & Zoom Action -->
-        <div class="flex items-start justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 text-xs">
-              <span id="detail-country-pill" class="px-2 py-0.5 rounded-full font-semibold text-[11px]"></span>
-              <span id="detail-dates" class="opacity-70 tabular-nums"></span>
-            </div>
-            <h2 id="detail-name" class="text-xl font-bold tracking-tight mt-1 leading-tight"></h2>
-            <p id="detail-subtitle" class="text-xs opacity-70 mt-0.5"></p>
+      <!-- TAB 2: PHOTO-FIRST STOP INSPECTOR -->
+      <div id="view-stop" class="hidden space-y-3">
+        <!-- HERO PHOTO CARD (Instantly shows WHAT is there & WHY you're going!) -->
+        <div class="hero-photo-wrap shadow-md">
+          <img id="detail-photo" src="" alt="" loading="lazy" />
+          <div class="hero-photo-scrim"></div>
+          <!-- Top badges over photo -->
+          <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+            <span id="detail-country-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md bg-white/80 text-slate-900"></span>
+            <button id="btn-zoom-selected"
+                    class="px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md bg-white/85 text-[#007aff] cursor-pointer active:scale-95 transition">
+              Auf Karte zeigen
+            </button>
           </div>
-          <button id="btn-zoom-selected"
-                  class="glass-card rounded-full px-3 py-1.5 text-xs font-semibold shrink-0 cursor-pointer active:scale-95 transition"
-                  style="color:#007aff;">
-            Auf Karte
-          </button>
+          <!-- Bottom title & 3 visual "Why go here" tags over photo -->
+          <div class="absolute bottom-2.5 left-3 right-3 text-white">
+            <div class="flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <div id="detail-dates" class="text-[11px] font-semibold opacity-90 tabular-nums"></div>
+                <h2 id="detail-name" class="text-xl font-extrabold tracking-tight leading-tight truncate"></h2>
+              </div>
+              <span id="detail-score-hero" class="px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums shrink-0 backdrop-blur-md"></span>
+            </div>
+            <div id="detail-why-tags" class="flex flex-wrap gap-1.5 mt-2"></div>
+          </div>
         </div>
 
-        <!-- Sliders + 100% Score Card -->
-        <div class="glass-card rounded-2xl p-3.5 space-y-3">
-          <div class="space-y-2.5">
+        <!-- Sliders + 100% Optimal Score Card -->
+        <div class="liquid-card rounded-2xl p-3 space-y-2.5">
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <div class="flex items-center justify-between text-xs mb-1.5">
-                <span class="font-medium">Aufenthalt</span>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-semibold">Tage</span>
                 <span id="detail-days-val" class="font-bold tabular-nums"></span>
               </div>
               <input id="detail-days-slider" type="range" min="0" max="10" step="1" class="w-full" />
-              <div id="detail-days-cap-hint" class="text-[11px] opacity-60 mt-1"></div>
             </div>
             <div>
-              <div class="flex items-center justify-between text-xs mb-1.5">
-                <span class="font-medium">Leer-Tage (ohne Programm)</span>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-semibold">Leer-Tage</span>
                 <span id="detail-rest-val" class="font-bold tabular-nums"></span>
               </div>
               <input id="detail-rest-slider" type="range" min="0" max="4" step="1" class="w-full" />
             </div>
           </div>
 
-          <div class="pt-2.5 border-t border-black/10">
-            <div class="flex items-center justify-between text-xs mb-1.5">
-              <span class="font-medium">Auslastung <span class="opacity-60">(100 % optimal)</span></span>
-              <div class="flex items-center gap-1.5">
-                <span id="detail-score-pct" class="font-bold tabular-nums text-sm"></span>
-                <span id="detail-score-label" class="px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
-              </div>
+          <div class="pt-2 border-t border-black/10">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold">Auslastung <span class="font-normal opacity-65">(100 % optimal)</span></span>
+              <span id="detail-score-label" class="font-bold tabular-nums"></span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-black/10 overflow-hidden relative">
-              <div class="absolute top-0 bottom-0 w-0.5 z-10 bg-current opacity-40" style="left:71.4%;" title="100 % Optimal"></div>
+              <div class="absolute top-0 bottom-0 w-0.5 z-10 bg-slate-900/40" style="left:71.4%;"></div>
               <div id="detail-score-bar" class="h-full rounded-full transition-all duration-300"></div>
             </div>
-            <div id="detail-score-breakdown" class="mt-2 flex flex-wrap justify-between gap-1 text-[11px] opacity-70 tabular-nums"></div>
+            <div id="detail-score-breakdown" class="mt-1.5 flex justify-between text-[11px] opacity-70 tabular-nums"></div>
           </div>
         </div>
 
-        <!-- Sleep Zone Card -->
-        <div class="glass-card rounded-2xl p-3.5 text-xs">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-semibold" style="color:#5856d6;">Empfohlene Schlaf-Zone</span>
-            <span id="detail-sleep-cost" class="opacity-70 tabular-nums"></span>
-          </div>
-          <div id="detail-sleep-area" class="font-semibold text-[13px]"></div>
-          <p id="detail-sleep-why" class="opacity-75 mt-1 leading-relaxed"></p>
-        </div>
-
-        <!-- Activities List -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold opacity-70 uppercase tracking-wider">Aktivitäten (SecondBrain)</span>
-            <div class="flex items-center gap-2 text-xs font-semibold" style="color:#007aff;">
-              <button id="btn-only-must" class="cursor-pointer hover:underline">Nur Pflicht</button>
-              <span class="opacity-30">·</span>
-              <button id="btn-all-acts" class="cursor-pointer hover:underline">Alle</button>
+        <!-- Compact Sleep Zone Pill -->
+        <button id="btn-focus-sleep" class="w-full text-left liquid-card rounded-2xl p-3 flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0" style="background:#5856d6;">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold" style="color:#5856d6;">Schlaf-Zone · <span id="detail-sleep-cost"></span></div>
+              <div id="detail-sleep-area" class="font-bold text-xs truncate"></div>
             </div>
           </div>
-          <div id="detail-activities" class="space-y-2"></div>
+          <span class="text-xs font-bold shrink-0" style="color:#007aff;">Pin</span>
+        </button>
+
+        <!-- Clean Scannable Activities List -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider opacity-65">Aktivitäten (Tippen = An/Aus)</span>
+            <div class="flex items-center gap-2 text-xs font-bold" style="color:#007aff;">
+              <button id="btn-only-must" class="cursor-pointer">Nur Pflicht</button>
+              <span class="opacity-30">·</span>
+              <button id="btn-all-acts" class="cursor-pointer">Alle</button>
+            </div>
+          </div>
+          <div id="detail-activities" class="space-y-1.5"></div>
         </div>
 
-        <!-- Next Leg Card -->
-        <div id="detail-next-leg" class="glass-card rounded-2xl p-3 text-xs flex items-center justify-between gap-2"></div>
+        <!-- Compact Next Leg -->
+        <div id="detail-next-leg" class="liquid-card rounded-2xl p-3 text-xs flex items-center justify-between gap-2"></div>
       </div>
 
-      <!-- VIEW 3: BUDGET & OPTIONS -->
-      <div id="view-budget" class="hidden space-y-3.5">
-        <!-- Mode Switcher -->
-        <div class="glass-seg-bg rounded-xl p-1 grid grid-cols-2 text-xs font-semibold">
+      <!-- TAB 3: BUDGET & OPTIONS -->
+      <div id="view-budget" class="hidden space-y-3">
+        <div class="liquid-seg-bg rounded-xl p-1 grid grid-cols-2 text-xs font-semibold">
           <button id="btn-price-pp" class="py-1.5 rounded-lg transition cursor-pointer">p. P. (zu zweit)</button>
           <button id="btn-price-total" class="py-1.5 rounded-lg transition cursor-pointer">Gesamt (2 Pers.)</button>
         </div>
 
-        <!-- Grand Total Glass Card -->
-        <div class="glass-card rounded-2xl p-4">
+        <div class="liquid-card rounded-2xl p-3.5">
           <div class="flex items-baseline justify-between gap-2">
             <div>
               <div class="text-xs opacity-65" id="budget-header-mode">Gesamtbudget p. P.</div>
-              <div class="text-3xl font-bold tracking-tight tabular-nums mt-0.5" id="budget-grand-total">2.359 €</div>
+              <div class="text-3xl font-extrabold tracking-tight tabular-nums mt-0.5" id="budget-grand-total">2.359 €</div>
             </div>
             <div class="text-right text-xs">
-              <div class="opacity-65">SB-Zielkorridor</div>
-              <div class="font-semibold tabular-nums" id="budget-target-range">2.100 – 2.450 €</div>
+              <div class="opacity-65">SB-Ziel</div>
+              <div class="font-bold tabular-nums" id="budget-target-range">2.100 – 2.450 €</div>
             </div>
           </div>
-          <div class="mt-3">
+          <div class="mt-2.5">
             <div class="w-full h-2.5 rounded-full bg-black/10 overflow-hidden relative">
-              <div class="absolute top-0 bottom-0 w-0.5 z-10 bg-current opacity-40" style="left:76.6%;"></div>
+              <div class="absolute top-0 bottom-0 w-0.5 z-10 bg-slate-900/40" style="left:76.6%;"></div>
               <div id="budget-progress-bar" class="h-full rounded-full transition-all duration-300"></div>
             </div>
-            <div class="flex justify-between text-[11px] opacity-60 mt-1 tabular-nums">
-              <span>0 €</span>
-              <span id="budget-goal-marker">Ziel: 2.300 €</span>
-              <span id="budget-max-marker">3.000 €</span>
-            </div>
           </div>
         </div>
 
-        <!-- Open SB Decisions (iOS Toggle Switches) -->
         <div>
-          <div class="text-xs font-semibold opacity-70 uppercase tracking-wider mb-2">Offene SB-Entscheidungen</div>
-          <div id="budget-options-list" class="glass-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Offene SB-Entscheidungen</div>
+          <div id="budget-options-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
         </div>
 
-        <!-- Breakdown Rows -->
         <div>
-          <div class="text-xs font-semibold opacity-70 uppercase tracking-wider mb-2">Kostenblöcke (live)</div>
-          <div id="budget-breakdown-list" class="glass-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Kostenblöcke (live)</div>
+          <div id="budget-breakdown-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
         </div>
       </div>
 
@@ -519,299 +511,312 @@
 
   <script>
     // =========================================================================
-    // 1. MASTER DATA (SECONDBRAIN STAND 15./16.12.2026 + REAL GPS COORDS)
+    // 1. MASTER DATA WITH VERIFIED WIKIMEDIA PHOTOS & REAL GPS COORDINATES
     // =========================================================================
-    const FIXED_ARRIVAL_DATE = new Date(2027, 8, 1);   // 01.09.2027 (Ankunft HKG 21:55)
-    const TOTAL_TARGET_NIGHTS = 43;                    // Hartes Limit: max. 43 Nächte
-    const MAX_CHINA_NIGHTS = 28;                       // Hartes Limit: max. 28 Tage China
-    const GOLDEN_WEEK_START = new Date(2027, 9, 1);    // 01.10.2027
+    const FIXED_ARRIVAL_DATE = new Date(2027, 8, 1);
+    const TOTAL_TARGET_NIGHTS = 43;
+    const MAX_CHINA_NIGHTS = 28;
+    const GOLDEN_WEEK_START = new Date(2027, 9, 1);
+
+    const wmImg = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=900`;
 
     const STOPS_MASTER = [
       {
         id: 'hkg', name: 'Hongkong', shortName: 'Hongkong', country: 'china',
         lat: 22.3027, lon: 114.1772,
+        photo: wmImg('Victoria_Harbour_skyscrapers.jpg'),
+        whyTags: ['Victoria Peak', 'Star Ferry', 'Neon-Kowloon'],
         defaultDays: 2, defaultRest: 0, minDays: 1, maxDays: 6, transferDeduction: 0.3,
         hotelPerNightPP: 28, foodPerDayPP: 18, localTransportPerDayPP: 4,
-        subtitle: 'Ankunft BER→HKG · Skyline, Kowloon & Einstieg nach China',
         sleepZone: {
-          title: 'Tsim Sha Tsui / Mong Kok (Kowloon)',
-          priceLabel: '~28 € p. P./Nacht',
-          reason: 'Direkt an Victoria Harbour, Star Ferry, Nachtmärkten & 1 MTR-Stopp bis West Kowloon High-Speed-Station.',
-          lat: 22.3080, lon: 114.1710, rLat: 0.018, rLon: 0.022
+          title: 'Tsim Sha Tsui / Mong Kok',
+          priceLabel: '~28 € p. P./N.',
+          reason: 'Direkt an Harbour, Star Ferry & 1 MTR-Stopp zum Schnellzug nach Shenzhen.',
+          lat: 22.3080, lon: 114.1710, radiusM: 1800
         },
-        nextLeg: { mode: 'rail', to: 'szx', label: 'Schnellzug West Kowloon → Shenzhen Nord', duration: '18 Min.', cost: 10, note: 'Co-Location Grenze in West Kowloon' },
+        nextLeg: { mode: 'rail', to: 'szx', label: 'Schnellzug → Shenzhen Nord', duration: '18 Min.', cost: 10 },
         hubs: [
           { name: 'HKG Airport', lat: 22.3080, lon: 113.9185, kind: 'air' },
           { name: 'West Kowloon HSR', lat: 22.3036, lon: 114.1649, kind: 'rail' }
         ],
         activities: [
-          { id: 'hkg-peak', title: 'Victoria Peak, Skyline & Star Ferry', must: true, effort: 0.5, time: 'Nachm./Abends', cost: 10, tip: 'Sonnenuntergang am Peak, dann Star Ferry zurück', lat: 22.2759, lon: 114.1455 },
-          { id: 'hkg-kowloon', title: 'Mong Kok, Temple Street & Kowloon', must: true, effort: 0.5, time: 'Abends', cost: 0, tip: 'Neon-Schilder & Streetfood direkt vor der Tür', lat: 22.3193, lon: 114.1694 },
-          { id: 'hkg-central', title: 'Central, Mid-Levels & SoHo', must: true, effort: 0.5, time: 'Vormittags', cost: 3, tip: 'Mit der Doppeldecker-Tram durch HK Island', lat: 22.2819, lon: 114.1588 },
-          { id: 'hkg-cat', title: 'Katzencafé: Catfe / Cats Tea Room', must: false, effort: 0.25, time: 'Nachmittags', cost: 12, tip: '~30 Rescue-Katzen in Mong Kok', lat: 22.3168, lon: 114.1705 },
-          { id: 'hkg-shop', title: 'Adidas Causeway Bay (CNY-Jacken)', must: false, effort: 0.25, time: 'Flexibel', cost: 0, tip: 'Nach China-Exclusives schauen', lat: 22.2800, lon: 114.1850 },
-          { id: 'hkg-peng', title: 'Ausflug Peng Chau (Cat Garden)', must: false, effort: 0.5, time: 'Vormittags', cost: 6, tip: '30 Min. Fähre ab Central Pier 6', lat: 22.2855, lon: 114.0410 }
+          { id: 'hkg-peak', title: 'Victoria Peak & Star Ferry', must: true, effort: 0.5, time: 'Abends', cost: 10, tip: 'Sonnenuntergang am Peak, dann Fähre zurück', lat: 22.2759, lon: 114.1455 },
+          { id: 'hkg-kowloon', title: 'Mong Kok & Temple Street', must: true, effort: 0.5, time: 'Abends', cost: 0, tip: 'Neon-Schilder & Streetfood vor der Tür', lat: 22.3193, lon: 114.1694 },
+          { id: 'hkg-central', title: 'Central, Mid-Levels & Tram', must: true, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Doppeldecker-Tram durch HK Island', lat: 22.2819, lon: 114.1588 },
+          { id: 'hkg-cat', title: 'Katzencafé (Catfe / Mong Kok)', must: false, effort: 0.25, time: 'Nachm.', cost: 12, tip: '~30 Rescue-Katzen mit Outdoor-Bereich', lat: 22.3168, lon: 114.1705 },
+          { id: 'hkg-shop', title: 'Adidas Causeway Bay (CNY)', must: false, effort: 0.25, time: 'Flexibel', cost: 0, tip: 'Nach China-Exclusives schauen', lat: 22.2800, lon: 114.1850 },
+          { id: 'hkg-peng', title: 'Insel Peng Chau (Cat Garden)', must: false, effort: 0.5, time: 'Vorm.', cost: 6, tip: '30 Min. Fähre ab Central Pier 6', lat: 22.2855, lon: 114.0410 }
         ]
       },
       {
         id: 'szx', name: 'Shenzhen', shortName: 'Shenzhen', country: 'china',
         lat: 22.5431, lon: 114.0579,
+        photo: wmImg('Shenzhen_Skyline_from_Futian_District2.jpg'),
+        whyTags: ['Drohnen-Kaffee', 'Robotaxis', 'Huaqiangbei Tech'],
         defaultDays: 5, defaultRest: 1, minDays: 2, maxDays: 8, transferDeduction: 0.2,
         hotelPerNightPP: 12, foodPerDayPP: 11.5, localTransportPerDayPP: 3,
-        subtitle: 'Hightech-Alltag DIY · Drohnen, Robotaxis, Huaqiangbei & 1 Leer-Tag',
         sleepZone: {
-          title: 'Futian CBD / Nanshan (Metro 1/2/12)',
-          priceLabel: '~12 € p. P./Nacht',
-          reason: 'Zentral zwischen Huaqiangbei-Elektronikmärkten, Talent Park (Drohnen) & MixC World; schnell nach Shenzhen Nord.',
-          lat: 22.5380, lon: 114.0450, rLat: 0.032, rLon: 0.055
+          title: 'Futian CBD / Nanshan',
+          priceLabel: '~12 € p. P./N.',
+          reason: 'Zentral zwischen Huaqiangbei, Talent Park (Drohnen) & Shenzhen Nord.',
+          lat: 22.5380, lon: 114.0450, radiusM: 3200
         },
-        nextLeg: { mode: 'rail', to: 'gln', label: 'Schnellzug Shenzhen Nord → Guilin', duration: '2h 40m', cost: 30, note: 'Direktzug (12306-App)' },
+        nextLeg: { mode: 'rail', to: 'gln', label: 'Schnellzug → Guilin', duration: '2h 40m', cost: 30 },
         hubs: [{ name: 'Shenzhen North HSR', lat: 22.6097, lon: 114.0292, kind: 'rail' }],
         activities: [
-          { id: 'szx-hqb', title: 'Huaqiangbei (SEG Electronics Market)', must: true, effort: 0.75, time: 'Vormittags', cost: 0, tip: 'Etagen voller SMD, Sensoren, LiDAR & PCBs', lat: 22.5465, lon: 114.0865 },
-          { id: 'szx-drone', title: 'Meituan-Drohnen (Talent Park)', must: true, effort: 0.25, time: 'Nachmittags', cost: 5, tip: 'Kaffee/Essen direkt an Drohnen-Landestation bestellen', lat: 22.5150, lon: 113.9480 },
-          { id: 'szx-byd', title: 'BYD SkyShuttle (Pingshan)', must: true, effort: 0.5, time: 'Vormittags', cost: 2, tip: 'Fahrerlose Einschienenbahn per Alipay-QR', lat: 22.6910, lon: 114.3460 },
-          { id: 'szx-robo', title: 'Robotaxis (Apollo Go / Pony.ai)', must: true, effort: 0.5, time: 'Nachmittags', cost: 5, tip: 'Nanshan / Qianhai + fahrerlose Metro 12', lat: 22.5300, lon: 113.9020 },
-          { id: 'szx-dji', title: 'DJI Flagship & NIO Power Swap', must: true, effort: 0.5, time: 'Nachmittags', cost: 0, tip: 'OCT Harbour & MixC World Tech-Showrooms', lat: 22.5240, lon: 113.9880 },
-          { id: 'szx-led', title: 'LED-Show Futian Civic Center', must: true, effort: 0.25, time: 'Abends', cost: 0, tip: 'Meist Fr/Sa Abends (Zeiten vor Ort prüfen)', lat: 22.5435, lon: 114.0595 },
-          { id: 'szx-cat', title: 'Katzencafé (Futian / Haiyue Rd)', must: false, effort: 0.25, time: 'Nachmittags', cost: 8, tip: 'Xiang Chuzou de Mao / Haiyue Road Cat Cafe', lat: 22.4970, lon: 113.9320 },
-          { id: 'szx-shop', title: 'Shopping: Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Brille in 60 Min. fertig; Friseur ~8 €', lat: 22.5355, lon: 114.0540 },
-          { id: 'szx-gz', title: 'Tagesausflug Guangzhou: Moon Cat City', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: '1,5–2h ab SZ; nur Mo–Fr, Tierschutz abwägen', lat: 23.2220, lon: 113.3010 }
+          { id: 'szx-hqb', title: 'Huaqiangbei Elektronikmarkt', must: true, effort: 0.75, time: 'Vorm.', cost: 0, tip: 'SEG Market: SMD, Sensoren, LiDAR & PCBs', lat: 22.5465, lon: 114.0865 },
+          { id: 'szx-drone', title: 'Meituan-Drohnen (Talent Park)', must: true, effort: 0.25, time: 'Nachm.', cost: 5, tip: 'Kaffee direkt an Landestation bestellen', lat: 22.5150, lon: 113.9480 },
+          { id: 'szx-byd', title: 'BYD SkyShuttle (Pingshan)', must: true, effort: 0.5, time: 'Vorm.', cost: 2, tip: 'Fahrerlose Einschienenbahn per Alipay-QR', lat: 22.6910, lon: 114.3460 },
+          { id: 'szx-robo', title: 'Robotaxis (Apollo Go / Pony.ai)', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Nanshan/Qianhai + fahrerlose Metro 12', lat: 22.5300, lon: 113.9020 },
+          { id: 'szx-dji', title: 'DJI Flagship & NIO Power Swap', must: true, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'OCT Harbour & 3-Min.-Akkuwechsel live', lat: 22.5240, lon: 113.9880 },
+          { id: 'szx-led', title: 'LED-Show Futian Civic Center', must: true, effort: 0.25, time: 'Abends', cost: 0, tip: 'Meist Fr/Sa Abends (Zeiten prüfen)', lat: 22.5435, lon: 114.0595 },
+          { id: 'szx-cat', title: 'Katzencafé (Futian / Haiyue)', must: false, effort: 0.25, time: 'Nachm.', cost: 8, tip: 'Ruhige lokale Katzencafés', lat: 22.4970, lon: 113.9320 },
+          { id: 'szx-shop', title: 'Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Brille in 60 Min. fertig; Friseur ~8 €', lat: 22.5355, lon: 114.0540 },
+          { id: 'szx-gz', title: 'Guangzhou: Moon Cat City', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: '1,5–2h ab SZ; Mo–Fr, Tierschutz abwägen', lat: 23.2220, lon: 113.3010 }
         ]
       },
       {
-        id: 'gln', name: 'Guilin / Longji-Reisterrassen', shortName: 'Longji', country: 'china',
+        id: 'gln', name: 'Guilin / Longji', shortName: 'Longji', country: 'china',
         lat: 25.7620, lon: 110.1250,
+        photo: wmImg('LongshengRiceTerrace.jpg'),
+        whyTags: ['Goldgrüne Reisterrassen', 'Holzdörfer', '1 Dorf-Leer-Tag'],
         defaultDays: 3, defaultRest: 1, minDays: 0, maxDays: 6, transferDeduction: 0.4,
         hotelPerNightPP: 10, foodPerDayPP: 10, localTransportPerDayPP: 3,
-        subtitle: 'Goldgrüne Ernte-Vorsaison · Holzdörfer & 1 ruhiger Dorf-Tag',
         sleepZone: {
-          title: 'Direkt in den Longji-Reisterrassen (Ping’an / Dazhai)',
-          priceLabel: '~10 € p. P./Nacht',
-          reason: 'Mitten in der Natur statt in Guilin-Stadt: Sonnenaufgang direkt vom Holzbalkon über den Reisterrassen.',
-          lat: 25.7750, lon: 110.1350, rLat: 0.048, rLon: 0.062
+          title: 'Ping’an / Dazhai (mitten in Terrassen)',
+          priceLabel: '~10 € p. P./N.',
+          reason: 'Direkt im Holzdorf über den Reisterrassen statt in Guilin-Stadt.',
+          lat: 25.7750, lon: 110.1350, radiusM: 3500
         },
-        nextLeg: { mode: 'rail', to: 'zjj', label: 'Schnellzug Guilin → Zhangjiajie West', duration: '~7h', cost: 45, note: 'Längster Zugtag der Reise' },
+        nextLeg: { mode: 'rail', to: 'zjj', label: 'Schnellzug → Zhangjiajie', duration: '~7h', cost: 45 },
         hubs: [{ name: 'Guilin Bahnhof (~2h Shuttle)', lat: 25.2736, lon: 110.2900, kind: 'rail' }],
         activities: [
-          { id: 'gln-pingan', title: 'Ping’an: Seven Stars & Nine Dragons', must: true, effort: 0.65, time: 'Vormittags', cost: 12, tip: 'Terrassen-Eintritt ~95 CNY; beste Sicht morgens', lat: 25.7610, lon: 110.1180 },
-          { id: 'gln-dazhai', title: 'Dazhai / Golden Buddha Peak Terrassen', must: true, effort: 0.6, time: 'Nachmittags', cost: 5, tip: 'Dramatische Kamm-Wanderung zwischen den Dörfern', lat: 25.8150, lon: 110.1580 },
-          { id: 'gln-dorf', title: 'Yao-/Zhuang-Holzdorf & Bambusreis', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Lokale Küche im Holzhaus, Dorfkatzen treffen', lat: 25.7730, lon: 110.1320 },
-          { id: 'gln-sunrise', title: 'Sonnenaufgang über den Reisterrassen', must: false, effort: 0.25, time: 'Frühmorgens', cost: 0, tip: '15 Min. Fußweg zum Aussichtspunkt', lat: 25.7880, lon: 110.1100 }
+          { id: 'gln-pingan', title: 'Ping’an: Seven Stars & Nine Dragons', must: true, effort: 0.65, time: 'Vorm.', cost: 12, tip: 'Terrassen-Eintritt ~95 CNY; beste Sicht morgens', lat: 25.7610, lon: 110.1180 },
+          { id: 'gln-dazhai', title: 'Dazhai / Golden Buddha Peak', must: true, effort: 0.6, time: 'Nachm.', cost: 5, tip: 'Kamm-Wanderung zwischen den Dörfern', lat: 25.8150, lon: 110.1580 },
+          { id: 'gln-dorf', title: 'Holzdorf & Bambusreis', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Lokale Yao-/Zhuang-Küche im Holzhaus', lat: 25.7730, lon: 110.1320 },
+          { id: 'gln-sunrise', title: 'Sonnenaufgang über Terrassen', must: false, effort: 0.25, time: 'Frühmorgens', cost: 0, tip: '15 Min. Fußweg zum Aussichtspunkt', lat: 25.7880, lon: 110.1100 }
         ]
       },
       {
-        id: 'zjj', name: 'Zhangjiajie + Furong Town', shortName: 'Zhangjiajie', country: 'china',
+        id: 'zjj', name: 'Zhangjiajie + Furong', shortName: 'Zhangjiajie', country: 'china',
         lat: 29.2200, lon: 110.3800,
+        photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg'),
+        whyTags: ['Avatar-Felsen', 'Tianmen Glasweg', 'Furong Wasserfall'],
         defaultDays: 4, defaultRest: 0, minDays: 2, maxDays: 7, transferDeduction: 0.5,
         hotelPerNightPP: 11, foodPerDayPP: 11, localTransportPerDayPP: 3,
-        subtitle: '3 Park-Tage (Avatar-Felsen + Tianmen) & 1 Nacht Wasserfall-Dorf',
         sleepZone: {
-          title: 'Wulingyuan Ost-/Südtor + 1 N. Furong',
-          priceLabel: '~11 € p. P./Nacht',
-          reason: 'Direkt am Nationalpark-Tor spart täglich 1 Std. Pendeln; letzte Nacht im beleuchteten Furong Town (23 Min. Zug).',
-          lat: 29.3490, lon: 110.5500, rLat: 0.045, rLon: 0.055
+          title: 'Wulingyuan Tor + 1 N. Furong',
+          priceLabel: '~11 € p. P./N.',
+          reason: 'Direkt am Nationalpark-Tor (spart 1h/Tag) + 1 Nacht im Wasserfall-Dorf.',
+          lat: 29.3490, lon: 110.5500, radiusM: 3800
         },
-        nextLeg: { mode: 'rail', to: 'hgh', label: 'Schnellzug Zhangjiajie West → Hangzhou Ost', duration: '6h 30m', cost: 50, note: 'Direktverbindung an die Ostküste' },
+        nextLeg: { mode: 'rail', to: 'hgh', label: 'Schnellzug → Hangzhou', duration: '6h 30m', cost: 50 },
         hubs: [
           { name: 'Zhangjiajie West HSR', lat: 29.1560, lon: 110.4590, kind: 'rail' },
-          { name: 'Furong Town HSR', lat: 28.7420, lon: 109.9460, kind: 'rail' }
+          { name: 'Furong Town HSR (23m)', lat: 28.7420, lon: 109.9460, kind: 'rail' }
         ],
         activities: [
-          { id: 'zjj-avatar', title: 'Forest Park Tag 1: Avatar-Felsen & Bailong', must: true, effort: 1.0, time: 'Ganztags', cost: 35, tip: '4-Tage-Parkticket inkl. Parkbusse; früh am Tor!', lat: 29.3540, lon: 110.4340 },
-          { id: 'zjj-whip', title: 'Forest Park Tag 2: Golden Whip & Huangshizhai', must: true, effort: 1.0, time: 'Ganztags', cost: 0, tip: 'Im 4-Tage-Ticket enthalten; Affen am Flussweg', lat: 29.3220, lon: 110.4480 },
-          { id: 'zjj-tianmen', title: 'Tianmen Mountain: Seilbahn & Himmelstor', must: true, effort: 0.75, time: 'Vorm./Nachm.', cost: 35, tip: '999 Stufen & Klippen-Glasweg', lat: 29.0510, lon: 110.4790 },
-          { id: 'zjj-furong', title: 'Furong Town: Beleuchteter Wasserfall', must: true, effort: 0.5, time: 'Abends', cost: 14, tip: 'Genau 1 Nacht; Abends leuchtet das Wasserfall-Dorf', lat: 28.7440, lon: 109.9410 },
-          { id: 'zjj-glass', title: 'Grand Canyon Glasbrücke (SB-Option)', must: false, effort: 0.5, time: 'Nachmittags', cost: 25, tip: 'Im SB optional – synchron mit Budget-Schalter', lat: 29.3990, lon: 110.6950, linkedOption: 'glassBridge' }
+          { id: 'zjj-avatar', title: 'Forest Park Tag 1: Avatar-Felsen', must: true, effort: 1.0, time: 'Ganztags', cost: 35, tip: 'Yuanjiajie, Bailong-Lift & Tianzi (4-T.-Ticket)', lat: 29.3540, lon: 110.4340 },
+          { id: 'zjj-whip', title: 'Forest Park Tag 2: Golden Whip', must: true, effort: 1.0, time: 'Ganztags', cost: 0, tip: 'Im Parkticket inkl.; Affen am Flussweg', lat: 29.3220, lon: 110.4480 },
+          { id: 'zjj-tianmen', title: 'Tianmen Mountain & Himmelstor', must: true, effort: 0.75, time: 'Ganztags', cost: 35, tip: 'Seilbahn, 999 Stufen & Klippen-Glasweg', lat: 29.0510, lon: 110.4790 },
+          { id: 'zjj-furong', title: 'Furong Town: Wasserfall-Abend', must: true, effort: 0.5, time: 'Abends', cost: 14, tip: 'Genau 1 Nacht; Abends beleuchtet', lat: 28.7440, lon: 109.9410 },
+          { id: 'zjj-glass', title: 'Grand Canyon Glasbrücke', must: false, effort: 0.5, time: 'Nachm.', cost: 25, tip: 'Option (synchron mit Budget-Schalter)', lat: 29.3990, lon: 110.6950, linkedOption: 'glassBridge' }
         ]
       },
       {
         id: 'hgh', name: 'Hangzhou', shortName: 'Hangzhou', country: 'china',
         lat: 30.2500, lon: 120.1450,
+        photo: wmImg('Longjing_Tea_field,_Dragon_Well_area,_Meijiawu_China.jpg'),
+        whyTags: ['Longjing-Teefelder', 'Zen-Tempel', 'Hema-Roboter'],
         defaultDays: 3, defaultRest: 0, minDays: 1, maxDays: 6, transferDeduction: 0.5,
         hotelPerNightPP: 11, foodPerDayPP: 11.5, localTransportPerDayPP: 2.5,
-        subtitle: 'Longjing-Teefelder, Zen-Tempel, Westsee & Alibaba/ZJU-Logistik',
         sleepZone: {
-          title: 'Westsee-Westseite / Longjing-Teefelder',
-          priceLabel: '~11 € p. P./Nacht',
-          reason: 'Ruhig im Grünen direkt an Teefeldern & Waldtempeln, abends in 15 Min. am Westsee & in der City.',
-          lat: 30.2320, lon: 120.1180, rLat: 0.022, rLon: 0.028
+          title: 'Westsee-Westseite / Longjing',
+          priceLabel: '~11 € p. P./N.',
+          reason: 'Grün direkt an Teefeldern & Waldtempeln, 15 Min. zum Westsee.',
+          lat: 30.2320, lon: 120.1180, radiusM: 2200
         },
-        nextLeg: { mode: 'rail', to: 'sha', label: 'Schnellzug Hangzhou Ost → Shanghai Hongqiao', duration: '50 Min.', cost: 10, note: 'Kurzer Hopser im 10-Min.-Takt' },
+        nextLeg: { mode: 'rail', to: 'sha', label: 'Schnellzug → Shanghai', duration: '50 Min.', cost: 10 },
         hubs: [{ name: 'Hangzhou East HSR', lat: 30.2910, lon: 120.2125, kind: 'rail' }],
         activities: [
-          { id: 'hgh-tea', title: 'Longjing-Teefelder & Teezeremonie', must: true, effort: 0.5, time: 'Vormittags', cost: 10, tip: 'Authentische Verkostung direkt bei Teebauern', lat: 30.2210, lon: 120.1090 },
-          { id: 'hgh-zen', title: 'Lingyin- & Faxi-Tempel (Zen-Meditation)', must: true, effort: 0.5, time: 'Morgens', cost: 10, tip: 'Früh starten für Stille + vegetarische Tempelküche', lat: 30.2408, lon: 120.0975 },
-          { id: 'hgh-lake', title: 'Westsee & Pagode bei Sonnenuntergang', must: true, effort: 0.5, time: 'Nachm./Abends', cost: 5, tip: 'Su Causeway zu Fuß oder mit Leihrad', lat: 30.2460, lon: 120.1410 },
-          { id: 'hgh-hema', title: 'Hema Fresh (Decken-Logistik) & ZJU-Roboter', must: true, effort: 0.5, time: 'Nachmittags', cost: 0, tip: 'Alibaba-Supermarkt + Cainiao-Roboter am ZJU Campus', lat: 30.3040, lon: 120.0860 },
-          { id: 'hgh-ali', title: 'Alibaba Digital Park / Binjiang Tech', must: false, effort: 0.5, time: 'Nachmittags', cost: 0, tip: 'Heimat von Unitree & DeepSeek', lat: 30.2050, lon: 120.2100 },
-          { id: 'hgh-cat', title: 'Katzencafé: Jiannuo Coffee / Kanal', must: false, effort: 0.25, time: 'Nachmittags', cost: 6, tip: '~20 Katzen ohne Extra-Eintritt nahe Westsee', lat: 30.2430, lon: 120.1680 },
-          { id: 'hgh-shop', title: 'Adidas Store Hubin (CNY-Jacken)', must: false, effort: 0.25, time: 'Abends', cost: 0, tip: 'Direkt an der Ostseite des Westsees', lat: 30.2550, lon: 120.1630 }
+          { id: 'hgh-tea', title: 'Longjing-Teefelder & Zeremonie', must: true, effort: 0.5, time: 'Vorm.', cost: 10, tip: 'Verkostung direkt bei Teebauern', lat: 30.2210, lon: 120.1090 },
+          { id: 'hgh-zen', title: 'Lingyin- & Faxi-Tempel (Zen)', must: true, effort: 0.5, time: 'Morgens', cost: 10, tip: 'Früh für Stille + Tempelküche', lat: 30.2408, lon: 120.0975 },
+          { id: 'hgh-lake', title: 'Westsee & Pagode (Sunset)', must: true, effort: 0.5, time: 'Abends', cost: 5, tip: 'Su Causeway zu Fuß oder per Leihrad', lat: 30.2460, lon: 120.1410 },
+          { id: 'hgh-hema', title: 'Hema Fresh & ZJU-Roboter', must: true, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'Decken-Förderbänder + Cainiao-Roboter', lat: 30.3040, lon: 120.0860 },
+          { id: 'hgh-ali', title: 'Alibaba Digital Park / Binjiang', must: false, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'Heimat von Unitree & DeepSeek', lat: 30.2050, lon: 120.2100 },
+          { id: 'hgh-cat', title: 'Katzencafé Jiannuo Coffee', must: false, effort: 0.25, time: 'Nachm.', cost: 6, tip: '~20 Katzen nahe Westsee', lat: 30.2430, lon: 120.1680 },
+          { id: 'hgh-shop', title: 'Adidas Store Hubin (CNY)', must: false, effort: 0.25, time: 'Abends', cost: 0, tip: 'Ostseite Westsee', lat: 30.2550, lon: 120.1630 }
         ]
       },
       {
         id: 'sha', name: 'Shanghai', shortName: 'Shanghai', country: 'china',
         lat: 31.2304, lon: 121.4737,
+        photo: wmImg('Shanghai_Skyline_from_the_Bund.jpg'),
+        whyTags: ['Unitree Roboter', 'Baosteel / VW Werk', 'Bund Skyline'],
         defaultDays: 4, defaultRest: 1, minDays: 2, maxDays: 7, transferDeduction: 0.15,
         hotelPerNightPP: 13, foodPerDayPP: 12.5, localTransportPerDayPP: 3,
-        subtitle: 'Unitree Flagship, Baosteel/SAIC VW (Mo–Fr!), Bund & 1 Leer-Tag',
         sleepZone: {
-          title: 'Jing’an / Former French Concession',
-          priceLabel: '~13 € p. P./Nacht',
-          reason: 'Zu Fuß zum Unitree Flagship & Cafés für den Leer-Tag; direkte Metro Linie 2 zu Bund, Pudong & Hongqiao.',
-          lat: 31.2210, lon: 121.4480, rLat: 0.022, rLon: 0.032
+          title: 'Jing’an / French Concession',
+          priceLabel: '~13 € p. P./N.',
+          reason: 'Zu Fuß zu Unitree & Cafés; Metro 2 direkt zu Bund & Hongqiao.',
+          lat: 31.2210, lon: 121.4480, radiusM: 2200
         },
-        nextLeg: { mode: 'rail', to: 'pek', label: 'Schnellzug Shanghai Hongqiao → Peking Süd', duration: '4h 25m', cost: 80, note: '350 km/h Fuxing-Zug' },
+        nextLeg: { mode: 'rail', to: 'pek', label: 'Schnellzug → Peking Süd', duration: '4h 25m', cost: 80 },
         hubs: [{ name: 'Shanghai Hongqiao HSR', lat: 31.1940, lon: 121.3200, kind: 'rail' }],
         activities: [
-          { id: 'sha-unitree', title: 'Unitree Robotics Flagship (Jiuguang 2F)', must: true, effort: 0.5, time: 'Vormittags', cost: 0, tip: '0 € Eintritt! Humanoide G1/R1 & Go2 Roboterhunde live', lat: 31.2245, lon: 121.4465 },
-          { id: 'sha-factory', title: 'Factory Tour (Mo–Fr): Baosteel / SAIC VW', must: true, effort: 0.75, time: 'Vormittags', cost: 15, tip: 'Nur über WeChat (0–45 €), Reisepass mitnehmen!', lat: 31.4150, lon: 121.4650, linkedOption: 'factoryTour' },
-          { id: 'sha-bund', title: 'The Bund, Pudong Skyline & Maglev', must: true, effort: 0.5, time: 'Nachm./Abends', cost: 7, tip: 'Abends beleuchtete Skyline vom Bund aus', lat: 31.2400, lon: 121.4905 },
-          { id: 'sha-ffc', title: 'French Concession & Yu Garden Altstadt', must: true, effort: 0.5, time: 'Nachmittags', cost: 5, tip: 'Platanen-Alleen, Cafés & Altstadt', lat: 31.2130, lon: 121.4620 },
-          { id: 'sha-auto', title: 'Shanghai Auto Museum + Robotaxi (Backup)', must: false, effort: 0.5, time: 'Nachmittags', cost: 10, tip: 'Falls WeChat-Slot bei Baosteel/VW voll ist', lat: 31.2810, lon: 121.1890 },
-          { id: 'sha-cat', title: 'Katzencafé: Qi Le (Jing’an) / Bliss', must: false, effort: 0.25, time: 'Nachmittags', cost: 8, tip: 'Direkt in deiner Schlaf-Zone', lat: 31.2290, lon: 121.4510 },
-          { id: 'sha-shop', title: 'Shopping: Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Shanghai Int. Glasses City nahe Railway Station', lat: 31.2490, lon: 121.4560 }
+          { id: 'sha-unitree', title: 'Unitree Robotics Flagship (0 €)', must: true, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Jiuguang 2F: Humanoide G1/R1 & Go2 live', lat: 31.2245, lon: 121.4465 },
+          { id: 'sha-factory', title: 'Factory Tour: Baosteel / SAIC VW', must: true, effort: 0.75, time: 'Vorm.', cost: 15, tip: 'Mo–Fr per WeChat (Reisepass!)', lat: 31.4150, lon: 121.4650, linkedOption: 'factoryTour' },
+          { id: 'sha-bund', title: 'The Bund, Pudong & Maglev', must: true, effort: 0.5, time: 'Abends', cost: 7, tip: 'Beleuchtete Skyline & 430 km/h Zug', lat: 31.2400, lon: 121.4905 },
+          { id: 'sha-ffc', title: 'French Concession & Yu Garden', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Platanen-Alleen, Cafés & Altstadt', lat: 31.2130, lon: 121.4620 },
+          { id: 'sha-auto', title: 'Auto Museum + Robotaxi (Backup)', must: false, effort: 0.5, time: 'Nachm.', cost: 10, tip: 'Falls WeChat-Slot voll ist', lat: 31.2810, lon: 121.1890 },
+          { id: 'sha-cat', title: 'Katzencafé Qi Le / Bliss', must: false, effort: 0.25, time: 'Nachm.', cost: 8, tip: 'Direkt in deiner Schlaf-Zone', lat: 31.2290, lon: 121.4510 },
+          { id: 'sha-shop', title: 'Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Int. Glasses City nahe Railway Station', lat: 31.2490, lon: 121.4560 }
         ]
       },
       {
         id: 'pek', name: 'Peking', shortName: 'Peking', country: 'china',
         lat: 39.9200, lon: 116.4074,
+        photo: wmImg('Great_Wall_of_China_July_2006.JPG'),
+        whyTags: ['Große Mauer', 'Verbotene Stadt', 'Imperial Cats'],
         defaultDays: 4, defaultRest: 1, minDays: 2, maxDays: 7, transferDeduction: 0.4,
         hotelPerNightPP: 12, foodPerDayPP: 12, localTransportPerDayPP: 3,
-        subtitle: 'Kaiserreich, Große Mauer, WK2/Revolution, Imperial Cats & 1 Leer-Tag',
         sleepZone: {
-          title: 'Dongcheng / Hutongs (Wangfujing)',
-          priceLabel: '~12 € p. P./Nacht',
-          reason: 'Mitten im historischen Peking: fußläufig zur Verbotenen Stadt & Hutongs; direkter Airport-Express.',
-          lat: 39.9260, lon: 116.4160, rLat: 0.032, rLon: 0.045
+          title: 'Dongcheng / Hutongs',
+          priceLabel: '~12 € p. P./N.',
+          reason: 'Mitten im historischen Peking: kurz zur Verbotenen Stadt & Hutongs.',
+          lat: 39.9260, lon: 116.4160, radiusM: 2800
         },
-        nextLeg: { mode: 'flight', to: 'han', label: 'Nonstop-Flug PEK/PKX → Hanoi (HAN)', duration: '~4h', cost: 130, note: '3C-Powerbank-Regel beachten! Vor Golden Week raus' },
+        nextLeg: { mode: 'flight', to: 'han', label: 'Nonstop PEK/PKX → Hanoi', duration: '~4h', cost: 130 },
         hubs: [
           { name: 'Beijing South HSR', lat: 39.8650, lon: 116.3785, kind: 'rail' },
           { name: 'PEK Airport', lat: 40.0799, lon: 116.6031, kind: 'air' }
         ],
         activities: [
-          { id: 'pek-forb', title: 'Verbotene Stadt + „Imperial Cats“', must: true, effort: 0.75, time: 'Vormittags', cost: 8, tip: 'Palastkatzen am Longzong Gate; 7 T. vorher buchen', lat: 39.9163, lon: 116.3972 },
-          { id: 'pek-wall', title: 'Große Mauer (Mutianyu)', must: true, effort: 1.0, time: 'Ganztags', cost: 18, tip: 'Entspannter als Badaling; Seilbahn/Rodelbahn optional', lat: 40.4319, lon: 116.5603 },
-          { id: 'pek-temple', title: 'Himmelstempel, Lama-Tempel & Hutongs', must: true, effort: 0.5, time: 'Nachmittags', cost: 6, tip: 'Morgens Tai-Chi im Himmelstempel-Park', lat: 39.8822, lon: 116.4066 },
-          { id: 'pek-hist', title: 'WK2 & Revolution (Nationalmuseum)', must: true, effort: 0.25, time: 'Vormittags', cost: 0, tip: 'Kostenlos mit Reisepass vorab reservieren', lat: 39.9055, lon: 116.4014 },
-          { id: 'pek-xiaomi', title: 'Xiaomi EV Super Factory (E-Town)', must: false, effort: 0.5, time: 'Vormittags', cost: 0, tip: 'App-Lotterie 4–6 Wochen vorher (Mo–Fr)', lat: 39.7760, lon: 116.5550 },
+          { id: 'pek-forb', title: 'Verbotene Stadt + Imperial Cats', must: true, effort: 0.75, time: 'Vorm.', cost: 8, tip: 'Palastkatzen am Longzong Gate; 7 T. vorher buchen', lat: 39.9163, lon: 116.3972 },
+          { id: 'pek-wall', title: 'Große Mauer (Mutianyu)', must: true, effort: 1.0, time: 'Ganztags', cost: 18, tip: 'Entspannter als Badaling; Rodelbahn optional', lat: 40.4319, lon: 116.5603 },
+          { id: 'pek-temple', title: 'Himmelstempel & Hutongs', must: true, effort: 0.5, time: 'Nachm.', cost: 6, tip: 'Morgens Tai-Chi im Park + Lama-Tempel', lat: 39.8822, lon: 116.4066 },
+          { id: 'pek-hist', title: 'Nationalmuseum (WK2/Revolution)', must: true, effort: 0.25, time: 'Vorm.', cost: 0, tip: 'Kostenlos mit Reisepass vorab reservieren', lat: 39.9055, lon: 116.4014 },
+          { id: 'pek-xiaomi', title: 'Xiaomi EV Super Factory', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'App-Lotterie 4–6 Wochen vorher (Mo–Fr)', lat: 39.7760, lon: 116.5550 },
           { id: 'pek-shop', title: 'Adidas Sanlitun & Peking-Ente', must: false, effort: 0.25, time: 'Abends', cost: 15, tip: 'Perfekter China-Abschlussabend', lat: 39.9365, lon: 116.4545 }
         ]
       },
       {
-        id: 'han', name: 'Hanoi (Test-Stopp)', shortName: 'Hanoi', country: 'vietnam',
+        id: 'han', name: 'Hanoi (Test)', shortName: 'Hanoi', country: 'vietnam',
         lat: 21.0285, lon: 105.8542,
+        photo: wmImg('Ho_Hoan_Kiem_(13574475044).jpg'),
+        whyTags: ['Old Quarter', 'Egg Coffee', 'Train Street'],
         defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 5, transferDeduction: 0.4,
         hotelPerNightPP: 8, foodPerDayPP: 8.5, localTransportPerDayPP: 2, isTestStop: true,
-        subtitle: 'Neu zum Testen · Du landest ohnehin in HAN — passt 1–2 Tage rein?',
         sleepZone: {
           title: 'Old Quarter / Hoan-Kiem-See',
-          priceLabel: '~8 € p. P./Nacht',
-          reason: 'Komplett fußläufig: Streetfood, Egg Coffee, Train Street & Hoa-Lo-Gefängnis; Direkt-Shuttle nach Hạ Long.',
-          lat: 21.0330, lon: 105.8520, rLat: 0.016, rLon: 0.020
+          priceLabel: '~8 € p. P./N.',
+          reason: 'Alles zu Fuß: Egg Coffee, Train Street & Shuttle nach Hạ Long.',
+          lat: 21.0330, lon: 105.8520, radiusM: 1500
         },
-        nextLeg: { mode: 'shuttle', to: 'hlb', label: 'Direkt-Shuttle Hanoi → Hạ Long / Cát Bà', duration: '2h 30m', cost: 12, note: 'Bei 0 T. Hanoi direkt ab Airport HAN (~2h)' },
+        nextLeg: { mode: 'shuttle', to: 'hlb', label: 'Shuttle → Hạ Long / Cát Bà', duration: '2h 30m', cost: 12 },
         hubs: [{ name: 'Noi Bai Airport (HAN)', lat: 21.2187, lon: 105.8042, kind: 'air' }],
         activities: [
-          { id: 'han-old', title: 'Old Quarter, Hoan-Kiem-See & Egg Coffee', must: true, effort: 0.5, time: 'Vormittags', cost: 3, tip: 'Cafe Giang – perfektes Ankommen in Vietnam', lat: 21.0288, lon: 105.8525 },
-          { id: 'han-hoalo', title: 'Hoa-Lo-Gefängnis & Vietnam-Geschichte', must: true, effort: 0.5, time: 'Nachmittags', cost: 2, tip: 'Spannende Kolonial- & Vietnamkriegs-Ausstellung', lat: 21.0253, lon: 105.8465 },
-          { id: 'han-train', title: 'Train Street & Streetfood-Abend', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Bún Chả, Phở & Zugzeiten vorab checken', lat: 21.0298, lon: 105.8442 },
-          { id: 'han-lit', title: 'Literaturtempel & Westsee', must: false, effort: 0.5, time: 'Vormittags', cost: 3, tip: 'Ruhige historische Anlage von 1070', lat: 21.0285, lon: 105.8355 },
-          { id: 'han-puppet', title: 'Wasserpuppentheater / Katzencafé', must: false, effort: 0.25, time: 'Abends', cost: 6, tip: 'Direkt am Hoan-Kiem-See', lat: 21.0316, lon: 105.8535 }
+          { id: 'han-old', title: 'Old Quarter & Egg Coffee', must: true, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Cafe Giang am Hoan-Kiem-See', lat: 21.0288, lon: 105.8525 },
+          { id: 'han-hoalo', title: 'Hoa-Lo-Gefängnis (Geschichte)', must: true, effort: 0.5, time: 'Nachm.', cost: 2, tip: 'Kolonial- & Vietnamkriegs-Ausstellung', lat: 21.0253, lon: 105.8465 },
+          { id: 'han-train', title: 'Train Street & Streetfood', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Bún Chả, Phở & Zugzeiten checken', lat: 21.0298, lon: 105.8442 },
+          { id: 'han-lit', title: 'Literaturtempel & Westsee', must: false, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Historische Anlage von 1070', lat: 21.0285, lon: 105.8355 },
+          { id: 'han-puppet', title: 'Wasserpuppentheater', must: false, effort: 0.25, time: 'Abends', cost: 6, tip: 'Direkt am Hoan-Kiem-See', lat: 21.0316, lon: 105.8535 }
         ]
       },
       {
-        id: 'hlb', name: 'Hạ Long / Cát Bà + Yên Tử', shortName: 'Hạ Long', country: 'vietnam',
-        lat: 20.8200, lon: 107.0200,
+        id: 'hlb', name: 'Hạ Long / Cát Bà', shortName: 'Hạ Long', country: 'vietnam',
+        lat: 20.7600, lon: 107.0300,
+        photo: wmImg('Ha_Long_Bay,_Vietnam.jpg'),
+        whyTags: ['Lan Ha Kajak-Tour', 'Cát Bà Dschungel', 'Yên Tử Zen-Berg'],
         defaultDays: 6, defaultRest: 0, minDays: 2, maxDays: 8, transferDeduction: 0.4,
         hotelPerNightPP: 8, foodPerDayPP: 8.5, localTransportPerDayPP: 3,
-        subtitle: 'Lan Ha Bay Tagestour (Kajak), Cát Bà Nationalpark & Yên Tử Zen-Berg',
         sleepZone: {
-          title: 'Cát Bà Town / Lan Ha Bay (am Pier & Park)',
-          priceLabel: '~8 € p. P./Nacht',
-          reason: 'Grüner & authentischer als Hạ Long City: direkt an Bootspier & Nationalpark; ~45 Min. zum Airport HPH.',
-          lat: 20.7270, lon: 107.0480, rLat: 0.036, rLon: 0.048
+          title: 'Cát Bà Town (am Pier & Park)',
+          priceLabel: '~8 € p. P./N.',
+          reason: 'Direkt an Bootspier & Nationalpark; ~45 Min. zum Airport HPH.',
+          lat: 20.7270, lon: 107.0480, radiusM: 2800
         },
-        nextLeg: { mode: 'flight', to: 'pqc', label: 'Nonstop-Flug Haiphong (HPH) → Phú Quốc (PQC)', duration: '2h 05m', cost: 55, note: 'HPH liegt nur ~45 Min. von Hạ Long!' },
+        nextLeg: { mode: 'flight', to: 'pqc', label: 'Nonstop HPH → Phú Quốc', duration: '2h 05m', cost: 55 },
         hubs: [
           { name: 'Haiphong Airport (HPH)', lat: 20.8194, lon: 106.7250, kind: 'air' },
           { name: 'Ben Beo Bootspier', lat: 20.7215, lon: 107.0620, kind: 'port' }
         ],
         activities: [
-          { id: 'hlb-boat', title: 'Lan Ha / Hạ Long Tagestour inkl. Kajak', must: true, effort: 1.0, time: 'Ganztags', cost: 40, tip: 'SB-Entscheidung: Tagestour ab Cát Bà statt Overnight', lat: 20.7580, lon: 107.1180 },
-          { id: 'hlb-park', title: 'Cát Bà Nationalpark (Ngu Lam Peak)', must: true, effort: 0.75, time: 'Vormittags', cost: 5, tip: 'Dschungel-Wanderung + Hospital Cave', lat: 20.7950, lon: 106.9950 },
-          { id: 'hlb-yentu', title: 'Yên Tử Zen-Berg (1.068 m)', must: true, effort: 1.0, time: 'Ganztags', cost: 5, tip: 'Bambuswald & Pagoden; Seilbahn (+15 €) als Schalter', lat: 21.1580, lon: 106.7180 },
-          { id: 'hlb-moto', title: 'Roller-Inselrunde Cát Bà & Cannon Fort', must: true, effort: 0.75, time: 'Nachmittags', cost: 8, tip: 'Sonnenuntergang über der Karst-Bucht', lat: 20.7330, lon: 107.0320 },
-          { id: 'hlb-chill', title: 'Entspannter Strand- & Bucht-Tag (Cat Co)', must: true, effort: 0.75, time: 'Flexibel', cost: 0, tip: 'Cat Co 1–3 Strände fußläufig erreichbar', lat: 20.7180, lon: 107.0530 },
-          { id: 'hlb-tea', title: 'Ausflug Hải Hà Teeplantagen', must: false, effort: 1.0, time: 'Ganztags', cost: 20, tip: 'Optionales Tee-Extra (~2h östl. von Hạ Long)', lat: 21.4350, lon: 107.7250 }
+          { id: 'hlb-boat', title: 'Lan Ha / Hạ Long Tagestour + Kajak', must: true, effort: 1.0, time: 'Ganztags', cost: 40, tip: 'SB-Entscheidung: Tagestour statt Overnight', lat: 20.7580, lon: 107.1180 },
+          { id: 'hlb-park', title: 'Cát Bà Nationalpark (Ngu Lam)', must: true, effort: 0.75, time: 'Vorm.', cost: 5, tip: 'Dschungel-Wanderung + Hospital Cave', lat: 20.7950, lon: 106.9950 },
+          { id: 'hlb-yentu', title: 'Yên Tử Zen-Berg (1.068 m)', must: true, effort: 1.0, time: 'Ganztags', cost: 5, tip: 'Bambuswald & Pagoden (Seilbahn optional)', lat: 21.1580, lon: 106.7180 },
+          { id: 'hlb-moto', title: 'Roller-Inselrunde & Cannon Fort', must: true, effort: 0.75, time: 'Nachm.', cost: 8, tip: 'Sonnenuntergang über der Karst-Bucht', lat: 20.7330, lon: 107.0320 },
+          { id: 'hlb-chill', title: 'Strand- & Bucht-Tag (Cat Co)', must: true, effort: 0.75, time: 'Flexibel', cost: 0, tip: 'Cat Co 1–3 fußläufig erreichbar', lat: 20.7180, lon: 107.0530 },
+          { id: 'hlb-tea', title: 'Hải Hà Teeplantagen (~2h)', must: false, effort: 1.0, time: 'Ganztags', cost: 20, tip: 'Optionales Tee-Extra im Norden', lat: 21.4350, lon: 107.7250 }
         ]
       },
       {
         id: 'pqc', name: 'Phú Quốc', shortName: 'Phú Quốc', country: 'vietnam',
-        lat: 10.2270, lon: 103.9800,
+        lat: 10.1900, lon: 103.9800,
+        photo: wmImg('Bai-sao-phu-quoc-tuonglamphotos.jpg'),
+        whyTags: ['Schnorchel-Bootstour', 'Weiße Strände', 'Okt.-Regeneration'],
         defaultDays: 7, defaultRest: 1, minDays: 3, maxDays: 10, transferDeduction: 0.4,
         hotelPerNightPP: 9, foodPerDayPP: 9, localTransportPerDayPP: 3.5,
-        subtitle: 'Tropeninsel, Schnorcheln, Bootstour & Regeneration im Oktober',
         sleepZone: {
-          title: 'Süd-West-Küste (Long Beach Süd / An Thoi)',
-          priceLabel: '~9 € p. P./Nacht',
-          reason: 'Direkt am Sonnenuntergangs-Strand & nah am Hafen An Thoi für Schnorchel-Bootstouren.',
-          lat: 10.1400, lon: 103.9850, rLat: 0.042, rLon: 0.032
+          title: 'Long Beach Süd / Nähe An Thoi',
+          priceLabel: '~9 € p. P./N.',
+          reason: 'Sonnenuntergangs-Strand & kurz zum Hafen An Thoi für Schnorcheltouren.',
+          lat: 10.1400, lon: 103.9850, radiusM: 3200
         },
-        nextLeg: { mode: 'flight', to: 'sgn', label: 'Nonstop-Flug Phú Quốc (PQC) → Saigon (SGN)', duration: '1h 05m', cost: 48, note: 'Kurzer Hüpfer aufs Festland' },
+        nextLeg: { mode: 'flight', to: 'sgn', label: 'Nonstop PQC → Saigon', duration: '1h 05m', cost: 48 },
         hubs: [
           { name: 'Phú Quốc Airport (PQC)', lat: 10.1698, lon: 103.9931, kind: 'air' },
-          { name: 'An Thoi Hafen', lat: 10.0140, lon: 104.0120, kind: 'port' }
+          { name: 'An Thoi Bootshafen', lat: 10.0140, lon: 104.0120, kind: 'port' }
         ],
         activities: [
-          { id: 'pqc-boat', title: 'Schnorchel- & Insel-Bootstour (An Thoi)', must: true, effort: 1.0, time: 'Ganztags', cost: 25, tip: 'Geteilte Tour ~25 € (Privatboot im Budget-Tab)', lat: 9.9350, lon: 104.0220 },
-          { id: 'pqc-beach', title: 'Strand-Hopping & Schnorcheln (Sao/Khem)', must: true, effort: 1.0, time: 'Vorm./Nachm.', cost: 6, tip: 'Eigenes Schnorchelzeug aus DE lohnt!', lat: 10.0560, lon: 104.0350 },
-          { id: 'pqc-market', title: 'Nachtmarkt Duong Dong & Sonnenuntergang', must: true, effort: 0.5, time: 'Abends', cost: 10, tip: 'Frisches Seafood & Kokos-Eis am Abend', lat: 10.2150, lon: 103.9600 },
-          { id: 'pqc-north', title: 'Nord-Insel Roller-Tour: Dschungel & Pfeffer', must: true, effort: 0.75, time: 'Ganztags', cost: 6, tip: 'Nationalpark, Pfefferfarm & Starfish Beach', lat: 10.3550, lon: 103.9950 },
-          { id: 'pqc-relax', title: 'Entspannte Strand- & Badezeit', must: true, effort: 1.0, time: 'Flexibel', cost: 0, tip: 'Bewusst Luft lassen nach 3,5 Wochen China', lat: 10.1550, lon: 103.9720 },
-          { id: 'pqc-cable', title: 'Hon Thom 3S-Seilbahn', must: false, effort: 0.5, time: 'Nachmittags', cost: 24, tip: 'Längste 3S-Seilbahn der Welt ab An Thoi', lat: 9.9750, lon: 104.0180 }
+          { id: 'pqc-boat', title: 'Schnorchel- & Insel-Bootstour', must: true, effort: 1.0, time: 'Ganztags', cost: 25, tip: 'Geteilte Tour ~25 € (Privatboot im Budget)', lat: 9.9350, lon: 104.0220 },
+          { id: 'pqc-beach', title: 'Strand-Hopping (Sao / Khem)', must: true, effort: 1.0, time: 'Ganztags', cost: 6, tip: 'Per Roller + eigenes Schnorchelzeug', lat: 10.0560, lon: 104.0350 },
+          { id: 'pqc-market', title: 'Nachtmarkt Duong Dong', must: true, effort: 0.5, time: 'Abends', cost: 10, tip: 'Seafood & Sonnenuntergang', lat: 10.2150, lon: 103.9600 },
+          { id: 'pqc-north', title: 'Nord-Insel: Dschungel & Pfeffer', must: true, effort: 0.75, time: 'Ganztags', cost: 6, tip: 'Nationalpark, Pfefferfarm & Starfish Beach', lat: 10.3550, lon: 103.9950 },
+          { id: 'pqc-relax', title: 'Strand- & Badezeit (Akku laden)', must: true, effort: 1.0, time: 'Flexibel', cost: 0, tip: 'Bewusst Luft nach 3,5 Wochen China', lat: 10.1550, lon: 103.9720 },
+          { id: 'pqc-cable', title: 'Hon Thom 3S-Seilbahn', must: false, effort: 0.5, time: 'Nachm.', cost: 24, tip: 'Längste 3S-Seilbahn der Welt ab An Thoi', lat: 9.9750, lon: 104.0180 }
         ]
       },
       {
-        id: 'sgn', name: 'Saigon (Ho-Chi-Minh-Stadt)', shortName: 'Saigon', country: 'vietnam',
+        id: 'sgn', name: 'Saigon (HCMC)', shortName: 'Saigon', country: 'vietnam',
         lat: 10.7769, lon: 106.7009,
+        photo: wmImg('Ho_Chi_Minh_City_Skyline_(night).jpg'),
+        whyTags: ['War Museum & Cu Chi', 'Lotustee & Streetfood', '1 Leer-Tag'],
         defaultDays: 5, defaultRest: 1, minDays: 2, maxDays: 8, transferDeduction: 0.3,
         hotelPerNightPP: 9, foodPerDayPP: 9.5, localTransportPerDayPP: 2.5,
-        subtitle: 'Großstadt-Finale · Geschichte, Streetfood, Lotustee & 1 Leer-Tag',
         sleepZone: {
-          title: 'District 1 (Tao Dan / Ben Thanh) od. D3',
-          priceLabel: '~9 € p. P./Nacht',
-          reason: 'Sights, Streetfood, Teehäuser & Katzencafés zu Fuß; 25 Min. Grab zum Airport SGN für Rückflug 14.10.',
-          lat: 10.7740, lon: 106.6950, rLat: 0.018, rLon: 0.024
+          title: 'District 1 (Tao Dan / Ben Thanh)',
+          priceLabel: '~9 € p. P./N.',
+          reason: 'Sights, Streetfood & Teehäuser zu Fuß; 25 Min. zum Airport SGN.',
+          lat: 10.7740, lon: 106.6950, radiusM: 1800
         },
-        nextLeg: { mode: 'flight', to: null, label: 'Rückflug SGN → BER (Qatar Airways)', duration: '23h (DOH)', cost: 0, note: 'Fix am Do., 14.10.2027, 20:00 (im Gabelflug 631 € inkl.)' },
+        nextLeg: { mode: 'flight', to: null, label: 'Rückflug SGN → BER (Qatar)', duration: '14.10. 20:00', cost: 0 },
         hubs: [{ name: 'Tan Son Nhat Airport (SGN)', lat: 10.8185, lon: 106.6588, kind: 'air' }],
         activities: [
-          { id: 'sgn-war', title: 'War Remnants Museum & Palast', must: true, effort: 0.75, time: 'Vormittags', cost: 5, tip: 'Eindrückliche Vietnamkriegs-Geschichte in D1/D3', lat: 10.7795, lon: 106.6921 },
-          { id: 'sgn-tea', title: 'Lotustee-Workshop (Di Phat Tea House)', must: true, effort: 0.5, time: 'Nachmittags', cost: 10, tip: 'SB-Tee-Spot direkt in Saigon', lat: 10.7680, lon: 106.6880 },
-          { id: 'sgn-city', title: 'District 1, Cholon & Streetfood', must: true, effort: 0.75, time: 'Nachm./Abends', cost: 8, tip: 'Altes Postamt, Buchstraße & Bến Thành', lat: 10.7798, lon: 106.7000 },
-          { id: 'sgn-cuchi', title: 'Cu-Chi-Tunnel (Halbtagesausflug)', must: true, effort: 0.75, time: 'Vormittags', cost: 18, tip: 'Morgens vor der Hitze starten', lat: 11.1425, lon: 106.4620 },
-          { id: 'sgn-cat', title: 'Katzencafé: Méo Meo / Kin Neko', must: false, effort: 0.25, time: 'Nachmittags', cost: 6, tip: 'Méo Meo zentral mit 30+ Katzen', lat: 10.8020, lon: 106.7340 },
-          { id: 'sgn-nui', title: 'Ausflug Núi Bà Đen & Cao-Dai-Tempel', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: 'Optionaler Berg-/Tempel-Ausflug nordwestl.', lat: 11.3730, lon: 106.1740 }
+          { id: 'sgn-war', title: 'War Remnants Museum & Palast', must: true, effort: 0.75, time: 'Vorm.', cost: 5, tip: 'Vietnamkriegs-Geschichte in D1/D3', lat: 10.7795, lon: 106.6921 },
+          { id: 'sgn-tea', title: 'Lotustee (Di Phat Tea House)', must: true, effort: 0.5, time: 'Nachm.', cost: 10, tip: 'Traditionelles Teehaus direkt in Saigon', lat: 10.7680, lon: 106.6880 },
+          { id: 'sgn-city', title: 'District 1, Cholon & Streetfood', must: true, effort: 0.75, time: 'Abends', cost: 8, tip: 'Altes Postamt, Buchstraße & Märkte', lat: 10.7798, lon: 106.7000 },
+          { id: 'sgn-cuchi', title: 'Cu-Chi-Tunnel Ausflug', must: true, effort: 0.75, time: 'Vorm.', cost: 18, tip: 'Morgens vor der Hitze starten', lat: 11.1425, lon: 106.4620 },
+          { id: 'sgn-cat', title: 'Katzencafé Méo Meo / Kin Neko', must: false, effort: 0.25, time: 'Nachm.', cost: 6, tip: 'Méo Meo zentral mit 30+ Katzen', lat: 10.8020, lon: 106.7340 },
+          { id: 'sgn-nui', title: 'Núi Bà Đen & Cao-Dai-Tempel', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: 'Optionaler Tagesausflug nordwestl.', lat: 11.3730, lon: 106.1740 }
         ]
       }
     ];
 
     const SB_OPTIONS_MASTER = [
-      { id: 'sharedBag', label: '1 gemeinsamer Koffer (Asien-Flüge)', desc: 'Spart ~25 € p. P. auf PEK→HAN, HPH→PQC, PQC→SGN', deltaPP: -25, defaultOn: true },
-      { id: 'yentuCable', label: 'Seilbahn Yên Tử Mountain', desc: 'Statt komplett zu Fuß (1.068 m Pilgerberg)', deltaPP: 15, defaultOn: false },
-      { id: 'wallCable', label: 'Seilbahn & Rodelbahn Große Mauer', desc: 'Mutianyu hoch per Seilbahn, runter per Rodelbahn', deltaPP: 18, defaultOn: false },
-      { id: 'glassBridge', label: 'Glasbrücke Zhangjiajie', desc: 'Synchronisiert mit optionaler Aktivität', deltaPP: 25, defaultOn: false, linkedActivity: { stopId: 'zjj', actId: 'zjj-glass' } },
-      { id: 'privateBoat', label: 'Phú Quốc: Privates Speedboot', desc: 'Statt geteilter Bootstour (+30 € p. P.)', deltaPP: 30, defaultOn: false },
-      { id: 'szxGuided', label: 'Shenzhen: Guided Tech-Tour', desc: 'GYG/Klook statt DIY (+55 € p. P.)', deltaPP: 55, defaultOn: false },
-      { id: 'factoryTour', label: 'Factory Tour Shanghai (WeChat)', desc: 'Baosteel / SAIC VW DIY (~15 €; Mo–Fr)', deltaPP: 0, defaultOn: true, linkedActivity: { stopId: 'sha', actId: 'sha-factory' } }
+      { id: 'sharedBag', label: '1 gemeinsamer Koffer (Asien-Flüge)', desc: 'Spart ~25 € p. P.', deltaPP: -25, defaultOn: true },
+      { id: 'yentuCable', label: 'Seilbahn Yên Tử Mountain', desc: 'Statt komplett zu Fuß', deltaPP: 15, defaultOn: false },
+      { id: 'wallCable', label: 'Seilbahn & Rodelbahn Mauer', desc: 'Mutianyu hoch & runter', deltaPP: 18, defaultOn: false },
+      { id: 'glassBridge', label: 'Glasbrücke Zhangjiajie', desc: 'Synchron mit Aktivität', deltaPP: 25, defaultOn: false, linkedActivity: { stopId: 'zjj', actId: 'zjj-glass' } },
+      { id: 'privateBoat', label: 'Phú Quốc: Privates Speedboot', desc: 'Statt geteilter Tour', deltaPP: 30, defaultOn: false },
+      { id: 'szxGuided', label: 'Shenzhen: Guided Tech-Tour', desc: 'GYG/Klook statt DIY', deltaPP: 55, defaultOn: false },
+      { id: 'factoryTour', label: 'Factory Tour Shanghai (WeChat)', desc: 'Baosteel / SAIC VW DIY', deltaPP: 0, defaultOn: true, linkedActivity: { stopId: 'sha', actId: 'sha-factory' } }
     ];
 
     // =========================================================================
-    // 2. STATE & HARD NIGHT LIMITS (MAX 43 TOTAL / MAX 28 CHINA)
+    // 2. STATE & HARD NIGHT CAPS (MAX 43 TOTAL / MAX 28 CHINA)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_ios_maps_v3';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v4';
 
     function createDefaultState() {
       const days = {}, rest = {}, activeActs = {};
@@ -823,13 +828,7 @@
       });
       const options = {};
       SB_OPTIONS_MASTER.forEach(o => { options[o.id] = o.defaultOn; });
-      return {
-        days, rest, activeActs, options,
-        selectedStopId: 'szx',
-        activeTab: 'route', // 'route' | 'stop' | 'budget'
-        priceMode: 'pp',
-        alwaysShowPins: true
-      };
+      return { days, rest, activeActs, options, selectedStopId: 'szx', activeTab: 'route', priceMode: 'pp' };
     }
 
     function loadState() {
@@ -858,12 +857,12 @@
           if (s.country === 'china') china += d;
         });
         return merged;
-      } catch {
-        return createDefaultState();
-      }
+      } catch { return createDefaultState(); }
     }
 
     let state = loadState();
+    let selectedPoi = null; // { type: 'act'|'sleep'|'hub', stopId, actId? }
+
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
@@ -879,7 +878,7 @@
       toastTimer = setTimeout(() => {
         el.style.opacity = '0';
         el.style.transform = 'translate(-50%, -8px)';
-      }, 2600);
+      }, 2400);
     }
 
     function getAllowedMaxForStop(stopId) {
@@ -906,11 +905,9 @@
       if (val > allowedMax) {
         val = allowedMax;
         const sched = computeSchedule();
-        if (stop.country === 'china' && sched.chinaNights >= MAX_CHINA_NIGHTS) {
-          showLimitToast(`China-Limit (${MAX_CHINA_NIGHTS} T.) erreicht — erst China-Stopp kürzen`);
-        } else {
-          showLimitToast(`Max. ${TOTAL_TARGET_NIGHTS} Nächte erreicht — erst anderen Ort kürzen`);
-        }
+        showLimitToast(stop.country === 'china' && sched.chinaNights >= MAX_CHINA_NIGHTS
+          ? `China-Limit (${MAX_CHINA_NIGHTS} T.) erreicht — erst China-Stopp kürzen`
+          : `Max. ${TOTAL_TARGET_NIGHTS} Nächte erreicht — erst anderen Ort kürzen`);
       }
       state.days[stopId] = val;
       if (state.rest[stopId] > val) state.rest[stopId] = val;
@@ -918,16 +915,10 @@
     }
 
     // =========================================================================
-    // 3. CALCULATIONS: SCHEDULE, SCORES & BUDGET
+    // 3. CALCULATIONS
     // =========================================================================
-    function addDays(date, n) {
-      const d = new Date(date.getTime());
-      d.setDate(d.getDate() + n);
-      return d;
-    }
-    function fmtDate(d) {
-      return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`;
-    }
+    function addDays(date, n) { const d = new Date(date.getTime()); d.setDate(d.getDate() + n); return d; }
+    function fmtDate(d) { return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`; }
     const WEEKDAYS_DE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
     function fmtDateShort(d) { return `${WEEKDAYS_DE[d.getDay()]} ${fmtDate(d)}`; }
     function fmtEur(val) { return val.toLocaleString('de-DE') + ' €'; }
@@ -936,63 +927,43 @@
       let cursor = new Date(FIXED_ARRIVAL_DATE.getTime());
       const schedule = {};
       let chinaNights = 0, vietnamNights = 0;
-
       STOPS_MASTER.forEach(s => {
         const d = state.days[s.id] || 0;
         const start = new Date(cursor.getTime());
         const end = addDays(cursor, d);
         let weekdaysCount = 0;
-        for (let i = 0; i < d; i++) {
-          const wd = addDays(start, i).getDay();
-          if (wd >= 1 && wd <= 5) weekdaysCount++;
-        }
+        for (let i = 0; i < d; i++) { const wd = addDays(start, i).getDay(); if (wd >= 1 && wd <= 5) weekdaysCount++; }
         schedule[s.id] = { start, end, nights: d, weekdaysCount };
         cursor = end;
-        if (s.country === 'china') chinaNights += d;
-        else vietnamNights += d;
+        if (s.country === 'china') chinaNights += d; else vietnamNights += d;
       });
-
       const chinaExitDate = addDays(FIXED_ARRIVAL_DATE, chinaNights);
       const totalNights = chinaNights + vietnamNights;
-      return { schedule, chinaNights, vietnamNights, totalNights, freeNights: TOTAL_TARGET_NIGHTS - totalNights, chinaExitDate, finalEndDate: cursor };
+      return { schedule, chinaNights, vietnamNights, totalNights, freeNights: TOTAL_TARGET_NIGHTS - totalNights, chinaExitDate };
     }
 
     function computeStopScore(stop) {
       const days = state.days[stop.id] || 0;
       const rest = Math.min(state.rest[stop.id] || 0, days);
-      let selectedEffort = 0, mustEffort = 0, selectedCount = 0, activityCost = 0;
-
+      let selectedEffort = 0, mustEffort = 0, activityCost = 0;
       stop.activities.forEach(a => {
         if (a.must) mustEffort += a.effort;
-        if (state.activeActs[stop.id][a.id]) {
-          selectedEffort += a.effort;
-          selectedCount++;
-          activityCost += a.cost;
-        }
+        if (state.activeActs[stop.id][a.id]) { selectedEffort += a.effort; activityCost += a.cost; }
       });
-
-      if (days === 0) {
-        return { days: 0, rest: 0, available: 0, selectedEffort, mustEffort, selectedCount, score: 0, mustScore: 0, label: 'Inaktiv', color: '#8e8e93', bg: 'rgba(142,142,147,0.14)', activityCost: 0 };
-      }
-
+      if (days === 0) return { days: 0, rest: 0, available: 0, selectedEffort, mustEffort, score: 0, label: 'Inaktiv', color: '#8e8e93', bg: 'rgba(142,142,147,0.16)', activityCost: 0 };
       const available = Math.max(0.25, days - rest - stop.transferDeduction);
       const score = Math.round((selectedEffort / available) * 100);
-      const mustScore = Math.round((mustEffort / available) * 100);
-
       let label, color, bg;
-      if (score <= 65) { label = 'Entspannt'; color = '#007aff'; bg = 'rgba(0,122,255,0.13)'; }
-      else if (score <= 100) { label = 'Optimal'; color = '#248a3d'; bg = 'rgba(52,199,89,0.15)'; }
-      else if (score <= 125) { label = 'Zu voll'; color = '#c96a00'; bg = 'rgba(255,149,0,0.16)'; }
-      else { label = 'Überladen'; color = '#d70015'; bg = 'rgba(255,59,48,0.15)'; }
-
-      return { days, rest, available, selectedEffort, mustEffort, selectedCount, score, mustScore, label, color, bg, activityCost };
+      if (score <= 65) { label = 'Entspannt'; color = '#007aff'; bg = 'rgba(0,122,255,0.16)'; }
+      else if (score <= 100) { label = 'Optimal'; color = '#15803d'; bg = 'rgba(52,199,89,0.20)'; }
+      else if (score <= 125) { label = 'Zu voll'; color = '#c96a00'; bg = 'rgba(255,149,0,0.20)'; }
+      else { label = 'Überladen'; color = '#d70015'; bg = 'rgba(255,59,48,0.18)'; }
+      return { days, rest, available, selectedEffort, mustEffort, score, label, color, bg, activityCost };
     }
 
     function computeBudget(sched) {
       const mult = state.priceMode === 'total' ? 2 : 1;
-      let flightsPP = 631 + 130 + 55 + 48;
-      if (state.options.sharedBag) flightsPP -= 25;
-
+      let flightsPP = 631 + 130 + 55 + 48 - (state.options.sharedBag ? 25 : 0);
       let hotelsPP = 0, foodPP = 0, localTransPP = 0, railPP = 0, activitiesPP = 0;
       STOPS_MASTER.forEach(s => {
         const d = state.days[s.id] || 0;
@@ -1002,721 +973,266 @@
           localTransPP += d * (s.localTransportPerDayPP * 0.65);
           activitiesPP += computeStopScore(s).activityCost * 0.72;
         }
-        if (s.nextLeg && s.nextLeg.mode === 'rail') {
-          railPP += (s.id === 'gln' && d === 0) ? 34 : s.nextLeg.cost * 0.9;
-        } else if (s.nextLeg && s.nextLeg.mode === 'shuttle') {
-          localTransPP += s.nextLeg.cost;
-        }
+        if (s.nextLeg && s.nextLeg.mode === 'rail') railPP += (s.id === 'gln' && d === 0) ? 34 : s.nextLeg.cost * 0.9;
+        else if (s.nextLeg && s.nextLeg.mode === 'shuttle') localTransPP += s.nextLeg.cost;
       });
-
       const transportTotalPP = Math.round(railPP + localTransPP);
-      let optionsExtraPP = 0;
-      if (state.options.yentuCable) optionsExtraPP += 15;
-      if (state.options.wallCable) optionsExtraPP += 18;
-      if (state.options.privateBoat) optionsExtraPP += 30;
-      if (state.options.szxGuided) optionsExtraPP += 55;
-
+      let optionsExtraPP = (state.options.yentuCable ? 15 : 0) + (state.options.wallCable ? 18 : 0) + (state.options.privateBoat ? 30 : 0) + (state.options.szxGuided ? 55 : 0);
       const activitiesTotalPP = Math.round(activitiesPP + optionsExtraPP);
       const extrasPP = 115;
       const totalPP = Math.round(flightsPP + hotelsPP + foodPP + transportTotalPP + activitiesTotalPP + extrasPP);
-
       return {
-        mult,
-        flights: Math.round(flightsPP * mult),
-        hotels: Math.round(hotelsPP * mult),
-        food: Math.round(foodPP * mult),
-        transport: Math.round(transportTotalPP * mult),
-        railOnly: Math.round(railPP * mult),
-        activities: Math.round(activitiesTotalPP * mult),
-        extras: Math.round(extrasPP * mult),
-        total: Math.round(totalPP * mult),
-        totalPP
+        mult, flights: Math.round(flightsPP * mult), hotels: Math.round(hotelsPP * mult),
+        food: Math.round(foodPP * mult), transport: Math.round(transportTotalPP * mult),
+        railOnly: Math.round(railPP * mult), activities: Math.round(activitiesTotalPP * mult),
+        extras: Math.round(extrasPP * mult), total: Math.round(totalPP * mult), totalPP
       };
     }
 
     // =========================================================================
-    // 4. APPLE MAPS VECTOR CARTOGRAPHY + SEAMLESS MULTI-TOUCH PINCH-TO-ZOOM
+    // 4. REAL LEAFLET STREET MAP ENGINE (CARTODB VOYAGER + ZERO OVERLAP PINS)
     // =========================================================================
-    const mapSvg = document.getElementById('map-svg');
-    const mapContainer = document.getElementById('map-container');
-    const mapTooltip = document.getElementById('map-tooltip');
+    const map = L.map('map', {
+      zoomControl: false,
+      attributionControl: true,
+      tap: true,
+      zoomSnap: 0.25,
+      wheelPxPerZoomLevel: 90
+    }).setView([24.5, 112.5], 5);
 
-    function mercY(lat) {
-      const rad = (lat * Math.PI) / 180;
-      return Math.log(Math.tan(Math.PI / 4 + rad / 2));
-    }
-    const MY_MIN = mercY(7.5), MY_MAX = mercY(43.0);
-    const BASE_W = 900, BASE_H = 680;
-    const MERC_SCALE = (BASE_H - 60) / (MY_MAX - MY_MIN);
-    const CENTER_LON = 111.5;
-    const CENTER_X = 460;
+    // Apple-Maps-like crisp street tiles (CartoDB Voyager Retina)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 18,
+      minZoom: 4,
+      subdomains: 'abcd',
+      attribution: '&copy; OSM &copy; CARTO'
+    }).addTo(map);
 
-    function project(lat, lon) {
-      const lonRad = ((lon - CENTER_LON) * Math.PI) / 180;
-      return {
-        x: CENTER_X + lonRad * MERC_SCALE,
-        y: 30 + (MY_MAX - mercY(lat)) * MERC_SCALE
-      };
-    }
-    function degSpanToSvg(lat, dLat, dLon) {
-      const p1 = project(lat - dLat / 2, CENTER_LON - dLon / 2);
-      const p2 = project(lat + dLat / 2, CENTER_LON + dLon / 2);
-      return { rx: Math.abs(p2.x - p1.x) / 2, ry: Math.abs(p1.y - p2.y) / 2 };
-    }
-    function polyToPath(coords) {
-      return coords.map((p, i) => {
-        const pt = project(p[0], p[1]);
-        return `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(2)},${pt.y.toFixed(2)}`;
-      }).join(' ') + ' Z';
-    }
-    function lineToPath(coords) {
-      return coords.map((p, i) => {
-        const pt = project(p[0], p[1]);
-        return `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(2)},${pt.y.toFixed(2)}`;
-      }).join(' ');
-    }
+    const routeLayer = L.layerGroup().addTo(map);
+    const overviewLayer = L.layerGroup().addTo(map);
+    const detailLayer = L.layerGroup().addTo(map);
 
-    // Geographic polygons & Apple Maps green nature zones
-    const CHINA_POLY = [
-      [43.0, 99.0], [43.0, 124.5], [40.0, 124.3], [39.0, 121.6], [40.5, 120.8],
-      [39.0, 118.0], [37.5, 122.4], [36.0, 120.3], [34.5, 119.4], [32.0, 121.8],
-      [30.5, 122.1], [28.0, 121.2], [25.5, 119.7], [23.5, 117.3], [22.45, 114.4],
-      [22.35, 114.15], [22.48, 113.88], [22.20, 113.55], [21.5, 111.0], [20.3, 110.2],
-      [21.5, 108.3], [22.8, 106.7], [22.5, 103.5], [21.4, 101.2], [24.0, 98.5],
-      [34.0, 98.5], [43.0, 99.0]
-    ];
-    const VIETNAM_POLY = [
-      [22.8, 106.7], [21.5, 108.0], [20.95, 107.15], [20.85, 106.78], [19.8, 105.9],
-      [18.2, 106.4], [16.8, 107.2], [16.0, 108.3], [14.0, 109.2], [12.2, 109.3],
-      [10.9, 108.2], [10.3, 107.0], [9.2, 105.8], [8.6, 104.8], [10.3, 104.4],
-      [11.0, 105.5], [12.5, 107.5], [14.8, 107.6], [17.0, 106.2], [19.5, 104.4],
-      [21.0, 103.2], [22.5, 102.3], [23.3, 105.2], [22.8, 106.7]
-    ];
-    const HAINAN_POLY = [[20.0, 110.3], [19.6, 111.0], [18.3, 109.7], [18.5, 108.7], [19.8, 109.1]];
-    const TAIWAN_POLY = [[25.2, 121.6], [24.0, 121.7], [22.0, 120.8], [23.5, 120.1], [25.0, 121.1]];
-    const PHU_QUOC_POLY = [
-      [10.44, 103.85], [10.45, 104.03], [10.32, 104.06], [10.18, 104.04],
-      [10.02, 104.03], [10.00, 104.00], [10.14, 103.96], [10.27, 103.87]
-    ];
-    const CAT_BA_POLY = [
-      [20.84, 106.95], [20.85, 107.08], [20.77, 107.11], [20.71, 107.05], [20.74, 106.93]
-    ];
-    const HK_ISLAND_POLY = [
-      [22.29, 114.12], [22.29, 114.24], [22.24, 114.25], [22.22, 114.19], [22.25, 114.13]
-    ];
-    const LAOS_CAMBODIA_POLY = [
-      [22.5, 102.3], [21.0, 103.2], [19.5, 104.4], [17.0, 106.2], [14.8, 107.6],
-      [12.5, 107.5], [11.0, 105.5], [10.3, 104.4], [10.6, 103.5], [12.0, 102.6],
-      [14.2, 103.0], [15.5, 105.4], [17.8, 104.2], [18.0, 102.0], [20.5, 100.3], [22.5, 102.3]
-    ];
-    // Nature / Park soft green blobs (Zhangjiajie Park, Longji, Hangzhou Tea Hills, Cat Ba, Phu Quoc North)
-    const PARK_POLYS = [
-      [[29.44, 110.35], [29.44, 110.58], [29.26, 110.58], [29.26, 110.35]], // Wulingyuan
-      [[25.86, 110.04], [25.86, 110.22], [25.71, 110.22], [25.71, 110.04]], // Longji
-      [[30.26, 120.06], [30.26, 120.13], [30.19, 120.13], [30.19, 120.06]], // Longjing Tea Hills
-      [[10.42, 103.88], [10.42, 104.03], [10.28, 104.03], [10.28, 103.88]]  // Phu Quoc National Park
-    ];
-    const YANGTZE_RIVER = [[29.5, 106.5], [30.7, 111.3], [30.6, 114.3], [31.3, 118.4], [32.1, 119.5], [31.4, 121.8]];
-    const PEARL_RIVER   = [[23.6, 109.2], [23.4, 111.3], [23.1, 113.3], [22.4, 113.85]];
-    const RED_RIVER     = [[22.5, 104.0], [21.3, 105.5], [21.04, 105.87], [20.3, 106.5]];
-    const MEKONG_RIVER  = [[14.0, 105.8], [11.6, 104.9], [10.3, 105.8], [9.8, 106.6]];
-    const SAIGON_RIVER  = [[11.2, 106.45], [10.95, 106.66], [10.78, 106.71], [10.62, 106.76]];
-    const HUANGPU_RIVER = [[31.38, 121.52], [31.25, 121.50], [31.20, 121.49], [31.05, 121.44]];
-    const WEST_LAKE_POLY = [[30.26, 120.125], [30.26, 120.155], [30.23, 120.155], [30.23, 120.125]];
-
-    // Dynamic viewport-matched camera so aspect ratio always matches phone or desktop screen!
-    function getScreenAspect() {
-      return Math.max(0.4, (mapContainer.clientWidth || window.innerWidth) / Math.max(1, mapContainer.clientHeight || window.innerHeight));
-    }
-    function getOverviewVB() {
-      const aspect = getScreenAspect();
+    function getMapPadding() {
       const isDesktop = window.innerWidth >= 1024;
-      // Fit China + Vietnam nicely, shifting slightly right on desktop to clear the left glass sidebar
-      let h = 680;
-      let w = h * aspect;
-      if (w < 460) { w = 460; h = w / aspect; }
-      const centerX = isDesktop ? 360 : 475;
-      const centerY = isDesktop ? 335 : 410; // On mobile, push map slightly up above bottom sheet
-      return { x: centerX - w / 2, y: centerY - h / 2, w, h };
+      return isDesktop
+        ? { paddingTopLeft: [445, 70], paddingBottomRight: [60, 40] }
+        : { paddingTopLeft: [24, 72], paddingBottomRight: [56, Math.round(window.innerHeight * 0.45)] };
     }
 
-    let camera = getOverviewVB();
-    let targetCamera = { ...camera };
-    let animFrame = null;
-    let sleepPillDismissed = false;
-
-    function getZoomLevel() {
-      return getOverviewVB().w / camera.w;
-    }
-
-    function updateDynamicScaling() {
-      const zoom = getZoomLevel();
-      // Base pixel-to-SVG ratio so markers ALWAYS render at exact screen pixel size regardless of phone/desktop!
-      const rectW = Math.max(1, mapContainer.clientWidth || window.innerWidth);
-      const svgPerPx = camera.w / rectW;
-      mapSvg.setAttribute('viewBox', `${camera.x.toFixed(3)} ${camera.y.toFixed(3)} ${camera.w.toFixed(3)} ${camera.h.toFixed(3)}`);
-
-      const isZoomedIn = zoom >= 2.8;
-      document.getElementById('btn-overview-pill').classList.toggle('hidden', zoom < 2.0);
-
-      // Update floating sleep-zone pill when zoomed into a city
-      const sleepPill = document.getElementById('floating-sleep-pill');
-      if (isZoomedIn && !sleepPillDismissed) {
-        const cx = camera.x + camera.w / 2;
-        const cy = camera.y + camera.h * (window.innerWidth >= 1024 ? 0.5 : 0.36);
-        let closest = null, minD = Infinity;
-        STOPS_MASTER.forEach(st => {
-          const p = project(st.lat, st.lon);
-          const d = Math.hypot(p.x - cx, p.y - cy);
-          if (d < minD) { minD = d; closest = st; }
-        });
-        if (closest && minD < camera.w * 0.55) {
-          document.getElementById('float-sleep-title').textContent = `${closest.shortName}: ${closest.sleepZone.title}`;
-          document.getElementById('float-sleep-price').textContent = closest.sleepZone.priceLabel;
-          document.getElementById('float-sleep-desc').textContent = closest.sleepZone.reason;
-          sleepPill.classList.remove('hidden');
-        } else {
-          sleepPill.classList.add('hidden');
-        }
-      } else {
-        sleepPill.classList.add('hidden');
-        if (!isZoomedIn) sleepPillDismissed = false;
-      }
-
-      // Apply exact pixel-consistent scale to all markers
-      mapSvg.querySelectorAll('[data-inv-scale]').forEach(g => {
-        const base = parseFloat(g.getAttribute('data-inv-scale')) || 1;
-        const x = g.getAttribute('data-x');
-        const y = g.getAttribute('data-y');
-        const effScale = svgPerPx * base;
-        g.setAttribute('transform', `translate(${x}, ${y}) scale(${effScale.toFixed(5)})`);
-      });
-
-      const actsLayer = mapSvg.querySelector('#layer-activities');
-      if (actsLayer) actsLayer.style.opacity = zoom >= 2.6 ? 1 : (state.alwaysShowPins ? 0.85 : 0);
-      const hubsLayer = mapSvg.querySelector('#layer-hubs');
-      if (hubsLayer) hubsLayer.style.opacity = zoom >= 2.6 ? 1 : 0;
-      const stopsLayer = mapSvg.querySelector('#layer-stops');
-      if (stopsLayer) stopsLayer.style.opacity = zoom >= 10 ? 0.22 : 1;
-
-      mapSvg.querySelectorAll('.detail-label').forEach(lbl => {
-        lbl.style.display = zoom >= 4.0 ? '' : 'none';
-      });
-      mapSvg.querySelectorAll('.leg-pill').forEach(pill => {
-        pill.style.display = zoom < 5.5 ? '' : 'none';
-      });
-    }
-
-    function setCamera(vb, instant = false) {
-      // Clamp zoom bounds cleanly
-      const minW = 2.5;
-      const maxW = getOverviewVB().w * 1.45;
-      const aspect = getScreenAspect();
-      const w = Math.min(maxW, Math.max(minW, vb.w));
-      const h = w / aspect;
-      const clamped = { x: vb.x, y: vb.y, w, h };
-
-      targetCamera = clamped;
-      if (instant) {
-        if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
-        camera = { ...clamped };
-        updateDynamicScaling();
-        return;
-      }
-      if (animFrame) cancelAnimationFrame(animFrame);
-      const step = () => {
-        const lerp = 0.22;
-        camera.x += (targetCamera.x - camera.x) * lerp;
-        camera.y += (targetCamera.y - camera.y) * lerp;
-        camera.w += (targetCamera.w - camera.w) * lerp;
-        camera.h += (targetCamera.h - camera.h) * lerp;
-        updateDynamicScaling();
-        if (
-          Math.abs(camera.x - targetCamera.x) > camera.w * 0.002 ||
-          Math.abs(camera.y - targetCamera.y) > camera.h * 0.002 ||
-          Math.abs(camera.w - targetCamera.w) > camera.w * 0.002
-        ) {
-          animFrame = requestAnimationFrame(step);
-        } else {
-          camera = { ...targetCamera };
-          updateDynamicScaling();
-          animFrame = null;
-        }
-      };
-      animFrame = requestAnimationFrame(step);
+    function fitOverview() {
+      closePoiCard();
+      const bounds = L.latLngBounds(STOPS_MASTER.map(s => [s.lat, s.lon]));
+      map.flyToBounds(bounds, { ...getMapPadding(), duration: 0.75 });
     }
 
     function zoomToStop(stopId) {
       const stop = STOPS_MASTER.find(s => s.id === stopId);
       if (!stop) return;
-      sleepPillDismissed = false;
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       const pts = [
-        project(stop.sleepZone.lat, stop.sleepZone.lon),
-        ...stop.activities.map(a => project(a.lat, a.lon)),
-        ...(stop.hubs || []).map(h => project(h.lat, h.lon))
+        [stop.sleepZone.lat, stop.sleepZone.lon],
+        ...stop.activities.map(a => [a.lat, a.lon]),
+        ...(stop.hubs || []).map(h => [h.lat, h.lon])
       ];
-      pts.forEach(p => {
-        if (p.x < minX) minX = p.x;
-        if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y;
-        if (p.y > maxY) maxY = p.y;
-      });
-      const cx = (minX + maxX) / 2;
-      const cy = (minY + maxY) / 2;
-      const aspect = getScreenAspect();
-      const spanX = Math.max(4.0, (maxX - minX) * 1.9);
-      const spanY = Math.max(3.2, (maxY - minY) * 2.1);
-      let w = spanX, h = spanY;
-      if (w / h > aspect) h = w / aspect;
-      else w = h * aspect;
-
-      const isDesktop = window.innerWidth >= 1024;
-      // Offset center to avoid sidebar (desktop) or bottom sheet (mobile)
-      const xOffset = isDesktop ? -w * 0.14 : 0;
-      const yOffset = isDesktop ? 0 : h * 0.14;
-      setCamera({ x: cx - w / 2 + xOffset, y: cy - h / 2 + yOffset, w, h });
+      map.flyToBounds(L.latLngBounds(pts), { ...getMapPadding(), maxZoom: 13.2, duration: 0.75 });
     }
 
-    function detectDarkTheme() {
-      const bg = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
-      let dark = document.documentElement.classList.contains('dark');
-      if (bg) {
-        const m = bg.match(/^#([0-9a-f]{6})$/i);
-        if (m) {
-          const lum = parseInt(m[1].slice(0,2),16)*0.299 + parseInt(m[1].slice(2,4),16)*0.587 + parseInt(m[1].slice(4,6),16)*0.114;
-          dark = lum < 120;
-        }
+    function updateZoomLayers() {
+      const z = map.getZoom();
+      const showDetail = z >= 8.8;
+      document.getElementById('btn-overview-pill').classList.toggle('hidden', z < 7.2);
+
+      if (showDetail) {
+        if (map.hasLayer(overviewLayer)) map.removeLayer(overviewLayer);
+        if (!map.hasLayer(detailLayer)) map.addLayer(detailLayer);
+      } else {
+        if (!map.hasLayer(overviewLayer)) map.addLayer(overviewLayer);
+        if (map.hasLayer(detailLayer)) map.removeLayer(detailLayer);
       }
-      document.documentElement.classList.toggle('is-dark', dark);
-      return dark;
     }
+    map.on('zoomend', updateZoomLayers);
+    map.on('click', () => closePoiCard());
 
-    function getAppleMapsPalette() {
-      const dark = detectDarkTheme();
-      return dark ? {
-        ocean: '#142233',
-        grid: 'rgba(255,255,255,0.04)',
-        land: '#26292f',
-        landAlt: '#21242a',
-        park: '#21362b',
-        coastStroke: '#384354',
-        river: '#1d3b5c',
-        label: '#f2f2f7',
-        labelMuted: '#8e8e93',
-        halo: '#1c1e24',
-        railCasing: 'rgba(20,22,28,0.85)',
-        pillBg: 'rgba(28,30,36,0.92)'
-      } : {
-        // Authentic Apple Maps Light Palette
-        ocean: '#a9d6f5',
-        grid: 'rgba(15,23,42,0.035)',
-        land: '#f6f4ee',
-        landAlt: '#eeece5',
-        park: '#cdeac0',
-        coastStroke: '#8abbe0',
-        river: '#9bcdf0',
-        label: '#1d1d1f',
-        labelMuted: '#6e6e73',
-        halo: '#ffffff',
-        railCasing: 'rgba(255,255,255,0.92)',
-        pillBg: 'rgba(255,255,255,0.94)'
-      };
-    }
+    function renderMapOverlays() {
+      routeLayer.clearLayers();
+      overviewLayer.clearLayers();
+      detailLayer.clearLayers();
 
-    function renderMap() {
-      const pal = getAppleMapsPalette();
-      let html = '';
-
-      // 1. Ocean & Subtle Graticule
-      html += `<rect x="-1500" y="-1500" width="4000" height="4000" fill="${pal.ocean}" />`;
-      for (let lat = 10; lat <= 40; lat += 5) {
-        const p = project(lat, 99);
-        html += `<line x1="-500" y1="${p.y.toFixed(2)}" x2="1600" y2="${p.y.toFixed(2)}" stroke="${pal.grid}" stroke-width="1" vector-effect="non-scaling-stroke" />`;
-      }
-      for (let lon = 100; lon <= 125; lon += 5) {
-        const p = project(10, lon);
-        html += `<line x1="${p.x.toFixed(2)}" y1="-500" x2="${p.x.toFixed(2)}" y2="1200" stroke="${pal.grid}" stroke-width="1" vector-effect="non-scaling-stroke" />`;
-      }
-
-      // 2. Landmasses (Apple Maps crisp ivory + soft sea-edge stroke)
-      html += `<path d="${polyToPath(LAOS_CAMBODIA_POLY)}" fill="${pal.landAlt}" stroke="${pal.coastStroke}" stroke-width="1" vector-effect="non-scaling-stroke" />`;
-      html += `<path d="${polyToPath(CHINA_POLY)}" fill="${pal.land}" stroke="${pal.coastStroke}" stroke-width="1.4" vector-effect="non-scaling-stroke" />`;
-      html += `<path d="${polyToPath(VIETNAM_POLY)}" fill="${pal.land}" stroke="${pal.coastStroke}" stroke-width="1.4" vector-effect="non-scaling-stroke" />`;
-      html += `<path d="${polyToPath(HAINAN_POLY)}" fill="${pal.land}" stroke="${pal.coastStroke}" stroke-width="1.2" vector-effect="non-scaling-stroke" />`;
-      html += `<path d="${polyToPath(TAIWAN_POLY)}" fill="${pal.landAlt}" stroke="${pal.coastStroke}" stroke-width="1.1" vector-effect="non-scaling-stroke" />`;
-      html += `<path d="${polyToPath(PHU_QUOC_POLY)}" fill="${pal.land}" stroke="${pal.coastStroke}" stroke-width="1.3" vector-effect="non-scaling-stroke" />`;
-      html += `<path d="${polyToPath(CAT_BA_POLY)}" fill="${pal.park}" stroke="${pal.coastStroke}" stroke-width="1.1" vector-effect="non-scaling-stroke" />`;
-      html += `<path d="${polyToPath(HK_ISLAND_POLY)}" fill="${pal.land}" stroke="${pal.coastStroke}" stroke-width="1.1" vector-effect="non-scaling-stroke" />`;
-
-      // 3. Soft Apple Maps National Parks / Nature Zones
-      PARK_POLYS.forEach(poly => {
-        html += `<path d="${polyToPath(poly)}" fill="${pal.park}" opacity="0.72" />`;
-      });
-
-      // 4. Rivers & West Lake
-      [YANGTZE_RIVER, PEARL_RIVER, RED_RIVER, MEKONG_RIVER, SAIGON_RIVER, HUANGPU_RIVER].forEach(r => {
-        html += `<path d="${lineToPath(r)}" fill="none" stroke="${pal.river}" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" />`;
-      });
-      html += `<path d="${polyToPath(WEST_LAKE_POLY)}" fill="${pal.ocean}" stroke="${pal.coastStroke}" stroke-width="1" vector-effect="non-scaling-stroke" />`;
-
-      // Subtle Country Labels
-      const cnLbl = project(35.2, 107.2);
-      const vnLbl = project(15.2, 113.2);
-      html += `<g data-inv-scale="1" data-x="${cnLbl.x.toFixed(2)}" data-y="${cnLbl.y.toFixed(2)}">
-                 <text x="0" y="0" fill="${pal.labelMuted}" opacity="0.45" font-size="15" font-weight="600" letter-spacing="5">CHINA</text>
-               </g>`;
-      html += `<g data-inv-scale="1" data-x="${vnLbl.x.toFixed(2)}" data-y="${vnLbl.y.toFixed(2)}">
-                 <text x="0" y="0" fill="${pal.labelMuted}" opacity="0.45" font-size="11" font-weight="600" letter-spacing="3">SÜDCHIN. MEER</text>
-               </g>`;
-
-      // 5. Route Legs with Apple Maps Casing Strokes (White Halo + Bold Color)
+      // 1. Route Lines (Rail, Flight, Shuttle)
       for (let i = 0; i < STOPS_MASTER.length - 1; i++) {
         const from = STOPS_MASTER[i];
         let to = STOPS_MASTER[i + 1];
         if ((state.days[from.id] || 0) === 0 && from.id !== 'han') continue;
         if ((state.days[to.id] || 0) === 0 && to.id !== 'han') {
-          const nextActive = STOPS_MASTER.slice(i + 2).find(s => (state.days[s.id] || 0) > 0);
-          if (nextActive) to = nextActive;
+          const nextAct = STOPS_MASTER.slice(i + 2).find(s => (state.days[s.id] || 0) > 0);
+          if (nextAct) to = nextAct;
         }
-        const p1 = project(from.lat, from.lon);
-        const p2 = project(to.lat, to.lon);
-        const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-        const dx = p2.x - p1.x, dy = p2.y - p1.y;
-        const dist = Math.hypot(dx, dy) || 1;
-        const curveSign = from.nextLeg.mode === 'flight' ? -0.18 : 0.08;
-        const cx = mx - dy * curveSign, cy = my + dx * curveSign;
-
         const mode = from.nextLeg.mode;
-        const strokeColor = mode === 'rail' ? '#ff3b30' : mode === 'flight' ? '#007aff' : '#34c759';
-        const dPath = `M${p1.x.toFixed(2)},${p1.y.toFixed(2)} Q${cx.toFixed(2)},${cy.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`;
-
-        if (mode !== 'flight') {
-          html += `<path d="${dPath}" fill="none" stroke="${pal.railCasing}" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke" />`;
-          html += `<path d="${dPath}" fill="none" stroke="${strokeColor}" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke" />`;
+        const pts = [[from.lat, from.lon], [to.lat, to.lon]];
+        if (mode === 'rail') {
+          L.polyline(pts, { color: '#ffffff', weight: 6.5, opacity: 0.9 }).addTo(routeLayer);
+          L.polyline(pts, { color: '#ff3b30', weight: 3.4, opacity: 0.92 }).addTo(routeLayer);
+        } else if (mode === 'flight') {
+          L.polyline(pts, { color: '#007aff', weight: 2.5, dashArray: '7, 7', opacity: 0.85 }).addTo(routeLayer);
         } else {
-          html += `<path d="${dPath}" fill="none" stroke="${strokeColor}" stroke-width="2.2" class="route-dash" opacity="0.88" vector-effect="non-scaling-stroke" />`;
-        }
-
-        if (dist > 34) {
-          const lx = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x;
-          const ly = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
-          html += `
-            <g class="leg-pill" data-inv-scale="1" data-x="${lx.toFixed(2)}" data-y="${ly.toFixed(2)}">
-              <rect x="-26" y="-9.5" width="52" height="19" rx="9.5" fill="${pal.pillBg}" stroke="${strokeColor}" stroke-width="1" />
-              <text x="0" y="3.5" text-anchor="middle" fill="${pal.label}" font-size="10.5" font-weight="600">${from.nextLeg.duration}</text>
-            </g>`;
+          L.polyline(pts, { color: '#ffffff', weight: 5, opacity: 0.9 }).addTo(routeLayer);
+          L.polyline(pts, { color: '#34c759', weight: 2.8, opacity: 0.92 }).addTo(routeLayer);
         }
       }
 
-      // 6. SLEEP ZONES LAYER (Directly on the unified map!)
-      html += `<g id="layer-sleep-zones">`;
-      STOPS_MASTER.forEach(s => {
-        const sz = s.sleepZone;
-        const pt = project(sz.lat, sz.lon);
-        const rad = degSpanToSvg(sz.lat, sz.rLat * 2, sz.rLon * 2);
-        const isZero = (state.days[s.id] || 0) === 0;
-        html += `<ellipse cx="${pt.x.toFixed(3)}" cy="${pt.y.toFixed(3)}" rx="${Math.max(0.35, rad.rx).toFixed(3)}" ry="${Math.max(0.35, rad.ry).toFixed(3)}"
-                          fill="rgba(88,86,214,0.20)" stroke="#5856d6" stroke-width="2" stroke-dasharray="5 3"
-                          vector-effect="non-scaling-stroke" opacity="${isZero ? 0.3 : 0.95}" />`;
-        html += `
-          <g class="sleep-zone-pin cursor-pointer" data-stop-id="${s.id}" data-inv-scale="1" data-x="${pt.x.toFixed(3)}" data-y="${pt.y.toFixed(3)}" opacity="${isZero ? 0.4 : 1}">
-            <circle r="11" fill="#5856d6" stroke="#ffffff" stroke-width="2.2" />
-            <path d="M-5,2.5 L-5,-2.5 M-5,-0.5 L4,-0.5 A1.5,1.5 0 0 1 5.5,1 L5.5,2.5 M-5,2.5 L5.5,2.5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
-            <text class="detail-label" x="0" y="22" text-anchor="middle" fill="#5856d6" font-size="11" font-weight="700"
-                  paint-order="stroke" stroke="${pal.halo}" stroke-width="3.5">${sz.title.split('(')[0].trim()}</text>
-          </g>`;
-      });
-      html += `</g>`;
-
-      // 7. TRANSPORT HUBS LAYER (Clean Apple Maps Transit Badges)
-      html += `<g id="layer-hubs">`;
-      STOPS_MASTER.forEach(s => {
-        (s.hubs || []).forEach(h => {
-          const pt = project(h.lat, h.lon);
-          const glyph = h.kind === 'air' ? 'M0,-5 L1.5,-1 L5,0.5 L1.5,1.5 L0,5 L-1.5,1.5 L-5,0.5 L-1.5,-1 Z' : 'M-3.5,-4 L3.5,-4 L3.5,2.5 L-3.5,2.5 Z M-2,4.5 L2,4.5';
-          html += `
-            <g data-inv-scale="1" data-x="${pt.x.toFixed(3)}" data-y="${pt.y.toFixed(3)}">
-              <rect x="-9.5" y="-9.5" width="19" height="19" rx="5.5" fill="#007aff" stroke="#ffffff" stroke-width="1.8" />
-              <path d="${glyph}" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
-              <text class="detail-label" x="0" y="20" text-anchor="middle" fill="${pal.label}" font-size="10.5" font-weight="600"
-                    paint-order="stroke" stroke="${pal.halo}" stroke-width="3.2">${h.name}</text>
-            </g>`;
-        });
-      });
-      html += `</g>`;
-
-      // 8. ACTIVITIES LAYER (Apple Maps Circular POI Pins directly on the map!)
-      html += `<g id="layer-activities">`;
-      STOPS_MASTER.forEach(s => {
-        const isStopZero = (state.days[s.id] || 0) === 0;
-        s.activities.forEach(a => {
-          const pt = project(a.lat, a.lon);
-          const isActive = !!state.activeActs[s.id][a.id];
-          const pinColor = a.must ? (s.country === 'china' ? '#ff3b30' : '#34c759') : '#ff9500';
-          const shortLbl = a.title.split(':')[0].split('(')[0].trim().slice(0, 22);
-
-          html += `
-            <g class="map-act-pin cursor-pointer" data-stop-id="${s.id}" data-act-id="${a.id}"
-               data-inv-scale="1" data-x="${pt.x.toFixed(3)}" data-y="${pt.y.toFixed(3)}"
-               opacity="${isStopZero ? 0.3 : (isActive ? 1 : 0.42)}">
-              <circle r="9" fill="${isActive ? pinColor : pal.halo}" stroke="${isActive ? '#ffffff' : pinColor}" stroke-width="2" />
-              <circle r="${a.must ? 3.2 : 2.2}" fill="${isActive ? '#ffffff' : pinColor}" />
-              <text class="detail-label" x="0" y="-13" text-anchor="middle" fill="${pal.label}" font-size="11" font-weight="600"
-                    paint-order="stroke" stroke="${pal.halo}" stroke-width="3.5">${shortLbl}</text>
-            </g>`;
-        });
-      });
-      html += `</g>`;
-
-      // 9. OVERVIEW STOP NODES
-      const labelOffsets = {
-        hkg: { dx: 15, dy: 16, anchor: 'start' },
-        szx: { dx: 15, dy: -12, anchor: 'start' },
-        gln: { dx: -15, dy: 4, anchor: 'end' },
-        zjj: { dx: -15, dy: -8, anchor: 'end' },
-        hgh: { dx: 15, dy: 12, anchor: 'start' },
-        sha: { dx: 15, dy: -12, anchor: 'start' },
-        pek: { dx: 15, dy: 4, anchor: 'start' },
-        han: { dx: -15, dy: -10, anchor: 'end' },
-        hlb: { dx: 15, dy: 8, anchor: 'start' },
-        pqc: { dx: -15, dy: 4, anchor: 'end' },
-        sgn: { dx: 15, dy: 6, anchor: 'start' }
-      };
-
-      html += `<g id="layer-stops">`;
+      // 2. Overview City Pills (Clean, Zero Activity Clutter!)
       STOPS_MASTER.forEach((s, idx) => {
-        const pt = project(s.lat, s.lon);
         const sc = computeStopScore(s);
         const isSel = state.selectedStopId === s.id;
         const isZero = sc.days === 0;
-        const baseColor = s.country === 'china' ? '#ff3b30' : '#34c759';
-        const ringColor = isZero ? '#8e8e93' : sc.color;
-        const off = labelOffsets[s.id] || { dx: 15, dy: 4, anchor: 'start' };
-        const tag = isZero ? `${s.shortName} (0T)` : `${s.shortName} · ${sc.days}T`;
-
-        html += `
-          <g class="map-stop-node cursor-pointer" data-stop-id="${s.id}" data-inv-scale="1" data-x="${pt.x.toFixed(3)}" data-y="${pt.y.toFixed(3)}">
-            ${isSel ? `<circle r="18" fill="${ringColor}" opacity="0.24" class="pulse-ring" />` : ''}
-            <circle r="${isSel ? 13 : 11}" fill="${pal.halo}" stroke="${ringColor}" stroke-width="${isSel ? 3.2 : 2.4}" ${isZero ? 'stroke-dasharray="3 2"' : ''} />
-            <circle r="${isSel ? 7.5 : 6.5}" fill="${isZero ? '#8e8e93' : baseColor}" />
-            <text x="0" y="3.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">${idx + 1}</text>
-            <text x="${off.dx}" y="${off.dy}" text-anchor="${off.anchor}" fill="${pal.label}" font-size="12.5" font-weight="${isSel ? '700' : '600'}"
-                  paint-order="stroke" stroke="${pal.halo}" stroke-width="3.8" stroke-linejoin="round">${tag}</text>
-          </g>`;
-      });
-      html += `</g>`;
-
-      mapSvg.innerHTML = html;
-
-      // Bind clicks on stop nodes, sleep zones & activity pins
-      mapSvg.querySelectorAll('.map-stop-node').forEach(el => {
-        el.addEventListener('click', (e) => {
-          if (justGestured) return;
-          e.stopPropagation();
-          const id = el.getAttribute('data-stop-id');
-          state.selectedStopId = id;
-          state.activeTab = 'stop';
-          saveState();
-          renderAll();
-          zoomToStop(id);
+        const numBg = isZero ? '#8e8e93' : (s.country === 'china' ? '#ff3b30' : '#34c759');
+        const icon = L.divIcon({
+          className: 'leaflet-div-icon',
+          html: `<div class="city-pill-marker ${isSel ? 'selected' : ''}">
+                   <span class="city-num" style="background:${numBg};">${idx + 1}</span>
+                   <span>${s.shortName}</span>
+                   <span style="color:${isZero ? '#8e8e93' : sc.color};font-weight:800;">${isZero ? '0T' : sc.days + 'T'}</span>
+                 </div>`
+        });
+        const m = L.marker([s.lat, s.lon], { icon }).addTo(overviewLayer);
+        m.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          selectStopAndShowPhoto(s.id, true);
         });
       });
 
-      mapSvg.querySelectorAll('.sleep-zone-pin').forEach(el => {
-        const id = el.getAttribute('data-stop-id');
-        const st = STOPS_MASTER.find(x => x.id === id);
-        if (!st) return;
-        el.addEventListener('mouseenter', (e) => showPinTooltip(e, `
-          <div class="font-semibold" style="color:#5856d6;">Schlaf-Zone · ${st.shortName}</div>
-          <div class="font-bold mt-0.5">${st.sleepZone.title}</div>
-          <div class="opacity-70 mt-0.5">${st.sleepZone.priceLabel}</div>
-          <div class="mt-1">${st.sleepZone.reason}</div>
-        `));
-        el.addEventListener('mouseleave', () => mapTooltip.classList.add('hidden'));
-        el.addEventListener('click', (e) => {
-          if (justGestured) return;
-          e.stopPropagation();
-          state.selectedStopId = id;
-          state.activeTab = 'stop';
-          saveState();
-          renderAll();
-          zoomToStop(id);
+      // 3. Detail Layer (Sleep Zones + Clean Circular POI Pins — ZERO Overlapping Text!)
+      STOPS_MASTER.forEach(s => {
+        const isZero = (state.days[s.id] || 0) === 0;
+
+        // Sleep Zone Circle
+        L.circle([s.sleepZone.lat, s.sleepZone.lon], {
+          radius: s.sleepZone.radiusM,
+          color: '#5856d6',
+          weight: 2,
+          dashArray: '6, 5',
+          fillColor: '#5856d6',
+          fillOpacity: isZero ? 0.08 : 0.18
+        }).addTo(detailLayer);
+
+        // Sleep Zone Bed Icon
+        const sleepIcon = L.divIcon({
+          className: 'leaflet-div-icon',
+          html: `<div class="sleep-pin-marker" style="opacity:${isZero ? 0.45 : 1};">
+                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+                 </div>`
         });
-      });
-
-      mapSvg.querySelectorAll('.map-act-pin').forEach(el => {
-        const stopId = el.getAttribute('data-stop-id');
-        const actId = el.getAttribute('data-act-id');
-        const st = STOPS_MASTER.find(x => x.id === stopId);
-        const act = st && st.activities.find(x => x.id === actId);
-        if (!act) return;
-        el.addEventListener('mouseenter', (e) => showPinTooltip(e, `
-          <div class="font-bold">${act.title}</div>
-          <div class="opacity-70 mt-0.5">${st.shortName} · ${act.must ? 'Pflicht' : 'Optional'} · ${act.effort.toString().replace('.', ',')} T. (${act.time}) · ${act.cost > 0 ? '~' + act.cost + ' €' : '0 €'}</div>
-          <div class="mt-1">${act.tip}</div>
-          <div class="mt-1 font-semibold" style="color:#007aff;">Tippen zum An-/Abwählen</div>
-        `));
-        el.addEventListener('mouseleave', () => mapTooltip.classList.add('hidden'));
-        el.addEventListener('click', (e) => {
-          if (justGestured) return;
-          e.stopPropagation();
-          state.selectedStopId = stopId;
-          toggleActivity(stopId, actId);
+        const sm = L.marker([s.sleepZone.lat, s.sleepZone.lon], { icon: sleepIcon }).addTo(detailLayer);
+        sm.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          openSleepCard(s);
         });
-      });
 
-      updateDynamicScaling();
-    }
-
-    function showPinTooltip(e, htmlContent) {
-      mapTooltip.innerHTML = htmlContent;
-      const maxLeft = window.innerWidth - 275;
-      const maxTop = window.innerHeight - 135;
-      mapTooltip.style.left = Math.min(maxLeft, Math.max(12, e.clientX + 14)) + 'px';
-      mapTooltip.style.top = Math.min(maxTop, Math.max(12, e.clientY - 12)) + 'px';
-      mapTooltip.classList.remove('hidden');
-    }
-
-    // =========================================================================
-    // 5. TRUE MULTI-TOUCH PINCH-TO-ZOOM + 1-FINGER PAN + DOUBLE-TAP ZOOM
-    // =========================================================================
-    const activePointers = new Map(); // pointerId -> { x, y }
-    let gestureStart = null;          // { cam, p1, p2?, dist?, midX, midY }
-    let justGestured = false;
-    let lastTapTime = 0;
-
-    function screenToWorld(clientX, clientY, cam) {
-      const rect = mapContainer.getBoundingClientRect();
-      return {
-        wx: cam.x + ((clientX - rect.left) / rect.width) * cam.w,
-        wy: cam.y + ((clientY - rect.top) / rect.height) * cam.h
-      };
-    }
-
-    function snapshotGestureStart() {
-      const pts = Array.from(activePointers.values());
-      if (pts.length === 1) {
-        gestureStart = { mode: 'pan', cam: { ...camera }, x: pts[0].x, y: pts[0].y };
-      } else if (pts.length >= 2) {
-        const p1 = pts[0], p2 = pts[1];
-        const midX = (p1.x + p2.x) / 2;
-        const midY = (p1.y + p2.y) / 2;
-        const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
-        const worldMid = screenToWorld(midX, midY, camera);
-        gestureStart = { mode: 'pinch', cam: { ...camera }, dist, midX, midY, worldMid };
-      }
-    }
-
-    mapContainer.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      mapContainer.setPointerCapture(e.pointerId);
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
-      justGestured = false;
-
-      // Double-tap to zoom in smoothly (only on single finger tap)
-      if (activePointers.size === 1) {
-        const now = Date.now();
-        if (now - lastTapTime < 280) {
-          lastTapTime = 0;
-          const rect = mapContainer.getBoundingClientRect();
-          const relX = (e.clientX - rect.left) / rect.width;
-          const relY = (e.clientY - rect.top) / rect.height;
-          const newW = camera.w * 0.45;
-          const newH = newW / getScreenAspect();
-          setCamera({
-            x: camera.x + (camera.w - newW) * relX,
-            y: camera.y + (camera.h - newH) * relY,
-            w: newW, h: newH
+        // Transit Hubs
+        (s.hubs || []).forEach(h => {
+          const svg = h.kind === 'air'
+            ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>`
+            : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21l2-3M16 21l-2-3"/></svg>`;
+          const hm = L.marker([h.lat, h.lon], {
+            icon: L.divIcon({ className: 'leaflet-div-icon', html: `<div class="hub-pin-marker">${svg}</div>` })
+          }).addTo(detailLayer);
+          hm.on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            openHubCard(s, h);
           });
-          justGestured = true;
-          return;
-        }
-        lastTapTime = now;
-      }
+        });
 
-      snapshotGestureStart();
-    });
-
-    mapContainer.addEventListener('pointermove', (e) => {
-      if (!activePointers.has(e.pointerId) || !gestureStart) return;
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      const rect = mapContainer.getBoundingClientRect();
-
-      if (activePointers.size === 1 && gestureStart.mode === 'pan') {
-        const dxPx = e.clientX - gestureStart.x;
-        const dyPx = e.clientY - gestureStart.y;
-        if (Math.hypot(dxPx, dyPx) > 4) justGestured = true;
-        const dx = dxPx * (gestureStart.cam.w / rect.width);
-        const dy = dyPx * (gestureStart.cam.h / rect.height);
-        setCamera({
-          x: gestureStart.cam.x - dx,
-          y: gestureStart.cam.y - dy,
-          w: gestureStart.cam.w,
-          h: gestureStart.cam.h
-        }, true);
-      } else if (activePointers.size >= 2 && gestureStart.mode === 'pinch') {
-        justGestured = true;
-        const pts = Array.from(activePointers.values());
-        const p1 = pts[0], p2 = pts[1];
-        const curMidX = (p1.x + p2.x) / 2;
-        const curMidY = (p1.y + p2.y) / 2;
-        const curDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
-        const zoomFactor = gestureStart.dist / curDist; // <1 = zoom in, >1 = zoom out
-        const minW = 2.5;
-        const maxW = getOverviewVB().w * 1.45;
-        const newW = Math.min(maxW, Math.max(minW, gestureStart.cam.w * zoomFactor));
-        const newH = newW / getScreenAspect();
-        // Keep the exact world point locked under the midpoint of your two fingers!
-        const relX = (curMidX - rect.left) / rect.width;
-        const relY = (curMidY - rect.top) / rect.height;
-        const newX = gestureStart.worldMid.wx - relX * newW;
-        const newY = gestureStart.worldMid.wy - relY * newH;
-        setCamera({ x: newX, y: newY, w: newW, h: newH }, true);
-      }
-    });
-
-    function handlePointerEnd(e) {
-      activePointers.delete(e.pointerId);
-      if (activePointers.size > 0) {
-        snapshotGestureStart();
-      } else {
-        gestureStart = null;
-        setTimeout(() => { justGestured = false; }, 50);
-      }
-    }
-    mapContainer.addEventListener('pointerup', handlePointerEnd);
-    mapContainer.addEventListener('pointercancel', handlePointerEnd);
-
-    // Desktop Mouse-Wheel Zoom
-    mapContainer.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const factor = e.deltaY > 0 ? 1.18 : 0.84;
-      const rect = mapContainer.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width;
-      const relY = (e.clientY - rect.top) / rect.height;
-      const newW = Math.min(getOverviewVB().w * 1.45, Math.max(2.5, targetCamera.w * factor));
-      const newH = newW / getScreenAspect();
-      setCamera({
-        x: targetCamera.x + (targetCamera.w - newW) * relX,
-        y: targetCamera.y + (targetCamera.h - newH) * relY,
-        w: newW, h: newH
-      }, true);
-    }, { passive: false });
-
-    function zoomBy(factor) {
-      const newW = Math.min(getOverviewVB().w * 1.45, Math.max(2.5, targetCamera.w * factor));
-      const newH = newW / getScreenAspect();
-      setCamera({
-        x: targetCamera.x + (targetCamera.w - newW) / 2,
-        y: targetCamera.y + (targetCamera.h - newH) / 2,
-        w: newW, h: newH
+        // Activity Pins (Crisp circular dots — tap opens Liquid Glass Mini-Card!)
+        s.activities.forEach(a => {
+          const isAct = !!state.activeActs[s.id][a.id];
+          const isPoiSel = selectedPoi && selectedPoi.type === 'act' && selectedPoi.actId === a.id;
+          const bg = a.must ? (s.country === 'china' ? '#ff3b30' : '#34c759') : '#ff9500';
+          const dot = a.must
+            ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+            : `<span style="width:7px;height:7px;border-radius:999px;background:#fff;display:block;"></span>`;
+          const am = L.marker([a.lat, a.lon], {
+            icon: L.divIcon({
+              className: 'leaflet-div-icon',
+              html: `<div class="poi-dot-marker ${isPoiSel ? 'selected-poi' : ''}" style="background:${bg};opacity:${isZero ? 0.35 : (isAct ? 1 : 0.38)};">${dot}</div>`
+            })
+          }).addTo(detailLayer);
+          am.on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            openActivityCard(s, a);
+          });
+        });
       });
+
+      updateZoomLayers();
     }
+
+    // Floating POI Liquid Glass Mini-Card
+    function positionPoiCard() {
+      const card = document.getElementById('poi-popup-card');
+      if (window.innerWidth < 1024) {
+        const sh = document.getElementById('sheet').getBoundingClientRect().height;
+        card.style.bottom = `${Math.min(window.innerHeight - 190, sh + 16)}px`;
+      } else {
+        card.style.bottom = '20px';
+      }
+    }
+
+    function openActivityCard(stop, act) {
+      selectedPoi = { type: 'act', stopId: stop.id, actId: act.id };
+      const card = document.getElementById('poi-popup-card');
+      const badge = document.getElementById('poi-badge');
+      badge.textContent = act.must ? 'Pflicht' : 'Optional';
+      badge.style.cssText = act.must ? 'background:rgba(255,59,48,0.16);color:#d70015;' : 'background:rgba(255,149,0,0.18);color:#c96a00;';
+      document.getElementById('poi-meta').textContent = `${stop.shortName} · ${act.effort.toString().replace('.', ',')} T. · ${act.time} · ${act.cost > 0 ? '~' + act.cost + ' €' : '0 €'}`;
+      document.getElementById('poi-title').textContent = act.title;
+      document.getElementById('poi-tip').textContent = act.tip;
+      document.getElementById('poi-action-row').classList.remove('hidden');
+      document.getElementById('poi-toggle-cb').checked = !!state.activeActs[stop.id][act.id];
+      positionPoiCard();
+      card.classList.remove('hidden');
+      renderMapOverlays();
+    }
+
+    function openSleepCard(stop) {
+      selectedPoi = { type: 'sleep', stopId: stop.id };
+      const card = document.getElementById('poi-popup-card');
+      const badge = document.getElementById('poi-badge');
+      badge.textContent = 'Schlaf-Zone';
+      badge.style.cssText = 'background:rgba(88,86,214,0.18);color:#5856d6;';
+      document.getElementById('poi-meta').textContent = `${stop.shortName} · ${stop.sleepZone.priceLabel}`;
+      document.getElementById('poi-title').textContent = stop.sleepZone.title;
+      document.getElementById('poi-tip').textContent = stop.sleepZone.reason;
+      document.getElementById('poi-action-row').classList.add('hidden');
+      positionPoiCard();
+      card.classList.remove('hidden');
+    }
+
+    function openHubCard(stop, hub) {
+      selectedPoi = { type: 'hub', stopId: stop.id };
+      const card = document.getElementById('poi-popup-card');
+      const badge = document.getElementById('poi-badge');
+      badge.textContent = hub.kind === 'air' ? 'Flughafen' : hub.kind === 'port' ? 'Hafen' : 'Schnellzug';
+      badge.style.cssText = 'background:rgba(0,122,255,0.16);color:#007aff;';
+      document.getElementById('poi-meta').textContent = stop.shortName;
+      document.getElementById('poi-title').textContent = hub.name;
+      document.getElementById('poi-tip').textContent = stop.nextLeg.label + ' (' + stop.nextLeg.duration + ')';
+      document.getElementById('poi-action-row').classList.add('hidden');
+      positionPoiCard();
+      card.classList.remove('hidden');
+    }
+
+    function closePoiCard() {
+      selectedPoi = null;
+      document.getElementById('poi-popup-card').classList.add('hidden');
+    }
+
+    document.getElementById('btn-close-poi').addEventListener('click', () => { closePoiCard(); renderMapOverlays(); });
+    document.getElementById('poi-toggle-cb').addEventListener('change', (e) => {
+      if (!selectedPoi || selectedPoi.type !== 'act') return;
+      toggleActivity(selectedPoi.stopId, selectedPoi.actId);
+    });
 
     // =========================================================================
-    // 6. DRAGGABLE iOS BOTTOM SHEET (MOBILE DETENTS: PEEK / HALF / FULL)
+    // 5. DRAGGABLE iOS BOTTOM SHEET
     // =========================================================================
     const sheetEl = document.getElementById('sheet');
     const grabberEl = document.getElementById('sheet-grabber-area');
@@ -1731,27 +1247,34 @@
     grabberEl.addEventListener('pointermove', (e) => {
       if (!sheetDrag) return;
       const vh = window.innerHeight;
-      const nextH = Math.min(vh * 0.88, Math.max(128, sheetDrag.startH + (sheetDrag.startY - e.clientY)));
+      const nextH = Math.min(vh * 0.86, Math.max(126, sheetDrag.startH + (sheetDrag.startY - e.clientY)));
       sheetEl.style.height = `${nextH}px`;
+      positionPoiCard();
     });
     function endSheetDrag() {
       if (!sheetDrag) return;
       sheetEl.classList.remove('dragging');
       const vh = window.innerHeight;
-      const curH = sheetEl.getBoundingClientRect().height;
-      const ratio = curH / vh;
-      let snap = '44dvh';
-      if (ratio < 0.28) snap = '148px';
-      else if (ratio > 0.65) snap = '84dvh';
-      sheetEl.style.height = snap;
+      const ratio = sheetEl.getBoundingClientRect().height / vh;
+      sheetEl.style.height = ratio < 0.27 ? '140px' : ratio > 0.64 ? '82dvh' : '43dvh';
       sheetDrag = null;
+      setTimeout(positionPoiCard, 360);
     }
     grabberEl.addEventListener('pointerup', endSheetDrag);
     grabberEl.addEventListener('pointercancel', endSheetDrag);
 
     // =========================================================================
-    // 7. UI RENDERERS
+    // 6. UI RENDERERS
     // =========================================================================
+    function selectStopAndShowPhoto(stopId, shouldZoom) {
+      state.selectedStopId = stopId;
+      state.activeTab = 'stop';
+      saveState();
+      renderAll();
+      if (shouldZoom) zoomToStop(stopId);
+      document.getElementById('sheet-scroll').scrollTop = 0;
+    }
+
     function toggleActivity(stopId, actId) {
       const nextVal = !state.activeActs[stopId][actId];
       state.activeActs[stopId][actId] = nextVal;
@@ -1773,34 +1296,25 @@
         alerts.push({ color: '#ff3b30', text: `Golden Week ab 01.10.! China-Ausreise aktuell erst ${fmtDate(sched.chinaExitDate)}.` });
       } else {
         const buf = Math.round((GOLDEN_WEEK_START - sched.chinaExitDate) / 86400000);
-        alerts.push({ color: '#34c759', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week 01.10.).` });
+        alerts.push({ color: '#34c759', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week).` });
       }
-      if (sched.freeNights > 0) {
-        alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 14.10. verteilbar.` });
-      }
+      if (sched.freeNights > 0) alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 14.10. verfügbar.` });
       const pqcStart = sched.schedule.pqc.start;
       if (pqcStart < new Date(2027, 9, 1)) {
         hasWarn = true;
-        alerts.push({ color: '#ff9500', text: `Regenzeit Süd-Vietnam: Phú Quốc startet ${fmtDate(pqcStart)} (im Sept. stärkerer Monsun als Okt.).` });
+        alerts.push({ color: '#ff9500', text: `Regenzeit Süd-Vietnam: Phú Quốc startet ${fmtDate(pqcStart)} (Sept. stärkerer Monsun).` });
       } else {
-        alerts.push({ color: '#34c759', text: `Süd-Vietnam Wetter: Phú Quốc ab ${fmtDate(pqcStart)} (abflauender Monsun im Okt.).` });
+        alerts.push({ color: '#34c759', text: `Phú Quốc ab ${fmtDate(pqcStart)} (abflauender Monsun im Okt.).` });
       }
       const shaSched = sched.schedule.sha;
       if (shaSched.nights > 0) {
-        if (shaSched.weekdaysCount >= 2) {
-          alerts.push({ color: '#34c759', text: `Shanghai (${fmtDate(shaSched.start)}–${fmtDate(shaSched.end)}): ${shaSched.weekdaysCount} Werktage (Mo–Fr) für Factory Tours.` });
-        } else {
-          hasWarn = true;
-          alerts.push({ color: '#ff9500', text: `Shanghai fällt fast nur aufs Wochenende (${shaSched.weekdaysCount} Werktag) — Factory Tours nur Mo–Fr.` });
-        }
+        if (shaSched.weekdaysCount >= 2) alerts.push({ color: '#34c759', text: `Shanghai: ${shaSched.weekdaysCount} Werktage (Mo–Fr) für Factory Tours.` });
+        else { hasWarn = true; alerts.push({ color: '#ff9500', text: `Shanghai fast nur am Wochenende — Factory Tours nur Mo–Fr!` }); }
       }
 
       document.getElementById('status-dot').style.background = hasWarn ? '#ff9500' : '#34c759';
       document.getElementById('alerts-list').innerHTML = alerts.map(a => `
-        <div class="flex items-start gap-2">
-          <span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background:${a.color};"></span>
-          <span>${a.text}</span>
-        </div>`).join('');
+        <div class="flex items-start gap-2"><span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background:${a.color};"></span><span>${a.text}</span></div>`).join('');
 
       const hanDays = state.days.han || 0;
       const hanTxt = hanDays > 0 ? `Hanoi entfernen (${hanDays} T.)` : '+ Hanoi (2 T.) testen';
@@ -1813,16 +1327,12 @@
       const chinaCols = ['#d70015', '#ff3b30', '#ff5b4d', '#e04f3e', '#c83e31', '#b02e24', '#942119'];
       const vnCols = ['#248a3d', '#34c759', '#30b0c7', '#007aff'];
       let ci = 0, vi = 0;
-
       let html = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0).map(s => {
         const d = state.days[s.id];
-        const pct = (d / TOTAL_TARGET_NIGHTS) * 100;
         const bg = s.country === 'china' ? chinaCols[ci++ % chinaCols.length] : vnCols[vi++ % vnCols.length];
-        return `<div style="width:${pct.toFixed(2)}%;background:${bg};border-right:1px solid rgba(255,255,255,0.4);" title="${s.name}: ${d} N."></div>`;
+        return `<div style="width:${((d / TOTAL_TARGET_NIGHTS) * 100).toFixed(2)}%;background:${bg};border-right:1px solid rgba(255,255,255,0.45);"></div>`;
       }).join('');
-      if (sched.freeNights > 0) {
-        html += `<div style="width:${((sched.freeNights / TOTAL_TARGET_NIGHTS) * 100).toFixed(2)}%;background:rgba(120,120,128,0.22);"></div>`;
-      }
+      if (sched.freeNights > 0) html += `<div style="width:${((sched.freeNights / TOTAL_TARGET_NIGHTS) * 100).toFixed(2)}%;background:rgba(15,23,42,0.15);"></div>`;
       bar.innerHTML = html;
       document.getElementById('timeline-mid').textContent = `${fmtDate(sched.chinaExitDate)} PEK→HAN`;
       document.getElementById('timeline-free-txt').textContent = sched.freeNights > 0 ? `+${sched.freeNights} frei` : '43/43 N.';
@@ -1835,38 +1345,35 @@
         const st = sched.schedule[s.id];
         const isSel = state.selectedStopId === s.id;
         const allowedMax = getAllowedMaxForStop(s.id);
-        const accent = s.country === 'china' ? '#ff3b30' : '#34c759';
-        const dateStr = sc.days > 0 ? `${fmtDate(st.start)}–${fmtDate(st.end)}` : 'Inaktiv (Test)';
+        const dateStr = sc.days > 0 ? `${fmtDate(st.start)}–${fmtDate(st.end)}` : 'Test-Stopp (0 T.)';
 
         return `
-          <div class="stop-row glass-card rounded-2xl p-3 transition cursor-pointer ${isSel ? 'ring-2 ring-[#007aff]' : ''}" data-stop-id="${s.id}">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
-                      style="background:${sc.days === 0 ? '#8e8e93' : accent};">${idx + 1}</span>
-                <div class="min-w-0">
-                  <div class="font-semibold text-[13.5px] truncate">${s.name}</div>
-                  <div class="text-[11px] opacity-65 tabular-nums">${dateStr} · ${s.sleepZone.title.split('(')[0].trim()}</div>
+          <div class="stop-row liquid-card rounded-2xl p-2.5 transition cursor-pointer ${isSel ? 'ring-2 ring-[#007aff]' : ''}" data-stop-id="${s.id}">
+            <div class="flex items-center gap-2.5">
+              <img src="${s.photo}" alt="${s.name}" loading="lazy"
+                   class="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-200 border border-white/70" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="font-bold text-[13.5px] truncate">${idx + 1}. ${s.name}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums shrink-0"
+                        style="background:${sc.bg};color:${sc.color};">${sc.days > 0 ? sc.score + ' %' : '0 T.'}</span>
                 </div>
+                <div class="text-[11px] opacity-70 truncate mt-0.5">${dateStr} · ${s.whyTags.slice(0, 2).join(' · ')}</div>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums shrink-0"
-                    style="background:${sc.bg};color:${sc.color};">
-                ${sc.days > 0 ? `${sc.score} %` : '0 T.'}
-              </span>
             </div>
 
-            <div class="mt-2.5 grid grid-cols-2 gap-3 text-xs" onclick="event.stopPropagation()">
+            <div class="mt-2 grid grid-cols-2 gap-3 text-xs" onclick="event.stopPropagation()">
               <div>
-                <div class="flex justify-between text-[11px] opacity-70 mb-1">
+                <div class="flex justify-between text-[10.5px] opacity-70 mb-0.5">
                   <span>Tage</span>
-                  <span class="font-semibold tabular-nums">${sc.days} / ${allowedMax}</span>
+                  <span class="font-bold tabular-nums">${sc.days} / ${allowedMax}</span>
                 </div>
                 <input type="range" min="${s.minDays}" max="${s.maxDays}" value="${sc.days}" data-days-slider="${s.id}" class="w-full" />
               </div>
               <div>
-                <div class="flex justify-between text-[11px] opacity-70 mb-1">
+                <div class="flex justify-between text-[10.5px] opacity-70 mb-0.5">
                   <span>Leer-Tage</span>
-                  <span class="font-semibold tabular-nums">${sc.rest}</span>
+                  <span class="font-bold tabular-nums">${sc.rest}</span>
                 </div>
                 <input type="range" min="0" max="${Math.max(0, Math.min(4, sc.days))}" value="${sc.rest}" data-rest-slider="${s.id}" class="w-full" ${sc.days === 0 ? 'disabled' : ''} />
               </div>
@@ -1875,20 +1382,12 @@
       }).join('');
 
       container.querySelectorAll('.stop-row').forEach(row => {
-        row.addEventListener('click', () => {
-          const id = row.getAttribute('data-stop-id');
-          state.selectedStopId = id;
-          state.activeTab = 'stop';
-          saveState();
-          renderAll();
-          zoomToStop(id);
-        });
+        row.addEventListener('click', () => selectStopAndShowPhoto(row.getAttribute('data-stop-id'), true));
       });
       container.querySelectorAll('[data-days-slider]').forEach(inp => {
         inp.addEventListener('input', (e) => {
           const id = inp.getAttribute('data-days-slider');
-          const clamped = setStopDays(id, parseInt(e.target.value, 10));
-          e.target.value = clamped;
+          e.target.value = setStopDays(id, parseInt(e.target.value, 10));
           state.selectedStopId = id;
           saveState();
           renderAll();
@@ -1911,96 +1410,87 @@
       const st = sched.schedule[stop.id];
       const allowedMax = getAllowedMaxForStop(stop.id);
 
-      const pill = document.getElementById('detail-country-pill');
-      pill.textContent = stop.country === 'china' ? 'China' : 'Vietnam';
-      pill.style.cssText = stop.country === 'china'
-        ? 'background:rgba(255,59,48,0.14);color:#ff3b30;'
-        : 'background:rgba(52,199,89,0.16);color:#248a3d;';
-
-      document.getElementById('detail-dates').textContent = sc.days > 0
-        ? `${fmtDateShort(st.start)} → ${fmtDateShort(st.end)}`
-        : '0 Nächte aktiv';
+      document.getElementById('detail-photo').src = stop.photo;
+      document.getElementById('detail-photo').alt = stop.name;
+      document.getElementById('detail-country-pill').textContent = stop.country === 'china' ? 'China · Schnellzug' : 'Vietnam';
+      document.getElementById('detail-dates').textContent = sc.days > 0 ? `${fmtDateShort(st.start)} → ${fmtDateShort(st.end)}` : '0 Nächte aktiv';
       document.getElementById('detail-name').textContent = stop.name;
-      document.getElementById('detail-subtitle').textContent = stop.subtitle;
+
+      const scoreHero = document.getElementById('detail-score-hero');
+      scoreHero.textContent = sc.days > 0 ? `${sc.score} %` : '0 T.';
+      scoreHero.style.cssText = `background:${sc.score <= 100 && sc.days > 0 ? 'rgba(52,199,89,0.88)' : sc.score > 100 ? 'rgba(255,59,48,0.88)' : 'rgba(142,142,147,0.85)'};color:#fff;`;
+
+      document.getElementById('detail-why-tags').innerHTML = stop.whyTags.map(t =>
+        `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/25 backdrop-blur-md border border-white/35">${t}</span>`
+      ).join('');
 
       const dSlider = document.getElementById('detail-days-slider');
       dSlider.min = stop.minDays; dSlider.max = stop.maxDays; dSlider.value = sc.days;
-      document.getElementById('detail-days-val').textContent = `${sc.days} Nächte`;
-      document.getElementById('detail-days-cap-hint').textContent =
-        allowedMax > sc.days ? `Bis ${allowedMax} Nächte erweiterbar` : `Limit erreicht (max. ${allowedMax} T. aktuell)`;
+      document.getElementById('detail-days-val').textContent = `${sc.days} / ${allowedMax} T.`;
 
       const rSlider = document.getElementById('detail-rest-slider');
       rSlider.max = Math.max(0, Math.min(4, sc.days)); rSlider.value = sc.rest; rSlider.disabled = sc.days === 0;
-      document.getElementById('detail-rest-val').textContent = `${sc.rest} Leer-T.`;
+      document.getElementById('detail-rest-val').textContent = `${sc.rest}`;
 
-      document.getElementById('detail-score-pct').textContent = sc.days > 0 ? `${sc.score} %` : '—';
-      document.getElementById('detail-score-pct').style.color = sc.color;
-      const lbl = document.getElementById('detail-score-label');
-      lbl.textContent = sc.label;
-      lbl.style.cssText = `background:${sc.bg};color:${sc.color};`;
+      document.getElementById('detail-score-label').textContent = sc.days > 0 ? `${sc.score} % · ${sc.label}` : 'Inaktiv';
+      document.getElementById('detail-score-label').style.color = sc.color;
 
       const bar = document.getElementById('detail-score-bar');
       bar.style.width = sc.days > 0 ? `${Math.min(100, (sc.score / 140) * 100)}%` : '0%';
       bar.style.background = sc.color;
 
       document.getElementById('detail-score-breakdown').innerHTML = sc.days > 0
-        ? `<span>Programm: <strong>${sc.selectedEffort.toFixed(2).replace('.', ',')} T.</strong> (Pflicht ${sc.mustEffort.toFixed(2).replace('.', ',')} T.)</span>
-           <span>Verfügbar: <strong>${sc.available.toFixed(2).replace('.', ',')} T.</strong></span>`
-        : `<span>Mindestens 1 Tag einstellen für Score-Berechnung.</span>`;
+        ? `<span>Programm: <strong>${sc.selectedEffort.toFixed(2).replace('.', ',')} T.</strong></span><span>Verfügbar: <strong>${sc.available.toFixed(2).replace('.', ',')} T.</strong></span>`
+        : `<span>Mindestens 1 Tag einstellen</span>`;
 
       document.getElementById('detail-sleep-area').textContent = stop.sleepZone.title;
       document.getElementById('detail-sleep-cost').textContent = stop.sleepZone.priceLabel;
-      document.getElementById('detail-sleep-why').textContent = stop.sleepZone.reason;
 
       const actContainer = document.getElementById('detail-activities');
       actContainer.innerHTML = stop.activities.map(a => {
         const checked = !!state.activeActs[stop.id][a.id];
         return `
-          <label class="glass-card rounded-2xl p-3 flex items-start gap-2.5 cursor-pointer transition ${checked ? '' : 'opacity-55'}">
-            <input type="checkbox" data-act-toggle="${a.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[#007aff] cursor-pointer shrink-0" />
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-xs ${checked ? '' : 'line-through'}">${a.title}</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0"
-                      style="${a.must ? 'background:rgba(255,59,48,0.13);color:#ff3b30;' : 'background:rgba(142,142,147,0.16);'}">
-                  ${a.must ? 'Pflicht' : 'Optional'}
-                </span>
+          <div class="liquid-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2.5 transition ${checked ? '' : 'opacity-55'}">
+            <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
+              <input type="checkbox" data-act-toggle="${a.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[#007aff] cursor-pointer shrink-0" />
+              <div class="min-w-0">
+                <div class="font-bold text-xs truncate ${checked ? '' : 'line-through'}">${a.title}</div>
+                <div class="text-[11px] opacity-70 tabular-nums">${a.must ? '★ Pflicht' : 'Optional'} · ${a.effort.toString().replace('.', ',')} T. · ${a.time} · ${a.cost > 0 ? '~' + a.cost + ' €' : '0 €'}</div>
               </div>
-              <div class="text-[11px] opacity-65 mt-0.5 tabular-nums">${a.effort.toString().replace('.', ',')} T. · ${a.time} · ${a.cost > 0 ? '~' + a.cost + ' €' : '0 €'}</div>
-              <div class="text-[11px] opacity-75 mt-0.5">${a.tip}</div>
-            </div>
-          </label>`;
+            </label>
+            <button data-act-focus="${a.id}" class="px-2 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer"
+                    style="background:rgba(0,122,255,0.12);color:#007aff;">Pin</button>
+          </div>`;
       }).join('');
 
       actContainer.querySelectorAll('[data-act-toggle]').forEach(cb => {
         cb.addEventListener('change', () => toggleActivity(stop.id, cb.getAttribute('data-act-toggle')));
       });
+      actContainer.querySelectorAll('[data-act-focus]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = stop.activities.find(x => x.id === btn.getAttribute('data-act-focus'));
+          if (!act) return;
+          if (window.innerWidth < 1024) sheetEl.style.height = '140px';
+          map.flyTo([act.lat, act.lon], 13.5, { duration: 0.65 });
+          setTimeout(() => openActivityCard(stop, act), 320);
+        });
+      });
 
       const leg = stop.nextLeg;
       document.getElementById('detail-next-leg').innerHTML = `
-        <div class="min-w-0">
-          <div class="font-semibold truncate">${leg.label}</div>
-          <div class="opacity-65 mt-0.5">${leg.note}</div>
-        </div>
-        <div class="text-right font-semibold tabular-nums shrink-0">
-          <div>${leg.duration}</div>
-          <div class="opacity-65 font-normal">${leg.cost > 0 ? '~' + leg.cost + ' €' : 'inkl.'}</div>
-        </div>`;
+        <span class="font-semibold truncate">${leg.label}</span>
+        <span class="font-bold tabular-nums shrink-0 opacity-80">${leg.duration}${leg.cost > 0 ? ' · ~' + leg.cost + ' €' : ''}</span>`;
     }
 
     function renderBudgetPanel(sched, budget) {
       const isTotal = state.priceMode === 'total';
-      const goalVal = isTotal ? 4600 : 2300;
       const maxVal = isTotal ? 6000 : 3000;
 
-      document.getElementById('btn-price-pp').className = `py-1.5 rounded-lg transition cursor-pointer ${!isTotal ? 'glass-seg-active' : 'opacity-70'}`;
-      document.getElementById('btn-price-total').className = `py-1.5 rounded-lg transition cursor-pointer ${isTotal ? 'glass-seg-active' : 'opacity-70'}`;
-
-      document.getElementById('budget-header-mode').textContent = isTotal ? 'Gesamtbudget (2 Personen)' : 'Gesamtbudget p. P. (zu zweit)';
+      document.getElementById('btn-price-pp').className = `py-1.5 rounded-lg transition cursor-pointer ${!isTotal ? 'liquid-seg-active' : 'opacity-70'}`;
+      document.getElementById('btn-price-total').className = `py-1.5 rounded-lg transition cursor-pointer ${isTotal ? 'liquid-seg-active' : 'opacity-70'}`;
+      document.getElementById('budget-header-mode').textContent = isTotal ? 'Gesamtbudget (2 Personen)' : 'Gesamtbudget p. P.';
       document.getElementById('budget-grand-total').textContent = fmtEur(budget.total);
       document.getElementById('budget-target-range').textContent = isTotal ? '4.200 – 4.900 €' : '2.100 – 2.450 €';
-      document.getElementById('budget-goal-marker').textContent = `Ziel: ${fmtEur(goalVal)}`;
-      document.getElementById('budget-max-marker').textContent = fmtEur(maxVal);
 
       const pBar = document.getElementById('budget-progress-bar');
       pBar.style.width = `${Math.min(100, (budget.total / maxVal) * 100)}%`;
@@ -2015,12 +1505,9 @@
           <div class="p-3 flex items-center justify-between gap-3 text-xs">
             <div class="min-w-0">
               <div class="font-semibold">${o.label} <span class="font-normal opacity-65 tabular-nums">(${deltaText})</span></div>
-              <div class="text-[11px] opacity-65 mt-0.5">${o.desc}</div>
+              <div class="text-[11px] opacity-65">${o.desc}</div>
             </div>
-            <label class="ios-switch">
-              <input type="checkbox" data-sb-opt="${o.id}" ${checked ? 'checked' : ''} />
-              <span class="ios-slider"></span>
-            </label>
+            <label class="ios-switch"><input type="checkbox" data-sb-opt="${o.id}" ${checked ? 'checked' : ''} /><span class="ios-slider"></span></label>
           </div>`;
       }).join('');
 
@@ -2029,37 +1516,31 @@
           const id = cb.getAttribute('data-sb-opt');
           state.options[id] = cb.checked;
           const opt = SB_OPTIONS_MASTER.find(x => x.id === id);
-          if (opt && opt.linkedActivity) {
-            state.activeActs[opt.linkedActivity.stopId][opt.linkedActivity.actId] = cb.checked;
-          }
+          if (opt && opt.linkedActivity) state.activeActs[opt.linkedActivity.stopId][opt.linkedActivity.actId] = cb.checked;
           saveState();
           renderAll();
         });
       });
 
       const rows = [
-        { name: 'Alle 4 Flüge', val: budget.flights, sub: state.options.sharedBag ? 'Qatar 631 € + Asien (1 Koffer geteilt)' : 'Qatar 631 € + Asien inkl. Gepäck' },
-        { name: `Unterkünfte (${sched.totalNights} N.)`, val: budget.hotels, sub: `CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N. (DZ geteilt)` },
-        { name: `Essen (${sched.totalNights} T.)`, val: budget.food, sub: 'Streetfood & lokale Küche nach SB' },
-        { name: 'Transport vor Ort', val: budget.transport, sub: `China-Schnellzüge ~${fmtEur(budget.railOnly)} + Metro/Roller` },
-        { name: 'Aktivitäten & Optionen', val: budget.activities, sub: 'Live aus gewählten Aktivitäten & Schaltern' },
-        { name: 'Nebenkosten & Puffer', val: budget.extras, sub: 'eSIM, VPN, Wäsche, Shopping (~60 €)' }
+        { name: 'Alle 4 Flüge', val: budget.flights, sub: state.options.sharedBag ? 'Qatar 631 € + Asien (1 Koffer)' : 'Qatar 631 € + Asien inkl. Gepäck' },
+        { name: `Unterkünfte (${sched.totalNights} N.)`, val: budget.hotels, sub: `CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` },
+        { name: `Essen (${sched.totalNights} T.)`, val: budget.food, sub: 'Streetfood & lokal nach SB' },
+        { name: 'Transport vor Ort', val: budget.transport, sub: `China-Züge ~${fmtEur(budget.railOnly)} + Metro/Roller` },
+        { name: 'Aktivitäten & Optionen', val: budget.activities, sub: 'Live aus gewählten Aktivitäten' },
+        { name: 'Nebenkosten & Puffer', val: budget.extras, sub: 'eSIM, VPN, Shopping (~60 €)' }
       ];
-
       document.getElementById('budget-breakdown-list').innerHTML = rows.map(r => `
         <div class="p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="font-semibold">${r.name}</div>
-            <div class="text-[11px] opacity-65">${r.sub}</div>
-          </div>
-          <div class="font-bold tabular-nums shrink-0">${fmtEur(r.val)}</div>
+          <div><div class="font-semibold">${r.name}</div><div class="text-[11px] opacity-65">${r.sub}</div></div>
+          <div class="font-bold tabular-nums">${fmtEur(r.val)}</div>
         </div>`).join('');
     }
 
     function renderTabs() {
       ['route', 'stop', 'budget'].forEach(t => {
         const isAct = state.activeTab === t;
-        document.getElementById(`tab-${t}`).className = `py-1.5 rounded-lg transition cursor-pointer ${isAct ? 'glass-seg-active' : 'opacity-70'}`;
+        document.getElementById(`tab-${t}`).className = `py-1.5 rounded-xl transition cursor-pointer ${isAct ? 'liquid-seg-active' : 'opacity-70'}`;
         document.getElementById(`view-${t}`).classList.toggle('hidden', !isAct);
       });
     }
@@ -2073,46 +1554,33 @@
       renderStopDetail(sched);
       renderBudgetPanel(sched, budget);
       renderTabs();
-      renderMap();
+      renderMapOverlays();
     }
 
     // =========================================================================
-    // 8. EVENT LISTENERS
+    // 7. EVENT LISTENERS
     // =========================================================================
-    document.getElementById('btn-status-pill').addEventListener('click', () => {
-      document.getElementById('alerts-drawer').classList.toggle('hidden');
-    });
-    document.getElementById('btn-close-alerts').addEventListener('click', () => {
-      document.getElementById('alerts-drawer').classList.add('hidden');
-    });
-    document.getElementById('btn-close-sleep-pill').addEventListener('click', () => {
-      sleepPillDismissed = true;
-      document.getElementById('floating-sleep-pill').classList.add('hidden');
-    });
+    document.getElementById('btn-status-pill').addEventListener('click', () => document.getElementById('alerts-drawer').classList.toggle('hidden'));
+    document.getElementById('btn-close-alerts').addEventListener('click', () => document.getElementById('alerts-drawer').classList.add('hidden'));
+    document.getElementById('btn-overview-pill').addEventListener('click', fitOverview);
+    document.getElementById('btn-map-overview').addEventListener('click', fitOverview);
+    document.getElementById('btn-zoom-in').addEventListener('click', () => map.zoomIn(1));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => map.zoomOut(1));
 
-    document.getElementById('btn-overview-pill').addEventListener('click', () => setCamera(getOverviewVB()));
-    document.getElementById('btn-map-overview').addEventListener('click', () => setCamera(getOverviewVB()));
-    document.getElementById('btn-zoom-in').addEventListener('click', () => zoomBy(0.58));
-    document.getElementById('btn-zoom-out').addEventListener('click', () => zoomBy(1.65));
     document.getElementById('btn-zoom-selected').addEventListener('click', () => {
       zoomToStop(state.selectedStopId);
-      if (window.innerWidth < 1024) sheetEl.style.height = '148px'; // Collapse sheet so map is hero!
+      if (window.innerWidth < 1024) sheetEl.style.height = '140px';
     });
-
-    document.getElementById('btn-toggle-pins').addEventListener('click', () => {
-      state.alwaysShowPins = !state.alwaysShowPins;
-      document.getElementById('icon-pins').style.opacity = state.alwaysShowPins ? '1' : '0.35';
-      saveState();
-      updateDynamicScaling();
-      showLimitToast(state.alwaysShowPins ? 'Pins & Schlaf-Zonen eingeblendet' : 'Pins erst beim Reinzoomen sichtbar');
+    document.getElementById('btn-focus-sleep').addEventListener('click', () => {
+      const stop = STOPS_MASTER.find(s => s.id === state.selectedStopId);
+      if (!stop) return;
+      if (window.innerWidth < 1024) sheetEl.style.height = '140px';
+      map.flyTo([stop.sleepZone.lat, stop.sleepZone.lon], 13, { duration: 0.65 });
+      setTimeout(() => openSleepCard(stop), 320);
     });
 
     ['route', 'stop', 'budget'].forEach(t => {
-      document.getElementById(`tab-${t}`).addEventListener('click', () => {
-        state.activeTab = t;
-        saveState();
-        renderTabs();
-      });
+      document.getElementById(`tab-${t}`).addEventListener('click', () => { state.activeTab = t; saveState(); renderTabs(); });
     });
 
     document.getElementById('btn-price-pp').addEventListener('click', () => { state.priceMode = 'pp'; saveState(); renderAll(); });
@@ -2132,11 +1600,7 @@
           }
         }
         setStopDays('han', 2);
-        state.selectedStopId = 'han';
-        state.activeTab = 'stop';
-        saveState();
-        renderAll();
-        zoomToStop('han');
+        selectStopAndShowPhoto('han', true);
         showLimitToast('Hanoi (+2 T.) im 43-Nächte-Limit aktiviert');
       } else {
         setStopDays('han', 0);
@@ -2151,14 +1615,13 @@
     document.getElementById('btn-reset').addEventListener('click', () => {
       state = createDefaultState();
       saveState();
-      setCamera(getOverviewVB());
       renderAll();
+      fitOverview();
       showLimitToast('Auf SecondBrain-Standard zurückgesetzt');
     });
 
     document.getElementById('detail-days-slider').addEventListener('input', (e) => {
-      const clamped = setStopDays(state.selectedStopId, parseInt(e.target.value, 10));
-      e.target.value = clamped;
+      e.target.value = setStopDays(state.selectedStopId, parseInt(e.target.value, 10));
       saveState();
       renderAll();
     });
@@ -2191,13 +1654,9 @@
       renderAll();
     });
 
-    window.addEventListener('resize', () => {
-      setCamera({ ...camera, h: camera.w / getScreenAspect() }, true);
-    });
-    window.addEventListener('themechange', () => renderMap());
-
     // Initial boot
     renderAll();
+    setTimeout(fitOverview, 120);
   </script>
 </body>
 </html>
