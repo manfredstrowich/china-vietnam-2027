@@ -345,6 +345,9 @@
         <button id="btn-ckg-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
                 style="background:rgba(255,59,48,0.12);color:#b02e24;"></button>
+        <button id="btn-spa-quick"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
+                style="background:rgba(52,199,89,0.18);color:#15803d;"></button>
         <button id="btn-reset"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold opacity-80 hover:opacity-100 cursor-pointer liquid-card">
           SB-Standard
@@ -448,6 +451,7 @@
           <span class="flex items-center gap-2.5 shrink-0">
             <button id="btn-ckg-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
             <button id="btn-hanoi-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
+            <button id="btn-spa-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
           </span>
         </div>
         <div id="stops-list" class="space-y-2"></div>
@@ -594,6 +598,12 @@
         <div>
           <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Extras (kosten mehr)</div>
           <div id="budget-options-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Kosten je Ort (teuerster zuerst)</div>
+          <div id="budget-stops-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
+          <div class="text-[10.5px] opacity-60 mt-1 px-1">Zimmer, Essen, Eintritt und Fahrten im Ort. „Streichen spart“ zählt die An- und Weiterreise mit und verlegt die Nächte nach Phú Quốc (bzw. Saigon).</div>
         </div>
 
         <div>
@@ -908,6 +918,29 @@
         ]
       },
       {
+        id: 'spa', name: 'Sa Pa (Optional)', shortName: 'Sa Pa', country: 'vietnam',
+        lat: 22.3364, lon: 103.8438,
+        photo: wmImg('Ham Rong, Ta Phin, QL.4D.Sa Pa, rice fields (38755).jpg'),
+        whyTags: ['Reisterrassen zur Ernte', 'Trekking Tả Van', 'Fansipan 3.143 m'],
+        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
+        hotelPerNightPP: 9.5, hotelLowPP: 7, hotelHighPP: 13.5, transferPP: 3, foodPerDayPP: 8.5, localTransportPerDayPP: 2.5, isOptionalStop: true,
+        sleepZone: {
+          title: 'Sa Pa Zentrum (nahe Steinkirche)',
+          priceLabel: '~9,5 € p. P./N. (Trip.com)',
+          reason: 'Busse halten im Ort, Trekking startet zu Fuß. Ruhiger: Homestay in Tả Van.',
+          lat: 22.3352, lon: 103.8420, radiusM: 1500
+        },
+        nextLeg: { mode: 'shuttle', to: 'hlb', label: 'Direktbus → Cát Bà (inkl. Fähre)', duration: '~10h', cost: 22 },
+        hubs: [{ name: 'Busbahnhof Sa Pa', lat: 22.3405, lon: 103.8480, kind: 'port' }],
+        activities: [
+          { id: 'spa-trek', title: 'Trekking Lao Chải – Tả Van (Reisterrassen)', must: true, effort: 1.0, time: 'Ganztags', cost: 21, tip: 'Gruppentour mit Guide & Mittagessen ~25 $; Ende Sept. goldene Felder oder frisch geerntet', lat: 22.3050, lon: 103.8850, photo: wmImg('Buffaloes in Tả Van.jpg') },
+          { id: 'spa-cat', title: 'Cát Cát: Hmong-Dorf & Wasserfall', must: true, effort: 0.5, time: 'Vorm.', cost: 5.5, tip: '150.000 VND, zu Fuß ab Sa Pa', lat: 22.3290, lon: 103.8310, photo: wmImg('Cát Cát Village 4 - Waterfall.jpg') },
+          { id: 'spa-town', title: 'Ortsbummel: Steinkirche, Markt & See', must: true, effort: 0.35, time: 'Abends', cost: 0, tip: 'Kostenlos, gut für den Ankunftsabend', lat: 22.3352, lon: 103.8420, photo: wmImg('Công viên Sapa - panoramio.jpg') },
+          { id: 'spa-fansi', title: 'Fansipan-Seilbahn (3.143 m)', must: false, effort: 0.75, time: 'Vorm.', cost: 30.5, tip: '850.000 VND; nur bei klarer Sicht lohnend, Gipfelbahn kostet extra', lat: 22.3033, lon: 103.7750, photo: wmImg('Fansipan Summit 3143m aerial wide temple complex sea of clouds Sa Pa Vietnam.jpg') },
+          { id: 'spa-taphin', title: 'Tả Phìn: Rote Dao & Kräuterbad', must: false, effort: 0.5, time: 'Nachm.', cost: 10, tip: 'Preis grob geschätzt', lat: 22.3960, lon: 103.8370, photo: wmImg('Fansipan cable car terraced rice fields valley aerial view Sa Pa Vietnam.jpg') }
+        ]
+      },
+      {
         id: 'hlb', name: 'Hạ Long / Cát Bà', shortName: 'Hạ Long', country: 'vietnam',
         lat: 20.7600, lon: 107.0300,
         photo: wmImg('Ha_Long_Bay,_Vietnam.jpg'),
@@ -1180,6 +1213,30 @@
           { id: 'aft',   slot: 'Nachm.', train: 'VN513', dep: '15:45', arr: '18:35', durMin: 230, note: 'Nonstop · Ankunft Cát Bà erst ~21:35' }
         ]
       },
+      'han->spa': {
+        mode: 'shuttle', cost: 14, fromHub: 'Noi Bai / Hanoi', toHub: 'Sa Pa',
+        preBufferMin: 90, postBufferMin: 15,
+        bufferNote: 'Fahrt zum Abfahrtsort + 15m zum Hotel',
+        options: [
+          { id: 'mid', slot: 'Vorm.', train: 'Limousine-Bus', dep: '10:05', arr: '15:45', durMin: 340, note: 'Direktbus · Zeiten 2026, Abfahrtsort prüfen', recommended: true }
+        ]
+      },
+      'pek->spa': {
+        mode: 'flight', cost: 130, shuttlePP: 14, fromHub: 'PEK / PKX', toHub: 'HAN + Bus Sa Pa',
+        preBufferMin: 150, postBufferMin: 475,
+        bufferNote: '2,5h Airport + ~2h Einreise/Warten + ~5h 40m Bus',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'CA741', dep: '08:40', arr: '11:35', durMin: 235, note: 'Nonstop + Bus · abends in Sa Pa; Nachmittagsbus vorab prüfen, sonst Nacht in Hanoi', recommended: true }
+        ]
+      },
+      'spa->hlb': {
+        mode: 'shuttle', cost: 22, fromHub: 'Sa Pa', toHub: 'Cát Bà Town',
+        preBufferMin: 30, postBufferMin: 15,
+        bufferNote: 'Direktbus inkl. Fähre',
+        options: [
+          { id: 'day', slot: 'Tag', train: 'Direktbus', dep: '07:30', arr: '17:30', durMin: 600, note: 'Kostet einen ganzen Tag; Nachtbusse gibt es auch', recommended: true }
+        ]
+      },
       'han->hlb': {
         mode: 'shuttle', cost: 15, fromHub: 'Hanoi Old Quarter', toHub: 'Cát Bà Town',
         preBufferMin: 20, postBufferMin: 15,
@@ -1361,10 +1418,10 @@
       const dep = 9 * 60 + 30; // nur Rechenannahme fuer die Netto-Zeit
       return {
         key, from: fromStop, to: toStop, estimated: true, mode, cost,
-        shuttlePP: toStop.id === 'hlb' ? 22 : 0,
+        shuttlePP: (toStop.id === 'hlb' ? 22 : 0) + (toStop.id === 'spa' || fromStop.id === 'spa' ? 14 : 0), // Sa Pa hat keinen Flughafen: Bus ab Hanoi
         fromHub: fromStop.shortName, toHub: toStop.shortName,
-        preBufferMin: mode === 'flight' ? 120 : 60,
-        postBufferMin: (mode === 'flight' ? 60 : 45) + (toStop.id === 'hlb' ? 120 : 0),
+        preBufferMin: (mode === 'flight' ? 120 : 60) + (fromStop.id === 'spa' ? 340 : 0),
+        postBufferMin: (mode === 'flight' ? 60 : 45) + (toStop.id === 'hlb' ? 120 : 0) + (toStop.id === 'spa' ? 340 : 0),
         bufferNote: 'Geschätzter Transfer-Puffer',
         options: [{ id: 'est', slot: 'Offen', train: 'nicht geprüft', dep: fmtHM(dep), arr: fmtHM(Math.min(dep + dur, 1439)), durMin: dur, note: 'grobe Schätzung', recommended: true }]
       };
@@ -1488,6 +1545,22 @@
       const low = Math.min(sum(0), sum(1)), totalPP = Math.round(sum(1));
       const r = v => Math.round(v * mult);
       return { mult, groups, low: r(low), total: totalPP * mult, high: r(sum(2)), totalPP, railLegs, asiaFlights, r };
+    }
+
+    // Was ein Ort kostet: vor Ort (Summe), je weitere Nacht, und was Streichen spart, wenn die Nächte woanders bleiben.
+    function stopCost(s) {
+      const d = state.days[s.id] || 0, o = state.options;
+      const night = (o.simpleRooms ? s.hotelLowPP : s.hotelPerNightPP) + s.foodPerDayPP * (o.streetfood ? 0.85 : 1) + s.localTransportPerDayPP;
+      let once = s.transferPP + computeStopScore(s).activityCost;
+      if (s.id === 'hlb' && state.activeActs.hlb['hlb-yentu']) once += 25;
+      SB_OPTIONS_MASTER.forEach(x => { if (x.costPP && o[x.id] && x.stopId === s.id) once += x.costPP; });
+      const to = s.id === 'pqc' ? 'sgn' : 'pqc';
+      const keep = { ...state.days };
+      const before = computeBudget(computeSchedule()).totalPP;
+      state.days[s.id] = 0; state.days[to] = (state.days[to] || 0) + d;
+      const after = computeBudget(computeSchedule()).totalPP;
+      state.days = keep;
+      return { d, night, total: d * night + once, saves: before - after };
     }
 
     // Echte Wirkung eines Schalters: einmal mit, einmal ohne rechnen.
@@ -1850,7 +1923,7 @@
             <span class="font-bold truncate">${modeIcon} ${leg.from.shortName} → ${leg.to.shortName}</span>
             <span class="font-bold tabular-nums shrink-0" style="color:#c96a00;">grob ~${fmtDur(sel.durMin)} · ~${leg.cost} €</span>
           </div>
-          <div class="text-[10.5px] leading-snug" style="color:#c96a00;">⚠️ Verbindung nicht geprüft: Dauer und Preis nur aus der Entfernung geschätzt, evtl. mit Umstieg. Vor dem Planen in der 12306-App nachsehen.</div>
+          <div class="text-[10.5px] leading-snug" style="color:#c96a00;">⚠️ Verbindung nicht geprüft: Dauer und Preis nur aus der Entfernung geschätzt, evtl. mit Umstieg. ${leg.mode === 'rail' ? 'Vor dem Planen in der 12306-App nachsehen.' : 'Vor dem Planen Flüge vergleichen.'}</div>
         </div>`;
       }
       const chips = leg.options.map(o => {
@@ -1935,6 +2008,9 @@
       const ckgDays = state.days.ckg || 0;
       document.getElementById('btn-ckg-quick').textContent = ckgDays > 0 ? `Chongqing entfernen (${ckgDays} T.)` : '+ Chongqing (3 T.) testen';
       document.getElementById('btn-ckg-inline').textContent = ckgDays > 0 ? '− Chongqing' : '+ Chongqing';
+      const spaDays = state.days.spa || 0;
+      document.getElementById('btn-spa-quick').textContent = spaDays > 0 ? `Sa Pa entfernen (${spaDays} T.)` : '+ Sa Pa (3 T.) testen';
+      document.getElementById('btn-spa-inline').textContent = spaDays > 0 ? '− Sa Pa' : '+ Sa Pa';
     }
 
     function renderTimeline(sched) {
@@ -2215,13 +2291,20 @@
       });
       });
 
+      document.getElementById('budget-stops-list').innerHTML = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0)
+        .map(s => ({ s, c: stopCost(s) })).sort((a, b) => b.c.total - a.c.total).map(({ s, c }) => `
+        <div class="p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0"><div class="font-semibold">${s.shortName} (${c.d} N.)</div><div class="text-[11px] opacity-65">Jede weitere Nacht ~${fmtEur(Math.round(c.night * budget.mult))}</div></div>
+          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === 'hkg' ? 'Ankunftsort, bleibt' : s.id === 'sgn' ? 'Abflugort, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`}</div></div>
+        </div>`).join('');
+
       const rows = [
         { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? 'Qatar 631 € + Asien (1 Koffer zu zweit)' : 'Qatar 631 € + Asien inkl. Gepäck' },
         { name: `Unterkünfte (${sched.totalNights} N.)`, t: budget.groups.hotels, sub: `Trip.com, Privatzimmer zu zweit · CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` },
         { name: `Essen (${sched.totalNights} T.)`, t: budget.groups.food, sub: 'Streetfood & lokale Lokale' },
         { name: `Züge (${budget.railLegs} Fahrten)`, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht (keine Vermittlergebühr)' },
         { name: 'Metro, Bus, Roller', t: budget.groups.local, sub: 'Täglich vor Ort' },
-        { name: 'Transfers & Shuttles', t: budget.groups.transfers, sub: 'Flughäfen, Longji, Wangxian, Mauer, Cát Bà, Yên Tử' },
+        { name: 'Transfers & Shuttles', t: budget.groups.transfers, sub: 'Flughäfen, Longji, Wangxian, Mauer, Sa Pa, Cát Bà, Yên Tử' },
         { name: 'Eintritte & Touren', t: budget.groups.acts, sub: 'Live aus gewählten Aktivitäten' },
         ...FIXED_COSTS.map(f => ({ name: f.label, t: f.id === 'shopping' && state.options.lessShopping ? [10, 20, 40] : f.v, sub: f.id === 'insurance' ? 'Muss ≥ 46 Tage am Stück gelten!' : '' }))
       ];
@@ -2320,18 +2403,22 @@
     }
     const toggleHanoiTest = () => toggleOptionalStop('han', 2, ['pqc', 'hlb', 'sgn', 'pqc']);
     const toggleChongqing = () => toggleOptionalStop('ckg', 3, ['szx', 'sha', 'szx', 'pek']);
+    const toggleSapa = () => toggleOptionalStop('spa', 3, ['pqc', 'hlb', 'pqc', 'sgn']);
+    document.getElementById('btn-spa-quick').addEventListener('click', toggleSapa);
+    document.getElementById('btn-spa-inline').addEventListener('click', toggleSapa);
     document.getElementById('btn-ckg-quick').addEventListener('click', toggleChongqing);
     document.getElementById('btn-ckg-inline').addEventListener('click', toggleChongqing);
 
     // Sparplan: weniger Orte + alle sicheren Sparhebel. Zweiter Klick stellt den vorherigen Plan wieder her.
     const SAVE_PLAN = {
-      days: { hkg: 2, szx: 5, gln: 0, ckg: 0, zjj: 4, frg: 0, wxv: 0, hgh: 3, sha: 4, pek: 0, han: 0, hlb: 8, pqc: 10, sgn: 7 },
+      days: { hkg: 2, szx: 5, gln: 0, ckg: 0, zjj: 4, frg: 0, wxv: 0, hgh: 3, sha: 4, pek: 0, han: 0, spa: 0, hlb: 8, pqc: 10, sgn: 7 },
       options: ['simpleRooms', 'streetfood', 'lessShopping', 'sharedBag'],
       dropActs: { sha: ['sha-factory'], hlb: ['hlb-yentu'], sgn: ['sgn-cuchi'] }
     };
     document.getElementById('btn-save-plan').addEventListener('click', () => {
       if (state.beforePlan) {
-        state = JSON.parse(state.beforePlan);
+        localStorage.setItem(STORAGE_KEY, state.beforePlan);
+        state = loadState();
         state.activeTab = 'budget';
         showLimitToast('Vorheriger Plan wiederhergestellt');
       } else {
