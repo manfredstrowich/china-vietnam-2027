@@ -332,7 +332,7 @@
     <div id="alerts-drawer"
          class="hidden pointer-events-auto liquid-glass rounded-3xl p-3.5 text-xs space-y-2.5 max-w-md">
       <div class="flex items-center justify-between">
-        <span class="font-bold text-[13px]">Reise-Checks (23.08. – 11.10.2027)</span>
+        <span class="font-bold text-[13px]">Reise-Checks (26.08. – 11.10.2027)</span>
         <button id="btn-close-alerts" class="font-semibold px-2 py-0.5 cursor-pointer" style="color:#007aff;">Fertig</button>
       </div>
       <div id="alerts-list" class="space-y-1.5"></div>
@@ -433,9 +433,9 @@
       <div>
         <div id="timeline-bar" class="w-full h-2 rounded-full overflow-hidden flex bg-black/10"></div>
         <div class="flex justify-between text-[10.5px] opacity-70 mt-1 tabular-nums font-medium">
-          <span>24.08. HKG</span>
-          <span id="timeline-mid">17.09. PEK→HAN</span>
-          <span id="timeline-free-txt">45/48 N.</span>
+          <span>27.08. HKG</span>
+          <span id="timeline-mid">20.09. PEK→HAN</span>
+          <span id="timeline-free-txt">45/45 N.</span>
           <span>11.10. HAN/SGN</span>
         </div>
       </div>
@@ -619,8 +619,8 @@
     // =========================================================================
     // 1. MASTER DATA WITH VERIFIED WIKIMEDIA PHOTOS & REAL GPS COORDINATES
     // =========================================================================
-    const FIXED_ARRIVAL_DATE = new Date(2027, 7, 24);
-    const TOTAL_TARGET_NIGHTS = 48;
+    const FIXED_ARRIVAL_DATE = new Date(2027, 7, 27);
+    const TOTAL_TARGET_NIGHTS = 45;
     const MAX_CHINA_NIGHTS = 28;
     const GOLDEN_WEEK_START = new Date(2027, 9, 1);
 
@@ -1269,7 +1269,7 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (MAX 43 TOTAL / MAX 28 CHINA)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v8';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v9';
 
     function createDefaultState() {
       const days = {}, rest = {}, activeActs = {};
