@@ -316,7 +316,7 @@
         <span class="hidden sm:inline opacity-30">|</span>
         <span id="pill-china" class="hidden sm:inline tabular-nums opacity-75 shrink-0">CN 25/28</span>
         <span class="opacity-30">|</span>
-        <span id="pill-budget" class="font-bold tabular-nums shrink-0">2.359 €</span>
+        <span id="pill-budget" class="font-bold tabular-nums shrink-0">–</span>
         <svg class="w-3.5 h-3.5 opacity-60 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
       </button>
 
@@ -336,12 +336,15 @@
         <button id="btn-close-alerts" class="font-semibold px-2 py-0.5 cursor-pointer" style="color:#007aff;">Fertig</button>
       </div>
       <div id="alerts-list" class="space-y-1.5"></div>
-      <div class="pt-2 border-t border-black/10 flex items-center justify-between gap-2">
+      <div class="pt-2 border-t border-black/10 flex flex-wrap items-center gap-2">
         <button id="btn-hanoi-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
                 style="background:rgba(52,199,89,0.18);color:#15803d;">
           + Hanoi (2 T.) testen
         </button>
+        <button id="btn-ckg-quick"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
+                style="background:rgba(255,59,48,0.12);color:#b02e24;"></button>
         <button id="btn-reset"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold opacity-80 hover:opacity-100 cursor-pointer liquid-card">
           SB-Standard
@@ -428,7 +431,7 @@
         <div id="timeline-bar" class="w-full h-2 rounded-full overflow-hidden flex bg-black/10"></div>
         <div class="flex justify-between text-[10.5px] opacity-70 mt-1 tabular-nums font-medium">
           <span>01.09. HKG</span>
-          <span id="timeline-mid">26.09. PEK→HAN</span>
+          <span id="timeline-mid">27.09. PEK→HAN</span>
           <span id="timeline-free-txt">43/43 N.</span>
           <span>14.10. SGN</span>
         </div>
@@ -441,8 +444,11 @@
       <!-- TAB 1: ROUTE LIST WITH THUMBNAIL PHOTOS & SLIDERS -->
       <div id="view-route" class="space-y-2">
         <div class="flex items-center justify-between text-xs pb-0.5">
-          <span class="font-semibold opacity-75">Tippe auf Ort → Foto &amp; Straßenkarte</span>
-          <button id="btn-hanoi-inline" class="font-bold cursor-pointer" style="color:#007aff;">+ Hanoi testen</button>
+          <span class="font-semibold opacity-75">Ort antippen → Details</span>
+          <span class="flex items-center gap-2.5 shrink-0">
+            <button id="btn-ckg-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
+            <button id="btn-hanoi-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
+          </span>
         </div>
         <div id="stops-list" class="space-y-2"></div>
       </div>
@@ -562,28 +568,36 @@
           <div class="flex items-baseline justify-between gap-2">
             <div>
               <div class="text-xs opacity-65" id="budget-header-mode">Gesamtbudget p. P.</div>
-              <div class="text-3xl font-extrabold tracking-tight tabular-nums mt-0.5" id="budget-grand-total">2.359 €</div>
+              <div class="text-3xl font-extrabold tracking-tight tabular-nums mt-0.5" id="budget-grand-total">–</div>
             </div>
             <div class="text-right text-xs">
-              <div class="opacity-65">SB-Ziel</div>
-              <div class="font-bold tabular-nums" id="budget-target-range">2.100 – 2.450 €</div>
+              <div class="opacity-65">Dein Limit</div>
+              <div class="font-bold tabular-nums" id="budget-target-range">2.500 €</div>
+              <div class="font-bold tabular-nums" id="budget-gap"></div>
             </div>
           </div>
           <div class="mt-2.5">
             <div class="w-full h-2.5 rounded-full bg-black/10 overflow-hidden relative">
-              <div class="absolute top-0 bottom-0 w-0.5 z-10 bg-slate-900/40" style="left:76.6%;"></div>
+              <div class="absolute top-0 bottom-0 w-0.5 z-10 bg-slate-900/40" style="left:62.5%;"></div>
               <div id="budget-progress-bar" class="h-full rounded-full transition-all duration-300"></div>
             </div>
+            <div id="budget-span" class="text-[11px] opacity-70 mt-1.5 tabular-nums"></div>
+            <button id="btn-save-plan" class="mt-2.5 w-full py-2 rounded-xl text-xs font-bold cursor-pointer transition active:scale-[0.99]" style="background:rgba(52,199,89,0.18);color:#15803d;"></button>
           </div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Offene SB-Entscheidungen</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Sparhebel</div>
+          <div id="budget-save-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Extras (kosten mehr)</div>
           <div id="budget-options-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Kostenblöcke (live)</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Alle Kosten: Basis, darunter günstig – teuer</div>
           <div id="budget-breakdown-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
         </div>
       </div>
@@ -609,10 +623,10 @@
         photo: wmImg('Victoria_Harbour_skyscrapers.jpg'),
         whyTags: ['Victoria Peak', 'Star Ferry', 'Neon-Kowloon'],
         defaultDays: 2, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.3,
-        hotelPerNightPP: 28, foodPerDayPP: 18, localTransportPerDayPP: 4,
+        hotelPerNightPP: 21.5, hotelLowPP: 19, hotelHighPP: 36, transferPP: 6, foodPerDayPP: 18, localTransportPerDayPP: 4,
         sleepZone: {
           title: 'Tsim Sha Tsui / Mong Kok',
-          priceLabel: '~28 € p. P./N.',
+          priceLabel: '~21,5 € p. P./N. (Trip.com)',
           reason: 'Direkt an Harbour, Star Ferry & 1 MTR-Stopp zum Schnellzug nach Shenzhen.',
           lat: 22.3080, lon: 114.1710, radiusM: 1800
         },
@@ -639,10 +653,10 @@
         photo: wmImg('Shenzhen_Skyline_from_Futian_District2.jpg'),
         whyTags: ['Drohnen-Kaffee', 'Robotaxis', 'Huaqiangbei Tech'],
         defaultDays: 5, defaultRest: 1, minDays: 0, maxDays: 8, transferDeduction: 0.2,
-        hotelPerNightPP: 12, foodPerDayPP: 11.5, localTransportPerDayPP: 3,
+        hotelPerNightPP: 15.5, hotelLowPP: 12, hotelHighPP: 19.5, transferPP: 0, foodPerDayPP: 11.5, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Futian CBD / Nanshan',
-          priceLabel: '~12 € p. P./N.',
+          priceLabel: '~15,5 € p. P./N. (Trip.com)',
           reason: 'Zentral zwischen Huaqiangbei, Talent Park (Drohnen) & Shenzhen Nord.',
           lat: 22.5380, lon: 114.0450, radiusM: 3200
         },
@@ -668,34 +682,62 @@
         photo: wmImg('LongshengRiceTerrace.jpg'),
         whyTags: ['Goldgrüne Reisterrassen', 'Bambusfloß Li-Fluss', '1 Dorf-Leer-Tag'],
         defaultDays: 3, defaultRest: 1, minDays: 0, maxDays: 6, transferDeduction: 0.4,
-        hotelPerNightPP: 10, foodPerDayPP: 10, localTransportPerDayPP: 3,
+        hotelPerNightPP: 17, hotelLowPP: 10.5, hotelHighPP: 26.5, transferPP: 18, foodPerDayPP: 10, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Ping’an / Dazhai (mitten in Terrassen)',
-          priceLabel: '~10 € p. P./N.',
+          priceLabel: '~17 € p. P./N. (Trip.com)',
           reason: 'Direkt im Holzdorf über den Reisterrassen statt in Guilin-Stadt.',
           lat: 25.7750, lon: 110.1350, radiusM: 3500
         },
         nextLeg: { mode: 'rail', to: 'zjj', label: 'Schnellzug → Zhangjiajie', duration: '6h 46m', cost: 45 },
         hubs: [{ name: 'Guilin North HSR (~2h Shuttle)', lat: 25.3292, lon: 110.3025, kind: 'rail' }],
         activities: [
-          { id: 'gln-pingan', title: 'Ping’an: Seven Stars & Nine Dragons', must: true, effort: 0.65, time: 'Vorm.', cost: 12, tip: 'Terrassen-Eintritt ~95 CNY; beste Sicht morgens', lat: 25.7610, lon: 110.1180 , photo: wmImg('LongshengRiceTerrace.jpg') },
+          { id: 'gln-pingan', title: 'Ping’an: Seven Stars & Nine Dragons', must: true, effort: 0.65, time: 'Vorm.', cost: 13, tip: 'Terrassen-Eintritt ~95 CNY; beste Sicht morgens', lat: 25.7610, lon: 110.1180 , photo: wmImg('LongshengRiceTerrace.jpg') },
           { id: 'gln-dazhai', title: 'Dazhai / Golden Buddha Peak', must: true, effort: 0.6, time: 'Nachm.', cost: 5, tip: 'Kamm-Wanderung zwischen den Dörfern', lat: 25.8150, lon: 110.1580 , photo: wmImg('Dragon\'s_Backbone_Rice_Terraces_(Longsheng)_-_panoramio_(1).jpg') },
-          { id: 'gln-raft', title: 'Bambusfloß-Fahrt (Li- / Yulong-Fluss)', must: true, effort: 0.5, time: 'Nachm.', cost: 25, tip: 'Karstberge vom Floß aus (Xingping / Yulong, ~160–220 CNY)', lat: 24.9220, lon: 110.5280 , photo: wmImg('Man_on_Raft_Yangshuo_(12051725226).jpg') },
+          { id: 'gln-raft', title: 'Bambusfloß-Fahrt (Li- / Yulong-Fluss)', must: true, effort: 0.5, time: 'Nachm.', cost: 26, tip: 'Karstberge vom Floß aus (Xingping / Yulong, ~160–220 CNY)', lat: 24.9220, lon: 110.5280 , photo: wmImg('Man_on_Raft_Yangshuo_(12051725226).jpg') },
           { id: 'gln-dorf', title: 'Holzdorf & Bambusreis', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Lokale Yao-/Zhuang-Küche im Holzhaus', lat: 25.7730, lon: 110.1320 , photo: wmImg('Housing_at_Longsheng_Rice_Terraces.jpg') },
           { id: 'gln-sunrise', title: 'Sonnenaufgang über Terrassen', must: false, effort: 0.25, time: 'Frühmorgens', cost: 0, tip: '15 Min. Fußweg zum Aussichtspunkt', lat: 25.7880, lon: 110.1100 , photo: wmImg('Longsheng_Rice_Terraces_November_2017_014.jpg') },
           { id: 'gln-mhist', title: '🏛️ Guilin Museum (Geschichte & Yao/Zhuang)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Ming-Porzellan & Minderheiten-Kultur Guangxis (0 €, auf Weg zum HSR)', lat: 25.2386, lon: 110.2206 , photo: wmImg('Housing_at_Longsheng_Rice_Terraces.jpg') }
         ]
       },
       {
+        id: 'ckg', name: 'Chongqing (Optional)', shortName: 'Chongqing', country: 'china',
+        lat: 29.5630, lon: 106.5770,
+        photo: wmImg('Hongyadong night lights Chongqing.jpg'),
+        whyTags: ['8D-Bergstadt', 'Bahn durchs Haus', 'Optional (0 T.)'],
+        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 5, transferDeduction: 0.3,
+        hotelPerNightPP: 8, hotelLowPP: 6.5, hotelHighPP: 10, transferPP: 4, foodPerDayPP: 10, localTransportPerDayPP: 2.5, isOptionalStop: true,
+        sleepZone: {
+          title: 'Jiefangbei / Hongyadong (Yuzhong)',
+          priceLabel: '~8 € p. P./N. (Trip.com)',
+          reason: 'Mitten auf der Halbinsel: Hongyadong, Seilbahn & Hotpot zu Fuß.',
+          lat: 29.5590, lon: 106.5770, radiusM: 1600
+        },
+        nextLeg: { mode: 'rail', to: 'zjj', label: 'Schnellzug → Zhangjiajie', duration: '2h 34m', cost: 33 },
+        hubs: [
+          { name: 'Chongqing West HSR', lat: 29.5040, lon: 106.4330, kind: 'rail' },
+          { name: 'Chongqing East HSR', lat: 29.5050, lon: 106.6500, kind: 'rail' }
+        ],
+        activities: [
+          { id: 'ckg-hong', title: 'Hongyadong & Jiefangbei bei Nacht', must: true, effort: 0.5, time: 'Abends', cost: 0, tip: 'Beleuchtete Stelzenhäuser am Fluss; Blick von der Qiansimen-Brücke', lat: 29.5640, lon: 106.5740, photo: wmImg('Hongyadong night lights Chongqing.jpg') },
+          { id: 'ckg-liziba', title: 'Liziba: Bahn fährt durchs Hochhaus', must: true, effort: 0.35, time: 'Vorm.', cost: 1, tip: 'Metro-Linie 2; Aussichtsplattform gegenüber', lat: 29.5530, lon: 106.5330, photo: wmImg('Liziba Station 20180430 162756.jpg') },
+          { id: 'ckg-cable', title: 'Jangtse-Seilbahn', must: true, effort: 0.25, time: 'Nachm.', cost: 4, tip: 'Preis geschätzt (nicht geprüft); früh hin, lange Schlangen', lat: 29.5570, lon: 106.5850, photo: wmImg('Chongqing Changjiang Cableway 20180430 114902.jpg') },
+          { id: 'ckg-hotpot', title: 'Chongqing-Hotpot', must: true, effort: 0.25, time: 'Abends', cost: 8, tip: 'Aufschlag zum normalen Essensbudget; „weila“ = wenig scharf', lat: 29.5580, lon: 106.5760, photo: wmImg('Chongqing Hot Pot.jpg') },
+          { id: 'ckg-old', title: 'Altstadt Ciqikou & Drei-Schluchten-Museum', must: true, effort: 0.6, time: 'Vorm.', cost: 0, tip: 'Museum montags zu, vorab reservieren', lat: 29.5790, lon: 106.4480, photo: wmImg('20070923 chongqing panorama.jpg') },
+          { id: 'ckg-dazu', title: 'Dazu-Felsskulpturen (UNESCO)', must: false, effort: 1.0, time: 'Ganztags', cost: 32, tip: 'Kombiticket 140 CNY + Anfahrt ~12 € (geschätzt)', lat: 29.7500, lon: 105.7950, photo: wmImg('Dazu Stone Carving.jpg') },
+          { id: 'ckg-wulong', title: 'Wulong: Drei Naturbrücken', must: false, effort: 1.0, time: 'Ganztags', cost: 45, tip: 'Grob geschätzt inkl. Anfahrt, ~2–3h je Weg', lat: 29.4330, lon: 107.7990, photo: wmImg('20070923 chongqing panorama.jpg') }
+        ]
+      },
+      {
         id: 'zjj', name: 'Zhangjiajie', shortName: 'Zhangjiajie', country: 'china',
         lat: 29.2200, lon: 110.3800,
         photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg'),
-        whyTags: ['Avatar-Felsen', 'Tianmen Glasweg', '3 Park-Tage'],
-        defaultDays: 3, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
-        hotelPerNightPP: 11, foodPerDayPP: 11, localTransportPerDayPP: 3,
+        whyTags: ['Avatar-Felsen', 'Tianmen Glasweg', '4 Nächte'],
+        defaultDays: 4, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
+        hotelPerNightPP: 7, hotelLowPP: 6, hotelHighPP: 10.5, transferPP: 5, foodPerDayPP: 11, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Wulingyuan Nationalpark-Tor',
-          priceLabel: '~11 € p. P./N.',
+          priceLabel: '~7 € p. P./N. (Trip.com)',
           reason: 'Direkt am Nationalpark-Tor (spart 1h/Tag); ~45 Min. zum HSR-Bahnhof.',
           lat: 29.3490, lon: 110.5500, radiusM: 3800
         },
@@ -704,9 +746,9 @@
           { name: 'Zhangjiajie West HSR', lat: 29.1560, lon: 110.4590, kind: 'rail' }
         ],
         activities: [
-          { id: 'zjj-avatar', title: 'Forest Park Tag 1: Avatar-Felsen', must: true, effort: 1.0, time: 'Ganztags', cost: 35, tip: 'Yuanjiajie, Bailong-Lift & Tianzi (4-T.-Ticket)', lat: 29.3540, lon: 110.4340 , photo: wmImg('Avatar_World_38058-Zhangjiajie_(49046813673).jpg') },
+          { id: 'zjj-avatar', title: 'Forest Park Tag 1: Avatar-Felsen', must: true, effort: 1.0, time: 'Ganztags', cost: 52, tip: '4-T.-Ticket 239 + Bailong-Lift 65 + Tianzi-Bahn 72 CNY', lat: 29.3540, lon: 110.4340 , photo: wmImg('Avatar_World_38058-Zhangjiajie_(49046813673).jpg') },
           { id: 'zjj-whip', title: 'Forest Park Tag 2: Golden Whip', must: true, effort: 1.0, time: 'Ganztags', cost: 0, tip: 'Im Parkticket inkl.; Affen am Flussweg', lat: 29.3220, lon: 110.4480 , photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg') },
-          { id: 'zjj-tianmen', title: 'Tianmen Mountain & Himmelstor', must: true, effort: 0.75, time: 'Ganztags', cost: 35, tip: 'Seilbahn, 999 Stufen & Klippen-Glasweg', lat: 29.0510, lon: 110.4790 , photo: wmImg('Tianmen_Mountain_38303-Zhangjiajie_(48757565201).jpg') },
+          { id: 'zjj-tianmen', title: 'Tianmen Mountain & Himmelstor', must: true, effort: 0.75, time: 'Ganztags', cost: 45, tip: 'Seilbahn, 999 Stufen & Klippen-Glasweg', lat: 29.0510, lon: 110.4790 , photo: wmImg('Tianmen_Mountain_38303-Zhangjiajie_(48757565201).jpg') },
           { id: 'zjj-glass', title: 'Grand Canyon Glasbrücke', must: false, effort: 0.5, time: 'Nachm.', cost: 25, tip: 'Option (synchron mit Budget-Schalter)', lat: 29.3990, lon: 110.6950, linkedOption: 'glassBridge' , photo: wmImg('Glass_Bridge_in_Zhangjiajie_China.jpg') },
           { id: 'zjj-mhist', title: '🏛️ Zhangjiajie Museum (Geologie & Tujia)', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Entstehung der Sandsteinpfeiler & Tujia-Geschichte (0 €, top bei Regen)', lat: 29.1195, lon: 110.4835 , photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg') }
         ]
@@ -717,17 +759,17 @@
         photo: wmImg('Furongzhen_nuit.jpg'),
         whyTags: ['Wasserfall-Altstadt', '23 Min. ab ZJJ', 'Optional (0 T.)'],
         defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 2, transferDeduction: 0.3,
-        hotelPerNightPP: 12, foodPerDayPP: 10, localTransportPerDayPP: 2, isOptionalStop: true,
+        hotelPerNightPP: 19.5, hotelLowPP: 9.5, hotelHighPP: 32, transferPP: 5, foodPerDayPP: 10, localTransportPerDayPP: 2, isOptionalStop: true,
         sleepZone: {
           title: 'Furong Altstadt am Wasserfall',
-          priceLabel: '~12 € p. P./N.',
+          priceLabel: '~19,5 € p. P./N. (Trip.com)',
           reason: 'Direkt an der beleuchteten Schlucht; 10 Min. Taxi ab Furongzhen HSR.',
           lat: 28.7440, lon: 109.9410, radiusM: 1200
         },
         nextLeg: { mode: 'rail', to: 'wxv', label: 'Schnellzug → Shangrao (Wangxian)', duration: '5h 46m', cost: 50 },
         hubs: [{ name: 'Furongzhen HSR (23m ab ZJJ)', lat: 28.7420, lon: 109.9460, kind: 'rail' }],
         activities: [
-          { id: 'frg-waterfall', title: 'Wasserfall-Abend & Lichtshow', must: true, effort: 0.5, time: 'Abends', cost: 14, tip: 'Eintritt ~108 CNY; ab Dämmerung voll beleuchtet', lat: 28.7445, lon: 109.9412 , photo: wmImg('Furongzhen_nuit.jpg') },
+          { id: 'frg-waterfall', title: 'Wasserfall-Abend & Lichtshow', must: true, effort: 0.5, time: 'Abends', cost: 15, tip: 'Eintritt ~108 CNY; ab Dämmerung voll beleuchtet', lat: 28.7445, lon: 109.9412 , photo: wmImg('Furongzhen_nuit.jpg') },
           { id: 'frg-town', title: 'Tujia-Pfahlbauten & Stege', must: true, effort: 0.35, time: 'Vorm.', cost: 0, tip: 'Morgens vor den Tagesgruppen durch die Gassen', lat: 28.7432, lon: 109.9400 , photo: wmImg('Furongzhen_nuit.jpg') },
           { id: 'frg-mhist', title: '🏛️ Xizhou Tusi-Bronzesäule (Museum)', must: false, effort: 0.2, time: 'Vorm.', cost: 0, tip: 'Über 1.000 Jahre alte Bronzesäule & Tujia-Geschichte (im Altstadt-Ticket)', lat: 28.7450, lon: 109.9420 , photo: wmImg('Furongzhen_nuit.jpg') }
         ]
@@ -738,17 +780,17 @@
         photo: 'https://images.chinahighlights.com/allpicture/2025/12/1afd2ccd6b8d41e0a9823e2e344d730d_cut_600x550_446_1773915681.jpg',
         whyTags: ['Klippenhäuser', 'Lichtshow 18:30', 'Wasserfall-Canyon'],
         defaultDays: 1, defaultRest: 0, minDays: 0, maxDays: 4, transferDeduction: 0.4,
-        hotelPerNightPP: 16, foodPerDayPP: 11, localTransportPerDayPP: 4,
+        hotelPerNightPP: 18, hotelLowPP: 14, hotelHighPP: 30, transferPP: 8, foodPerDayPP: 11, localTransportPerDayPP: 4,
         sleepZone: {
           title: 'Wangxian Tal-Eingang / Klippen-Minsu',
-          priceLabel: '~16 € p. P./N.',
+          priceLabel: '~18 € p. P./N. (Trip.com)',
           reason: 'Direkt am Tal-Tor für Abend-Lichtshow & leeren Nebel-Morgen (~1h Shuttle ab Shangrao HSR).',
           lat: 28.5975, lon: 118.1430, radiusM: 1600
         },
         nextLeg: { mode: 'rail', to: 'hgh', label: 'Shuttle + Schnellzug → Hangzhou', duration: '1h 50m', cost: 24 },
         hubs: [{ name: 'Shangrao HSR (~1h Shuttlebus)', lat: 28.4931, lon: 118.0044, kind: 'rail' }],
         activities: [
-          { id: 'wxv-cliff', title: 'Klippenhäuser & Lichtshow (18:30)', must: true, effort: 0.5, time: 'Nachm./Abend', cost: 18, tip: 'Eintritt ~140 CNY; Beleuchtung ab ~18:30 Uhr — ab 15 Uhr rein', lat: 28.5992, lon: 118.1450 , photo: 'https://images.chinahighlights.com/allpicture/2025/12/1afd2ccd6b8d41e0a9823e2e344d730d_cut_600x550_446_1773915681.jpg' },
+          { id: 'wxv-cliff', title: 'Klippenhäuser & Lichtshow (18:30)', must: true, effort: 0.5, time: 'Nachm./Abend', cost: 20, tip: 'Eintritt ~140 CNY; Beleuchtung ab ~18:30 Uhr — ab 15 Uhr rein', lat: 28.5992, lon: 118.1450 , photo: 'https://images.chinahighlights.com/allpicture/2025/12/1afd2ccd6b8d41e0a9823e2e344d730d_cut_600x550_446_1773915681.jpg' },
           { id: 'wxv-canyon', title: 'Schlucht-Wanderweg & Wasserfälle', must: true, effort: 0.35, time: 'Morgens/Nachm.', cost: 0, tip: 'Im Ticket inkl.; morgens ruhig mit Talnebel', lat: 28.6015, lon: 118.1480 , photo: wmImg('19190-SanQingShan_(45434925915).jpg') },
           { id: 'wxv-raft', title: 'Canyon-Rafting & Glassteg', must: false, effort: 0.25, time: 'Nachm.', cost: 18, tip: 'Optional bei gutem Wetter im Tal', lat: 28.5970, lon: 118.1465 , photo: wmImg('19190-SanQingShan_(45434925915).jpg') },
           { id: 'wxv-sanqing', title: 'Ausflug Mount Sanqing (UNESCO)', must: false, effort: 1.0, time: 'Ganztags', cost: 32, tip: 'Nur bei ≥ 2 Nächten; ~1,5h Fahrt ab Tal', lat: 28.9120, lon: 118.0620 , photo: wmImg('19190-SanQingShan_(45434925915).jpg') },
@@ -761,10 +803,10 @@
         photo: wmImg('Longjing_Tea_field,_Dragon_Well_area,_Meijiawu_China.jpg'),
         whyTags: ['Longjing-Teefelder', 'Zen-Tempel', 'Hema-Roboter'],
         defaultDays: 3, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
-        hotelPerNightPP: 11, foodPerDayPP: 11.5, localTransportPerDayPP: 2.5,
+        hotelPerNightPP: 15, hotelLowPP: 12.5, hotelHighPP: 19, transferPP: 0, foodPerDayPP: 11.5, localTransportPerDayPP: 2.5,
         sleepZone: {
           title: 'Westsee-Westseite / Longjing',
-          priceLabel: '~11 € p. P./N.',
+          priceLabel: '~15 € p. P./N. (Trip.com)',
           reason: 'Grün direkt an Teefeldern & Waldtempeln, 15 Min. zum Westsee.',
           lat: 30.2320, lon: 120.1180, radiusM: 2200
         },
@@ -789,10 +831,10 @@
         photo: wmImg('Shanghai_Skyline_from_the_Bund.jpg'),
         whyTags: ['Unitree Roboter', 'Baosteel / VW Werk', 'Bund Skyline'],
         defaultDays: 4, defaultRest: 1, minDays: 0, maxDays: 7, transferDeduction: 0.15,
-        hotelPerNightPP: 13, foodPerDayPP: 12.5, localTransportPerDayPP: 3,
+        hotelPerNightPP: 18, hotelLowPP: 13, hotelHighPP: 28, transferPP: 0, foodPerDayPP: 12.5, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Jing’an / French Concession',
-          priceLabel: '~13 € p. P./N.',
+          priceLabel: '~18 € p. P./N. (Trip.com)',
           reason: 'Zu Fuß zu Unitree & Cafés; Metro 2 direkt zu Bund & Hongqiao.',
           lat: 31.2210, lon: 121.4480, radiusM: 2200
         },
@@ -817,10 +859,10 @@
         photo: wmImg('Great_Wall_of_China_July_2006.JPG'),
         whyTags: ['Große Mauer', 'Verbotene Stadt', 'Imperial Cats'],
         defaultDays: 4, defaultRest: 1, minDays: 0, maxDays: 7, transferDeduction: 0.4,
-        hotelPerNightPP: 12, foodPerDayPP: 12, localTransportPerDayPP: 3,
+        hotelPerNightPP: 19.5, hotelLowPP: 16.5, hotelHighPP: 24, transferPP: 14, foodPerDayPP: 12, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Dongcheng / Hutongs',
-          priceLabel: '~12 € p. P./N.',
+          priceLabel: '~19,5 € p. P./N. (Trip.com)',
           reason: 'Mitten im historischen Peking: kurz zur Verbotenen Stadt & Hutongs.',
           lat: 39.9260, lon: 116.4160, radiusM: 2800
         },
@@ -847,10 +889,10 @@
         photo: wmImg('Ho_Hoan_Kiem_(13574475044).jpg'),
         whyTags: ['Old Quarter', 'Egg Coffee', 'Train Street'],
         defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 5, transferDeduction: 0.4,
-        hotelPerNightPP: 8, foodPerDayPP: 8.5, localTransportPerDayPP: 2, isTestStop: true,
+        hotelPerNightPP: 8.5, hotelLowPP: 6.5, hotelHighPP: 10.5, transferPP: 5, foodPerDayPP: 8.5, localTransportPerDayPP: 2, isTestStop: true,
         sleepZone: {
           title: 'Old Quarter / Hoan-Kiem-See',
-          priceLabel: '~8 € p. P./N.',
+          priceLabel: '~8,5 € p. P./N. (Trip.com)',
           reason: 'Alles zu Fuß: Egg Coffee, Train Street & Shuttle nach Hạ Long.',
           lat: 21.0330, lon: 105.8520, radiusM: 1500
         },
@@ -871,10 +913,10 @@
         photo: wmImg('Ha_Long_Bay,_Vietnam.jpg'),
         whyTags: ['Lan Ha Kajak-Tour', 'Cát Bà Dschungel', 'Yên Tử Zen-Berg'],
         defaultDays: 6, defaultRest: 0, minDays: 0, maxDays: 8, transferDeduction: 0.4,
-        hotelPerNightPP: 8, foodPerDayPP: 8.5, localTransportPerDayPP: 3,
+        hotelPerNightPP: 14.5, hotelLowPP: 7, hotelHighPP: 22, transferPP: 10, foodPerDayPP: 8.5, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Cát Bà Town (am Pier & Park)',
-          priceLabel: '~8 € p. P./N.',
+          priceLabel: '~14,5 € p. P./N. (Trip.com)',
           reason: 'Direkt an Bootspier & Nationalpark; ~45 Min. zum Airport HPH.',
           lat: 20.7270, lon: 107.0480, radiusM: 2800
         },
@@ -884,9 +926,9 @@
           { name: 'Ben Beo Bootspier', lat: 20.7215, lon: 107.0620, kind: 'port' }
         ],
         activities: [
-          { id: 'hlb-boat', title: 'Lan Ha / Hạ Long Tagestour + Kajak', must: true, effort: 1.0, time: 'Ganztags', cost: 40, tip: 'SB-Entscheidung: Tagestour statt Overnight', lat: 20.7580, lon: 107.1180 , photo: wmImg('Kayak_Cát_Bà.jpg') },
+          { id: 'hlb-boat', title: 'Lan Ha / Hạ Long Tagestour + Kajak', must: true, effort: 1.0, time: 'Ganztags', cost: 30, tip: 'SB-Entscheidung: Tagestour statt Overnight', lat: 20.7580, lon: 107.1180 , photo: wmImg('Kayak_Cát_Bà.jpg') },
           { id: 'hlb-park', title: 'Cát Bà Nationalpark (Ngu Lam)', must: true, effort: 0.75, time: 'Vorm.', cost: 5, tip: 'Dschungel-Wanderung + Hospital Cave', lat: 20.7950, lon: 106.9950 , photo: wmImg('Cat_Ba_Vietnam-Feb06.jpg') },
-          { id: 'hlb-yentu', title: 'Yên Tử Zen-Berg (1.068 m)', must: true, effort: 1.0, time: 'Ganztags', cost: 5, tip: 'Bambuswald & Pagoden (Seilbahn optional)', lat: 21.1580, lon: 106.7180 , photo: wmImg('Phong_cảnh_núi_Yên_Tử.jpg') },
+          { id: 'hlb-yentu', title: 'Yên Tử Zen-Berg (1.068 m)', must: true, effort: 1.0, time: 'Ganztags', cost: 5, tip: 'Bambuswald & Pagoden; +25 € Anfahrt ab Cát Bà im Budget', lat: 21.1580, lon: 106.7180 , photo: wmImg('Phong_cảnh_núi_Yên_Tử.jpg') },
           { id: 'hlb-moto', title: 'Roller-Inselrunde & Cannon Fort', must: true, effort: 0.75, time: 'Nachm.', cost: 8, tip: 'Sonnenuntergang über der Karst-Bucht', lat: 20.7330, lon: 107.0320 , photo: wmImg('Ha_Long_Bay,_Vietnam,_Islands.jpg') },
           { id: 'hlb-chill', title: 'Strand- & Bucht-Tag (Cat Co)', must: true, effort: 0.75, time: 'Flexibel', cost: 0, tip: 'Cat Co 1–3 fußläufig erreichbar', lat: 20.7180, lon: 107.0530 , photo: wmImg('Ha_Long_Bay,_Vietnam.jpg') },
           { id: 'hlb-mhist', title: '🏛️ Quang Ninh Museum (Hạ Long Geschichte)', must: false, effort: 0.35, time: 'Nachm.', cost: 2, tip: 'Schwarzer Glasbau: Nordvietnam-Geschichte, Kohle & Bucht-Geologie', lat: 20.9495, lon: 107.0935 , photo: wmImg('Quang_Ninh_Museum_and_Quang_Ninh_Library_facades.jpg') },
@@ -899,10 +941,10 @@
         photo: wmImg('Bai-sao-phu-quoc-tuonglamphotos.jpg'),
         whyTags: ['Schnorchel-Bootstour', 'Weiße Strände', 'Okt.-Regeneration'],
         defaultDays: 7, defaultRest: 1, minDays: 0, maxDays: 10, transferDeduction: 0.4,
-        hotelPerNightPP: 9, foodPerDayPP: 9, localTransportPerDayPP: 3.5,
+        hotelPerNightPP: 11.5, hotelLowPP: 7, hotelHighPP: 17.5, transferPP: 6, foodPerDayPP: 9, localTransportPerDayPP: 3.5,
         sleepZone: {
           title: 'Long Beach Süd / Nähe An Thoi',
-          priceLabel: '~9 € p. P./N.',
+          priceLabel: '~11,5 € p. P./N. (Trip.com)',
           reason: 'Sonnenuntergangs-Strand & kurz zum Hafen An Thoi für Schnorcheltouren.',
           lat: 10.1400, lon: 103.9850, radiusM: 3200
         },
@@ -925,11 +967,11 @@
         lat: 10.7769, lon: 106.7009,
         photo: wmImg('Ho_Chi_Minh_City_Skyline_(night).jpg'),
         whyTags: ['War Museum & Cu Chi', 'Lotustee & Streetfood', '1 Leer-Tag'],
-        defaultDays: 5, defaultRest: 1, minDays: 0, maxDays: 8, transferDeduction: 0.3,
-        hotelPerNightPP: 9, foodPerDayPP: 9.5, localTransportPerDayPP: 2.5,
+        defaultDays: 4, defaultRest: 1, minDays: 0, maxDays: 8, transferDeduction: 0.3,
+        hotelPerNightPP: 8.5, hotelLowPP: 6.5, hotelHighPP: 10, transferPP: 4, foodPerDayPP: 9.5, localTransportPerDayPP: 2.5,
         sleepZone: {
           title: 'District 1 (Tao Dan / Ben Thanh)',
-          priceLabel: '~9 € p. P./N.',
+          priceLabel: '~8,5 € p. P./N. (Trip.com)',
           reason: 'Sights, Streetfood & Teehäuser zu Fuß; 25 Min. zum Airport SGN.',
           lat: 10.7740, lon: 106.6950, radiusM: 1800
         },
@@ -947,18 +989,35 @@
       }
     ];
 
+    const BUDGET_LIMIT_PP = 2500;
     const SB_OPTIONS_MASTER = [
-      { id: 'sharedBag', label: '1 gemeinsamer Koffer (Asien-Flüge)', desc: 'Spart ~25 € p. P.', deltaPP: -25, defaultOn: true },
-      { id: 'yentuCable', label: 'Seilbahn Yên Tử Mountain', desc: 'Statt komplett zu Fuß', deltaPP: 15, defaultOn: false },
-      { id: 'wallCable', label: 'Seilbahn & Rodelbahn Mauer', desc: 'Mutianyu hoch & runter', deltaPP: 18, defaultOn: false },
-      { id: 'glassBridge', label: 'Glasbrücke Zhangjiajie', desc: 'Synchron mit Aktivität', deltaPP: 25, defaultOn: false, linkedActivity: { stopId: 'zjj', actId: 'zjj-glass' } },
-      { id: 'privateBoat', label: 'Phú Quốc: Privates Speedboot', desc: 'Statt geteilter Tour', deltaPP: 30, defaultOn: false },
-      { id: 'szxGuided', label: 'Shenzhen: Guided Tech-Tour', desc: 'GYG/Klook statt DIY', deltaPP: 55, defaultOn: false },
-      { id: 'factoryTour', label: 'Factory Tour Shanghai (WeChat)', desc: 'Baosteel / SAIC VW DIY', deltaPP: 0, defaultOn: true, linkedActivity: { stopId: 'sha', actId: 'sha-factory' } }
+      { id: 'simpleRooms', group: 'save', label: 'Günstigste gute Zimmer', desc: 'Je Ort drittbilligstes Privatzimmer auf Trip.com (Note 8+)', defaultOn: false },
+      { id: 'streetfood', group: 'save', label: 'Konsequent Streetfood', desc: '15 % weniger für Essen, kaum Cafés', defaultOn: false },
+      { id: 'lessShopping', group: 'save', label: 'Weniger Shopping', desc: '20 € statt 60 € für Mitbringsel', defaultOn: false },
+      { id: 'studentZjj', group: 'save', label: 'Studententarif Zhangjiajie', desc: 'Nur mit gültigem Studentenausweis, ohne Garantie', defaultOn: false },
+      { id: 'sharedBag', group: 'save', label: '1 gemeinsamer Koffer (Asien-Flüge)', desc: 'Handgepäck + ein Koffer zu zweit', defaultOn: true },
+      { id: 'yentuCable', group: 'extra', label: 'Seilbahn Yên Tử Mountain', desc: 'Statt komplett zu Fuß', costPP: 15, stopId: 'hlb', defaultOn: false },
+      { id: 'wallCable', group: 'extra', label: 'Seilbahn & Rodelbahn Mauer', desc: 'Mutianyu hoch & runter', costPP: 18, stopId: 'pek', defaultOn: false },
+      { id: 'glassBridge', group: 'extra', label: 'Glasbrücke Zhangjiajie', desc: 'Synchron mit Aktivität', defaultOn: false, linkedActivity: { stopId: 'zjj', actId: 'zjj-glass' } },
+      { id: 'privateBoat', group: 'extra', label: 'Phú Quốc: Privates Speedboot', desc: 'Aufpreis zur geteilten Tour', costPP: 30, stopId: 'pqc', defaultOn: false },
+      { id: 'szxGuided', group: 'extra', label: 'Shenzhen: Guided Tech-Tour', desc: 'GYG/Klook statt DIY', costPP: 55, stopId: 'szx', defaultOn: false },
+      { id: 'factoryTour', group: 'extra', label: 'Factory Tour Shanghai (WeChat)', desc: 'Baosteel / SAIC VW DIY', defaultOn: true, linkedActivity: { stopId: 'sha', actId: 'sha-factory' } }
+    ];
+
+    // Fixkosten je Person: [günstig, Basis, teuer]
+    const FIXED_COSTS = [
+      { id: 'insurance', label: 'Auslandskrankenversicherung', v: [14, 31, 45] },
+      { id: 'sim', label: 'eSIM + VPN (2 Länder)', v: [25, 40, 55] },
+      { id: 'laundry', label: 'Wäsche (5–6×)', v: [10, 20, 30] },
+      { id: 'fees', label: 'Karten- & Automatengebühren', v: [5, 10, 25] },
+      { id: 'kit', label: 'Reiseapotheke, Adapter, Powerbank', v: [5, 15, 40] },
+      { id: 'home', label: 'Fahrt zum BER + Essen in Doha', v: [5, 18, 30] },
+      { id: 'shopping', label: 'Mitbringsel & Shopping', v: [20, 60, 100] },
+      { id: 'buffer', label: 'Unvorhergesehenes', v: [0, 60, 150] }
     ];
 
     // =========================================================================
-    // 1B. VERIFIED TRAIN / FLIGHT / SHUTTLE SCHEDULES (12306 / TRIP.COM / QR)
+    // 1B. ZUG- UND FLUGZEITEN: Fahrplanstand 2026 als Richtwert (Fahrplan 09/2027 gibt es noch nicht)
     // =========================================================================
     const DAY_START_MIN = 8 * 60;  // 08:00 Uhr Sightseeing-Start
     const DAY_END_MIN   = 21 * 60; // 21:00 Uhr Sightseeing-Ende (13 Std. = 1,0 voller Tag)
@@ -976,7 +1035,7 @@
         ]
       },
       'szx->gln': {
-        mode: 'rail', cost: 30, fromHub: 'Shenzhen North', toHub: 'Guilin North (+2h Shuttle)',
+        mode: 'rail', cost: 33, fromHub: 'Shenzhen North', toHub: 'Guilin North (+2h Shuttle)',
         preBufferMin: 60, postBufferMin: 135,
         bufferNote: '60m Bahnhof + ~2h Shuttle nach Longji',
         options: [
@@ -987,7 +1046,7 @@
         ]
       },
       'szx->zjj': {
-        mode: 'rail', cost: 62, fromHub: 'Shenzhen North', toHub: 'Zhangjiajie West',
+        mode: 'rail', cost: 68, fromHub: 'Shenzhen North', toHub: 'Zhangjiajie West',
         preBufferMin: 60, postBufferMin: 50,
         bufferNote: '60m Bahnhof + 50m nach Wulingyuan',
         options: [
@@ -996,12 +1055,33 @@
         ]
       },
       'gln->zjj': {
-        mode: 'rail', cost: 45, fromHub: 'Guilin North (ab Longji)', toHub: 'Zhangjiajie West',
+        mode: 'rail', cost: 50, fromHub: 'Guilin North (ab Longji)', toHub: 'Zhangjiajie West',
         preBufferMin: 150, postBufferMin: 50,
         bufferNote: '2h Shuttle ab Longji + 50m Wulingyuan',
         options: [
           { id: 'early', slot: 'Vorm.', train: 'D3970', dep: '09:43', arr: '16:29', durMin: 406, note: 'Direkt · abends entspannt in ZJJ', recommended: true },
           { id: 'aft',   slot: 'Nachm.', train: 'D3968', dep: '14:55', arr: '22:07', durMin: 432, note: 'Direkt · Vormittag noch in Longji' }
+        ]
+      },
+      'gln->ckg': {
+        mode: 'rail', cost: 50, fromHub: 'Guilin (ab Longji)', toHub: 'Chongqing West',
+        preBufferMin: 150, postBufferMin: 50,
+        bufferNote: '2h Shuttle ab Longji + 50m Metro Jiefangbei',
+        options: [
+          { id: 'mid', slot: 'Mittag', train: 'G3740', dep: '10:50', arr: '15:29', durMin: 279, note: 'Direkt · Abend in Hongyadong; Bahnhof in Guilin (Nord/West) prüfen', recommended: true },
+          { id: 'aft', slot: 'Nachm.', train: 'G3728', dep: '15:28', arr: '19:30', durMin: 242, note: 'Direkt · Vormittag noch in Longji' },
+          { id: 'eve', slot: 'Abend', train: 'G2930', dep: '17:47', arr: '22:00', durMin: 253, note: 'Direkt · fast ganzer Tag Longji' }
+        ]
+      },
+      'ckg->zjj': {
+        mode: 'rail', cost: 33, fromHub: 'Chongqing East', toHub: 'Zhangjiajie West',
+        preBufferMin: 75, postBufferMin: 50,
+        bufferNote: '75m Metro/Check-in + 50m nach Wulingyuan',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G2427', dep: '08:08', arr: '10:42', durMin: 154, note: 'Direkt · Nachmittag im Park' },
+          { id: 'noon', slot: 'Mittag', train: 'G3375', dep: '12:14', arr: '15:06', durMin: 172, note: 'Direkt · ruhiger Morgen', recommended: true },
+          { id: 'aft', slot: 'Nachm.', train: 'G2433', dep: '14:18', arr: '16:27', durMin: 129, note: 'Schnellster Zug' },
+          { id: 'eve', slot: 'Abend', train: 'G2441', dep: '19:17', arr: '21:57', durMin: 160, note: 'Direkt · voller Tag Chongqing' }
         ]
       },
       'zjj->frg': {
@@ -1015,7 +1095,7 @@
         ]
       },
       'zjj->wxv': {
-        mode: 'rail', cost: 52, fromHub: 'Zhangjiajie West', toHub: 'Shangrao (+1h Shuttle)',
+        mode: 'rail', cost: 57, fromHub: 'Zhangjiajie West', toHub: 'Shangrao (+1h Shuttle)',
         preBufferMin: 65, postBufferMin: 75,
         bufferNote: '65m ab Wulingyuan + 1h Shuttlebus ins Tal',
         options: [
@@ -1025,7 +1105,7 @@
         ]
       },
       'frg->wxv': {
-        mode: 'rail', cost: 50, fromHub: 'Furongzhen HSR', toHub: 'Shangrao (+1h Shuttle)',
+        mode: 'rail', cost: 55, fromHub: 'Furongzhen HSR', toHub: 'Shangrao (+1h Shuttle)',
         preBufferMin: 35, postBufferMin: 75,
         bufferNote: '35m Bahnhof + 1h Shuttlebus ins Tal',
         options: [
@@ -1034,7 +1114,7 @@
         ]
       },
       'zjj->hgh': {
-        mode: 'rail', cost: 68, fromHub: 'Zhangjiajie West', toHub: 'Hangzhou East',
+        mode: 'rail', cost: 75, fromHub: 'Zhangjiajie West', toHub: 'Hangzhou East',
         preBufferMin: 65, postBufferMin: 40,
         bufferNote: '65m ab Wulingyuan + 40m Westsee',
         options: [
@@ -1043,7 +1123,7 @@
         ]
       },
       'frg->hgh': {
-        mode: 'rail', cost: 65, fromHub: 'Furongzhen HSR', toHub: 'Hangzhou East',
+        mode: 'rail', cost: 72, fromHub: 'Furongzhen HSR', toHub: 'Hangzhou East',
         preBufferMin: 35, postBufferMin: 40,
         bufferNote: '35m Bahnhof + 40m Westsee',
         options: [
@@ -1051,7 +1131,7 @@
         ]
       },
       'wxv->hgh': {
-        mode: 'rail', cost: 24, fromHub: 'Shangrao (1h Shuttle ab Tal)', toHub: 'Hangzhou East',
+        mode: 'rail', cost: 26, fromHub: 'Shangrao (1h Shuttle ab Tal)', toHub: 'Hangzhou East',
         preBufferMin: 90, postBufferMin: 40,
         bufferNote: '1h Shuttle ab Tal + 30m Check-in · 40m Westsee',
         options: [
@@ -1062,7 +1142,7 @@
         ]
       },
       'hgh->sha': {
-        mode: 'rail', cost: 10, fromHub: 'Hangzhou East', toHub: 'Shanghai Hongqiao',
+        mode: 'rail', cost: 11, fromHub: 'Hangzhou East', toHub: 'Shanghai Hongqiao',
         preBufferMin: 50, postBufferMin: 40,
         bufferNote: '50m Metro/Check-in + 40m Metro Jing’an',
         options: [
@@ -1072,7 +1152,7 @@
         ]
       },
       'sha->pek': {
-        mode: 'rail', cost: 80, fromHub: 'Shanghai Hongqiao', toHub: 'Beijing South',
+        mode: 'rail', cost: 90, fromHub: 'Shanghai Hongqiao', toHub: 'Beijing South',
         preBufferMin: 60, postBufferMin: 45,
         bufferNote: '60m Metro/Check-in + 45m Hutongs',
         options: [
@@ -1092,7 +1172,7 @@
         ]
       },
       'pek->hlb': {
-        mode: 'flight', cost: 142, fromHub: 'PEK / PKX', toHub: 'HAN + Shuttle Cát Bà',
+        mode: 'flight', cost: 130, shuttlePP: 22, fromHub: 'PEK / PKX', toHub: 'HAN + Shuttle Cát Bà',
         preBufferMin: 150, postBufferMin: 180,
         bufferNote: '2,5h Airport + 3h Immigration & Direkt-Shuttle Cát Bà',
         options: [
@@ -1101,7 +1181,7 @@
         ]
       },
       'han->hlb': {
-        mode: 'shuttle', cost: 12, fromHub: 'Hanoi Old Quarter', toHub: 'Cát Bà Town',
+        mode: 'shuttle', cost: 15, fromHub: 'Hanoi Old Quarter', toHub: 'Cát Bà Town',
         preBufferMin: 20, postBufferMin: 15,
         bufferNote: 'Abholung Hotel + Fähre/Bus',
         options: [
@@ -1132,7 +1212,7 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (MAX 43 TOTAL / MAX 28 CHINA)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v5';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v6';
 
     function createDefaultState() {
       const days = {}, rest = {}, activeActs = {};
@@ -1154,9 +1234,14 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
+        const isOld = !raw;
+        if (isOld) raw = localStorage.getItem('china_vietnam_leaflet_v5');
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
+        // Alter Stand mit unveränderten Nächten: neue Standard-Nächte übernehmen, sonst eigene behalten.
+        const OLD = { hkg: 2, szx: 5, gln: 3, zjj: 3, frg: 0, wxv: 1, hgh: 3, sha: 4, pek: 4, han: 0, hlb: 6, pqc: 7, sgn: 5 };
+        if (isOld && parsed.days && Object.keys(OLD).every(k => parsed.days[k] === OLD[k])) delete parsed.days;
         const def = createDefaultState();
         const merged = {
           ...def, ...parsed,
@@ -1259,21 +1344,29 @@
       return h > 0 ? (m > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${h}h`) : `${m}m`;
     }
 
+    function distKm(a, b) {
+      const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+      return 12742 * Math.asin(Math.sqrt(h));
+    }
+
     function getLegSpec(fromStop, toStop) {
       const key = `${fromStop.id}->${toStop.id}`;
       if (LEG_CATALOG[key]) return { key, from: fromStop, to: toStop, ...LEG_CATALOG[key] };
+      // Keine recherchierte Verbindung: Dauer und Preis nur aus der Luftlinie geschaetzt, keine Zugnummer, keine Uhrzeit.
       const mode = (fromStop.country !== toStop.country) ? 'flight' : (fromStop.country === 'china' ? 'rail' : 'flight');
+      const km = distKm(fromStop, toStop);
+      const dur = Math.round((mode === 'rail' ? km * 1.3 / 180 * 60 + 20 : km / 750 * 60 + 35) / 10) * 10;
+      const cost = Math.round(mode === 'rail' ? Math.max(8, km * 0.085) : (fromStop.country !== toStop.country ? 100 : 35) + km * 0.03);
+      const dep = 9 * 60 + 30; // nur Rechenannahme fuer die Netto-Zeit
       return {
-        key, from: fromStop, to: toStop,
-        mode, cost: fromStop.nextLeg ? fromStop.nextLeg.cost : 45,
+        key, from: fromStop, to: toStop, estimated: true, mode, cost,
+        shuttlePP: toStop.id === 'hlb' ? 22 : 0,
         fromHub: fromStop.shortName, toHub: toStop.shortName,
         preBufferMin: mode === 'flight' ? 120 : 60,
-        postBufferMin: mode === 'flight' ? 60 : 45,
+        postBufferMin: (mode === 'flight' ? 60 : 45) + (toStop.id === 'hlb' ? 120 : 0),
         bufferNote: 'Geschätzter Transfer-Puffer',
-        options: [
-          { id: 'early', slot: 'Früh', train: mode === 'rail' ? 'HSR' : 'Flug', dep: '08:30', arr: '13:30', durMin: 300, note: 'Direkt/Kombi', recommended: true },
-          { id: 'aft',   slot: 'Nachm.', train: mode === 'rail' ? 'HSR' : 'Flug', dep: '14:00', arr: '19:00', durMin: 300, note: 'Direkt/Kombi' }
-        ]
+        options: [{ id: 'est', slot: 'Offen', train: 'nicht geprüft', dep: fmtHM(dep), arr: fmtHM(Math.min(dep + dur, 1439)), durMin: dur, note: 'grobe Schätzung', recommended: true }]
       };
     }
 
@@ -1358,35 +1451,54 @@
       return { days, rest, available, selectedEffort, mustEffort, score, label, color, bg, activityCost, onSite };
     }
 
+    // Jeder Posten ist ein Tripel [günstig, Basis, teuer] je Person. Keine versteckten Rabatte.
     function computeBudget(sched) {
       const mult = state.priceMode === 'total' ? 2 : 1;
-      let flightsPP = 631 + 130 + 55 + 48 - (state.options.sharedBag ? 25 : 0);
-      let hotelsPP = 0, foodPP = 0, localTransPP = 0, railPP = 0, activitiesPP = 0;
+      const o = state.options;
+      const add = (t, lo, b, hi) => { t[0] += lo; t[1] += b; t[2] += hi; };
+      const pct = (t, b, lo, hi) => add(t, b * lo, b, b * hi);
+      const flights = [0, 0, 0], hotels = [0, 0, 0], food = [0, 0, 0], rail = [0, 0, 0], local = [0, 0, 0], transfers = [0, 0, 0], acts = [0, 0, 0], extras = [0, 0, 0];
+
+      pct(flights, 631, 0.95, 1.2);
+      let asiaFlights = 0, railLegs = 0;
+      sched.activeLegs.forEach(l => {
+        if (l.mode === 'flight') { asiaFlights++; pct(flights, l.cost, 0.85, 1.3); }
+        else if (l.mode === 'rail') { railLegs++; pct(rail, l.cost, 0.9, 1.2); }
+        else pct(transfers, l.cost, 0.8, 1.3);
+        if (l.shuttlePP) pct(transfers, l.shuttlePP, 0.8, 1.3);
+      });
+      if (asiaFlights && o.sharedBag) add(flights, -25, -25, -25);
+
       STOPS_MASTER.forEach(s => {
         const d = state.days[s.id] || 0;
-        if (d > 0) {
-          hotelsPP += d * (s.hotelPerNightPP * 0.9);
-          foodPP += d * (s.foodPerDayPP * 0.9);
-          localTransPP += d * (s.localTransportPerDayPP * 0.65);
-          activitiesPP += computeStopScore(s, sched.activeLegs).activityCost * 0.72;
-        }
+        if (d <= 0) return;
+        add(hotels, d * s.hotelLowPP, d * (o.simpleRooms ? s.hotelLowPP : s.hotelPerNightPP), d * s.hotelHighPP);
+        pct(food, d * s.foodPerDayPP * (o.streetfood ? 0.85 : 1), o.streetfood ? 0.95 : 0.8, 1.25);
+        pct(local, d * s.localTransportPerDayPP, 0.8, 1.3);
+        pct(transfers, s.transferPP, 0.8, 1.4);
+        pct(acts, computeStopScore(s, sched.activeLegs).activityCost, 0.9, 1.15);
       });
-      sched.activeLegs.forEach(l => {
-        if (l.mode === 'rail') railPP += l.cost * 0.9;
-        else if (l.mode === 'shuttle') localTransPP += l.cost;
-        else if (l.key === 'pek->hlb') localTransPP += 12; // Direkt-Shuttle HAN -> Cat Ba
-      });
-      const transportTotalPP = Math.round(railPP + localTransPP);
-      let optionsExtraPP = (state.options.yentuCable ? 15 : 0) + (state.options.wallCable ? 18 : 0) + (state.options.privateBoat ? 30 : 0) + (state.options.szxGuided ? 55 : 0);
-      const activitiesTotalPP = Math.round(activitiesPP + optionsExtraPP);
-      const extrasPP = 115;
-      const totalPP = Math.round(flightsPP + hotelsPP + foodPP + transportTotalPP + activitiesTotalPP + extrasPP);
-      return {
-        mult, flights: Math.round(flightsPP * mult), hotels: Math.round(hotelsPP * mult),
-        food: Math.round(foodPP * mult), transport: Math.round(transportTotalPP * mult),
-        railOnly: Math.round(railPP * mult), activities: Math.round(activitiesTotalPP * mult),
-        extras: Math.round(extrasPP * mult), total: Math.round(totalPP * mult), totalPP
-      };
+      if ((state.days.hlb || 0) > 0 && state.activeActs.hlb['hlb-yentu']) pct(transfers, 25, 0.7, 1.6);
+      SB_OPTIONS_MASTER.forEach(x => { if (x.costPP && o[x.id] && (state.days[x.stopId] || 0) > 0) pct(acts, x.costPP, 0.9, 1.15); });
+      if (o.studentZjj && (state.days.zjj || 0) > 0 && state.activeActs.zjj['zjj-avatar']) add(acts, -17, -17, -17);
+      FIXED_COSTS.forEach(f => f.id === 'shopping' && o.lessShopping ? add(extras, 10, 20, 40) : add(extras, ...f.v));
+
+      const groups = { flights, hotels, food, rail, local, transfers, acts, extras };
+      const sum = i => Object.values(groups).reduce((acc, t) => acc + t[i], 0);
+      const low = Math.min(sum(0), sum(1)), totalPP = Math.round(sum(1));
+      const r = v => Math.round(v * mult);
+      return { mult, groups, low: r(low), total: totalPP * mult, high: r(sum(2)), totalPP, railLegs, asiaFlights, r };
+    }
+
+    // Echte Wirkung eines Schalters: einmal mit, einmal ohne rechnen.
+    function optionEffect(opt) {
+      const link = opt.linkedActivity;
+      const set = v => { state.options[opt.id] = v; if (link) state.activeActs[link.stopId][link.actId] = v; };
+      const was = !!state.options[opt.id];
+      set(true); const on = computeBudget(computeSchedule()).total;
+      set(false); const off = computeBudget(computeSchedule()).total;
+      set(was);
+      return on - off;
     }
 
     // =========================================================================
@@ -1731,6 +1843,16 @@
       const modeIcon = leg.mode === 'rail' ? '🚄' : leg.mode === 'flight' ? '✈️' : '🚐';
       const sel = leg.selected;
       const modeCls = leg.mode;
+      if (leg.estimated) {
+        return `
+        <div class="${compact ? `leg-connector ${modeCls}` : ''} space-y-1" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold truncate">${modeIcon} ${leg.from.shortName} → ${leg.to.shortName}</span>
+            <span class="font-bold tabular-nums shrink-0" style="color:#c96a00;">grob ~${fmtDur(sel.durMin)} · ~${leg.cost} €</span>
+          </div>
+          <div class="text-[10.5px] leading-snug" style="color:#c96a00;">⚠️ Verbindung nicht geprüft: Dauer und Preis nur aus der Entfernung geschätzt, evtl. mit Umstieg. Vor dem Planen in der 12306-App nachsehen.</div>
+        </div>`;
+      }
       const chips = leg.options.map(o => {
         const isAct = o.id === sel.id;
         return `
@@ -1778,6 +1900,16 @@
         alerts.push({ color: '#34c759', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week).` });
       }
       alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
+      alerts.push({ color: '#ff9500', text: 'Zugzeiten = Fahrplan 2026 als Richtwert. Der Fahrplan für 09/2027 ist noch nicht veröffentlicht.' });
+      const unchecked = sched.activeLegs.filter(l => l.estimated).map(l => `${l.from.shortName} → ${l.to.shortName}`);
+      if (unchecked.length) { hasWarn = true; alerts.push({ color: '#ff3b30', text: `Verbindung nicht geprüft: ${unchecked.join(', ')}.` }); }
+      const moon = new Date(2027, 8, 15);
+      const moonStop = STOPS_MASTER.find(s => { const x = sched.schedule[s.id]; return s.country === 'china' && x.nights > 0 && x.start <= moon && moon < x.end; });
+      if (moonStop) {
+        const travel = +sched.schedule[moonStop.id].start === +moon;
+        hasWarn = true;
+        alerts.push({ color: '#ff9500', text: `Mondfest Mi 15.09.: ${travel ? 'Reisetag nach' : 'du bist in'} ${moonStop.shortName}. Volle Züge, teurere Zimmer: früh buchen.` });
+      }
       if (sched.freeNights > 0) alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 14.10. verfügbar.` });
       const pqcStart = sched.schedule.pqc.start;
       if (pqcStart < new Date(2027, 9, 1)) {
@@ -1799,7 +1931,10 @@
       const hanDays = state.days.han || 0;
       const hanTxt = hanDays > 0 ? `Hanoi entfernen (${hanDays} T.)` : '+ Hanoi (2 T.) testen';
       document.getElementById('btn-hanoi-quick').textContent = hanTxt;
-      document.getElementById('btn-hanoi-inline').textContent = hanTxt;
+      document.getElementById('btn-hanoi-inline').textContent = hanDays > 0 ? '− Hanoi' : '+ Hanoi';
+      const ckgDays = state.days.ckg || 0;
+      document.getElementById('btn-ckg-quick').textContent = ckgDays > 0 ? `Chongqing entfernen (${ckgDays} T.)` : '+ Chongqing (3 T.) testen';
+      document.getElementById('btn-ckg-inline').textContent = ckgDays > 0 ? '− Chongqing' : '+ Chongqing';
     }
 
     function renderTimeline(sched) {
@@ -1814,7 +1949,7 @@
       }).join('');
       if (sched.freeNights > 0) html += `<div style="width:${((sched.freeNights / TOTAL_TARGET_NIGHTS) * 100).toFixed(2)}%;background:rgba(15,23,42,0.15);"></div>`;
       bar.innerHTML = html;
-      document.getElementById('timeline-mid').textContent = `${fmtDate(sched.chinaExitDate)} PEK→HAN`;
+      document.getElementById('timeline-mid').textContent = `${fmtDate(sched.chinaExitDate)} China → Vietnam`;
       document.getElementById('timeline-free-txt').textContent = sched.freeNights > 0 ? `+${sched.freeNights} frei` : '43/43 N.';
     }
 
@@ -2034,23 +2169,30 @@
 
     function renderBudgetPanel(sched, budget) {
       const isTotal = state.priceMode === 'total';
-      const maxVal = isTotal ? 6000 : 3000;
+      const maxVal = isTotal ? 8000 : 4000;
 
       document.getElementById('btn-price-pp').className = `py-1.5 rounded-lg transition cursor-pointer ${!isTotal ? 'liquid-seg-active' : 'opacity-70'}`;
       document.getElementById('btn-price-total').className = `py-1.5 rounded-lg transition cursor-pointer ${isTotal ? 'liquid-seg-active' : 'opacity-70'}`;
       document.getElementById('budget-header-mode').textContent = isTotal ? 'Gesamtbudget (2 Personen)' : 'Gesamtbudget p. P.';
       document.getElementById('budget-grand-total').textContent = fmtEur(budget.total);
-      document.getElementById('budget-target-range').textContent = isTotal ? '4.200 – 4.900 €' : '2.100 – 2.450 €';
+      document.getElementById('budget-target-range').textContent = fmtEur(BUDGET_LIMIT_PP * budget.mult);
+      const gap = budget.total - BUDGET_LIMIT_PP * budget.mult;
+      document.getElementById('budget-span').textContent = `Spanne: ${fmtEur(budget.low)} (alles günstig) bis ${fmtEur(budget.high)} (alles teuer)`;
+      const gapEl = document.getElementById('budget-gap');
+      gapEl.textContent = gap > 0 ? `${fmtEur(gap)} über deinem Limit` : `${fmtEur(-gap)} unter deinem Limit`;
+      gapEl.style.color = gap > 0 ? '#d70015' : '#15803d';
 
+      document.getElementById('btn-save-plan').textContent = state.beforePlan ? '↩ Zurück zu meinem vorherigen Plan' : 'Sparplan unter 2.500 € laden (43 Nächte)';
       const pBar = document.getElementById('budget-progress-bar');
       pBar.style.width = `${Math.min(100, (budget.total / maxVal) * 100)}%`;
-      pBar.style.background = budget.totalPP <= 2380 ? '#34c759' : budget.totalPP <= 2550 ? '#ff9500' : '#ff3b30';
+      pBar.style.background = budget.totalPP <= BUDGET_LIMIT_PP ? '#34c759' : budget.totalPP <= 2750 ? '#ff9500' : '#ff3b30';
 
-      const optList = document.getElementById('budget-options-list');
-      optList.innerHTML = SB_OPTIONS_MASTER.map(o => {
+      ['save', 'extra'].forEach(group => {
+      const optList = document.getElementById(group === 'save' ? 'budget-save-list' : 'budget-options-list');
+      optList.innerHTML = SB_OPTIONS_MASTER.filter(o => o.group === group).map(o => {
         const checked = !!state.options[o.id];
-        const deltaShown = o.deltaPP * budget.mult;
-        const deltaText = deltaShown === 0 ? 'Sync' : (deltaShown > 0 ? `+${fmtEur(deltaShown)}` : fmtEur(deltaShown));
+        const deltaShown = optionEffect(o);
+        const deltaText = deltaShown === 0 ? '0 €' : (deltaShown > 0 ? `+${fmtEur(deltaShown)}` : fmtEur(deltaShown));
         return `
           <div class="p-3 flex items-center justify-between gap-3 text-xs">
             <div class="min-w-0">
@@ -2071,19 +2213,22 @@
           renderAll();
         });
       });
+      });
 
       const rows = [
-        { name: 'Alle 4 Flüge', val: budget.flights, sub: state.options.sharedBag ? 'Qatar 631 € + Asien (1 Koffer)' : 'Qatar 631 € + Asien inkl. Gepäck' },
-        { name: `Unterkünfte (${sched.totalNights} N.)`, val: budget.hotels, sub: `CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` },
-        { name: `Essen (${sched.totalNights} T.)`, val: budget.food, sub: 'Streetfood & lokal nach SB' },
-        { name: 'Transport vor Ort', val: budget.transport, sub: `China-Züge ~${fmtEur(budget.railOnly)} + Metro/Roller` },
-        { name: 'Aktivitäten & Optionen', val: budget.activities, sub: 'Live aus gewählten Aktivitäten' },
-        { name: 'Nebenkosten & Puffer', val: budget.extras, sub: 'eSIM, VPN, Shopping (~60 €)' }
+        { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? 'Qatar 631 € + Asien (1 Koffer zu zweit)' : 'Qatar 631 € + Asien inkl. Gepäck' },
+        { name: `Unterkünfte (${sched.totalNights} N.)`, t: budget.groups.hotels, sub: `Trip.com, Privatzimmer zu zweit · CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` },
+        { name: `Essen (${sched.totalNights} T.)`, t: budget.groups.food, sub: 'Streetfood & lokale Lokale' },
+        { name: `Züge (${budget.railLegs} Fahrten)`, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht (keine Vermittlergebühr)' },
+        { name: 'Metro, Bus, Roller', t: budget.groups.local, sub: 'Täglich vor Ort' },
+        { name: 'Transfers & Shuttles', t: budget.groups.transfers, sub: 'Flughäfen, Longji, Wangxian, Mauer, Cát Bà, Yên Tử' },
+        { name: 'Eintritte & Touren', t: budget.groups.acts, sub: 'Live aus gewählten Aktivitäten' },
+        ...FIXED_COSTS.map(f => ({ name: f.label, t: f.id === 'shopping' && state.options.lessShopping ? [10, 20, 40] : f.v, sub: f.id === 'insurance' ? 'Muss ≥ 46 Tage am Stück gelten!' : '' }))
       ];
       document.getElementById('budget-breakdown-list').innerHTML = rows.map(r => `
         <div class="p-3 flex items-center justify-between gap-2">
-          <div><div class="font-semibold">${r.name}</div><div class="text-[11px] opacity-65">${r.sub}</div></div>
-          <div class="font-bold tabular-nums">${fmtEur(r.val)}</div>
+          <div class="min-w-0"><div class="font-semibold">${r.name}</div>${r.sub ? `<div class="text-[11px] opacity-65">${r.sub}</div>` : ''}</div>
+          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(r.t[1]))}</div><div class="text-[10.5px] opacity-60">${fmtEur(budget.r(Math.min(r.t[0], r.t[1])))} – ${fmtEur(budget.r(r.t[2]))}</div></div>
         </div>`).join('');
     }
 
@@ -2136,29 +2281,74 @@
     document.getElementById('btn-price-pp').addEventListener('click', () => { state.priceMode = 'pp'; saveState(); renderAll(); });
     document.getElementById('btn-price-total').addEventListener('click', () => { state.priceMode = 'total'; saveState(); renderAll(); });
 
-    function toggleHanoiTest() {
-      if ((state.days.han || 0) === 0) {
-        const sched = computeSchedule();
-        let need = Math.max(0, 2 - sched.freeNights);
-        for (const dId of ['pqc', 'hlb', 'sgn', 'szx']) {
+    // Optionaler Ort: leiht sich Nächte (gleiches Land zuerst) und gibt genau diese beim Entfernen zurück.
+    function toggleOptionalStop(id, nights, donors) {
+      const stop = STOPS_MASTER.find(s => s.id === id);
+      state.borrowed = state.borrowed || {};
+      if ((state.days[id] || 0) === 0) {
+        const lent = {};
+        let need = Math.max(0, nights - computeSchedule().freeNights);
+        for (const dId of donors) {
           if (need <= 0) break;
-          const st = STOPS_MASTER.find(x => x.id === dId);
-          if (state.days[dId] > st.minDays) {
-            state.days[dId] -= 1;
-            if (state.rest[dId] > state.days[dId]) state.rest[dId] = state.days[dId];
-            need -= 1;
-          }
+          if (state.days[dId] <= 1) continue;
+          const rest = state.rest[dId] || 0;
+          state.days[dId] -= 1;
+          lent[dId] = lent[dId] || { n: 0, rest };
+          lent[dId].n += 1;
+          if (rest > state.days[dId]) state.rest[dId] = state.days[dId];
+          need -= 1;
         }
-        setStopDays('han', 2);
-        selectStopAndShowPhoto('han', true);
-        showLimitToast('Hanoi (+2 T.) im 43-Nächte-Limit aktiviert');
+        state.borrowed[id] = lent;
+        const got = setStopDays(id, nights);
+        selectStopAndShowPhoto(id, true);
+        const from = Object.entries(lent).map(([k, v]) => `${STOPS_MASTER.find(s => s.id === k).shortName} −${v.n}`).join(', ');
+        showLimitToast(`${stop.shortName} +${got} T.${from ? ' · dafür ' + from : ''}`);
       } else {
-        setStopDays('han', 0);
+        setStopDays(id, 0);
+        const back = [];
+        Object.entries(state.borrowed[id] || {}).forEach(([k, v]) => {
+          const before = state.days[k];
+          const after = setStopDays(k, Math.min(before + v.n, getAllowedMaxForStop(k)));
+          state.rest[k] = Math.min(Math.max(state.rest[k] || 0, v.rest), after);
+          if (after > before) back.push(`${STOPS_MASTER.find(s => s.id === k).shortName} +${after - before}`);
+        });
+        delete state.borrowed[id];
         saveState();
         renderAll();
-        showLimitToast('Hanoi entfernt — 2 freie Nächte verfügbar');
+        showLimitToast(`${stop.shortName} entfernt${back.length ? ' · zurück: ' + back.join(', ') : ''}`);
       }
     }
+    const toggleHanoiTest = () => toggleOptionalStop('han', 2, ['pqc', 'hlb', 'sgn', 'pqc']);
+    const toggleChongqing = () => toggleOptionalStop('ckg', 3, ['szx', 'sha', 'szx', 'pek']);
+    document.getElementById('btn-ckg-quick').addEventListener('click', toggleChongqing);
+    document.getElementById('btn-ckg-inline').addEventListener('click', toggleChongqing);
+
+    // Sparplan: weniger Orte + alle sicheren Sparhebel. Zweiter Klick stellt den vorherigen Plan wieder her.
+    const SAVE_PLAN = {
+      days: { hkg: 2, szx: 5, gln: 0, ckg: 0, zjj: 4, frg: 0, wxv: 0, hgh: 3, sha: 4, pek: 0, han: 0, hlb: 8, pqc: 10, sgn: 7 },
+      options: ['simpleRooms', 'streetfood', 'lessShopping', 'sharedBag'],
+      dropActs: { sha: ['sha-factory'], hlb: ['hlb-yentu'], sgn: ['sgn-cuchi'] }
+    };
+    document.getElementById('btn-save-plan').addEventListener('click', () => {
+      if (state.beforePlan) {
+        state = JSON.parse(state.beforePlan);
+        state.activeTab = 'budget';
+        showLimitToast('Vorheriger Plan wiederhergestellt');
+      } else {
+        const before = JSON.stringify(state);
+        const p = createDefaultState();
+        p.days = { ...SAVE_PLAN.days };
+        Object.keys(p.rest).forEach(k => { p.rest[k] = k === 'pqc' ? 1 : 0; });
+        SAVE_PLAN.options.forEach(id => { p.options[id] = true; });
+        Object.entries(SAVE_PLAN.dropActs).forEach(([k, ids]) => ids.forEach(id => { p.activeActs[k][id] = false; }));
+        p.options.factoryTour = false;
+        state = { ...p, legChoice: state.legChoice, priceMode: state.priceMode, activeTab: 'budget', selectedStopId: 'sha', beforePlan: before };
+        showLimitToast('Sparplan geladen: 43 Nächte, ohne Longji, Wangxian und Peking');
+      }
+      saveState();
+      renderAll();
+    });
+
     document.getElementById('btn-hanoi-quick').addEventListener('click', toggleHanoiTest);
     document.getElementById('btn-hanoi-inline').addEventListener('click', toggleHanoiTest);
 
