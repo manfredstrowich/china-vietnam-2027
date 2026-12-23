@@ -1269,7 +1269,7 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (MAX 43 TOTAL / MAX 28 CHINA)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v7';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v8';
 
     function createDefaultState() {
       const days = {}, rest = {}, activeActs = {};
@@ -1291,14 +1291,9 @@
 
     function loadState() {
       try {
-        let raw = localStorage.getItem(STORAGE_KEY);
-        const isOld = !raw;
-        if (isOld) raw = localStorage.getItem('china_vietnam_leaflet_v5');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
-        // Alter Stand mit unveränderten Nächten: neue Standard-Nächte übernehmen, sonst eigene behalten.
-        const OLD = { hkg: 2, szx: 5, gln: 3, zjj: 3, frg: 0, wxv: 1, hgh: 3, sha: 4, pek: 4, han: 0, hlb: 6, pqc: 7, sgn: 5 };
-        if (isOld && parsed.days && Object.keys(OLD).every(k => parsed.days[k] === OLD[k])) delete parsed.days;
         const def = createDefaultState();
         const merged = {
           ...def, ...parsed,
