@@ -332,7 +332,7 @@
     <div id="alerts-drawer"
          class="hidden pointer-events-auto liquid-glass rounded-3xl p-3.5 text-xs space-y-2.5 max-w-md">
       <div class="flex items-center justify-between">
-        <span class="font-bold text-[13px]">Reise-Checks (31.08. – 14.10.2027)</span>
+        <span class="font-bold text-[13px]">Reise-Checks (23.08. – 11.10.2027)</span>
         <button id="btn-close-alerts" class="font-semibold px-2 py-0.5 cursor-pointer" style="color:#007aff;">Fertig</button>
       </div>
       <div id="alerts-list" class="space-y-1.5"></div>
@@ -433,10 +433,10 @@
       <div>
         <div id="timeline-bar" class="w-full h-2 rounded-full overflow-hidden flex bg-black/10"></div>
         <div class="flex justify-between text-[10.5px] opacity-70 mt-1 tabular-nums font-medium">
-          <span>01.09. HKG</span>
-          <span id="timeline-mid">27.09. PEK→HAN</span>
-          <span id="timeline-free-txt">43/43 N.</span>
-          <span>14.10. SGN</span>
+          <span>24.08. HKG</span>
+          <span id="timeline-mid">17.09. PEK→HAN</span>
+          <span id="timeline-free-txt">45/48 N.</span>
+          <span>11.10. HAN/SGN</span>
         </div>
       </div>
     </div>
@@ -619,8 +619,8 @@
     // =========================================================================
     // 1. MASTER DATA WITH VERIFIED WIKIMEDIA PHOTOS & REAL GPS COORDINATES
     // =========================================================================
-    const FIXED_ARRIVAL_DATE = new Date(2027, 8, 1);
-    const TOTAL_TARGET_NIGHTS = 43;
+    const FIXED_ARRIVAL_DATE = new Date(2027, 7, 24);
+    const TOTAL_TARGET_NIGHTS = 48;
     const MAX_CHINA_NIGHTS = 28;
     const GOLDEN_WEEK_START = new Date(2027, 9, 1);
 
@@ -632,11 +632,11 @@
         lat: 22.3027, lon: 114.1772,
         photo: wmImg('Victoria_Harbour_skyscrapers.jpg'),
         whyTags: ['Victoria Peak', 'Star Ferry', 'Neon-Kowloon'],
-        defaultDays: 2, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.3,
-        hotelPerNightPP: 21.5, hotelLowPP: 19, hotelHighPP: 36, transferPP: 6, foodPerDayPP: 18, localTransportPerDayPP: 4,
+        defaultDays: 1, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.3,
+        hotelPerNightPP: 19, hotelLowPP: 14, hotelHighPP: 36, transferPP: 6, foodPerDayPP: 18, localTransportPerDayPP: 4,
         sleepZone: {
           title: 'Tsim Sha Tsui / Mong Kok',
-          priceLabel: '~21,5 € p. P./N. (Trip.com)',
+          priceLabel: '~19 € p. P./N. (Low ~14 €, Trip.com)',
           reason: 'Direkt an Harbour, Star Ferry & 1 MTR-Stopp zum Schnellzug nach Shenzhen.',
           lat: 22.3080, lon: 114.1710, radiusM: 1800
         },
@@ -663,10 +663,10 @@
         photo: wmImg('Shenzhen_Skyline_from_Futian_District2.jpg'),
         whyTags: ['Drohnen-Kaffee', 'Robotaxis', 'Huaqiangbei Tech'],
         defaultDays: 5, defaultRest: 1, minDays: 0, maxDays: 8, transferDeduction: 0.2,
-        hotelPerNightPP: 15.5, hotelLowPP: 12, hotelHighPP: 19.5, transferPP: 0, foodPerDayPP: 11.5, localTransportPerDayPP: 3,
+        hotelPerNightPP: 10.5, hotelLowPP: 8, hotelHighPP: 19.5, transferPP: 0, foodPerDayPP: 11.5, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Futian CBD / Nanshan',
-          priceLabel: '~15,5 € p. P./N. (Trip.com)',
+          priceLabel: '~10,5 € p. P./N. (Low ~8 €, Trip.com)',
           reason: 'Zentral zwischen Huaqiangbei, Talent Park (Drohnen) & Shenzhen Nord.',
           lat: 22.5380, lon: 114.0450, radiusM: 3200
         },
@@ -711,15 +711,15 @@
         ]
       },
       {
-        id: 'ckg', name: 'Chongqing (Optional)', shortName: 'Chongqing', country: 'china',
+        id: 'ckg', name: 'Chongqing', shortName: 'Chongqing', country: 'china',
         lat: 29.5630, lon: 106.5770,
         photo: wmImg('Hongyadong night lights Chongqing.jpg'),
-        whyTags: ['8D-Bergstadt', 'Bahn durchs Haus', 'Optional (0 T.)'],
-        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 5, transferDeduction: 0.3,
-        hotelPerNightPP: 8, hotelLowPP: 6.5, hotelHighPP: 10, transferPP: 4, foodPerDayPP: 10, localTransportPerDayPP: 2.5, isOptionalStop: true,
+        whyTags: ['8D-Cyberpunk', '2. WK & Bürgerkrieg', 'Bahn durchs Haus'],
+        defaultDays: 3, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.3,
+        hotelPerNightPP: 6, hotelLowPP: 6, hotelHighPP: 10, transferPP: 4, foodPerDayPP: 10, localTransportPerDayPP: 2.5, isOptionalStop: true,
         sleepZone: {
           title: 'Jiefangbei / Hongyadong (Yuzhong)',
-          priceLabel: '~8 € p. P./N. (Trip.com)',
+          priceLabel: '~6 € p. P./N. (Trip.com 8.7–9.5)',
           reason: 'Mitten auf der Halbinsel: Hongyadong, Seilbahn & Hotpot zu Fuß.',
           lat: 29.5590, lon: 106.5770, radiusM: 1600
         },
@@ -744,10 +744,10 @@
         photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg'),
         whyTags: ['Avatar-Felsen', 'Tianmen Glasweg', '4 Nächte'],
         defaultDays: 4, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
-        hotelPerNightPP: 7, hotelLowPP: 6, hotelHighPP: 10.5, transferPP: 5, foodPerDayPP: 11, localTransportPerDayPP: 3,
+        hotelPerNightPP: 6, hotelLowPP: 5, hotelHighPP: 10.5, transferPP: 5, foodPerDayPP: 11, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Wulingyuan Nationalpark-Tor',
-          priceLabel: '~7 € p. P./N. (Trip.com)',
+          priceLabel: '~6 € p. P./N. (Low ~5 €, Trip.com)',
           reason: 'Direkt am Nationalpark-Tor (spart 1h/Tag); ~45 Min. zum HSR-Bahnhof.',
           lat: 29.3490, lon: 110.5500, radiusM: 3800
         },
@@ -789,7 +789,7 @@
         lat: 28.5986, lon: 118.1444,
         photo: 'https://images.chinahighlights.com/allpicture/2025/12/1afd2ccd6b8d41e0a9823e2e344d730d_cut_600x550_446_1773915681.jpg',
         whyTags: ['Klippenhäuser', 'Lichtshow 18:30', 'Wasserfall-Canyon'],
-        defaultDays: 1, defaultRest: 0, minDays: 0, maxDays: 4, transferDeduction: 0.4,
+        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 4, transferDeduction: 0.4,
         hotelPerNightPP: 18, hotelLowPP: 14, hotelHighPP: 30, transferPP: 8, foodPerDayPP: 11, localTransportPerDayPP: 4,
         sleepZone: {
           title: 'Wangxian Tal-Eingang / Klippen-Minsu',
@@ -813,10 +813,10 @@
         photo: wmImg('Longjing_Tea_field,_Dragon_Well_area,_Meijiawu_China.jpg'),
         whyTags: ['Longjing-Teefelder', 'Zen-Tempel', 'Hema-Roboter'],
         defaultDays: 3, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
-        hotelPerNightPP: 15, hotelLowPP: 12.5, hotelHighPP: 19, transferPP: 0, foodPerDayPP: 11.5, localTransportPerDayPP: 2.5,
+        hotelPerNightPP: 9, hotelLowPP: 7.5, hotelHighPP: 19, transferPP: 0, foodPerDayPP: 11.5, localTransportPerDayPP: 2.5,
         sleepZone: {
           title: 'Westsee-Westseite / Longjing',
-          priceLabel: '~15 € p. P./N. (Trip.com)',
+          priceLabel: '~9 € p. P./N. (Low ~7,5 €, Trip.com)',
           reason: 'Grün direkt an Teefeldern & Waldtempeln, 15 Min. zum Westsee.',
           lat: 30.2320, lon: 120.1180, radiusM: 2200
         },
@@ -840,11 +840,11 @@
         lat: 31.2304, lon: 121.4737,
         photo: wmImg('Shanghai_Skyline_from_the_Bund.jpg'),
         whyTags: ['Unitree Roboter', 'Baosteel / VW Werk', 'Bund Skyline'],
-        defaultDays: 4, defaultRest: 1, minDays: 0, maxDays: 7, transferDeduction: 0.15,
-        hotelPerNightPP: 18, hotelLowPP: 13, hotelHighPP: 28, transferPP: 0, foodPerDayPP: 12.5, localTransportPerDayPP: 3,
+        defaultDays: 2, defaultRest: 0, minDays: 0, maxDays: 7, transferDeduction: 0.15,
+        hotelPerNightPP: 16, hotelLowPP: 12.5, hotelHighPP: 28, transferPP: 0, foodPerDayPP: 12.5, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Jing’an / French Concession',
-          priceLabel: '~18 € p. P./N. (Trip.com)',
+          priceLabel: '~16 € p. P./N. (Low ~12,5 €, Trip.com)',
           reason: 'Zu Fuß zu Unitree & Cafés; Metro 2 direkt zu Bund & Hongqiao.',
           lat: 31.2210, lon: 121.4480, radiusM: 2200
         },
@@ -868,11 +868,11 @@
         lat: 39.9200, lon: 116.4074,
         photo: wmImg('Great_Wall_of_China_July_2006.JPG'),
         whyTags: ['Große Mauer', 'Verbotene Stadt', 'Imperial Cats'],
-        defaultDays: 4, defaultRest: 1, minDays: 0, maxDays: 7, transferDeduction: 0.4,
-        hotelPerNightPP: 19.5, hotelLowPP: 16.5, hotelHighPP: 24, transferPP: 14, foodPerDayPP: 12, localTransportPerDayPP: 3,
+        defaultDays: 3, defaultRest: 0, minDays: 0, maxDays: 7, transferDeduction: 0.4,
+        hotelPerNightPP: 18, hotelLowPP: 11.5, hotelHighPP: 24, transferPP: 14, foodPerDayPP: 12, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Dongcheng / Hutongs',
-          priceLabel: '~19,5 € p. P./N. (Trip.com)',
+          priceLabel: '~18 € Bad / ~11,5 € Gem.-Bad (Trip.com)',
           reason: 'Mitten im historischen Peking: kurz zur Verbotenen Stadt & Hutongs.',
           lat: 39.9260, lon: 116.4160, radiusM: 2800
         },
@@ -894,15 +894,15 @@
         ]
       },
       {
-        id: 'han', name: 'Hanoi (Test)', shortName: 'Hanoi', country: 'vietnam',
+        id: 'han', name: 'Hanoi', shortName: 'Hanoi', country: 'vietnam',
         lat: 21.0285, lon: 105.8542,
         photo: wmImg('Ho_Hoan_Kiem_(13574475044).jpg'),
         whyTags: ['Old Quarter', 'Egg Coffee', 'Train Street'],
-        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 5, transferDeduction: 0.4,
-        hotelPerNightPP: 8.5, hotelLowPP: 6.5, hotelHighPP: 10.5, transferPP: 5, foodPerDayPP: 8.5, localTransportPerDayPP: 2, isTestStop: true,
+        defaultDays: 8, defaultRest: 1, minDays: 0, maxDays: 12, transferDeduction: 0.4,
+        hotelPerNightPP: 10, hotelLowPP: 8, hotelHighPP: 10.5, transferPP: 5, foodPerDayPP: 8.5, localTransportPerDayPP: 2, isTestStop: true,
         sleepZone: {
           title: 'Old Quarter / Hoan-Kiem-See',
-          priceLabel: '~8,5 € p. P./N. (Trip.com)',
+          priceLabel: '~10 € p. P./N. (Low ~8 €, Trip.com)',
           reason: 'Alles zu Fuß: Egg Coffee, Train Street & Shuttle nach Hạ Long.',
           lat: 21.0330, lon: 105.8520, radiusM: 1500
         },
@@ -923,10 +923,10 @@
         photo: wmImg('Ham Rong, Ta Phin, QL.4D.Sa Pa, rice fields (38755).jpg'),
         whyTags: ['Reisterrassen zur Ernte', 'Trekking Tả Van', 'Fansipan 3.143 m'],
         defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
-        hotelPerNightPP: 9.5, hotelLowPP: 7, hotelHighPP: 13.5, transferPP: 3, foodPerDayPP: 8.5, localTransportPerDayPP: 2.5, isOptionalStop: true,
+        hotelPerNightPP: 7, hotelLowPP: 6, hotelHighPP: 13.5, transferPP: 3, foodPerDayPP: 8.5, localTransportPerDayPP: 2.5, isOptionalStop: true,
         sleepZone: {
           title: 'Sa Pa Zentrum (nahe Steinkirche)',
-          priceLabel: '~9,5 € p. P./N. (Trip.com)',
+          priceLabel: '~7 € p. P./N. (Low ~6 €, Trip.com)',
           reason: 'Busse halten im Ort, Trekking startet zu Fuß. Ruhiger: Homestay in Tả Van.',
           lat: 22.3352, lon: 103.8420, radiusM: 1500
         },
@@ -944,12 +944,12 @@
         id: 'hlb', name: 'Hạ Long / Cát Bà', shortName: 'Hạ Long', country: 'vietnam',
         lat: 20.7600, lon: 107.0300,
         photo: wmImg('Ha_Long_Bay,_Vietnam.jpg'),
-        whyTags: ['Lan Ha Kajak-Tour', 'Cát Bà Dschungel', 'Yên Tử Zen-Berg'],
-        defaultDays: 6, defaultRest: 0, minDays: 0, maxDays: 8, transferDeduction: 0.4,
-        hotelPerNightPP: 14.5, hotelLowPP: 7, hotelHighPP: 22, transferPP: 10, foodPerDayPP: 8.5, localTransportPerDayPP: 3,
+        whyTags: ['Lan Ha Kajak-Tour', 'Cát Bà Dschungel', '2 N. ab Hanoi'],
+        defaultDays: 2, defaultRest: 0, minDays: 0, maxDays: 8, transferDeduction: 0.4,
+        hotelPerNightPP: 7, hotelLowPP: 5.5, hotelHighPP: 22, transferPP: 10, foodPerDayPP: 8.5, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Cát Bà Town (am Pier & Park)',
-          priceLabel: '~14,5 € p. P./N. (Trip.com)',
+          priceLabel: '~7 € p. P./N. (Low ~5,5 €, Trip.com)',
           reason: 'Direkt an Bootspier & Nationalpark; ~45 Min. zum Airport HPH.',
           lat: 20.7270, lon: 107.0480, radiusM: 2800
         },
@@ -961,8 +961,8 @@
         activities: [
           { id: 'hlb-boat', title: 'Lan Ha / Hạ Long Tagestour + Kajak', must: true, effort: 1.0, time: 'Ganztags', cost: 30, tip: 'SB-Entscheidung: Tagestour statt Overnight', lat: 20.7580, lon: 107.1180 , photo: wmImg('Kayak_Cát_Bà.jpg') },
           { id: 'hlb-park', title: 'Cát Bà Nationalpark (Ngu Lam)', must: true, effort: 0.75, time: 'Vorm.', cost: 5, tip: 'Dschungel-Wanderung + Hospital Cave', lat: 20.7950, lon: 106.9950 , photo: wmImg('Cat_Ba_Vietnam-Feb06.jpg') },
-          { id: 'hlb-yentu', title: 'Yên Tử Zen-Berg (1.068 m)', must: true, effort: 1.0, time: 'Ganztags', cost: 5, tip: 'Bambuswald & Pagoden; +25 € Anfahrt ab Cát Bà im Budget', lat: 21.1580, lon: 106.7180 , photo: wmImg('Phong_cảnh_núi_Yên_Tử.jpg') },
-          { id: 'hlb-moto', title: 'Roller-Inselrunde & Cannon Fort', must: true, effort: 0.75, time: 'Nachm.', cost: 8, tip: 'Sonnenuntergang über der Karst-Bucht', lat: 20.7330, lon: 107.0320 , photo: wmImg('Ha_Long_Bay,_Vietnam,_Islands.jpg') },
+          { id: 'hlb-yentu', title: 'Yên Tử Zen-Berg (1.068 m)', must: false, effort: 1.0, time: 'Ganztags', cost: 5, tip: 'Bambuswald & Pagoden; +25 € Anfahrt ab Cát Bà im Budget', lat: 21.1580, lon: 106.7180 , photo: wmImg('Phong_cảnh_núi_Yên_Tử.jpg') },
+          { id: 'hlb-moto', title: 'Roller-Inselrunde & Cannon Fort', must: false, effort: 0.75, time: 'Nachm.', cost: 8, tip: 'Sonnenuntergang über der Karst-Bucht', lat: 20.7330, lon: 107.0320 , photo: wmImg('Ha_Long_Bay,_Vietnam,_Islands.jpg') },
           { id: 'hlb-chill', title: 'Strand- & Bucht-Tag (Cat Co)', must: true, effort: 0.75, time: 'Flexibel', cost: 0, tip: 'Cat Co 1–3 fußläufig erreichbar', lat: 20.7180, lon: 107.0530 , photo: wmImg('Ha_Long_Bay,_Vietnam.jpg') },
           { id: 'hlb-mhist', title: '🏛️ Quang Ninh Museum (Hạ Long Geschichte)', must: false, effort: 0.35, time: 'Nachm.', cost: 2, tip: 'Schwarzer Glasbau: Nordvietnam-Geschichte, Kohle & Bucht-Geologie', lat: 20.9495, lon: 107.0935 , photo: wmImg('Quang_Ninh_Museum_and_Quang_Ninh_Library_facades.jpg') },
           { id: 'hlb-tea', title: 'Hải Hà Teeplantagen (~2h)', must: false, effort: 1.0, time: 'Ganztags', cost: 20, tip: 'Optionales Tee-Extra im Norden', lat: 21.4350, lon: 107.7250 , photo: wmImg('Tea_hill_in_Thai_Nguyen.jpg') }
@@ -973,11 +973,11 @@
         lat: 10.1900, lon: 103.9800,
         photo: wmImg('Bai-sao-phu-quoc-tuonglamphotos.jpg'),
         whyTags: ['Schnorchel-Bootstour', 'Weiße Strände', 'Okt.-Regeneration'],
-        defaultDays: 7, defaultRest: 1, minDays: 0, maxDays: 10, transferDeduction: 0.4,
-        hotelPerNightPP: 11.5, hotelLowPP: 7, hotelHighPP: 17.5, transferPP: 6, foodPerDayPP: 9, localTransportPerDayPP: 3.5,
+        defaultDays: 11, defaultRest: 2, minDays: 0, maxDays: 14, transferDeduction: 0.4,
+        hotelPerNightPP: 9.5, hotelLowPP: 7, hotelHighPP: 17.5, transferPP: 6, foodPerDayPP: 9, localTransportPerDayPP: 3.5,
         sleepZone: {
           title: 'Long Beach Süd / Nähe An Thoi',
-          priceLabel: '~11,5 € p. P./N. (Trip.com)',
+          priceLabel: '~9,5 € p. P./N. (Low ~7 €, Trip.com)',
           reason: 'Sonnenuntergangs-Strand & kurz zum Hafen An Thoi für Schnorcheltouren.',
           lat: 10.1400, lon: 103.9850, radiusM: 3200
         },
@@ -996,11 +996,11 @@
         ]
       },
       {
-        id: 'sgn', name: 'Saigon (HCMC)', shortName: 'Saigon', country: 'vietnam',
+        id: 'sgn', name: 'Saigon (Transit/Opt.)', shortName: 'Saigon', country: 'vietnam',
         lat: 10.7769, lon: 106.7009,
         photo: wmImg('Ho_Chi_Minh_City_Skyline_(night).jpg'),
         whyTags: ['War Museum & Cu Chi', 'Lotustee & Streetfood', '1 Leer-Tag'],
-        defaultDays: 4, defaultRest: 1, minDays: 0, maxDays: 8, transferDeduction: 0.3,
+        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 8, transferDeduction: 0.3,
         hotelPerNightPP: 8.5, hotelLowPP: 6.5, hotelHighPP: 10, transferPP: 4, foodPerDayPP: 9.5, localTransportPerDayPP: 2.5,
         sleepZone: {
           title: 'District 1 (Tao Dan / Ben Thanh)',
@@ -1008,7 +1008,7 @@
           reason: 'Sights, Streetfood & Teehäuser zu Fuß; 25 Min. zum Airport SGN.',
           lat: 10.7740, lon: 106.6950, radiusM: 1800
         },
-        nextLeg: { mode: 'flight', to: null, label: 'Rückflug SGN → BER (Qatar)', duration: '14.10. 20:00', cost: 0 },
+        nextLeg: { mode: 'flight', to: null, label: 'Rückflug HAN/SGN → BER (Qatar)', duration: '11.10. (QR 983/83)', cost: 0 },
         hubs: [{ name: 'Tan Son Nhat Airport (SGN)', lat: 10.8185, lon: 106.6588, kind: 'air' }],
         activities: [
           { id: 'sgn-war', title: '🏛️ War Remnants Museum & Palast', must: true, effort: 0.75, time: 'Vorm.', cost: 5, tip: 'Vietnamkriegs-Geschichte in D1/D3', lat: 10.7795, lon: 106.6921 , photo: wmImg('Ho_Chi_Minh_City,_Vietnam,_War_Remnants_Museum.jpg') },
@@ -1024,9 +1024,9 @@
 
     const BUDGET_LIMIT_PP = 2500;
     const SB_OPTIONS_MASTER = [
-      { id: 'simpleRooms', group: 'save', label: 'Günstigste gute Zimmer', desc: 'Je Ort drittbilligstes Privatzimmer auf Trip.com (Note 8+)', defaultOn: false },
-      { id: 'streetfood', group: 'save', label: 'Konsequent Streetfood', desc: '15 % weniger für Essen, kaum Cafés', defaultOn: false },
-      { id: 'lessShopping', group: 'save', label: 'Weniger Shopping', desc: '20 € statt 60 € für Mitbringsel', defaultOn: false },
+      { id: 'simpleRooms', group: 'save', label: 'Günstigste gute Zimmer', desc: 'Verifizierte Trip.com-Tiefstpreise (Privatzimmer, zentral, Note 7+, teils Gem.-Bad)', defaultOn: true },
+      { id: 'streetfood', group: 'save', label: 'Konsequent Streetfood', desc: '15 % weniger für Essen, kaum Cafés', defaultOn: true },
+      { id: 'lessShopping', group: 'save', label: 'Weniger Shopping', desc: '20 € statt 60 € für Mitbringsel', defaultOn: true },
       { id: 'studentZjj', group: 'save', label: 'Studententarif Zhangjiajie', desc: 'Nur mit gültigem Studentenausweis, ohne Garantie', defaultOn: false },
       { id: 'sharedBag', group: 'save', label: '1 gemeinsamer Koffer (Asien-Flüge)', desc: 'Handgepäck + ein Koffer zu zweit', defaultOn: true },
       { id: 'yentuCable', group: 'extra', label: 'Seilbahn Yên Tử Mountain', desc: 'Statt komplett zu Fuß', costPP: 15, stopId: 'hlb', defaultOn: false },
@@ -1196,7 +1196,7 @@
         ]
       },
       'pek->han': {
-        mode: 'flight', cost: 130, fromHub: 'PEK / PKX', toHub: 'Hanoi (HAN)',
+        mode: 'flight', cost: 142, fromHub: 'PEK / PKX', toHub: 'Hanoi (HAN)',
         preBufferMin: 150, postBufferMin: 65,
         bufferNote: '2,5h Airport + 65m Immigration/Old Quarter',
         options: [
@@ -1251,7 +1251,7 @@
         preBufferMin: 120, postBufferMin: 45,
         bufferNote: '45m Transfer + Check-in · 45m Long Beach',
         options: [
-          { id: 'mid', slot: 'Vorm.', train: 'VJ731',  dep: '10:15', arr: '12:20', durMin: 125, note: 'Nonstop · Nachmittag am Strand', recommended: true },
+          { id: 'mid', slot: 'Vorm.', train: 'VJ731',  dep: '10:15', arr: '12:20', durMin: 125, note: 'Nonstop (o. Bus zurück + HAN→PQC ~45 €)', recommended: true },
           { id: 'aft', slot: 'Nachm.', train: 'VN1187', dep: '15:20', arr: '17:25', durMin: 125, note: 'Nonstop · Vormittag noch Cát Bà' }
         ]
       },
@@ -1269,7 +1269,7 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (MAX 43 TOTAL / MAX 28 CHINA)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v6';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v7';
 
     function createDefaultState() {
       const days = {}, rest = {}, activeActs = {};
@@ -1286,7 +1286,7 @@
         const rec = spec.options.find(o => o.recommended) || spec.options[0];
         legChoice[k] = rec.id;
       });
-      return { days, rest, activeActs, options, legChoice, selectedStopId: 'wxv', activeTab: 'route', priceMode: 'pp' };
+      return { days, rest, activeActs, options, legChoice, selectedStopId: 'ckg', activeTab: 'route', priceMode: 'pp' };
     }
 
     function loadState() {
@@ -1516,7 +1516,7 @@
       const pct = (t, b, lo, hi) => add(t, b * lo, b, b * hi);
       const flights = [0, 0, 0], hotels = [0, 0, 0], food = [0, 0, 0], rail = [0, 0, 0], local = [0, 0, 0], transfers = [0, 0, 0], acts = [0, 0, 0], extras = [0, 0, 0];
 
-      pct(flights, 631, 0.95, 1.2);
+      pct(flights, 639, 0.95, 1.2);
       let asiaFlights = 0, railLegs = 0;
       sched.activeLegs.forEach(l => {
         if (l.mode === 'flight') { asiaFlights++; pct(flights, l.cost, 0.85, 1.3); }
@@ -1524,6 +1524,9 @@
         else pct(transfers, l.cost, 0.8, 1.3);
         if (l.shuttlePP) pct(transfers, l.shuttlePP, 0.8, 1.3);
       });
+      const activeStopsList = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0);
+      const lastActiveStop = activeStopsList[activeStopsList.length - 1];
+      if (lastActiveStop && lastActiveStop.id === 'pqc') { asiaFlights++; pct(flights, 36, 0.85, 1.3); }
       if (asiaFlights && o.sharedBag) add(flights, -25, -25, -25);
 
       STOPS_MASTER.forEach(s => {
@@ -1983,7 +1986,7 @@
         hasWarn = true;
         alerts.push({ color: '#ff9500', text: `Mondfest Mi 15.09.: ${travel ? 'Reisetag nach' : 'du bist in'} ${moonStop.shortName}. Volle Züge, teurere Zimmer: früh buchen.` });
       }
-      if (sched.freeNights > 0) alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 14.10. verfügbar.` });
+      if (sched.freeNights > 0) alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 11.10. verfügbar.` });
       const pqcStart = sched.schedule.pqc.start;
       if (pqcStart < new Date(2027, 9, 1)) {
         hasWarn = true;
@@ -2236,8 +2239,11 @@
       if (os.outLeg) {
         nextLegEl.innerHTML = `<div class="text-[10.5px] font-bold uppercase tracking-wider opacity-60">Weiterreise zeitlich planen</div>` + renderLegSelectorHTML(os.outLeg, false);
         bindLegChipHandlers(nextLegEl);
-      } else if (sc.days > 0 && stop.id === 'sgn') {
-        nextLegEl.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-semibold">✈️ Rückflug SGN → BER (Qatar QR 971)</span><span class="font-bold tabular-nums opacity-80">14.10. 20:00</span></div>`;
+      } else if (sc.days > 0 && !os.outLeg) {
+        const retTxt = stop.id === 'pqc'
+          ? '✈️ Rückflug PQC → SGN (~36 €, 1 h) → BER (Qatar)'
+          : '✈️ Rückflug HAN/SGN → BER (Qatar QR 983/83)';
+        nextLegEl.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-semibold">${retTxt}</span><span class="font-bold tabular-nums opacity-80">11.10.2027</span></div>`;
       } else {
         nextLegEl.innerHTML = `<div class="opacity-65">Aktiviere mindestens 1 Nacht, um Zug-/Flugzeiten für diesen Stopp zu planen.</div>`;
       }
@@ -2299,7 +2305,7 @@
         </div>`).join('');
 
       const rows = [
-        { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? 'Qatar 631 € + Asien (1 Koffer zu zweit)' : 'Qatar 631 € + Asien inkl. Gepäck' },
+        { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? 'Qatar 639 € + Asien (1 Koffer zu zweit)' : 'Qatar 639 € + Asien inkl. Gepäck' },
         { name: `Unterkünfte (${sched.totalNights} N.)`, t: budget.groups.hotels, sub: `Trip.com, Privatzimmer zu zweit · CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` },
         { name: `Essen (${sched.totalNights} T.)`, t: budget.groups.food, sub: 'Streetfood & lokale Lokale' },
         { name: `Züge (${budget.railLegs} Fahrten)`, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht (keine Vermittlergebühr)' },
