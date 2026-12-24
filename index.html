@@ -651,13 +651,14 @@
         id: 'alt_pek',
         label: 'Alt: PEK→HKG→PQC (41 N.)',
         alertsTitle: 'Reise-Checks Alt-Route (30.08. – 11.10.2027)',
-        startLabel: '31.08. PEK',
+        startLabel: '31.08. PKX',
         endLabel: '11.10. HAN',
         arrivalDate: new Date(2027, 7, 31),
         targetNights: 41,
         longHaulCost: 740,
-        longHaulRange: [740, 740, 830], // 740 € evtl. ohne Gepäck -> +60–90 € p. P. nach oben
-        longHaulNote: '740 € (evtl. ohne Gepäck → oben inkl. ~75–90 €)',
+        longHaulRange: [740, 740, 820],
+        longHaulNote: 'Qatar 740 € inkl. ≥20 kg (QR 80/892 · QR 983/83)',
+        flightLink: 'https://www.google.com/travel/flights/s/5UW9pXgvTk3RFY8R7',
         firstStopId: 'pek',
         exitLabel: 'HKG→PQC',
         order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'pqc', 'hlb', 'spa', 'han', 'sgn'],
@@ -1606,10 +1607,10 @@
       const inLeg = legs.find(l => l.to.id === stopId) || null;
       const outLeg = legs.find(l => l.from.id === stopId) || null;
 
-      // Start of trip (HKG): QR 816 arrives 21:55 -> Hotel ~23:15; PEK alt: ~16:00 assumed
-      // End of trip (SGN/HAN): leave hotel ~17:00
-      const doorArrMin = inLeg ? inLeg.doorArrMin : (stopId === 'hkg' ? 23 * 60 + 15 : (stopId === 'pek' ? 16 * 60 : 12 * 60));
-      const doorDepMin = outLeg ? outLeg.doorDepMin : 17 * 60;
+      // Start of trip (HKG): QR 816 arrives 21:55 -> Hotel ~23:15; PKX alt: QR 892 ~14:45–15:00 -> Hotel ~16:15
+      // End of trip (SGN: ~17:00; HAN alt: QR 983 ~08:45 -> Hotel leave ~05:45)
+      const doorArrMin = inLeg ? inLeg.doorArrMin : (stopId === 'hkg' ? 23 * 60 + 15 : (stopId === 'pek' ? 16 * 60 + 15 : 12 * 60));
+      const doorDepMin = outLeg ? outLeg.doorDepMin : (stopId === 'han' && state.routeMode === 'alt_pek' ? 5 * 60 + 45 : 17 * 60);
 
       const arrUsableMin = Math.max(0, Math.min(DAY_END_MIN - DAY_START_MIN, DAY_END_MIN - Math.max(DAY_START_MIN, doorArrMin)));
       const depUsableMin = Math.max(0, Math.min(DAY_END_MIN - DAY_START_MIN, Math.min(DAY_END_MIN, doorDepMin) - DAY_START_MIN));
@@ -2144,7 +2145,7 @@
       if (noteEl) {
         if (isAlt) {
           noteEl.classList.remove('hidden');
-          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N., 4 T. kürzer):</strong> BER→PEK | HAN→BER (<strong>740 €</strong>) + HKG→PQC (<strong>85 €</strong>) + PQC→HAN (<strong>33 €</strong>), Preise ggf. ohne Gepäck. <em>Flüge o. Gepäck: 858 € vs. 873 € (−15 €). Mit Qatar 640 € inkl. Gepäck vs. 740 € Light (+~75 €): Alt ~+60 € teurer!</em>`;
+          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N., 4 T. kürzer):</strong> <strong>Qatar Airways 740 € inkl. ≥20 kg</strong> (<code>QR 80/892</code> BER→PKX · <code>QR 983/83</code> HAN→BER) + HKG→PQC (<strong>85 €</strong>, Nonstop) + PQC→HAN (<strong>33 €</strong>). <em>Mit 1 Koffer in Asien: ~881 € vs. ~898 € bei PEK→PQC (−17 € &amp; Nonstop!).</em> <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights öffnen ↗</a>`;
         } else {
           noteEl.classList.add('hidden');
         }
@@ -2160,7 +2161,8 @@
         alerts.push({ color: '#34c759', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week).` });
       }
       if (isAlt) {
-        alerts.push({ color: '#ff9500', text: 'Alt-Route: 740 € Langstrecke evtl. ohne Gepäck (+60–90 € p. P.). HKG→PQC 20 kg ~37 € (HK Express), PQC→HAN ~8–10 € (VietJet).' });
+        alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck (Lite 20 / Classic 25 kg). Asien-Gepäck: HKG→PQC ~37 € (HK Express), PQC→HAN ~8–10 € (VietJet).' });
+        alerts.push({ color: '#ff9500', text: 'Rückflug QR 983 (HAN→DOH) startet früh (~08:45) → Hotel-Abfahrt ~05:45, aber Ankunft BER am selben Abend (~20:00–20:35, nur ~3,5h in Doha).' });
       }
       alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
       alerts.push({ color: '#ff9500', text: 'Zugzeiten = Fahrplan 2026 als Richtwert. Der Fahrplan für 09/2027 ist noch nicht veröffentlicht.' });
@@ -2358,8 +2360,8 @@
       const netBrkEl = document.getElementById('detail-net-breakdown');
       if (sc.days > 0) {
         netValEl.textContent = `${os.netDays.toFixed(1).replace('.', ',')} T. (${os.netHours.toFixed(1).replace('.', ',')} Std.)`;
-        const arrLabel = os.inLeg ? `~${fmtHM(os.doorArrMin)} (${os.inLeg.selected.train})` : (stop.id === 'hkg' ? '~23:15 (QR 816)' : (stop.id === 'pek' ? '~16:00 (Ankunft 31.08.)' : '~12:00'));
-        const depLabel = os.outLeg ? `~${fmtHM(os.doorDepMin)} (${os.outLeg.selected.train})` : (stop.id === 'sgn' ? '~17:00 (QR 971)' : '~17:00 (Rückflug)');
+        const arrLabel = os.inLeg ? `~${fmtHM(os.doorArrMin)} (${os.inLeg.selected.train})` : (stop.id === 'hkg' ? '~23:15 (QR 816)' : (stop.id === 'pek' ? '~16:15 (QR 892, PKX)' : '~12:00'));
+        const depLabel = os.outLeg ? `~${fmtHM(os.doorDepMin)} (${os.outLeg.selected.train})` : (stop.id === 'sgn' ? '~17:00 (QR 971)' : (stop.id === 'han' && state.routeMode === 'alt_pek' ? '~05:45 (QR 983)' : '~17:00 (Rückflug)'));
         netBrkEl.innerHTML = `
           <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
             <div class="opacity-65 text-[10px]">Ankunft vor Ort</div>
