@@ -446,9 +446,10 @@
 
       <!-- TAB 1: ROUTE LIST WITH THUMBNAIL PHOTOS & SLIDERS -->
       <div id="view-route" class="space-y-2">
-        <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-2 text-[11px] font-bold">
-          <button id="btn-mode-std" class="py-1.5 rounded-xl transition cursor-pointer">Standard: HKG→PEK (45 N.)</button>
-          <button id="btn-mode-alt" class="py-1.5 rounded-xl transition cursor-pointer">Alt: PEK→HKG→PQC (41 N.)</button>
+        <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-3 text-[11px] font-bold leading-tight">
+          <button id="btn-mode-fam" class="py-1.5 rounded-xl transition cursor-pointer">Mit Familie<br><span class="font-medium opacity-75">ab 23.08. · 48 N.</span></button>
+          <button id="btn-mode-std" class="py-1.5 rounded-xl transition cursor-pointer">Standard<br><span class="font-medium opacity-75">ab HKG · 45 N.</span></button>
+          <button id="btn-mode-alt" class="py-1.5 rounded-xl transition cursor-pointer">Alternative<br><span class="font-medium opacity-75">ab PEK · 41 N.</span></button>
         </div>
         <div id="route-mode-note" class="hidden liquid-card rounded-2xl px-3 py-2 text-[11px] leading-snug"></div>
         <div class="flex items-center justify-between text-xs pb-0.5">
@@ -595,6 +596,16 @@
           </div>
         </div>
 
+        <!-- Nur in der Familien-Route sichtbar: durchspielen, was die Familie übernimmt -->
+        <div id="family-share-card" class="hidden liquid-card rounded-2xl p-3 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold">Familie übernimmt</span>
+            <span id="family-share-val" class="font-bold tabular-nums"></span>
+          </div>
+          <input id="family-share-slider" type="range" min="0" max="100" step="10" class="w-full mt-1" aria-label="Anteil der Familie an Zimmer und Essen" />
+          <div id="family-share-note" class="text-[11px] opacity-65 mt-3"></div>
+        </div>
+
         <div>
           <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Sparhebel</div>
           <div id="budget-save-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
@@ -642,6 +653,7 @@
         longHaulRange: [639 * 0.95, 639, 639 * 1.2],
         longHaulNote: 'Qatar 639/640 € inkl. ≥20 kg (BER→HKG · HAN→BER)',
         firstStopId: 'hkg',
+        lastStopId: 'sgn',
         exitLabel: 'PEK→HKG→PQC',
         order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'pqc', 'han', 'spa', 'hlb', 'sgn'],
         defaultDays: null, // uses STOPS_MASTER defaultDays
@@ -660,10 +672,35 @@
         longHaulNote: 'Qatar 740 € inkl. ≥20 kg (QR 80/892 · QR 983/83)',
         flightLink: 'https://www.google.com/travel/flights/s/5UW9pXgvTk3RFY8R7',
         firstStopId: 'pek',
+        lastStopId: 'han',
         exitLabel: 'HKG→PQC',
         order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'pqc', 'han', 'spa', 'hlb', 'sgn'],
         defaultDays: { pek: 4, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 4, ckg: 3, gln: 3, szx: 4, hkg: 1, pqc: 8, han: 4, spa: 0, hlb: 3, sgn: 0 },
         defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, pqc: 2, han: 1, spa: 0, hlb: 0, sgn: 0 }
+      },
+      // Familien-Route: Eltern + Bruder sind bis Shanghai dabei, danach geht es ohne sie weiter.
+      familie: {
+        id: 'familie',
+        label: 'Mit Familie: PEK→HGH→SHA (48 N.)',
+        alertsTitle: 'Reise-Checks Familien-Route (23.08. – 11.10.2027)',
+        startLabel: '24.08. PEK',
+        endLabel: '11.10. HAN',
+        arrivalDate: new Date(2027, 7, 24),
+        targetNights: 48,
+        longHaulCost: 740,
+        longHaulRange: [740 * 0.9, 740, 740 * 1.25],
+        longHaulNote: 'Platzhalter 740 € (Preis gilt für 30.08., ab 23.08. noch nicht geprüft)',
+        firstStopId: 'pek',
+        lastStopId: 'han',
+        exitLabel: 'HKG→HAN',
+        familyStops: ['pek', 'hgh', 'sha'], // diese Orte macht ihr zusammen
+        // Heimflug der Familie: SWISS PVG–ZRH–BER am 09.09. (dieses Datum ist fest, die Orte müssen dazu passen)
+        familyReturn: new Date(2027, 8, 9),
+        // Festland visumfrei: 30 Tage, gezählt ab dem Tag nach der Einreise (24.08.) = bis 23.09.
+        mainlandDeadline: new Date(2027, 8, 23),
+        order: ['pek', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'spa', 'hlb', 'pqc', 'han', 'sgn'],
+        defaultDays: { pek: 7, hgh: 3, sha: 6, wxv: 0, frg: 0, zjj: 4, ckg: 0, gln: 3, szx: 4, hkg: 1, spa: 0, hlb: 6, pqc: 9, han: 5, sgn: 0 },
+        defaultRest: { pek: 1, hgh: 0, sha: 1, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, spa: 0, hlb: 1, pqc: 2, han: 1, sgn: 0 }
       }
     };
 
@@ -1122,6 +1159,51 @@
     const FULL_DAY_H    = (DAY_END_MIN - DAY_START_MIN) / 60; // 13.0 Std.
 
     const LEG_CATALOG = {
+      // --- Neue Strecken der Familien-Route ---
+      'pek->hgh': {
+        mode: 'rail', cost: 85, fromHub: 'Beijing South', toHub: 'Hangzhou East',
+        preBufferMin: 60, postBufferMin: 40,
+        bufferNote: '60m Metro/Check-in + 40m Westsee · 2. Klasse 581–749 CNY',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G815', dep: '07:04', arr: '13:02', durMin: 358, note: 'Direkt · Nachmittag am Westsee' },
+          { id: 'mid', slot: 'Vorm.', train: 'G-Zug (4,3–6,8h)', dep: '10:00', arr: '15:30', durMin: 330, note: 'Richtwert, ~20 Züge am Tag · Zugnr. in 12306 prüfen', recommended: true }
+        ]
+      },
+      'sha->zjj': {
+        mode: 'rail', cost: 105, fromHub: 'Shanghai Hongqiao', toHub: 'Zhangjiajie West',
+        preBufferMin: 60, postBufferMin: 50,
+        bufferNote: '60m Metro/Check-in + 50m nach Wulingyuan · 2. Klasse ~786–858 CNY',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G219', dep: '07:04', arr: '14:19', durMin: 435, note: 'Direkt · nachmittags da; nur 2–3 Direktzüge am Tag', recommended: true },
+          { id: 'mid', slot: 'Mittag', train: 'G1369', dep: '12:44', arr: '21:55', durMin: 551, note: 'Direkt · Vormittag noch in Shanghai' }
+        ]
+      },
+      // Gegenrichtung (D3970, 6h 46m) ist belegt, dieser Zug hier noch nicht. Deshalb "estimated".
+      'zjj->gln': {
+        mode: 'rail', estimated: true, cost: 50, fromHub: 'Zhangjiajie West', toHub: 'Guilin North (+2h Shuttle)',
+        preBufferMin: 65, postBufferMin: 135,
+        bufferNote: '65m ab Wulingyuan + ~2h Shuttle nach Longji',
+        options: [{ id: 'est', slot: 'Offen', train: 'D-Zug (~7h)', dep: '09:30', arr: '16:30', durMin: 420, note: 'Richtwert aus der Gegenrichtung (D3970/D3968) · evtl. mit Umstieg in Changsha', recommended: true }]
+      },
+      // HKG→Hanoi: Nonstop ~2h 10m ist belegt, Uhrzeit und Preis für 09/2027 aber nicht. Deshalb "estimated".
+      'hkg->han': {
+        mode: 'flight', estimated: true, cost: 100, bagFullPP: 37, bagSharedPP: 18.5, fromHub: 'HKG Airport', toHub: 'Hanoi (HAN)',
+        preBufferMin: 150, postBufferMin: 65,
+        bufferNote: '2,5h Airport + 65m Einreise/Old Quarter',
+        options: [{ id: 'est', slot: 'Offen', train: 'Nonstop', dep: '10:00', arr: '11:10', durMin: 130, note: 'Nonstop ~2h 10m · Uhrzeit und Preis geschätzt', recommended: true }]
+      },
+      'hkg->hlb': {
+        mode: 'flight', estimated: true, cost: 100, bagFullPP: 37, bagSharedPP: 18.5, shuttlePP: 22, fromHub: 'HKG Airport', toHub: 'HAN + Shuttle Cát Bà',
+        preBufferMin: 150, postBufferMin: 180,
+        bufferNote: '2,5h Airport + 3h Einreise & Shuttle Cát Bà',
+        options: [{ id: 'est', slot: 'Offen', train: 'Nonstop', dep: '10:00', arr: '11:10', durMin: 130, note: 'Nonstop ~2h 10m bis Hanoi · Uhrzeit und Preis geschätzt', recommended: true }]
+      },
+      'hkg->spa': {
+        mode: 'flight', estimated: true, cost: 100, bagFullPP: 37, bagSharedPP: 18.5, shuttlePP: 14, fromHub: 'HKG Airport', toHub: 'HAN + Bus Sa Pa',
+        preBufferMin: 150, postBufferMin: 475,
+        bufferNote: '2,5h Airport + ~2h Einreise/Warten + ~5h 40m Bus',
+        options: [{ id: 'est', slot: 'Offen', train: 'Nonstop', dep: '10:00', arr: '11:10', durMin: 130, note: 'Langer Tag: Flug + Bus, sonst Nacht in Hanoi · Zeiten geschätzt', recommended: true }]
+      },
       'hkg->szx': {
         mode: 'rail', cost: 10, fromHub: 'HK West Kowloon', toHub: 'Shenzhen North',
         preBufferMin: 75, postBufferMin: 35,
@@ -1471,7 +1553,9 @@
         routeMode: m.id,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
-        selectedStopId: m.id === 'alt_pek' ? 'pek' : 'ckg',
+        selectedStopId: m.id === 'standard' ? 'ckg' : 'pek',
+        familyShare: 0,     // wie viel % die Familie bei Zimmer + Essen übernimmt
+        familySeen: true,   // merkt sich: Familien-Route wurde schon einmal vorgestellt
         activeTab: 'route', priceMode: 'pp'
       };
     }
@@ -1479,8 +1563,17 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState('standard');
-        const parsed = JSON.parse(raw);
+        if (!raw) return createDefaultState('familie');
+        let parsed = JSON.parse(raw);
+        // Einmalig: gespeicherten alten Plan beiseitelegen (bleibt unter seinem Knopf erhalten) und Familien-Route zeigen.
+        if (!parsed.familySeen) {
+          if (parsed.beforePlan) parsed = JSON.parse(parsed.beforePlan); // Sparplan aktiv: den echten Plan dahinter sichern
+          const old = ROUTE_MODES[parsed.routeMode] ? parsed.routeMode : 'standard';
+          const fam = createDefaultState('familie');
+          parsed.modeCache = { ...(parsed.modeCache || {}), [old]: { days: parsed.days || {}, rest: parsed.rest || {}, selectedStopId: parsed.selectedStopId || 'ckg' } };
+          Object.assign(parsed, { routeMode: 'familie', days: fam.days, rest: fam.rest, selectedStopId: 'pek', activeTab: 'route', borrowed: {}, familySeen: true });
+          delete parsed.beforePlan;
+        }
         const modeId = ROUTE_MODES[parsed.routeMode] ? parsed.routeMode : 'standard';
         const def = createDefaultState(modeId);
         const merged = {
@@ -1509,7 +1602,7 @@
           if (s.country === 'china') china += d;
         });
         return merged;
-      } catch { return createDefaultState('standard'); }
+      } catch { return createDefaultState('familie'); }
     }
 
     let state = loadState();
@@ -1640,8 +1733,8 @@
 
       // Start of trip (HKG): QR 816 arrives 21:55 -> Hotel ~23:15; PKX alt: QR 892 ~14:45–15:00 -> Hotel ~16:15
       // End of trip (SGN: ~17:00; HAN alt: QR 983 ~08:45 -> Hotel leave ~05:45)
-      const doorArrMin = inLeg ? inLeg.doorArrMin : (stopId === 'hkg' ? 23 * 60 + 15 : (stopId === 'pek' ? 16 * 60 + 15 : 12 * 60));
-      const doorDepMin = outLeg ? outLeg.doorDepMin : (stopId === 'han' && state.routeMode === 'alt_pek' ? 5 * 60 + 45 : 17 * 60);
+      const doorArrMin = inLeg ? inLeg.doorArrMin : (stopId === 'hkg' ? 23 * 60 + 15 : (stopId === 'pek' ? (state.routeMode === 'familie' ? 14 * 60 : 16 * 60 + 15) : 12 * 60));
+      const doorDepMin = outLeg ? outLeg.doorDepMin : (stopId === 'han' && state.routeMode !== 'standard' ? 5 * 60 + 45 : 17 * 60);
 
       const arrUsableMin = Math.max(0, Math.min(DAY_END_MIN - DAY_START_MIN, DAY_END_MIN - Math.max(DAY_START_MIN, doorArrMin)));
       const depUsableMin = Math.max(0, Math.min(DAY_END_MIN - DAY_START_MIN, Math.min(DAY_END_MIN, doorDepMin) - DAY_START_MIN));
@@ -1676,6 +1769,19 @@
       const chinaExitDate = addDays(arrival, chinaNights);
       const totalNights = chinaNights + vietnamNights;
       return { schedule, chinaNights, vietnamNights, totalNights, freeNights: target - totalNights, chinaExitDate, activeLegs, chinaRailMin };
+    }
+
+    // Familienphase: von wann bis wann ist die Familie dabei? (null, wenn die Route keine Familie hat)
+    function getFamilyPhase(sched) {
+      const ids = (getMode().familyStops || []).filter(id => (state.days[id] || 0) > 0);
+      if (!ids.length) return null;
+      const lastId = ids[ids.length - 1];
+      const nights = ids.reduce((sum, id) => sum + state.days[id], 0);
+      return { ids, lastId, nights, end: sched.schedule[lastId].end };
+    }
+    // Anteil von Zimmer + Essen, den man selbst zahlt: 1 = alles, 0.5 = die Hälfte
+    function ownShare(stopId) {
+      return (getMode().familyStops || []).includes(stopId) ? 1 - (state.familyShare || 0) / 100 : 1;
     }
 
     function computeStopScore(stop, activeLegsCache) {
@@ -1734,8 +1840,9 @@
       STOPS_MASTER.forEach(s => {
         const d = state.days[s.id] || 0;
         if (d <= 0) return;
-        add(hotels, d * s.hotelLowPP, d * (o.simpleRooms ? s.hotelLowPP : s.hotelPerNightPP), d * s.hotelHighPP);
-        pct(food, d * s.foodPerDayPP * (o.streetfood ? 0.85 : 1), o.streetfood ? 0.95 : 0.8, 1.25);
+        const own = ownShare(s.id);
+        add(hotels, own * d * s.hotelLowPP, own * d * (o.simpleRooms ? s.hotelLowPP : s.hotelPerNightPP), own * d * s.hotelHighPP);
+        pct(food, own * d * s.foodPerDayPP * (o.streetfood ? 0.85 : 1), o.streetfood ? 0.95 : 0.8, 1.25);
         pct(local, d * s.localTransportPerDayPP, 0.8, 1.3);
         pct(transfers, s.transferPP, 0.8, 1.4);
         pct(acts, computeStopScore(s, sched.activeLegs).activityCost, 0.9, 1.15);
@@ -1755,7 +1862,7 @@
     // Was ein Ort kostet: vor Ort (Summe), je weitere Nacht, und was Streichen spart, wenn die Nächte woanders bleiben.
     function stopCost(s) {
       const d = state.days[s.id] || 0, o = state.options;
-      const night = (o.simpleRooms ? s.hotelLowPP : s.hotelPerNightPP) + s.foodPerDayPP * (o.streetfood ? 0.85 : 1) + s.localTransportPerDayPP;
+      const night = ownShare(s.id) * ((o.simpleRooms ? s.hotelLowPP : s.hotelPerNightPP) + s.foodPerDayPP * (o.streetfood ? 0.85 : 1)) + s.localTransportPerDayPP;
       let once = s.transferPP + computeStopScore(s).activityCost;
       if (s.id === 'hlb' && state.activeActs.hlb['hlb-yentu']) once += 25;
       SB_OPTIONS_MASTER.forEach(x => { if (x.costPP && o[x.id] && x.stopId === s.id) once += x.costPP; });
@@ -2155,7 +2262,7 @@
             <span class="font-bold truncate">${modeIcon} ${leg.from.shortName} → ${leg.to.shortName}</span>
             <span class="font-bold tabular-nums shrink-0" style="color:#c96a00;">grob ~${fmtDur(sel.durMin)} · ~${leg.cost} €</span>
           </div>
-          <div class="text-[10.5px] leading-snug" style="color:#c96a00;">⚠️ Verbindung nicht geprüft: Dauer und Preis nur aus der Entfernung geschätzt, evtl. mit Umstieg. ${leg.mode === 'rail' ? 'Vor dem Planen in der 12306-App nachsehen.' : 'Vor dem Planen Flüge vergleichen.'}</div>
+          <div class="text-[10.5px] leading-snug" style="color:#c96a00;">⚠️ ${LEG_CATALOG[leg.key] ? sel.note + '.' : 'Verbindung nicht geprüft: Dauer und Preis nur aus der Entfernung geschätzt, evtl. mit Umstieg.'} ${leg.mode === 'rail' ? 'Vor dem Planen in der 12306-App nachsehen.' : 'Vor dem Planen Flüge vergleichen.'}</div>
         </div>`;
       }
       const chips = leg.options.map(o => {
@@ -2199,16 +2306,17 @@
       document.getElementById('pill-budget').textContent = fmtEur(budget.total);
       document.getElementById('alerts-title').textContent = m.alertsTitle;
 
-      const btnStd = document.getElementById('btn-mode-std');
-      const btnAlt = document.getElementById('btn-mode-alt');
-      if (btnStd && btnAlt) {
-        btnStd.className = `py-1.5 rounded-xl transition cursor-pointer ${!isAlt ? 'liquid-seg-active' : 'opacity-70'}`;
-        btnAlt.className = `py-1.5 rounded-xl transition cursor-pointer ${isAlt ? 'liquid-seg-active' : 'opacity-70'}`;
-      }
+      // Aktiven Routen-Knopf hervorheben
+      Object.entries({ 'btn-mode-fam': 'familie', 'btn-mode-std': 'standard', 'btn-mode-alt': 'alt_pek' }).forEach(([btnId, modeId]) => {
+        document.getElementById(btnId).className = `py-1.5 rounded-xl transition cursor-pointer ${m.id === modeId ? 'liquid-seg-active' : 'opacity-70'}`;
+      });
+      const fam = getFamilyPhase(sched);
       const noteEl = document.getElementById('route-mode-note');
       if (noteEl) {
         noteEl.classList.remove('hidden');
-        if (isAlt) {
+        if (m.familyStops) {
+          noteEl.innerHTML = `<strong>Mit Familie (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→MUC→Peking</code> → Hangzhou → <strong>Shanghai</strong> (Familie dabei bis <strong>${fmtDateShort(m.familyReturn)}</strong>) → Zug bis <strong>HKG</strong> → ✈️ Nordvietnam → Phú Quốc → Hanoi → ↩ <code>HAN→BER</code>. <br><strong>Flug der Familie (800 €):</strong> hin Lufthansa BER–MUC–PEK (12h 55m, 1h 45m in München), zurück SWISS PVG–ZRH–BER am 09.09. <strong>Dein Flug</strong> ist noch offen: am besten Gabelflug mit demselben Hinflug.`;
+        } else if (isAlt) {
           noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg, QR 80/892) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→PQC</code> Nonstop (<strong>85 €</strong>) → ✈️ <code>PQC→HAN</code> (<strong>33 €</strong>) → <strong>Hạ Long</strong> → ↩ <code>HAN→BER</code> (QR 983/83). <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
         } else {
           noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→HKG→PQC</code> (<strong>200 €</strong>, 1 Stopp) → ✈️ <code>PQC→HAN</code> (<strong>33 €</strong>) → <strong>Hạ Long</strong> → ↩ <code>HAN→BER</code>.`;
@@ -2224,6 +2332,25 @@
         const buf = Math.round((GOLDEN_WEEK_START - sched.chinaExitDate) / 86400000);
         alerts.push({ color: '#34c759', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week).` });
       }
+      if (fam) {
+        // Passt die Planung zum Heimflug? Nur wenn der letzte gemeinsame Ort Shanghai ist und am 09.09. endet.
+        const off = Math.round((fam.end - m.familyReturn) / 86400000);
+        const fits = off === 0 && fam.lastId === 'sha';
+        if (!fits) hasWarn = true;
+        alerts.push({ color: fits ? '#34c759' : '#ff3b30', text: fits
+          ? `Familie: Heimflug ab Shanghai ${fmtDateShort(m.familyReturn)} passt (${fam.nights} gemeinsame Nächte).`
+          : `Familie fliegt am ${fmtDateShort(m.familyReturn)} ab Shanghai, dein Plan endet dort ${fam.lastId === 'sha' ? 'am ' + fmtDate(fam.end) : 'nicht'}. Nächte in Peking, Hangzhou oder Shanghai anpassen.` });
+        alerts.push({ color: '#ff9500', text: 'Dein Hinflug: Gabelflug BER→Peking / Hanoi→BER suchen und denselben Lufthansa-Hinflug über München (23.08.) wählen. Sonst reist ihr getrennt an, dann Treffpunkt Hotel ausmachen.' });
+      }
+      if (m.mainlandDeadline) {
+        // Das Festland endet mit der Einreise nach Hongkong (oder mit der China-Ausreise, wenn Hongkong gestrichen ist)
+        const out = (state.days.hkg || 0) > 0 ? sched.schedule.hkg.start : sched.chinaExitDate;
+        const spare = Math.round((m.mainlandDeadline - out) / 86400000);
+        if (spare < 0) hasWarn = true;
+        alerts.push({ color: spare < 0 ? '#ff3b30' : '#34c759', text: `30 Tage visumfrei: Festland verlassen am ${fmtDate(out)}, spätestens ${fmtDate(m.mainlandDeadline)} (${spare} T. Luft).` });
+        hasWarn = true;
+        alerts.push({ color: '#ff9500', text: 'Noch offen: Preis für deinen Gabelflug (23.08. / 11.10.), 740 € sind nur ein Platzhalter. Rückflugzeit ab Hanoi ist von der Alternative (Qatar) übernommen.' });
+      }
       if (isAlt) {
         alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck (Lite 20 / Classic 25 kg). Asien-Gepäck: HKG→PQC ~37 € (HK Express), PQC→HAN ~8–10 € (VietJet).' });
         alerts.push({ color: '#ff9500', text: 'Rückflug QR 983 (HAN→DOH) startet früh (~08:45) → Hotel-Abfahrt ~05:45, aber Ankunft BER am selben Abend (~20:00–20:35, nur ~3,5h in Doha).' });
@@ -2231,7 +2358,7 @@
       alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
       alerts.push({ color: '#ff9500', text: 'Zugzeiten = Fahrplan 2026 als Richtwert. Der Fahrplan für 09/2027 ist noch nicht veröffentlicht.' });
       const unchecked = sched.activeLegs.filter(l => l.estimated).map(l => `${l.from.shortName} → ${l.to.shortName}`);
-      if (unchecked.length) { hasWarn = true; alerts.push({ color: '#ff3b30', text: `Verbindung nicht geprüft: ${unchecked.join(', ')}.` }); }
+      if (unchecked.length) { hasWarn = true; alerts.push({ color: '#ff3b30', text: `Noch zu prüfen (Zeit/Preis geschätzt): ${unchecked.join(', ')}.` }); }
       const moon = new Date(2027, 8, 15);
       const moonStop = getOrderedStops().find(s => { const x = sched.schedule[s.id]; return s.country === 'china' && x.nights > 0 && x.start <= moon && moon < x.end; });
       if (moonStop) {
@@ -2292,6 +2419,7 @@
     function renderStopsList(sched) {
       const container = document.getElementById('stops-list');
       const legsByFrom = Object.fromEntries(sched.activeLegs.map(l => [l.from.id, l]));
+      const fam = getFamilyPhase(sched);
 
       container.innerHTML = getOrderedStops().map((s, idx) => {
         const sc = computeStopScore(s, sched.activeLegs);
@@ -2303,6 +2431,7 @@
           ? `<span class="font-bold" style="color:${sc.onSite.netDays < sc.days - 0.55 ? '#c96a00' : '#007aff'};">Netto ${sc.onSite.netDays.toFixed(1).replace('.', ',')} T. (${Math.round(sc.onSite.netHours)}h)</span>`
           : `<span class="opacity-65">Schieben zum Aktivieren</span>`;
 
+        const withFamily = !!fam && fam.ids.includes(s.id);
         const outLeg = sc.days > 0 ? legsByFrom[s.id] : null;
         const actOrdIds = getOrderedStops().filter(x => (state.days[x.id] || 0) > 0).map(x => x.id);
         const isLastActive = sc.days > 0 && actOrdIds[actOrdIds.length - 1] === s.id;
@@ -2318,6 +2447,11 @@
           connectorHtml = `<div class="mx-2 my-1 px-3 py-1.5 rounded-2xl text-[11px] font-semibold flex items-center gap-1.5" style="background:rgba(0,122,255,0.10);color:#0055c4;border:1px dashed rgba(0,122,255,0.35);">${backTxt}</div>`;
         }
 
+        // Nach dem letzten gemeinsamen Ort: Hinweis auf den Heimflug der Familie
+        if (withFamily && s.id === fam.lastId) {
+          connectorHtml = `<div data-family-exit class="mx-2 my-1 px-3 py-1.5 rounded-2xl text-[11px] font-semibold" style="background:rgba(175,82,222,0.12);color:#7a2ea8;border:1px dashed rgba(175,82,222,0.4);">✈️ Familie: Heimflug ab Shanghai ${fmtDateShort(getMode().familyReturn)} · SWISS PVG–ZRH–BER (17h 40m, 2h 25m in Zürich)</div>` + connectorHtml;
+        }
+
         return `
           <div class="stop-row liquid-card rounded-2xl p-2.5 transition cursor-pointer ${isSel ? 'ring-2 ring-[#007aff]' : ''} ${sc.days === 0 ? 'opacity-75' : ''}" data-stop-id="${s.id}">
             <div class="flex items-center gap-2.5">
@@ -2326,6 +2460,7 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-1.5">
                   <span class="font-bold text-[13.5px] truncate">${idx + 1}. ${s.name}</span>
+                  ${withFamily ? '<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold shrink-0 ml-auto" style="background:rgba(175,82,222,0.15);color:#7a2ea8;">mit Familie</span>' : ''}
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums shrink-0"
                         style="background:${sc.bg};color:${sc.color};">${sc.days > 0 ? sc.score + ' %' : '0 T.'}</span>
                 </div>
@@ -2436,8 +2571,8 @@
       const netBrkEl = document.getElementById('detail-net-breakdown');
       if (sc.days > 0) {
         netValEl.textContent = `${os.netDays.toFixed(1).replace('.', ',')} T. (${os.netHours.toFixed(1).replace('.', ',')} Std.)`;
-        const arrLabel = os.inLeg ? `~${fmtHM(os.doorArrMin)} (${os.inLeg.selected.train})` : (stop.id === 'hkg' ? '~23:15 (QR 816)' : (stop.id === 'pek' ? '~16:15 (QR 892, PKX)' : '~12:00'));
-        const depLabel = os.outLeg ? `~${fmtHM(os.doorDepMin)} (${os.outLeg.selected.train})` : (stop.id === 'sgn' ? '~17:00 (QR 971)' : (stop.id === 'han' && state.routeMode === 'alt_pek' ? '~05:45 (QR 983)' : '~17:00 (Rückflug)'));
+        const arrLabel = os.inLeg ? `~${fmtHM(os.doorArrMin)} (${os.inLeg.selected.train})` : (stop.id === 'hkg' ? '~23:15 (QR 816)' : (stop.id === 'pek' ? (state.routeMode === 'familie' ? '~14:00 (Richtwert LH 722)' : '~16:15 (QR 892, PKX)') : '~12:00'));
+        const depLabel = os.outLeg ? `~${fmtHM(os.doorDepMin)} (${os.outLeg.selected.train})` : (stop.id === 'sgn' ? '~17:00 (QR 971)' : (stop.id === 'han' && state.routeMode !== 'standard' ? (state.routeMode === 'familie' ? '~05:45 (Annahme)' : '~05:45 (QR 983)') : '~17:00 (Rückflug)'));
         netBrkEl.innerHTML = `
           <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
             <div class="opacity-65 text-[10px]">Ankunft vor Ort</div>
@@ -2542,6 +2677,18 @@
       pBar.style.width = `${Math.min(100, (budget.total / maxVal) * 100)}%`;
       pBar.style.background = budget.totalPP <= BUDGET_LIMIT_PP ? '#34c759' : budget.totalPP <= 2750 ? '#ff9500' : '#ff3b30';
 
+      // Familien-Anteil: Ersparnis = Budget ohne Hilfe minus Budget mit Hilfe
+      const famPhase = getFamilyPhase(sched);
+      document.getElementById('family-share-card').classList.toggle('hidden', !famPhase);
+      if (famPhase) {
+        const share = state.familyShare || 0;
+        state.familyShare = 0; const without = computeBudget(sched).total;
+        state.familyShare = share;
+        document.getElementById('family-share-slider').value = share;
+        document.getElementById('family-share-val').textContent = `${share} % · spart ${fmtEur(without - budget.total)}`;
+        document.getElementById('family-share-note').textContent = `Anteil an Zimmer und Essen in den ${famPhase.nights} gemeinsamen Nächten. Noch nichts vereinbart, deshalb steht der Regler am Anfang auf 0 %.`;
+      }
+
       ['save', 'extra'].forEach(group => {
       const optList = document.getElementById(group === 'save' ? 'budget-save-list' : 'budget-options-list');
       optList.innerHTML = SB_OPTIONS_MASTER.filter(o => o.group === group).map(o => {
@@ -2574,7 +2721,7 @@
         .map(s => ({ s, c: stopCost(s) })).sort((a, b) => b.c.total - a.c.total).map(({ s, c }) => `
         <div class="p-3 flex items-center justify-between gap-2">
           <div class="min-w-0"><div class="font-semibold">${s.shortName} (${c.d} N.)</div><div class="text-[11px] opacity-65">Jede weitere Nacht ~${fmtEur(Math.round(c.night * budget.mult))}</div></div>
-          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === getMode().firstStopId ? 'Ankunftsort, bleibt' : (s.id === (state.routeMode === 'alt_pek' ? 'han' : 'sgn') ? 'Abflugort, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`)}</div></div>
+          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === getMode().firstStopId ? 'Ankunftsort, bleibt' : (s.id === getMode().lastStopId ? 'Abflugort, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`)}</div></div>
         </div>`).join('');
 
       const m = getMode();
@@ -2586,7 +2733,7 @@
         { name: 'Metro, Bus, Roller', t: budget.groups.local, sub: 'Täglich vor Ort' },
         { name: 'Transfers & Shuttles', t: budget.groups.transfers, sub: 'Flughäfen, Longji, Wangxian, Mauer, Sa Pa, Cát Bà, Yên Tử' },
         { name: 'Eintritte & Touren', t: budget.groups.acts, sub: 'Live aus gewählten Aktivitäten' },
-        ...FIXED_COSTS.map(f => ({ name: f.label, t: f.id === 'shopping' && state.options.lessShopping ? [10, 20, 40] : f.v, sub: f.id === 'insurance' ? 'Muss ≥ 46 Tage am Stück gelten!' : '' }))
+        ...FIXED_COSTS.map(f => ({ name: f.label, t: f.id === 'shopping' && state.options.lessShopping ? [10, 20, 40] : f.v, sub: f.id === 'insurance' ? `Muss ≥ ${m.targetNights + 2} Tage am Stück gelten!` : '' }))
       ];
       document.getElementById('budget-breakdown-list').innerHTML = rows.map(r => `
         <div class="p-3 flex items-center justify-between gap-2">
@@ -2641,6 +2788,7 @@
       document.getElementById(`tab-${t}`).addEventListener('click', () => { state.activeTab = t; saveState(); renderTabs(); });
     });
 
+    document.getElementById('family-share-slider').addEventListener('input', (e) => { state.familyShare = parseInt(e.target.value, 10); saveState(); renderAll(); });
     document.getElementById('btn-price-pp').addEventListener('click', () => { state.priceMode = 'pp'; saveState(); renderAll(); });
     document.getElementById('btn-price-total').addEventListener('click', () => { state.priceMode = 'total'; saveState(); renderAll(); });
 
@@ -2682,7 +2830,7 @@
       }
     }
     const toggleHanoiTest = () => toggleOptionalStop('han', 2, ['pqc', 'hlb', 'sgn', 'pqc']);
-    const toggleChongqing = () => toggleOptionalStop('ckg', 3, ['szx', 'sha', 'szx', 'pek']);
+    const toggleChongqing = () => toggleOptionalStop('ckg', 3, getMode().familyStops ? ['szx', 'zjj', 'gln'] : ['szx', 'sha', 'szx', 'pek']);
     const toggleSapa = () => toggleOptionalStop('spa', 3, ['pqc', 'hlb', 'pqc', 'sgn']);
     document.getElementById('btn-spa-quick').addEventListener('click', toggleSapa);
     document.getElementById('btn-spa-inline').addEventListener('click', toggleSapa);
@@ -2737,11 +2885,12 @@
       saveState();
       renderAll();
       fitOverview(false);
-      showLimitToast(targetMode === 'alt_pek'
+      showLimitToast(targetMode === 'familie' ? 'Familien-Route geladen: PEK → HGH → SHA → HKG → HAN (48 N.)' : targetMode === 'alt_pek'
         ? 'Alt-Route geladen: PEK → HKG → PQC → HAN (41 N.)'
         : 'Standard geladen: HKG → PEK → HAN (45 N.)');
     }
 
+    document.getElementById('btn-mode-fam').addEventListener('click', () => switchRouteMode('familie'));
     document.getElementById('btn-mode-std').addEventListener('click', () => switchRouteMode('standard'));
     document.getElementById('btn-mode-alt').addEventListener('click', () => switchRouteMode('alt_pek'));
 
@@ -2753,7 +2902,7 @@
       saveState();
       renderAll();
       fitOverview();
-      showLimitToast(keepMode === 'alt_pek'
+      showLimitToast(keepMode === 'familie' ? 'Familien-Route auf 48-N.-Empfehlung zurückgesetzt' : keepMode === 'alt_pek'
         ? 'Alt-Route auf 41-N.-Empfehlung zurückgesetzt'
         : 'Auf SecondBrain-Standard zurückgesetzt');
     });
