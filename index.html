@@ -332,7 +332,7 @@
     <div id="alerts-drawer"
          class="hidden pointer-events-auto liquid-glass rounded-3xl p-3.5 text-xs space-y-2.5 max-w-md">
       <div class="flex items-center justify-between">
-        <span class="font-bold text-[13px]">Reise-Checks (26.08. – 11.10.2027)</span>
+        <span id="alerts-title" class="font-bold text-[13px]">Reise-Checks (26.08. – 11.10.2027)</span>
         <button id="btn-close-alerts" class="font-semibold px-2 py-0.5 cursor-pointer" style="color:#007aff;">Fertig</button>
       </div>
       <div id="alerts-list" class="space-y-1.5"></div>
@@ -433,10 +433,10 @@
       <div>
         <div id="timeline-bar" class="w-full h-2 rounded-full overflow-hidden flex bg-black/10"></div>
         <div class="flex justify-between text-[10.5px] opacity-70 mt-1 tabular-nums font-medium">
-          <span>27.08. HKG</span>
+          <span id="timeline-start">27.08. HKG</span>
           <span id="timeline-mid">20.09. PEK→HAN</span>
           <span id="timeline-free-txt">45/45 N.</span>
-          <span>11.10. HAN/SGN</span>
+          <span id="timeline-end">11.10. HAN/SGN</span>
         </div>
       </div>
     </div>
@@ -446,6 +446,11 @@
 
       <!-- TAB 1: ROUTE LIST WITH THUMBNAIL PHOTOS & SLIDERS -->
       <div id="view-route" class="space-y-2">
+        <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-2 text-[11px] font-bold">
+          <button id="btn-mode-std" class="py-1.5 rounded-xl transition cursor-pointer">Standard: HKG→PEK (45 N.)</button>
+          <button id="btn-mode-alt" class="py-1.5 rounded-xl transition cursor-pointer">Alt: PEK→HKG→PQC (41 N.)</button>
+        </div>
+        <div id="route-mode-note" class="hidden liquid-card rounded-2xl px-3 py-2 text-[11px] leading-snug"></div>
         <div class="flex items-center justify-between text-xs pb-0.5">
           <span class="font-semibold opacity-75">Ort antippen → Details</span>
           <span class="flex items-center gap-2.5 shrink-0">
@@ -623,6 +628,43 @@
     const TOTAL_TARGET_NIGHTS = 45;
     const MAX_CHINA_NIGHTS = 28;
     const GOLDEN_WEEK_START = new Date(2027, 9, 1);
+
+    const ROUTE_MODES = {
+      standard: {
+        id: 'standard',
+        label: 'Standard: HKG→PEK (45 N.)',
+        alertsTitle: 'Reise-Checks (26.08. – 11.10.2027)',
+        startLabel: '27.08. HKG',
+        endLabel: '11.10. HAN/SGN',
+        arrivalDate: new Date(2027, 7, 27),
+        targetNights: 45,
+        longHaulCost: 639,
+        longHaulRange: [639 * 0.95, 639, 639 * 1.2],
+        longHaulNote: 'Qatar 639 € inkl. Gepäck (User nannte 640 €)',
+        firstStopId: 'hkg',
+        exitLabel: 'PEK→HAN',
+        order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'han', 'spa', 'hlb', 'pqc', 'sgn'],
+        defaultDays: null, // uses STOPS_MASTER defaultDays
+        defaultRest: null
+      },
+      alt_pek: {
+        id: 'alt_pek',
+        label: 'Alt: PEK→HKG→PQC (41 N.)',
+        alertsTitle: 'Reise-Checks Alt-Route (30.08. – 11.10.2027)',
+        startLabel: '31.08. PEK',
+        endLabel: '11.10. HAN',
+        arrivalDate: new Date(2027, 7, 31),
+        targetNights: 41,
+        longHaulCost: 740,
+        longHaulRange: [740, 740, 830], // 740 € evtl. ohne Gepäck -> +60–90 € p. P. nach oben
+        longHaulNote: '740 € (evtl. ohne Gepäck → oben inkl. ~75–90 €)',
+        firstStopId: 'pek',
+        exitLabel: 'HKG→PQC',
+        order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'pqc', 'hlb', 'spa', 'han', 'sgn'],
+        defaultDays: { pek: 4, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 4, ckg: 3, gln: 3, szx: 4, hkg: 1, pqc: 8, hlb: 3, spa: 0, han: 4, sgn: 0 },
+        defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, pqc: 2, hlb: 0, spa: 0, han: 1, sgn: 0 }
+      }
+    };
 
     const wmImg = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=900`;
 
@@ -1263,19 +1305,126 @@
           { id: 'mid', slot: 'Mittag', train: 'VN1822', dep: '11:30', arr: '12:35', durMin: 65, note: 'Nonstop · Nachmittag Saigon', recommended: true },
           { id: 'aft', slot: 'Nachm.', train: 'VJ324',  dep: '16:15', arr: '17:20', durMin: 65, note: 'Nonstop · letzter Strand-Vormittag' }
         ]
+      },
+      // === ALTERNATIVE ROUTE (Nord -> Süd): PEK -> HKG -> PQC -> HLB -> HAN ===
+      'pek->sha': {
+        mode: 'rail', cost: 90, fromHub: 'Beijing South', toHub: 'Shanghai Hongqiao',
+        preBufferMin: 60, postBufferMin: 45,
+        bufferNote: '60m Check-in + 45m Metro Jing’an (Richtwert Gegenrichtung)',
+        options: [
+          { id: 'mid', slot: 'Vorm.', train: 'G-Zug (~4h 25m)', dep: '10:00', arr: '14:25', durMin: 265, note: '350 km/h Fuxing · Gegenrichtung in 12306 prüfen', recommended: true },
+          { id: 'aft', slot: 'Nachm.', train: 'G-Zug (~4h 35m)', dep: '14:00', arr: '18:35', durMin: 275, note: 'Richtwert · Vormittag noch in Peking' }
+        ]
+      },
+      'sha->hgh': {
+        mode: 'rail', cost: 11, fromHub: 'Shanghai Hongqiao', toHub: 'Hangzhou East',
+        preBufferMin: 50, postBufferMin: 40,
+        bufferNote: '50m Metro/Check-in + 40m Westsee',
+        options: [
+          { id: 'mid', slot: 'Mittag', train: 'G-Zug (34–67m)', dep: '12:30', arr: '13:20', durMin: 50, note: '300+ Züge/Tag (Trip.com 2026)', recommended: true },
+          { id: 'aft', slot: 'Nachm.', train: 'G-Zug (34–67m)', dep: '15:00', arr: '15:50', durMin: 50, note: '300+ Züge/Tag · entspannter Vormittag' }
+        ]
+      },
+      'hgh->zjj': {
+        mode: 'rail', cost: 85, fromHub: 'Hangzhou East', toHub: 'Zhangjiajie West',
+        preBufferMin: 60, postBufferMin: 50,
+        bufferNote: '60m Check-in + 50m nach Wulingyuan (ohne Wangxian)',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G219', dep: '07:52', arr: '14:19', durMin: 387, note: 'Direkt (Trip.com 2026) · Nachmittag Wulingyuan', recommended: true },
+          { id: 'mid', slot: 'Vorm.', train: 'G3373', dep: '09:23', arr: '17:30', durMin: 487, note: 'Direkt · abends in Wulingyuan' },
+          { id: 'aft', slot: 'Nachm.', train: 'G1369', dep: '13:47', arr: '21:55', durMin: 488, note: 'Direkt · halber Tag noch in Hangzhou' }
+        ]
+      },
+      'zjj->ckg': {
+        mode: 'rail', cost: 33, fromHub: 'Zhangjiajie West', toHub: 'Chongqing East/West',
+        preBufferMin: 65, postBufferMin: 50,
+        bufferNote: '50m ab Wulingyuan + 50m Metro Jiefangbei',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G2452', dep: '07:30', arr: '10:50', durMin: 200, note: 'Direkt nach Chongqing West (Trip.com 2026)' },
+          { id: 'noon', slot: 'Mittag', train: 'G3764', dep: '12:07', arr: '14:59', durMin: 172, note: 'Direkt nach Chongqing East · Abend Hongyadong', recommended: true }
+        ]
+      },
+      'ckg->gln': {
+        mode: 'rail', cost: 35, fromHub: 'Chongqing West', toHub: 'Guilin (+2h Shuttle)',
+        preBufferMin: 60, postBufferMin: 135,
+        bufferNote: '60m Check-in + ~2h Shuttle nach Longji',
+        options: [
+          { id: 'mid', slot: 'Vorm.', train: 'G-Zug (~4–4,7h)', dep: '09:30', arr: '13:50', durMin: 260, note: 'Fahrplan 2026: 197–273 CNY · genaue Zugnr. in 12306 prüfen', recommended: true }
+        ]
+      },
+      'gln->szx': {
+        mode: 'rail', cost: 33, fromHub: 'Guilin North (ab Longji)', toHub: 'Shenzhen North',
+        preBufferMin: 150, postBufferMin: 45,
+        bufferNote: '2h Shuttle ab Longji + 45m Metro Futian',
+        options: [
+          { id: 'mid', slot: 'Mittag', train: 'G-Zug (~3h)', dep: '12:00', arr: '15:00', durMin: 180, note: 'Richtwert Gegenrichtung szx→gln · in 12306 prüfen', recommended: true }
+        ]
+      },
+      'szx->hkg': {
+        mode: 'rail', cost: 10, fromHub: 'Shenzhen North', toHub: 'HK West Kowloon',
+        preBufferMin: 45, postBufferMin: 65,
+        bufferNote: '45m Check-in + 65m Co-Location Grenze',
+        options: [
+          { id: 'mid', slot: 'Mittag', train: 'G-Zug (~18–24m)', dep: '13:00', arr: '13:20', durMin: 20, note: 'Direkt (Gegenrichtung hkg→szx) · sehr häufige Züge', recommended: true }
+        ]
+      },
+      'hkg->pqc': {
+        mode: 'flight', cost: 85, bagFullPP: 37, bagSharedPP: 18.5, fromHub: 'HKG Airport', toHub: 'Phú Quốc (PQC)',
+        preBufferMin: 150, postBufferMin: 45,
+        bufferNote: '2,5h Airport + 45m Long Beach · 85 € ohne Gepäck (HK Express 20 kg ~37 € / 310 HKD)',
+        options: [
+          { id: 'aft', slot: 'Tag', train: 'HK Express (Nonstop)', dep: '14:00', arr: '15:45', durMin: 165, note: '85 € ohne Gepäck · genaue Flugzeit offen', recommended: true }
+        ]
+      },
+      'pqc->han': {
+        mode: 'flight', cost: 33, bagFullPP: 9, bagSharedPP: 4.5, fromHub: 'Phú Quốc (PQC)', toHub: 'Hanoi (HAN)',
+        preBufferMin: 105, postBufferMin: 55,
+        bufferNote: 'Check-in + 55m Grab Old Quarter · 33 € ohne Gepäck (VietJet 20 kg ~8–10 €)',
+        options: [
+          { id: 'mid', slot: 'Mittag', train: 'VietJet (Nonstop)', dep: '11:30', arr: '13:35', durMin: 125, note: '33 € ohne Gepäck · genaue Flugzeit offen', recommended: true }
+        ]
+      },
+      'pqc->hlb': {
+        mode: 'flight', cost: 50, bagFullPP: 9, bagSharedPP: 4.5, fromHub: 'Phú Quốc (PQC)', toHub: 'HPH/HAN + Shuttle Cát Bà',
+        preBufferMin: 105, postBufferMin: 90,
+        bufferNote: 'Flug + Shuttle nach Cát Bà (Richtwert)',
+        options: [
+          { id: 'mid', slot: 'Vorm.', train: 'PQC→HPH (Richtwert)', dep: '10:30', arr: '12:35', durMin: 125, note: 'Alternative zu pqc→han · inkl. ~45m nach Cát Bà', recommended: true }
+        ]
+      },
+      'hlb->han': {
+        mode: 'shuttle', cost: 15, fromHub: 'Cát Bà Town', toHub: 'Hanoi Old Quarter',
+        preBufferMin: 15, postBufferMin: 20,
+        bufferNote: 'Fähre + Direkt-Shuttle ins Old Quarter',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'Shuttle', dep: '08:30', arr: '11:00', durMin: 150, note: 'Direkt-Shuttle · Nachmittag Hanoi', recommended: true },
+          { id: 'mid', slot: 'Mittag', train: 'Shuttle', dep: '12:30', arr: '15:00', durMin: 150, note: 'Direkt-Shuttle · Vormittag Cát Bà' }
+        ]
       }
     };
 
     // =========================================================================
-    // 2. STATE & HARD NIGHT CAPS (MAX 43 TOTAL / MAX 28 CHINA)
+    // 2. STATE & HARD NIGHT CAPS (DYNAMIC BY ROUTE MODE)
     // =========================================================================
     const STORAGE_KEY = 'china_vietnam_leaflet_v9';
 
-    function createDefaultState() {
+    function getMode(modeId) {
+      return ROUTE_MODES[modeId || (state && state.routeMode) || 'standard'] || ROUTE_MODES.standard;
+    }
+    function getTargetNights() { return getMode().targetNights; }
+    function getArrivalDate() { return getMode().arrivalDate; }
+    function getOrderedStops(modeId) {
+      const order = getMode(modeId).order;
+      const byId = Object.fromEntries(STOPS_MASTER.map(s => [s.id, s]));
+      return order.map(id => byId[id]).filter(Boolean);
+    }
+
+    function createDefaultState(modeId = 'standard') {
+      const m = ROUTE_MODES[modeId] || ROUTE_MODES.standard;
       const days = {}, rest = {}, activeActs = {};
       STOPS_MASTER.forEach(s => {
-        days[s.id] = s.defaultDays;
-        rest[s.id] = s.defaultRest;
+        days[s.id] = m.defaultDays ? (m.defaultDays[s.id] || 0) : s.defaultDays;
+        rest[s.id] = m.defaultRest ? (m.defaultRest[s.id] || 0) : s.defaultRest;
         activeActs[s.id] = {};
         s.activities.forEach(a => { activeActs[s.id][a.id] = a.must; });
       });
@@ -1286,17 +1435,26 @@
         const rec = spec.options.find(o => o.recommended) || spec.options[0];
         legChoice[k] = rec.id;
       });
-      return { days, rest, activeActs, options, legChoice, selectedStopId: 'ckg', activeTab: 'route', priceMode: 'pp' };
+      return {
+        routeMode: m.id,
+        modeCache: {},
+        days, rest, activeActs, options, legChoice,
+        selectedStopId: m.id === 'alt_pek' ? 'pek' : 'ckg',
+        activeTab: 'route', priceMode: 'pp'
+      };
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
+        if (!raw) return createDefaultState('standard');
         const parsed = JSON.parse(raw);
-        const def = createDefaultState();
+        const modeId = ROUTE_MODES[parsed.routeMode] ? parsed.routeMode : 'standard';
+        const def = createDefaultState(modeId);
         const merged = {
           ...def, ...parsed,
+          routeMode: modeId,
+          modeCache: parsed.modeCache || {},
           days: { ...def.days, ...(parsed.days || {}) },
           rest: { ...def.rest, ...(parsed.rest || {}) },
           options: { ...def.options, ...(parsed.options || {}) },
@@ -1305,18 +1463,21 @@
             STOPS_MASTER.map(s => [s.id, { ...def.activeActs[s.id], ...((parsed.activeActs && parsed.activeActs[s.id]) || {}) }])
           )
         };
+        const target = ROUTE_MODES[modeId].targetNights;
         let total = 0, china = 0;
-        STOPS_MASTER.forEach(s => {
+        ROUTE_MODES[modeId].order.forEach(id => {
+          const s = STOPS_MASTER.find(x => x.id === id);
+          if (!s) return;
           let d = Math.max(s.minDays, Math.min(s.maxDays, merged.days[s.id] || 0));
           if (s.country === 'china' && china + d > MAX_CHINA_NIGHTS) d = Math.max(0, MAX_CHINA_NIGHTS - china);
-          if (total + d > TOTAL_TARGET_NIGHTS) d = Math.max(0, TOTAL_TARGET_NIGHTS - total);
+          if (total + d > target) d = Math.max(0, target - total);
           merged.days[s.id] = d;
           merged.rest[s.id] = Math.min(merged.rest[s.id] || 0, d);
           total += d;
           if (s.country === 'china') china += d;
         });
         return merged;
-      } catch { return createDefaultState(); }
+      } catch { return createDefaultState('standard'); }
     }
 
     let state = loadState();
@@ -1351,7 +1512,7 @@
         totalOther += d;
         if (s.country === 'china') chinaOther += d;
       });
-      const maxByTotal = TOTAL_TARGET_NIGHTS - totalOther;
+      const maxByTotal = getTargetNights() - totalOther;
       const maxByChina = stop.country === 'china' ? (MAX_CHINA_NIGHTS - chinaOther) : stop.maxDays;
       return Math.max(curDays, Math.min(stop.maxDays, maxByTotal, maxByChina));
     }
@@ -1366,7 +1527,7 @@
         const sched = computeSchedule();
         showLimitToast(stop.country === 'china' && sched.chinaNights >= MAX_CHINA_NIGHTS
           ? `China-Limit (${MAX_CHINA_NIGHTS} T.) erreicht — erst China-Stopp kürzen`
-          : `Max. ${TOTAL_TARGET_NIGHTS} Nächte erreicht — erst anderen Ort kürzen`);
+          : `Max. ${getTargetNights()} Nächte erreicht — erst anderen Ort kürzen`);
       }
       state.days[stopId] = val;
       if (state.rest[stopId] > val) state.rest[stopId] = val;
@@ -1423,7 +1584,7 @@
     }
 
     function getActiveLegs() {
-      const active = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0);
+      const active = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
       const legs = [];
       for (let i = 0; i < active.length - 1; i++) {
         const spec = getLegSpec(active[i], active[i + 1]);
@@ -1445,10 +1606,10 @@
       const inLeg = legs.find(l => l.to.id === stopId) || null;
       const outLeg = legs.find(l => l.from.id === stopId) || null;
 
-      // Start of trip (HKG): QR 816 arrives 21:55 -> Hotel ~23:15
-      // End of trip (SGN): QR 971 departs 20:00 -> Hotel leave ~17:00
-      const doorArrMin = inLeg ? inLeg.doorArrMin : (stopId === 'hkg' ? 23 * 60 + 15 : 12 * 60);
-      const doorDepMin = outLeg ? outLeg.doorDepMin : (stopId === 'sgn' ? 17 * 60 : 17 * 60);
+      // Start of trip (HKG): QR 816 arrives 21:55 -> Hotel ~23:15; PEK alt: ~16:00 assumed
+      // End of trip (SGN/HAN): leave hotel ~17:00
+      const doorArrMin = inLeg ? inLeg.doorArrMin : (stopId === 'hkg' ? 23 * 60 + 15 : (stopId === 'pek' ? 16 * 60 : 12 * 60));
+      const doorDepMin = outLeg ? outLeg.doorDepMin : 17 * 60;
 
       const arrUsableMin = Math.max(0, Math.min(DAY_END_MIN - DAY_START_MIN, DAY_END_MIN - Math.max(DAY_START_MIN, doorArrMin)));
       const depUsableMin = Math.max(0, Math.min(DAY_END_MIN - DAY_START_MIN, Math.min(DAY_END_MIN, doorDepMin) - DAY_START_MIN));
@@ -1463,10 +1624,12 @@
     }
 
     function computeSchedule() {
-      let cursor = new Date(FIXED_ARRIVAL_DATE.getTime());
+      const arrival = getArrivalDate();
+      const target = getTargetNights();
+      let cursor = new Date(arrival.getTime());
       const schedule = {};
       let chinaNights = 0, vietnamNights = 0;
-      STOPS_MASTER.forEach(s => {
+      getOrderedStops().forEach(s => {
         const d = state.days[s.id] || 0;
         const start = new Date(cursor.getTime());
         const end = addDays(cursor, d);
@@ -1478,9 +1641,9 @@
       });
       const activeLegs = getActiveLegs();
       const chinaRailMin = activeLegs.filter(l => l.mode === 'rail').reduce((acc, l) => acc + l.selected.durMin, 0);
-      const chinaExitDate = addDays(FIXED_ARRIVAL_DATE, chinaNights);
+      const chinaExitDate = addDays(arrival, chinaNights);
       const totalNights = chinaNights + vietnamNights;
-      return { schedule, chinaNights, vietnamNights, totalNights, freeNights: TOTAL_TARGET_NIGHTS - totalNights, chinaExitDate, activeLegs, chinaRailMin };
+      return { schedule, chinaNights, vietnamNights, totalNights, freeNights: target - totalNights, chinaExitDate, activeLegs, chinaRailMin };
     }
 
     function computeStopScore(stop, activeLegsCache) {
@@ -1505,24 +1668,30 @@
 
     // Jeder Posten ist ein Tripel [günstig, Basis, teuer] je Person. Keine versteckten Rabatte.
     function computeBudget(sched) {
+      const m = getMode();
       const mult = state.priceMode === 'total' ? 2 : 1;
       const o = state.options;
       const add = (t, lo, b, hi) => { t[0] += lo; t[1] += b; t[2] += hi; };
       const pct = (t, b, lo, hi) => add(t, b * lo, b, b * hi);
       const flights = [0, 0, 0], hotels = [0, 0, 0], food = [0, 0, 0], rail = [0, 0, 0], local = [0, 0, 0], transfers = [0, 0, 0], acts = [0, 0, 0], extras = [0, 0, 0];
 
-      pct(flights, 639, 0.95, 1.2);
-      let asiaFlights = 0, railLegs = 0;
+      add(flights, ...m.longHaulRange);
+      let asiaFlights = 0, railLegs = 0, explicitBagUsed = false;
       sched.activeLegs.forEach(l => {
-        if (l.mode === 'flight') { asiaFlights++; pct(flights, l.cost, 0.85, 1.3); }
+        if (l.mode === 'flight') {
+          asiaFlights++;
+          const bagExtra = (l.bagFullPP != null) ? (o.sharedBag ? l.bagSharedPP : l.bagFullPP) : 0;
+          if (l.bagFullPP != null) explicitBagUsed = true;
+          pct(flights, l.cost + bagExtra, 0.9, 1.25);
+        }
         else if (l.mode === 'rail') { railLegs++; pct(rail, l.cost, 0.9, 1.2); }
         else pct(transfers, l.cost, 0.8, 1.3);
         if (l.shuttlePP) pct(transfers, l.shuttlePP, 0.8, 1.3);
       });
-      const activeStopsList = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0);
+      const activeStopsList = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
       const lastActiveStop = activeStopsList[activeStopsList.length - 1];
       if (lastActiveStop && lastActiveStop.id === 'pqc') { asiaFlights++; pct(flights, 36, 0.85, 1.3); }
-      if (asiaFlights && o.sharedBag) add(flights, -25, -25, -25);
+      if (asiaFlights && o.sharedBag && !explicitBagUsed) add(flights, -25, -25, -25);
 
       STOPS_MASTER.forEach(s => {
         const d = state.days[s.id] || 0;
@@ -1687,7 +1856,7 @@
       });
 
       // 2. Overview City Pills (Clean, Zero Activity Clutter!)
-      STOPS_MASTER.forEach((s, idx) => {
+      getOrderedStops().forEach((s, idx) => {
         const sc = computeStopScore(s, activeLegs);
         const isSel = state.selectedStopId === s.id;
         const isZero = sc.days === 0;
@@ -1957,9 +2126,29 @@
     }
 
     function renderTopBarAndAlerts(sched, budget) {
-      document.getElementById('pill-nights').textContent = `${sched.totalNights}/${TOTAL_TARGET_NIGHTS} N.`;
+      const m = getMode();
+      const target = getTargetNights();
+      const isAlt = m.id === 'alt_pek';
+      document.getElementById('pill-nights').textContent = `${sched.totalNights}/${target} N.`;
       document.getElementById('pill-china').textContent = `CN ${sched.chinaNights}/${MAX_CHINA_NIGHTS}`;
       document.getElementById('pill-budget').textContent = fmtEur(budget.total);
+      document.getElementById('alerts-title').textContent = m.alertsTitle;
+
+      const btnStd = document.getElementById('btn-mode-std');
+      const btnAlt = document.getElementById('btn-mode-alt');
+      if (btnStd && btnAlt) {
+        btnStd.className = `py-1.5 rounded-xl transition cursor-pointer ${!isAlt ? 'liquid-seg-active' : 'opacity-70'}`;
+        btnAlt.className = `py-1.5 rounded-xl transition cursor-pointer ${isAlt ? 'liquid-seg-active' : 'opacity-70'}`;
+      }
+      const noteEl = document.getElementById('route-mode-note');
+      if (noteEl) {
+        if (isAlt) {
+          noteEl.classList.remove('hidden');
+          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N., 4 T. kürzer):</strong> BER→PEK | HAN→BER (<strong>740 €</strong>) + HKG→PQC (<strong>85 €</strong>) + PQC→HAN (<strong>33 €</strong>), Preise ggf. ohne Gepäck. <em>Flüge o. Gepäck: 858 € vs. 873 € (−15 €). Mit Qatar 640 € inkl. Gepäck vs. 740 € Light (+~75 €): Alt ~+60 € teurer!</em>`;
+        } else {
+          noteEl.classList.add('hidden');
+        }
+      }
 
       const alerts = [];
       let hasWarn = false;
@@ -1970,12 +2159,15 @@
         const buf = Math.round((GOLDEN_WEEK_START - sched.chinaExitDate) / 86400000);
         alerts.push({ color: '#34c759', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week).` });
       }
+      if (isAlt) {
+        alerts.push({ color: '#ff9500', text: 'Alt-Route: 740 € Langstrecke evtl. ohne Gepäck (+60–90 € p. P.). HKG→PQC 20 kg ~37 € (HK Express), PQC→HAN ~8–10 € (VietJet).' });
+      }
       alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
       alerts.push({ color: '#ff9500', text: 'Zugzeiten = Fahrplan 2026 als Richtwert. Der Fahrplan für 09/2027 ist noch nicht veröffentlicht.' });
       const unchecked = sched.activeLegs.filter(l => l.estimated).map(l => `${l.from.shortName} → ${l.to.shortName}`);
       if (unchecked.length) { hasWarn = true; alerts.push({ color: '#ff3b30', text: `Verbindung nicht geprüft: ${unchecked.join(', ')}.` }); }
       const moon = new Date(2027, 8, 15);
-      const moonStop = STOPS_MASTER.find(s => { const x = sched.schedule[s.id]; return s.country === 'china' && x.nights > 0 && x.start <= moon && moon < x.end; });
+      const moonStop = getOrderedStops().find(s => { const x = sched.schedule[s.id]; return s.country === 'china' && x.nights > 0 && x.start <= moon && moon < x.end; });
       if (moonStop) {
         const travel = +sched.schedule[moonStop.id].start === +moon;
         hasWarn = true;
@@ -2012,26 +2204,30 @@
     }
 
     function renderTimeline(sched) {
+      const m = getMode();
+      const target = getTargetNights();
       const bar = document.getElementById('timeline-bar');
       const chinaCols = ['#d70015', '#ff3b30', '#ff5b4d', '#e04f3e', '#c83e31', '#b02e24', '#942119', '#7a1912'];
       const vnCols = ['#248a3d', '#34c759', '#30b0c7', '#007aff'];
       let ci = 0, vi = 0;
-      let html = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0).map(s => {
+      let html = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0).map(s => {
         const d = state.days[s.id];
         const bg = s.country === 'china' ? chinaCols[ci++ % chinaCols.length] : vnCols[vi++ % vnCols.length];
-        return `<div style="width:${((d / TOTAL_TARGET_NIGHTS) * 100).toFixed(2)}%;background:${bg};border-right:1px solid rgba(255,255,255,0.45);"></div>`;
+        return `<div style="width:${((d / target) * 100).toFixed(2)}%;background:${bg};border-right:1px solid rgba(255,255,255,0.45);"></div>`;
       }).join('');
-      if (sched.freeNights > 0) html += `<div style="width:${((sched.freeNights / TOTAL_TARGET_NIGHTS) * 100).toFixed(2)}%;background:rgba(15,23,42,0.15);"></div>`;
+      if (sched.freeNights > 0) html += `<div style="width:${((sched.freeNights / target) * 100).toFixed(2)}%;background:rgba(15,23,42,0.15);"></div>`;
       bar.innerHTML = html;
-      document.getElementById('timeline-mid').textContent = `${fmtDate(sched.chinaExitDate)} China → Vietnam`;
-      document.getElementById('timeline-free-txt').textContent = sched.freeNights > 0 ? `+${sched.freeNights} frei` : '43/43 N.';
+      document.getElementById('timeline-start').textContent = m.startLabel;
+      document.getElementById('timeline-end').textContent = m.endLabel;
+      document.getElementById('timeline-mid').textContent = `${fmtDate(sched.chinaExitDate)} ${m.exitLabel}`;
+      document.getElementById('timeline-free-txt').textContent = sched.freeNights > 0 ? `+${sched.freeNights} frei` : `${target}/${target} N.`;
     }
 
     function renderStopsList(sched) {
       const container = document.getElementById('stops-list');
       const legsByFrom = Object.fromEntries(sched.activeLegs.map(l => [l.from.id, l]));
 
-      container.innerHTML = STOPS_MASTER.map((s, idx) => {
+      container.innerHTML = getOrderedStops().map((s, idx) => {
         const sc = computeStopScore(s, sched.activeLegs);
         const st = sched.schedule[s.id];
         const isSel = state.selectedStopId === s.id;
@@ -2162,8 +2358,8 @@
       const netBrkEl = document.getElementById('detail-net-breakdown');
       if (sc.days > 0) {
         netValEl.textContent = `${os.netDays.toFixed(1).replace('.', ',')} T. (${os.netHours.toFixed(1).replace('.', ',')} Std.)`;
-        const arrLabel = os.inLeg ? `~${fmtHM(os.doorArrMin)} (${os.inLeg.selected.train})` : (stop.id === 'hkg' ? '~23:15 (QR 816)' : '~12:00');
-        const depLabel = os.outLeg ? `~${fmtHM(os.doorDepMin)} (${os.outLeg.selected.train})` : (stop.id === 'sgn' ? '~17:00 (QR 971)' : '~17:00');
+        const arrLabel = os.inLeg ? `~${fmtHM(os.doorArrMin)} (${os.inLeg.selected.train})` : (stop.id === 'hkg' ? '~23:15 (QR 816)' : (stop.id === 'pek' ? '~16:00 (Ankunft 31.08.)' : '~12:00'));
+        const depLabel = os.outLeg ? `~${fmtHM(os.doorDepMin)} (${os.outLeg.selected.train})` : (stop.id === 'sgn' ? '~17:00 (QR 971)' : '~17:00 (Rückflug)');
         netBrkEl.innerHTML = `
           <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
             <div class="opacity-65 text-[10px]">Ankunft vor Ort</div>
@@ -2296,11 +2492,12 @@
         .map(s => ({ s, c: stopCost(s) })).sort((a, b) => b.c.total - a.c.total).map(({ s, c }) => `
         <div class="p-3 flex items-center justify-between gap-2">
           <div class="min-w-0"><div class="font-semibold">${s.shortName} (${c.d} N.)</div><div class="text-[11px] opacity-65">Jede weitere Nacht ~${fmtEur(Math.round(c.night * budget.mult))}</div></div>
-          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === 'hkg' ? 'Ankunftsort, bleibt' : s.id === 'sgn' ? 'Abflugort, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`}</div></div>
+          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === getMode().firstStopId ? 'Ankunftsort, bleibt' : (s.id === (state.routeMode === 'alt_pek' ? 'han' : 'sgn') ? 'Abflugort, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`)}</div></div>
         </div>`).join('');
 
+      const m = getMode();
       const rows = [
-        { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? 'Qatar 639 € + Asien (1 Koffer zu zweit)' : 'Qatar 639 € + Asien inkl. Gepäck' },
+        { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? `${m.longHaulNote} + Asien (1 Koffer zu zweit)` : `${m.longHaulNote} + Asien (je 1 Koffer)` },
         { name: `Unterkünfte (${sched.totalNights} N.)`, t: budget.groups.hotels, sub: `Trip.com, Privatzimmer zu zweit · CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` },
         { name: `Essen (${sched.totalNights} T.)`, t: budget.groups.food, sub: 'Streetfood & lokale Lokale' },
         { name: `Züge (${budget.railLegs} Fahrten)`, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht (keine Vermittlergebühr)' },
@@ -2440,12 +2637,43 @@
     document.getElementById('btn-hanoi-quick').addEventListener('click', toggleHanoiTest);
     document.getElementById('btn-hanoi-inline').addEventListener('click', toggleHanoiTest);
 
+    function switchRouteMode(targetMode) {
+      if (!ROUTE_MODES[targetMode] || state.routeMode === targetMode) return;
+      state.modeCache = state.modeCache || {};
+      state.modeCache[state.routeMode] = {
+        days: { ...state.days },
+        rest: { ...state.rest },
+        selectedStopId: state.selectedStopId
+      };
+      const cached = state.modeCache[targetMode];
+      const def = createDefaultState(targetMode);
+      state.routeMode = targetMode;
+      state.days = cached ? { ...def.days, ...cached.days } : { ...def.days };
+      state.rest = cached ? { ...def.rest, ...cached.rest } : { ...def.rest };
+      state.selectedStopId = cached ? cached.selectedStopId : def.selectedStopId;
+      delete state.beforePlan;
+      saveState();
+      renderAll();
+      fitOverview(false);
+      showLimitToast(targetMode === 'alt_pek'
+        ? 'Alt-Route geladen: PEK → HKG → PQC → HAN (41 N.)'
+        : 'Standard geladen: HKG → PEK → HAN (45 N.)');
+    }
+
+    document.getElementById('btn-mode-std').addEventListener('click', () => switchRouteMode('standard'));
+    document.getElementById('btn-mode-alt').addEventListener('click', () => switchRouteMode('alt_pek'));
+
     document.getElementById('btn-reset').addEventListener('click', () => {
-      state = createDefaultState();
+      const keepMode = state.routeMode || 'standard';
+      const keepCache = state.modeCache || {};
+      state = createDefaultState(keepMode);
+      state.modeCache = keepCache;
       saveState();
       renderAll();
       fitOverview();
-      showLimitToast('Auf SecondBrain-Standard zurückgesetzt');
+      showLimitToast(keepMode === 'alt_pek'
+        ? 'Alt-Route auf 41-N.-Empfehlung zurückgesetzt'
+        : 'Auf SecondBrain-Standard zurückgesetzt');
     });
 
     document.getElementById('detail-days-slider').addEventListener('input', (e) => {
