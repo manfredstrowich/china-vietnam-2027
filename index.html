@@ -635,15 +635,15 @@
         label: 'Standard: HKG→PEK (45 N.)',
         alertsTitle: 'Reise-Checks (26.08. – 11.10.2027)',
         startLabel: '27.08. HKG',
-        endLabel: '11.10. HAN/SGN',
+        endLabel: '11.10. HAN',
         arrivalDate: new Date(2027, 7, 27),
         targetNights: 45,
         longHaulCost: 639,
         longHaulRange: [639 * 0.95, 639, 639 * 1.2],
-        longHaulNote: 'Qatar 639 € inkl. Gepäck (User nannte 640 €)',
+        longHaulNote: 'Qatar 639/640 € inkl. ≥20 kg (BER→HKG · HAN→BER)',
         firstStopId: 'hkg',
-        exitLabel: 'PEK→HAN',
-        order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'han', 'spa', 'hlb', 'pqc', 'sgn'],
+        exitLabel: 'PEK→HKG→PQC',
+        order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'pqc', 'han', 'spa', 'hlb', 'sgn'],
         defaultDays: null, // uses STOPS_MASTER defaultDays
         defaultRest: null
       },
@@ -661,9 +661,9 @@
         flightLink: 'https://www.google.com/travel/flights/s/5UW9pXgvTk3RFY8R7',
         firstStopId: 'pek',
         exitLabel: 'HKG→PQC',
-        order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'pqc', 'hlb', 'spa', 'han', 'sgn'],
-        defaultDays: { pek: 4, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 4, ckg: 3, gln: 3, szx: 4, hkg: 1, pqc: 8, hlb: 3, spa: 0, han: 4, sgn: 0 },
-        defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, pqc: 2, hlb: 0, spa: 0, han: 1, sgn: 0 }
+        order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'pqc', 'han', 'spa', 'hlb', 'sgn'],
+        defaultDays: { pek: 4, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 4, ckg: 3, gln: 3, szx: 4, hkg: 1, pqc: 8, han: 4, spa: 0, hlb: 3, sgn: 0 },
+        defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, pqc: 2, han: 1, spa: 0, hlb: 0, sgn: 0 }
       }
     };
 
@@ -697,7 +697,9 @@
           { id: 'hkg-peng', title: 'Insel Peng Chau (Cat Garden)', must: false, effort: 0.5, time: 'Vorm.', cost: 6, tip: '30 Min. Fähre ab Central Pier 6', lat: 22.2855, lon: 114.0410 , photo: wmImg('Peng_Chau_Ferry_Pier_(Hong_Kong).jpg') },
           { id: 'hkg-mhist', title: '🏛️ HK Museum of History (Geschichte)', must: false, effort: 0.35, time: 'Vorm.', cost: 0, tip: 'Geschichte Hongkongs & Südchinas direkt in Tsim Sha Tsui (0 €)', lat: 22.3019, lon: 114.1773 , photo: wmImg('HongKongMuseumOfHistory.png') },
           { id: 'hkg-mspace', title: '🏛️ HK Space Museum (Weltraum)', must: false, effort: 0.25, time: 'Nachm.', cost: 2, tip: 'Raumfahrt- & Astronomie-Kuppel direkt am Hafen', lat: 22.2943, lon: 114.1718 , photo: wmImg('Hong_Kong_Space_Museum.jpg') },
-          { id: 'hkg-mplus', title: '🏛️ M+ Museum (Moderne Kunst & Design)', must: false, effort: 0.5, time: 'Nachm.', cost: 14, tip: 'Asiens Top-Museum für zeitgenössische Kunst direkt am HSR-Bahnhof', lat: 22.3010, lon: 114.1592 , photo: wmImg('M+_Museum_Hong_Kong.jpg') }
+          { id: 'hkg-mplus', title: '🏛️ M+ Museum (Moderne Kunst & Design)', must: false, effort: 0.5, time: 'Nachm.', cost: 14, tip: 'Asiens Top-Museum für zeitgenössische Kunst direkt am HSR-Bahnhof', lat: 22.3010, lon: 114.1592 , photo: wmImg('M+_Museum_Hong_Kong.jpg') },
+          { id: 'hkg-msci', title: '🔬 HK Science Museum (Energy Machine & Tech)', must: false, effort: 0.5, time: 'Nachm.', cost: 2, tip: '500+ interaktive Exponate & riesige Energy Machine Demo (17:00), ~20 HKD', lat: 22.3011, lon: 114.1778 },
+          { id: 'hkg-hkma', title: '🏙️ HKMA Info Centre (IFC 55. Stock, 0 €)', must: false, effort: 0.25, time: 'Vorm.', cost: 0, tip: 'Gratis-Ausblick über Central + Finanztechnik & 130.000-Münzen-Mosaik', lat: 22.2852, lon: 114.1592 }
         ]
       },
       {
@@ -726,7 +728,9 @@
           { id: 'szx-msci', title: '🏛️ Shenzhen Science & Tech Museum (KI/Space)', must: false, effort: 0.5, time: 'Nachm.', cost: 6, tip: 'Neuer Zaha-Hadid-Bau in Guangming: KI, Robotik & Raumfahrt', lat: 22.7625, lon: 113.9410 , photo: wmImg('Shenzhen_Skyline_from_Futian_District2.jpg') },
           { id: 'szx-cat', title: 'Katzencafé (Futian / Haiyue)', must: false, effort: 0.25, time: 'Nachm.', cost: 8, tip: 'Ruhige lokale Katzencafés', lat: 22.4970, lon: 113.9320 , photo: wmImg('Cat_Cafe_(Cat_Caffe).jpg') },
           { id: 'szx-shop', title: 'Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Brille in 60 Min. fertig; Friseur ~8 €', lat: 22.5355, lon: 114.0540 , photo: wmImg('Sport_jacket_I_love_Tokyo_by_Adidas_Originals.jpg') },
-          { id: 'szx-gz', title: 'Guangzhou: Moon Cat City', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: '1,5–2h ab SZ; Mo–Fr, Tierschutz abwägen', lat: 23.2220, lon: 113.3010 , photo: wmImg('Nekocafe.0814.img.jpg') }
+          { id: 'szx-gz', title: 'Guangzhou: Moon Cat City', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: '1,5–2h ab SZ; Mo–Fr, Tierschutz abwägen', lat: 23.2220, lon: 113.3010 , photo: wmImg('Nekocafe.0814.img.jpg') },
+          { id: 'szx-ind', title: '🏭 Shenzhen Industrial Exhibition Hall (0 €)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Red-Dot-Industriedesign, Aufzugs-Architektur & High-Tech-Aufstieg (Di–So)', lat: 22.5462, lon: 114.0598 },
+          { id: 'szx-inno', title: '🤖 INNO100 & Robot 6S Showcase (Alltagstech)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Öffentlicher Robotik-/KI-Hardware-Showroom in Nanshan (ohne Gruppenzwang)', lat: 22.5325, lon: 113.9470 }
         ]
       },
       {
@@ -750,7 +754,8 @@
           { id: 'gln-raft', title: 'Bambusfloß-Fahrt (Li- / Yulong-Fluss)', must: true, effort: 0.5, time: 'Nachm.', cost: 26, tip: 'Karstberge vom Floß aus (Xingping / Yulong, ~160–220 CNY)', lat: 24.9220, lon: 110.5280 , photo: wmImg('Man_on_Raft_Yangshuo_(12051725226).jpg') },
           { id: 'gln-dorf', title: 'Holzdorf & Bambusreis', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Lokale Yao-/Zhuang-Küche im Holzhaus', lat: 25.7730, lon: 110.1320 , photo: wmImg('Housing_at_Longsheng_Rice_Terraces.jpg') },
           { id: 'gln-sunrise', title: 'Sonnenaufgang über Terrassen', must: false, effort: 0.25, time: 'Frühmorgens', cost: 0, tip: '15 Min. Fußweg zum Aussichtspunkt', lat: 25.7880, lon: 110.1100 , photo: wmImg('Longsheng_Rice_Terraces_November_2017_014.jpg') },
-          { id: 'gln-mhist', title: '🏛️ Guilin Museum (Geschichte & Yao/Zhuang)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Ming-Porzellan & Minderheiten-Kultur Guangxis (0 €, auf Weg zum HSR)', lat: 25.2386, lon: 110.2206 , photo: wmImg('Housing_at_Longsheng_Rice_Terraces.jpg') }
+          { id: 'gln-mhist', title: '🏛️ Guilin Museum (Geschichte & Yao/Zhuang)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Ming-Porzellan & Minderheiten-Kultur Guangxis (0 €, auf Weg zum HSR)', lat: 25.2386, lon: 110.2206 , photo: wmImg('Housing_at_Longsheng_Rice_Terraces.jpg') },
+          { id: 'gln-reed', title: '🔦 Reed Flute Cave (Karsthöhlen-Lichttechnik)', must: false, effort: 0.35, time: 'Nachm.', cost: 12, tip: '240 m tiefe Karsthöhle mit bunter Lichtinszenierung nahe Guilin-Stadt', lat: 25.3075, lon: 110.2640 }
         ]
       },
       {
@@ -778,7 +783,10 @@
           { id: 'ckg-hotpot', title: 'Chongqing-Hotpot', must: true, effort: 0.25, time: 'Abends', cost: 8, tip: 'Aufschlag zum normalen Essensbudget; „weila“ = wenig scharf', lat: 29.5580, lon: 106.5760, photo: wmImg('Chongqing Hot Pot.jpg') },
           { id: 'ckg-old', title: 'Altstadt Ciqikou & Drei-Schluchten-Museum', must: true, effort: 0.6, time: 'Vorm.', cost: 0, tip: 'Museum montags zu, vorab reservieren', lat: 29.5790, lon: 106.4480, photo: wmImg('20070923 chongqing panorama.jpg') },
           { id: 'ckg-dazu', title: 'Dazu-Felsskulpturen (UNESCO)', must: false, effort: 1.0, time: 'Ganztags', cost: 32, tip: 'Kombiticket 140 CNY + Anfahrt ~12 € (geschätzt)', lat: 29.7500, lon: 105.7950, photo: wmImg('Dazu Stone Carving.jpg') },
-          { id: 'ckg-wulong', title: 'Wulong: Drei Naturbrücken', must: false, effort: 1.0, time: 'Ganztags', cost: 45, tip: 'Grob geschätzt inkl. Anfahrt, ~2–3h je Weg', lat: 29.4330, lon: 107.7990, photo: wmImg('20070923 chongqing panorama.jpg') }
+          { id: 'ckg-wulong', title: 'Wulong: Drei Naturbrücken', must: false, effort: 1.0, time: 'Ganztags', cost: 45, tip: 'Grob geschätzt inkl. Anfahrt, ~2–3h je Weg', lat: 29.4330, lon: 107.7990, photo: wmImg('20070923 chongqing panorama.jpg') },
+          { id: 'ckg-msci', title: '🔬 Chongqing Science & Tech Museum (0 €)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Physik, Transport & Alltagstechnik interaktiv in Jiangbeizui (Mo zu, Pass)', lat: 29.5718, lon: 106.5785 },
+          { id: 'ckg-mind', title: '🏭 Chongqing Industrial Museum (Stahlwerk, 0 €)', must: false, effort: 0.4, time: 'Nachm.', cost: 0, tip: 'Altes Stahlwerk Dadukou: 120 J. Schwerindustrie & „Soul of Steel“', lat: 29.4765, lon: 106.4895 },
+          { id: 'ckg-mplan', title: '🏙️ Chongqing Planning Exhibition Hall (0 €)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Beleuchtetes 1:8000-Modell der vertikalen Bergstadt am Fluss (Mo zu)', lat: 29.5665, lon: 106.5880 }
         ]
       },
       {
@@ -803,7 +811,8 @@
           { id: 'zjj-whip', title: 'Forest Park Tag 2: Golden Whip', must: true, effort: 1.0, time: 'Ganztags', cost: 0, tip: 'Im Parkticket inkl.; Affen am Flussweg', lat: 29.3220, lon: 110.4480 , photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg') },
           { id: 'zjj-tianmen', title: 'Tianmen Mountain & Himmelstor', must: true, effort: 0.75, time: 'Ganztags', cost: 45, tip: 'Seilbahn, 999 Stufen & Klippen-Glasweg', lat: 29.0510, lon: 110.4790 , photo: wmImg('Tianmen_Mountain_38303-Zhangjiajie_(48757565201).jpg') },
           { id: 'zjj-glass', title: 'Grand Canyon Glasbrücke', must: false, effort: 0.5, time: 'Nachm.', cost: 25, tip: 'Option (synchron mit Budget-Schalter)', lat: 29.3990, lon: 110.6950, linkedOption: 'glassBridge' , photo: wmImg('Glass_Bridge_in_Zhangjiajie_China.jpg') },
-          { id: 'zjj-mhist', title: '🏛️ Zhangjiajie Museum (Geologie & Tujia)', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Entstehung der Sandsteinpfeiler & Tujia-Geschichte (0 €, top bei Regen)', lat: 29.1195, lon: 110.4835 , photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg') }
+          { id: 'zjj-mhist', title: '🏛️ Zhangjiajie Museum (Geologie & Tujia)', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Entstehung der Sandsteinpfeiler & Tujia-Geschichte (0 €, top bei Regen)', lat: 29.1195, lon: 110.4835 , photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg') },
+          { id: 'zjj-cave', title: '🕳️ Huanglong-Höhle (Untergrund-Bootsfahrt)', must: false, effort: 0.5, time: 'Nachm.', cost: 15, tip: 'Gigantische Karsthöhle mit beleuchtetem Untergrundfluss nahe Wulingyuan', lat: 29.3620, lon: 110.6010 }
         ]
       },
       {
@@ -875,7 +884,9 @@
           { id: 'hgh-shop', title: 'Adidas Store Hubin (CNY)', must: false, effort: 0.25, time: 'Abends', cost: 0, tip: 'Ostseite Westsee', lat: 30.2550, lon: 120.1630 , photo: wmImg('Adidas_Helionic_Down_Jacket.jpg') },
           { id: 'hgh-mhist', title: '🏛️ Zhejiang Provincial Museum (Geschichte/Kunst)', must: false, effort: 0.5, time: 'Nachm.', cost: 0, tip: '7.000 J. Liangzhu-Kultur, Song-Kunst & Geschichte (0 €, Pass)', lat: 30.1490, lon: 120.1040 , photo: wmImg('Zhejiang_Provincial_Museum_33.jpg') },
           { id: 'hgh-mtea', title: '🏛️ China National Tea Museum (Tee & Zen)', must: false, effort: 0.25, time: 'Vorm.', cost: 0, tip: 'Direkt an den Longjing-Teefeldern: Teekultur & Zen-Geschichte (0 €)', lat: 30.2368, lon: 120.1235 , photo: wmImg('Longjing_Tea_field,_Dragon_Well_area,_Meijiawu_China.jpg') },
-          { id: 'hgh-msci', title: '🏛️ Zhejiang Science & Tech Museum (Robotik/KI)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Robotik, KI & Raumfahrt-Ausstellung am Westlake Square (0 €)', lat: 30.2738, lon: 120.1635 , photo: wmImg('Alibaba_Binjiang_Park.jpg') }
+          { id: 'hgh-msci', title: '🏛️ Zhejiang Science & Tech Museum (Robotik/KI)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Robotik, KI & Raumfahrt-Ausstellung am Westlake Square (0 €)', lat: 30.2738, lon: 120.1635 , photo: wmImg('Alibaba_Binjiang_Park.jpg') },
+          { id: 'hgh-mlow', title: '⚡ Hangzhou Low-Carbon Science Museum (0 €)', must: false, effort: 0.4, time: 'Nachm.', cost: 0, tip: 'Interaktives Zukunfts-Lab zu Energie, Klima & Alltagstechnik in Binjiang', lat: 30.2098, lon: 120.2035 },
+          { id: 'hgh-msilk', title: '🏛️ China National Silk Museum (Webtechnik, 0 €)', must: false, effort: 0.35, time: 'Vorm.', cost: 0, tip: 'Größte Seiden- & Webstuhl-Sammlung Chinas südlich vom Westsee', lat: 30.2248, lon: 120.1455 }
         ]
       },
       {
@@ -903,7 +914,10 @@
           { id: 'sha-mpsa', title: '🏛️ Power Station of Art (Moderne Kunst)', must: false, effort: 0.35, time: 'Nachm.', cost: 4, tip: 'Zeitgenössische Kunst in altem Kraftwerk am Huangpu-Fluss', lat: 31.2005, lon: 121.4985 , photo: wmImg('Interior_of_Power_Station_of_Art.jpg') },
           { id: 'sha-auto', title: 'Auto Museum + Robotaxi (Backup)', must: false, effort: 0.5, time: 'Nachm.', cost: 10, tip: 'Falls WeChat-Slot voll ist', lat: 31.2810, lon: 121.1890 , photo: wmImg('Shanghai_Automobile_Museum.jpg') },
           { id: 'sha-cat', title: 'Katzencafé Qi Le / Bliss', must: false, effort: 0.25, time: 'Nachm.', cost: 8, tip: 'Direkt in deiner Schlaf-Zone', lat: 31.2290, lon: 121.4510 , photo: wmImg('Catsrepublic.jpg') },
-          { id: 'sha-shop', title: 'Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Int. Glasses City nahe Railway Station', lat: 31.2490, lon: 121.4560 , photo: wmImg('Sport_jacket_I_love_Tokyo_by_Adidas_Originals.jpg') }
+          { id: 'sha-shop', title: 'Adidas, Brille & Friseur', must: false, effort: 0.5, time: 'Leer-Tag', cost: 10, tip: 'Int. Glasses City nahe Railway Station', lat: 31.2490, lon: 121.4560 , photo: wmImg('Sport_jacket_I_love_Tokyo_by_Adidas_Originals.jpg') },
+          { id: 'sha-msci', title: '🔬 Shanghai Science & Tech Museum', must: false, effort: 0.5, time: 'Nachm.', cost: 6, tip: 'Century Avenue (45 CNY, Mo zu): Interaktiv-Hallen, Technik & Kinos', lat: 31.2190, lon: 121.5440 },
+          { id: 'sha-mplan', title: '🏙️ Shanghai Urban Planning Exhibition (0 €)', must: false, effort: 0.35, time: 'Vorm.', cost: 0, tip: 'Riesiges interaktives Stadtmodell am People’s Square (Mi zu, Pass vorab)', lat: 31.2323, lon: 121.4749 },
+          { id: 'sha-mpost', title: '📬 Shanghai Postal Museum (Sortiertechnik, 0 €)', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Automatische Briefsortierung & Postgeschichte (Mi/Do/Sa/So)', lat: 31.2450, lon: 121.4840 }
         ]
       },
       {
@@ -933,7 +947,12 @@
           { id: 'pek-m798', title: '🏛️ 798 Art District & UCCA (Moderne Kunst)', must: false, effort: 0.5, time: 'Nachm.', cost: 8, tip: 'Zeitgenössische Kunst in historischen DDR-geplanten Elektronik-Fabriken', lat: 39.9845, lon: 116.4955 , photo: wmImg('Beijing_798_Art_Zone_-_panoramio_(1).jpg') },
           { id: 'pek-mcap', title: '🏛️ Capital Museum (Peking- & Zen-Kunst)', must: false, effort: 0.35, time: 'Vorm.', cost: 0, tip: 'Kaiserliche Peking-Geschichte, Buddhistische Statuen & Kultur (0 €)', lat: 39.9065, lon: 116.3422 , photo: wmImg('2008_Capital_Museum,_Beijing_01.jpg') },
           { id: 'pek-xiaomi', title: 'Xiaomi EV Super Factory', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'App-Lotterie 4–6 Wochen vorher (Mo–Fr)', lat: 39.7760, lon: 116.5550 , photo: wmImg('20241007_Xiaomi_SU7_Max.jpg') },
-          { id: 'pek-shop', title: 'Adidas Sanlitun & Peking-Ente', must: false, effort: 0.25, time: 'Abends', cost: 15, tip: 'Perfekter China-Abschlussabend', lat: 39.9365, lon: 116.4545 , photo: wmImg('Adidas_Helionic_Down_Jacket.jpg') }
+          { id: 'pek-shop', title: 'Adidas Sanlitun & Peking-Ente', must: false, effort: 0.25, time: 'Abends', cost: 15, tip: 'Perfekter China-Abschlussabend', lat: 39.9365, lon: 116.4545 , photo: wmImg('Adidas_Helionic_Down_Jacket.jpg') },
+          { id: 'pek-planet', title: '🚀 Beijing Planetarium (Astronomie & Kuppel)', must: false, effort: 0.4, time: 'Nachm.', cost: 4, tip: 'Alte & neue Kuppel + Raumfahrt-Shows (Metro Beijing Zoo)', lat: 39.9362, lon: 116.3360 },
+          { id: 'pek-buaa', title: '✈️ Beihang Air & Space Museum (Jets/Raumfahrt)', must: false, effort: 0.4, time: 'Vorm.', cost: 2, tip: 'Echte Jets (u. a. J-10) & Raumfahrttechnik auf dem Uni-Campus', lat: 39.9810, lon: 116.3470 },
+          { id: 'pek-civav', title: '✈️ Civil Aviation Museum (A320-Simulator, 0 €)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: '10+ echte Flugzeuge, Mao-IL-14 begehbar; Simulator ~7–13 € extra (nahe PEK)', lat: 40.0258, lon: 116.5190 },
+          { id: 'pek-rail', title: '🚄 China Railway Museum (CRH-3 Simulator, 0 €)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Schnellzug-Simulator-Cockpit südlich vom Tian’anmen (Mo zu)', lat: 39.9008, lon: 116.4013 },
+          { id: 'pek-auto', title: '🚗 Beijing Auto Museum (Fertigung & F1-Sim)', must: false, effort: 0.5, time: 'Nachm.', cost: 4, tip: 'Produktionslinien-Modelle, Design- & F1-Simulatoren in Fengtai (~30 CNY)', lat: 39.8300, lon: 116.2925 }
         ]
       },
       {
@@ -957,7 +976,8 @@
           { id: 'han-train', title: 'Train Street & Streetfood', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Bún Chả, Phở & Zugzeiten checken', lat: 21.0298, lon: 105.8442 , photo: wmImg('Hanoi_Train_Street_(20231225b)_(53489076293).jpg') },
           { id: 'han-methno', title: '🏛️ Vietnam Museum of Ethnology (Kultur)', must: false, effort: 0.4, time: 'Vorm.', cost: 2, tip: '54 Ethnien, Architektur & Kulturgeschichte Vietnams (~40k VND)', lat: 21.0405, lon: 105.7988 , photo: wmImg('Exterior_view_-_Vietnam_Museum_of_Ethnology_-_Hanoi,_Vietnam_-_DSC03432.JPG') },
           { id: 'han-lit', title: 'Literaturtempel & Westsee', must: false, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Historische Anlage von 1070', lat: 21.0285, lon: 105.8355 , photo: wmImg('Hanoi_Temple_of_Literature.jpg') },
-          { id: 'han-puppet', title: 'Wasserpuppentheater', must: false, effort: 0.25, time: 'Abends', cost: 6, tip: 'Direkt am Hoan-Kiem-See', lat: 21.0316, lon: 105.8535 , photo: wmImg('Water_Puppet_Theatre_Vietnam(2).jpg') }
+          { id: 'han-puppet', title: 'Wasserpuppentheater', must: false, effort: 0.25, time: 'Abends', cost: 6, tip: 'Direkt am Hoan-Kiem-See', lat: 21.0316, lon: 105.8535 , photo: wmImg('Water_Puppet_Theatre_Vietnam(2).jpg') },
+          { id: 'han-mil', title: '✈️ Vietnam Military History Museum (Neubau)', must: false, effort: 0.5, time: 'Vorm.', cost: 2, tip: 'Riesiger Neubau (2024): MiG-Jets, Panzer & Luftabwehr (40k VND; Mo/Fr Gruppen)', lat: 21.0033, lon: 105.7525 }
         ]
       },
       {
@@ -1008,7 +1028,8 @@
           { id: 'hlb-moto', title: 'Roller-Inselrunde & Cannon Fort', must: false, effort: 0.75, time: 'Nachm.', cost: 8, tip: 'Sonnenuntergang über der Karst-Bucht', lat: 20.7330, lon: 107.0320 , photo: wmImg('Ha_Long_Bay,_Vietnam,_Islands.jpg') },
           { id: 'hlb-chill', title: 'Strand- & Bucht-Tag (Cat Co)', must: true, effort: 0.75, time: 'Flexibel', cost: 0, tip: 'Cat Co 1–3 fußläufig erreichbar', lat: 20.7180, lon: 107.0530 , photo: wmImg('Ha_Long_Bay,_Vietnam.jpg') },
           { id: 'hlb-mhist', title: '🏛️ Quang Ninh Museum (Hạ Long Geschichte)', must: false, effort: 0.35, time: 'Nachm.', cost: 2, tip: 'Schwarzer Glasbau: Nordvietnam-Geschichte, Kohle & Bucht-Geologie', lat: 20.9495, lon: 107.0935 , photo: wmImg('Quang_Ninh_Museum_and_Quang_Ninh_Library_facades.jpg') },
-          { id: 'hlb-tea', title: 'Hải Hà Teeplantagen (~2h)', must: false, effort: 1.0, time: 'Ganztags', cost: 20, tip: 'Optionales Tee-Extra im Norden', lat: 21.4350, lon: 107.7250 , photo: wmImg('Tea_hill_in_Thai_Nguyen.jpg') }
+          { id: 'hlb-tea', title: 'Hải Hà Teeplantagen (~2h)', must: false, effort: 1.0, time: 'Ganztags', cost: 20, tip: 'Optionales Tee-Extra im Norden', lat: 21.4350, lon: 107.7250 , photo: wmImg('Tea_hill_in_Thai_Nguyen.jpg') },
+          { id: 'hlb-plan', title: '🏙️ Quang Ninh Planning Exhibition (Dolphin Hall)', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Direkt neben dem Quang Ninh Museum: Stadt-/Bucht-Architektur & Modelle', lat: 20.9502, lon: 107.0955 }
         ]
       },
       {
@@ -1060,7 +1081,8 @@
           { id: 'sgn-cuchi', title: 'Cu-Chi-Tunnel Ausflug', must: true, effort: 0.75, time: 'Vorm.', cost: 18, tip: 'Morgens vor der Hitze starten', lat: 11.1425, lon: 106.4620 , photo: wmImg('CuChiTunnelEntrance.JPG') },
           { id: 'sgn-mart', title: '🏛️ Fine Arts Museum Saigon (Kunst)', must: false, effort: 0.35, time: 'Nachm.', cost: 2, tip: 'Kolonialvilla in D1: Vietnamesische Kunst & Lackmalerei', lat: 10.7699, lon: 106.6992 , photo: wmImg('Museum_of_Fine_Arts,_HCMC.jpg') },
           { id: 'sgn-cat', title: 'Katzencafé Méo Meo / Kin Neko', must: false, effort: 0.25, time: 'Nachm.', cost: 6, tip: 'Méo Meo zentral mit 30+ Katzen', lat: 10.8020, lon: 106.7340 , photo: wmImg('Cat_cafe_vilnius_01.jpg') },
-          { id: 'sgn-nui', title: 'Núi Bà Đen & Cao-Dai-Tempel', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: 'Optionaler Tagesausflug nordwestl.', lat: 11.3730, lon: 106.1740 , photo: wmImg('Cao_Dai_Temple_Tay_Ninh.JPG') }
+          { id: 'sgn-nui', title: 'Núi Bà Đen & Cao-Dai-Tempel', must: false, effort: 1.0, time: 'Ganztags', cost: 25, tip: 'Optionaler Tagesausflug nordwestl.', lat: 11.3730, lon: 106.1740 , photo: wmImg('Cao_Dai_Temple_Tay_Ninh.JPG') },
+          { id: 'sgn-ind', title: '🏛️ Independence Palace & Bunker (60er-Technik)', must: false, effort: 0.4, time: 'Vorm.', cost: 2, tip: 'Originale Funk-, Telefon- & Kommandozentrale im Tiefbunker in D1', lat: 10.7770, lon: 106.6953 }
         ]
       }
     ];
@@ -1369,8 +1391,17 @@
           { id: 'mid', slot: 'Mittag', train: 'G-Zug (~18–24m)', dep: '13:00', arr: '13:20', durMin: 20, note: 'Direkt (Gegenrichtung hkg→szx) · sehr häufige Züge', recommended: true }
         ]
       },
+      'pek->pqc': {
+        mode: 'flight', cost: 200, bagFullPP: 37, bagSharedPP: 18.5, viaStopId: 'hkg', mapLabel: '✈️ PEK→HKG→PQC (200 €)',
+        fromHub: 'PEK / PKX', toHub: 'via HKG → Phú Quốc (PQC)',
+        preBufferMin: 150, postBufferMin: 45,
+        bufferNote: '2,5h Airport + 1 Stopp in Hongkong + 45m Long Beach · 200 € ohne Gepäck (Richtwert 8–10h)',
+        options: [
+          { id: 'via_hkg', slot: 'Tag', train: 'via HKG (1 Stopp)', dep: '08:00', arr: '16:30', durMin: 510, note: '200 € ohne Gepäck · über Hongkong nach Phú Quốc (Flugzeit offen)', recommended: true }
+        ]
+      },
       'hkg->pqc': {
-        mode: 'flight', cost: 85, bagFullPP: 37, bagSharedPP: 18.5, fromHub: 'HKG Airport', toHub: 'Phú Quốc (PQC)',
+        mode: 'flight', cost: 85, bagFullPP: 37, bagSharedPP: 18.5, mapLabel: '✈️ HKG→PQC Nonstop (85 €)', fromHub: 'HKG Airport', toHub: 'Phú Quốc (PQC)',
         preBufferMin: 150, postBufferMin: 45,
         bufferNote: '2,5h Airport + 45m Long Beach · 85 € ohne Gepäck (HK Express 20 kg ~37 € / 310 HKD)',
         options: [
@@ -1378,7 +1409,7 @@
         ]
       },
       'pqc->han': {
-        mode: 'flight', cost: 33, bagFullPP: 9, bagSharedPP: 4.5, fromHub: 'Phú Quốc (PQC)', toHub: 'Hanoi (HAN)',
+        mode: 'flight', cost: 33, bagFullPP: 9, bagSharedPP: 4.5, mapLabel: '✈️ PQC→HAN (33 €)', fromHub: 'Phú Quốc (PQC)', toHub: 'Hanoi (HAN)',
         preBufferMin: 105, postBufferMin: 55,
         bufferNote: 'Check-in + 55m Grab Old Quarter · 33 € ohne Gepäck (VietJet 20 kg ~8–10 €)',
         options: [
@@ -1407,7 +1438,7 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (DYNAMIC BY ROUTE MODE)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v9';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v10';
 
     function getMode(modeId) {
       return ROUTE_MODES[modeId || (state && state.routeMode) || 'standard'] || ROUTE_MODES.standard;
@@ -1691,7 +1722,13 @@
       });
       const activeStopsList = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
       const lastActiveStop = activeStopsList[activeStopsList.length - 1];
-      if (lastActiveStop && lastActiveStop.id === 'pqc') { asiaFlights++; pct(flights, 36, 0.85, 1.3); }
+      let returnShuttleToHan = 0;
+      if (lastActiveStop && (lastActiveStop.id === 'hlb' || lastActiveStop.id === 'spa') && (state.days.han || 0) > 0) {
+        returnShuttleToHan = lastActiveStop.id === 'hlb' ? 15 : 14;
+        pct(transfers, returnShuttleToHan, 0.8, 1.3);
+      } else if (lastActiveStop && lastActiveStop.id === 'pqc') {
+        asiaFlights++; pct(flights, 33 + (o.sharedBag ? 4.5 : 9), 0.9, 1.25);
+      }
       if (asiaFlights && o.sharedBag && !explicitBagUsed) add(flights, -25, -25, -25);
 
       STOPS_MASTER.forEach(s => {
@@ -1842,19 +1879,46 @@
 
       const activeLegs = getActiveLegs();
 
-      // 1. Route Lines (Dynamic Active Rail, Flight, Shuttle)
+      // 1. Route Lines (Dynamic Active Rail, Flight incl. via HKG, Shuttle + Return to HAN)
+      const byIdMap = Object.fromEntries(STOPS_MASTER.map(s => [s.id, s]));
+      const addFlightPill = (lat, lon, text) => {
+        L.marker([lat, lon], {
+          interactive: false,
+          icon: L.divIcon({
+            className: 'leaflet-div-icon',
+            html: `<div style="transform:translate(-50%,-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#0055c4;background:rgba(255,255,255,0.92);border:1.5px solid #007aff;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.14);">${text}</div>`
+          })
+        }).addTo(routeLayer);
+      };
       activeLegs.forEach(leg => {
-        const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
         if (leg.mode === 'rail') {
+          const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
           L.polyline(pts, { color: '#ffffff', weight: 6.5, opacity: 0.9 }).addTo(routeLayer);
           L.polyline(pts, { color: '#ff3b30', weight: 3.4, opacity: 0.92 }).addTo(routeLayer);
         } else if (leg.mode === 'flight') {
-          L.polyline(pts, { color: '#007aff', weight: 2.5, dashArray: '7, 7', opacity: 0.85 }).addTo(routeLayer);
+          if (leg.viaStopId && byIdMap[leg.viaStopId]) {
+            const via = byIdMap[leg.viaStopId];
+            L.polyline([[leg.from.lat, leg.from.lon], [via.lat, via.lon]], { color: '#007aff', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            L.polyline([[via.lat, via.lon], [leg.to.lat, leg.to.lon]], { color: '#007aff', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            addFlightPill((leg.from.lat + via.lat) / 2, (leg.from.lon + via.lon) / 2 + 1.8, '✈️ via HKG (200 €)');
+          } else {
+            const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
+            L.polyline(pts, { color: '#007aff', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            if (leg.mapLabel) addFlightPill((leg.from.lat + leg.to.lat) / 2, (leg.from.lon + leg.to.lon) / 2 + 1.2, leg.mapLabel);
+          }
         } else {
+          const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
           L.polyline(pts, { color: '#ffffff', weight: 5, opacity: 0.9 }).addTo(routeLayer);
           L.polyline(pts, { color: '#34c759', weight: 2.8, opacity: 0.92 }).addTo(routeLayer);
         }
       });
+      // Return shuttle back to Hanoi Airport when ending at HLB or SPA after visiting Hanoi
+      const actOrdered = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
+      const lastAct = actOrdered[actOrdered.length - 1];
+      if (lastAct && (lastAct.id === 'hlb' || lastAct.id === 'spa') && (state.days.han || 0) > 0) {
+        const han = byIdMap.han;
+        L.polyline([[lastAct.lat, lastAct.lon], [han.lat, han.lon]], { color: '#15803d', weight: 2.4, dashArray: '5, 6', opacity: 0.85 }).addTo(routeLayer);
+      }
 
       // 2. Overview City Pills (Clean, Zero Activity Clutter!)
       getOrderedStops().forEach((s, idx) => {
@@ -2143,11 +2207,11 @@
       }
       const noteEl = document.getElementById('route-mode-note');
       if (noteEl) {
+        noteEl.classList.remove('hidden');
         if (isAlt) {
-          noteEl.classList.remove('hidden');
-          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N., 4 T. kürzer):</strong> <strong>Qatar Airways 740 € inkl. ≥20 kg</strong> (<code>QR 80/892</code> BER→PKX · <code>QR 983/83</code> HAN→BER) + HKG→PQC (<strong>85 €</strong>, Nonstop) + PQC→HAN (<strong>33 €</strong>). <em>Mit 1 Koffer in Asien: ~881 € vs. ~898 € bei PEK→PQC (−17 € &amp; Nonstop!).</em> <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights öffnen ↗</a>`;
+          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg, QR 80/892) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→PQC</code> Nonstop (<strong>85 €</strong>) → ✈️ <code>PQC→HAN</code> (<strong>33 €</strong>) → <strong>Hạ Long</strong> → ↩ <code>HAN→BER</code> (QR 983/83). <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
         } else {
-          noteEl.classList.add('hidden');
+          noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→HKG→PQC</code> (<strong>200 €</strong>, 1 Stopp) → ✈️ <code>PQC→HAN</code> (<strong>33 €</strong>) → <strong>Hạ Long</strong> → ↩ <code>HAN→BER</code>.`;
         }
       }
 
@@ -2240,7 +2304,19 @@
           : `<span class="opacity-65">Schieben zum Aktivieren</span>`;
 
         const outLeg = sc.days > 0 ? legsByFrom[s.id] : null;
-        const connectorHtml = outLeg ? renderLegSelectorHTML(outLeg, true) : '';
+        const actOrdIds = getOrderedStops().filter(x => (state.days[x.id] || 0) > 0).map(x => x.id);
+        const isLastActive = sc.days > 0 && actOrdIds[actOrdIds.length - 1] === s.id;
+        let connectorHtml = outLeg ? renderLegSelectorHTML(outLeg, true) : '';
+        if (!outLeg && isLastActive) {
+          const backTxt = (s.id === 'hlb' && (state.days.han || 0) > 0)
+            ? '↩ Shuttle → Hanoi (HAN, ~2h 30m, 15 €) · ✈️ Rückflug HAN → BER (11.10.)'
+            : (s.id === 'spa' && (state.days.han || 0) > 0)
+              ? '↩ Bus → Hanoi (HAN, ~5h 40m, 14 €) · ✈️ Rückflug HAN → BER (11.10.)'
+              : (s.id === 'pqc')
+                ? '✈️ Rückflug PQC → HAN (33 €) → BER (11.10.)'
+                : `✈️ Rückflug ${s.id === 'sgn' ? 'SGN' : 'HAN'} → BER (11.10.2027)`;
+          connectorHtml = `<div class="mx-2 my-1 px-3 py-1.5 rounded-2xl text-[11px] font-semibold flex items-center gap-1.5" style="background:rgba(0,122,255,0.10);color:#0055c4;border:1px dashed rgba(0,122,255,0.35);">${backTxt}</div>`;
+        }
 
         return `
           <div class="stop-row liquid-card rounded-2xl p-2.5 transition cursor-pointer ${isSel ? 'ring-2 ring-[#007aff]' : ''} ${sc.days === 0 ? 'opacity-75' : ''}" data-stop-id="${s.id}">
@@ -2433,9 +2509,13 @@
         nextLegEl.innerHTML = `<div class="text-[10.5px] font-bold uppercase tracking-wider opacity-60">Weiterreise zeitlich planen</div>` + renderLegSelectorHTML(os.outLeg, false);
         bindLegChipHandlers(nextLegEl);
       } else if (sc.days > 0 && !os.outLeg) {
-        const retTxt = stop.id === 'pqc'
-          ? '✈️ Rückflug PQC → SGN (~36 €, 1 h) → BER (Qatar)'
-          : '✈️ Rückflug HAN/SGN → BER (Qatar QR 983/83)';
+        const retTxt = (stop.id === 'hlb' && (state.days.han || 0) > 0)
+          ? '↩ Shuttle → HAN (~2h 30m, 15 €) + ✈️ HAN → BER' + (state.routeMode === 'alt_pek' ? ' (QR 983/83)' : '')
+          : (stop.id === 'spa' && (state.days.han || 0) > 0)
+            ? '↩ Bus → HAN (~5h 40m, 14 €) + ✈️ HAN → BER'
+            : stop.id === 'pqc'
+              ? '✈️ PQC → HAN (33 €) → BER (Qatar)'
+              : `✈️ Rückflug ${stop.id === 'sgn' ? 'SGN' : 'HAN'} → BER (Qatar${state.routeMode === 'alt_pek' ? ' QR 983/83' : ''})`;
         nextLegEl.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-semibold">${retTxt}</span><span class="font-bold tabular-nums opacity-80">11.10.2027</span></div>`;
       } else {
         nextLegEl.innerHTML = `<div class="opacity-65">Aktiviere mindestens 1 Nacht, um Zug-/Flugzeiten für diesen Stopp zu planen.</div>`;
