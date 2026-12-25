@@ -342,6 +342,9 @@
                 style="background:rgba(52,199,89,0.18);color:#15803d;">
           + Hanoi (2 T.) testen
         </button>
+        <button id="btn-gln-quick"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
+                style="background:rgba(52,199,89,0.14);color:#15803d;"></button>
         <button id="btn-ckg-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
                 style="background:rgba(255,59,48,0.12);color:#b02e24;"></button>
@@ -458,6 +461,7 @@
         <div class="flex items-center justify-between text-xs pb-0.5">
           <span class="font-semibold opacity-75">Ort antippen → Details</span>
           <span class="flex items-center gap-2.5 shrink-0">
+            <button id="btn-gln-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
             <button id="btn-ckg-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
             <button id="btn-hanoi-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
             <button id="btn-spa-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
@@ -650,8 +654,8 @@
         firstStopId: 'pek',
         exitLabel: 'HKG→VCS',
         order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'condao', 'han', 'hlb', 'spa', 'sgn', 'bali'],
-        defaultDays: { pek: 6, dat: 1, pk2: 1, hgh: 3, sha: 5, wxv: 0, frg: 0, zjj: 4, ckg: 2, gln: 3, szx: 3, hkg: 2, han: 4, hlb: 3, spa: 3, condao: 8, sgn: 0, bali: 0 },
-        defaultRest: { pek: 1, sha: 1, han: 1, condao: 2 },
+        defaultDays: { pek: 6, dat: 1, pk2: 1, hgh: 3, sha: 5, wxv: 0, frg: 0, zjj: 3, ckg: 4, gln: 0, szx: 5, hkg: 2, han: 4, hlb: 3, spa: 3, condao: 8, sgn: 0, bali: 0 },
+        defaultRest: { pek: 1, sha: 1, ckg: 1, szx: 1, han: 1, condao: 2 },
         legs: {
           'hkg->han': {
             mode: 'flight', cost: 70, bagFullPP: 37, bagSharedPP: 18.5, mapLabel: '✈️ HKG→HAN (max. 70 €)', fromHub: 'HKG Airport', toHub: 'Hanoi (HAN)',
@@ -693,8 +697,8 @@
         firstStopId: 'pek',
         exitLabel: 'HKG→VCS',
         order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'condao', 'han', 'spa', 'hlb', 'sgn', 'bali'],
-        defaultDays: { pek: 4, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 4, ckg: 3, gln: 3, szx: 4, hkg: 1, han: 4, spa: 0, hlb: 3, condao: 8, sgn: 0, bali: 0 },
-        defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, han: 1, spa: 0, hlb: 0, condao: 2, sgn: 0, bali: 0 }
+        defaultDays: { pek: 5, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 3, ckg: 4, gln: 0, szx: 5, hkg: 2, han: 4, spa: 0, hlb: 3, condao: 8, sgn: 0, bali: 0 },
+        defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 1, gln: 0, szx: 1, hkg: 0, han: 1, spa: 0, hlb: 0, condao: 2, sgn: 0, bali: 0 }
       }
     };
 
@@ -765,11 +769,11 @@
         ]
       },
       {
-        id: 'gln', name: 'Guilin / Longji', shortName: 'Longji', country: 'china',
+        id: 'gln', name: 'Guilin / Longji (Optional)', shortName: 'Longji', country: 'china', isOptionalStop: true,
         lat: 25.7620, lon: 110.1250,
         photo: wmImg('LongshengRiceTerrace.jpg'),
-        whyTags: ['Goldgrüne Reisterrassen', 'Bambusfloß Li-Fluss', '1 Dorf-Leer-Tag'],
-        defaultDays: 3, defaultRest: 1, minDays: 0, maxDays: 6, transferDeduction: 0.4,
+        whyTags: ['Optional (Reisterrassen)', 'Bambusfloß Li-Fluss', '2h Shuttle ab Guilin'],
+        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.4,
         hotelPerNightPP: 17, hotelLowPP: 10.5, hotelHighPP: 26.5, transferPP: 18, foodPerDayPP: 10, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Ping’an / Dazhai (mitten in Terrassen)',
@@ -794,8 +798,8 @@
         lat: 29.5630, lon: 106.5770,
         photo: wmImg('Hongyadong night lights Chongqing.jpg'),
         whyTags: ['8D-Cyberpunk', '2. WK & Bürgerkrieg', 'Bahn durchs Haus'],
-        defaultDays: 3, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.3,
-        hotelPerNightPP: 6, hotelLowPP: 6, hotelHighPP: 10, transferPP: 4, foodPerDayPP: 10, localTransportPerDayPP: 2.5, isOptionalStop: true,
+        defaultDays: 4, defaultRest: 1, minDays: 0, maxDays: 6, transferDeduction: 0.3,
+        hotelPerNightPP: 6, hotelLowPP: 6, hotelHighPP: 10, transferPP: 4, foodPerDayPP: 10, localTransportPerDayPP: 2.5,
         sleepZone: {
           title: 'Jiefangbei / Hongyadong (Yuzhong)',
           priceLabel: '~6 € p. P./N. (Trip.com 8.7–9.5)',
@@ -824,8 +828,8 @@
         id: 'zjj', name: 'Zhangjiajie', shortName: 'Zhangjiajie', country: 'china',
         lat: 29.2200, lon: 110.3800,
         photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg'),
-        whyTags: ['Avatar-Felsen', 'Tianmen Glasweg', '4 Nächte'],
-        defaultDays: 4, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
+        whyTags: ['Avatar-Felsen', 'Tianmen Glasweg', '3 Nächte'],
+        defaultDays: 3, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.5,
         hotelPerNightPP: 6, hotelLowPP: 5, hotelHighPP: 10.5, transferPP: 5, foodPerDayPP: 11, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Wulingyuan Nationalpark-Tor',
@@ -925,7 +929,7 @@
         lat: 31.2304, lon: 121.4737,
         photo: wmImg('Shanghai_Skyline_from_the_Bund.jpg'),
         whyTags: ['Unitree Roboter', 'Baosteel / VW Werk', 'Bund Skyline'],
-        defaultDays: 2, defaultRest: 0, minDays: 0, maxDays: 7, transferDeduction: 0.15,
+        defaultDays: 4, defaultRest: 0, minDays: 0, maxDays: 7, transferDeduction: 0.15,
         hotelPerNightPP: 16, hotelLowPP: 12.5, hotelHighPP: 28, transferPP: 0, foodPerDayPP: 12.5, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Jing’an / French Concession',
@@ -956,7 +960,7 @@
         lat: 39.9200, lon: 116.4074,
         photo: wmImg('Great_Wall_of_China_July_2006.JPG'),
         whyTags: ['Große Mauer', 'Verbotene Stadt', 'Imperial Cats'],
-        defaultDays: 3, defaultRest: 0, minDays: 0, maxDays: 7, transferDeduction: 0.4,
+        defaultDays: 4, defaultRest: 0, minDays: 0, maxDays: 7, transferDeduction: 0.4,
         hotelPerNightPP: 18, hotelLowPP: 11.5, hotelHighPP: 24, transferPP: 14, foodPerDayPP: 12, localTransportPerDayPP: 3,
         sleepZone: {
           title: 'Dongcheng / Hutongs',
@@ -1633,6 +1637,26 @@
           { id: 'noon', slot: 'Mittag', train: 'G3764', dep: '12:07', arr: '14:59', durMin: 172, note: 'Direkt nach Chongqing East · Abend Hongyadong', recommended: true }
         ]
       },
+      'ckg->szx': {
+        mode: 'rail', cost: 85, mapLabel: '🚄 G-Zug CKG→SZX (~6,5–7,5h)',
+        fromHub: 'Chongqing West/North', toHub: 'Shenzhen North',
+        preBufferMin: 55, postBufferMin: 45,
+        bufferNote: '4 Paare tgl. · 2. Kl. CNY 576,5–647,5 (~80–90 €, 12306) · Alt.: Nonstop-Flug ~2h (168×/Wo.)',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G-Zug (~6h 30m)', dep: '06:58', arr: '13:30', durMin: 392, note: 'Direkt · 2. Kl. ~80–90 € (12306 Richtwert 07/2026)', recommended: true },
+          { id: 'mid', slot: 'Mittag', train: 'G-Zug (~7h 15m)', dep: '11:30', arr: '18:45', durMin: 435, note: 'Direkt · ganzer Tag in Shenzhen am nächsten Tag' },
+          { id: 'fly', slot: 'Flug', train: 'Nonstop CKG→SZX', dep: '14:00', arr: '16:00', durMin: 120, note: '168×/Wo. · inkl. Airport-Transfer ca. ~4h Tür-zu-Tür' }
+        ]
+      },
+      'szx->ckg': {
+        mode: 'rail', cost: 85, mapLabel: '🚄 G-Zug SZX→CKG (~6,5–7,5h)',
+        fromHub: 'Shenzhen North', toHub: 'Chongqing West/North',
+        preBufferMin: 55, postBufferMin: 50,
+        bufferNote: '4 Paare tgl. · 2. Kl. CNY 576,5–647,5 (~80–90 €, 12306)',
+        options: [
+          { id: 'mid', slot: 'Mittag', train: 'G-Zug (~6h 45m)', dep: '12:17', arr: '19:02', durMin: 405, note: 'Direkt · 2. Kl. ~80–90 € (Gegenrichtung CKG→SZX)', recommended: true }
+        ]
+      },
       'ckg->gln': {
         mode: 'rail', cost: 35, fromHub: 'Chongqing West', toHub: 'Guilin (+2h Shuttle)',
         preBufferMin: 60, postBufferMin: 135,
@@ -1680,8 +1704,8 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (DYNAMIC BY ROUTE MODE)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v14';
-    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v13';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v15';
+    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v14';
     const DEFAULT_MODE = 'aktuell';
 
     function getMode(modeId) {
@@ -2470,7 +2494,7 @@
       if (noteEl) {
         noteEl.classList.remove('hidden');
         if (isFam) {
-          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Lufthansa, <strong>899 €</strong> inkl. 1 Koffer) → Peking mit Datong, Hangzhou, Shanghai → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (<strong>~165 € + Koffer</strong>) → <strong>Côn Đảo (8 N., 23.09.–01.10., Top-Saison!)</strong> → ✈️ <code>VCS→HAN</code> (~80 €) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ↩ <code>HAN→BER</code> (899 €, ohne Insel-Risiko am Abflugtag!).<br><strong>Bali:</strong> <strong>optional (0 T.)</strong> per Button „+ Bali“. <strong>Essen:</strong> Markt-Streetfood auf Côn Đảo (~35–50k VND), Seafood ist dort deutlich teurer.<br><strong>Alternative zu Datong: Xi’an</strong> (Peking 6 → Xi’an 3 → Hangzhou 3 → Shanghai 4 N.).`;
+          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Lufthansa, <strong>899 €</strong> inkl. 1 Koffer) → Peking mit Datong (8 N.), Hangzhou (3), Shanghai (5), <strong>Zhangjiajie (3), Chongqing (4)</strong>, <strong>Shenzhen (5)</strong>, HKG (2) <em>(Longji optional 0 T.!)</em> → ab <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (<strong>~165 € + Koffer</strong>) → <strong>Côn Đảo (8 N., 23.09.–01.10., Top-Saison!)</strong> → ✈️ <code>VCS→HAN</code> (~80 €) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ↩ <code>HAN→BER</code> (899 €, ohne Insel-Risiko am Abflugtag!).<br><strong>Bali:</strong> <strong>optional (0 T.)</strong> per Button „+ Bali“. <strong>Essen:</strong> Markt-Streetfood auf Côn Đảo (~35–50k VND), Seafood ist dort deutlich teurer.<br><strong>Alternative zu Datong: Xi’an</strong> (Peking 6 → Xi’an 3 → Hangzhou 3 → Shanghai 4 N.).`;
         } else if (isAlt) {
           noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (~165 €) → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
         } else {
@@ -2539,6 +2563,9 @@
       const spaDays = state.days.spa || 0;
       document.getElementById('btn-spa-quick').textContent = spaDays > 0 ? `Sa Pa entfernen (${spaDays} T.)` : '+ Sa Pa (3 T.) testen';
       document.getElementById('btn-spa-inline').textContent = spaDays > 0 ? '− Sa Pa' : '+ Sa Pa';
+      const glnDays = state.days.gln || 0;
+      document.getElementById('btn-gln-quick').textContent = glnDays > 0 ? `Longji entfernen (${glnDays} T.)` : '+ Longji (opt., 3 T.)';
+      document.getElementById('btn-gln-inline').textContent = glnDays > 0 ? '− Longji' : '+ Longji';
       const baliDays = state.days.bali || 0;
       document.getElementById('btn-bali-quick').textContent = baliDays > 0 ? `Bali entfernen (${baliDays} T.)` : '+ Bali (opt., 5 T.)';
       document.getElementById('btn-bali-inline').textContent = baliDays > 0 ? '− Bali' : '+ Bali';
@@ -2961,6 +2988,7 @@
       }
     }
     const toggleHanoiTest = () => toggleOptionalStop('han', 2, ['condao', 'hlb', 'sgn', 'condao']);
+    const toggleLongji = () => toggleOptionalStop('gln', 3, ['ckg', 'szx', 'ckg', 'pek']);
     const toggleChongqing = () => toggleOptionalStop('ckg', 3, ['szx', 'sha', 'szx', 'pek']);
     const toggleSapa = () => toggleOptionalStop('spa', 3, ['condao', 'hlb', 'condao', 'sgn']);
     const toggleBali = () => toggleOptionalStop('bali', 5, ['condao', 'hlb', 'sgn', 'condao']);
@@ -2968,6 +2996,8 @@
     document.getElementById('btn-spa-inline').addEventListener('click', toggleSapa);
     document.getElementById('btn-bali-quick').addEventListener('click', toggleBali);
     document.getElementById('btn-bali-inline').addEventListener('click', toggleBali);
+    document.getElementById('btn-gln-quick').addEventListener('click', toggleLongji);
+    document.getElementById('btn-gln-inline').addEventListener('click', toggleLongji);
     document.getElementById('btn-ckg-quick').addEventListener('click', toggleChongqing);
     document.getElementById('btn-ckg-inline').addEventListener('click', toggleChongqing);
 
