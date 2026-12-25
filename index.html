@@ -1040,7 +1040,7 @@
           reason: 'Alles zu Fuß: Egg Coffee, Train Street & Shuttle nach Hạ Long.',
           lat: 21.0330, lon: 105.8520, radiusM: 1500
         },
-        nextLeg: { mode: 'shuttle', to: 'hlb', label: 'Shuttle → Hạ Long / Cát Bà', duration: '2h 30m', cost: 12 },
+        nextLeg: { mode: 'shuttle', to: 'hlb', label: 'Kombi Bus + Fähre → Cát Bà (~9–20 €)', duration: '3–3,5h', cost: 15 },
         hubs: [{ name: 'Noi Bai Airport (HAN)', lat: 21.2187, lon: 105.8042, kind: 'air' }],
         activities: [
           { id: 'han-old', title: 'Old Quarter & Egg Coffee', must: true, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Cafe Giang am Hoan-Kiem-See', lat: 21.0288, lon: 105.8525 , photo: wmImg('Egg_Coffee_at_Cafe_Giảng,_Hà_Nội,_Vietnam.jpg') },
@@ -1088,7 +1088,7 @@
           reason: 'Direkt an Bootspier & Nationalpark; ~45 Min. zum Airport HPH.',
           lat: 20.7270, lon: 107.0480, radiusM: 2800
         },
-        nextLeg: { mode: 'shuttle', to: null, label: 'Shuttle → HAN Airport → BER', duration: '~2h 30m', cost: 15 },
+        nextLeg: { mode: 'shuttle', to: null, label: 'Bus + Fähre → HAN Airport → BER', duration: '3–3,5h', cost: 15 },
         hubs: [
           { name: 'Haiphong Airport (HPH)', lat: 20.8194, lon: 106.7250, kind: 'air' },
           { name: 'Ben Beo Bootspier', lat: 20.7215, lon: 107.0620, kind: 'port' }
@@ -1260,14 +1260,21 @@
       'hlb->spa': {
         mode: 'shuttle', cost: 22, fromHub: 'Cát Bà Town', toHub: 'Sa Pa',
         preBufferMin: 30, postBufferMin: 15,
-        bufferNote: 'Direktbus inkl. Fähre (Richtwert Gegenrichtung)',
-        options: [{ id: 'day', slot: 'Tag', train: 'Direktbus', dep: '07:30', arr: '17:30', durMin: 600, note: 'Kostet einen ganzen Tag; Zeiten prüfen', recommended: true }]
+        bufferNote: 'Direktbus inkl. Fähre ohne Umweg über Hanoi-Zentrum! Spart 1 Fahrt & als Nachtbus 1 Hotelnacht (~22 €)',
+        options: [
+          { id: 'night', slot: 'Nacht', train: 'Nachtbus Cát Bà→Sa Pa (~22 €)', dep: '19:00', arr: '05:30', durMin: 630, note: 'Spart 1 Fahrt + 1 Hotelnacht! (kein Umweg über Hanoi-Zentrum)', recommended: true },
+          { id: 'day', slot: 'Tag', train: 'Direktbus (~22 €)', dep: '07:30', arr: '17:30', durMin: 600, note: 'Kostet einen ganzen Tag; Zeiten prüfen' }
+        ]
       },
       'spa->han': {
-        mode: 'shuttle', cost: 14, fromHub: 'Sa Pa', toHub: 'Hanoi',
+        mode: 'shuttle', cost: 14, fromHub: 'Sa Pa (~310–320 km)', toHub: 'Hanoi / Airport HAN',
         preBufferMin: 15, postBufferMin: 20,
-        bufferNote: 'Limousine-Bus (Richtwert Gegenrichtung)',
-        options: [{ id: 'mid', slot: 'Vorm.', train: 'Limousine-Bus', dep: '09:00', arr: '14:40', durMin: 340, note: 'Direktbus · Uhrzeit Richtwert', recommended: true }]
+        bufferNote: 'Bus/Van 5,5–6,5h (~8–18 € einfach, ~20–36 € RT) · Nachtzug ab Lào Cai ~15–20 € + Bus (~35–50 € RT)',
+        options: [
+          { id: 'van', slot: 'Vorm.', train: 'Limousinen-Van (~12–18 €)', dep: '09:00', arr: '14:45', durMin: 345, note: '9-Sitzer/Kabine · Direkt bis Hanoi/HAN (~20–36 € RT)', recommended: true },
+          { id: 'sleeper', slot: 'Nachm.', train: 'Schlafbus (~8–13 €)', dep: '13:30', arr: '19:30', durMin: 360, note: 'Günstigste Option · 5,5–6,5h' },
+          { id: 'night', slot: 'Nacht', train: 'Bus + Nachtzug Lào Cai (~18–25 €)', dep: '20:30', arr: '05:30', durMin: 540, note: '1h Minibus + 8h Softsleeper (~35–50 € RT, spart 1 Hotelnacht!)' }
+        ]
       },
       'hkg->szx': {
         mode: 'rail', cost: 10, fromHub: 'HK West Kowloon', toHub: 'Shenzhen North',
@@ -1426,11 +1433,13 @@
         ]
       },
       'han->spa': {
-        mode: 'shuttle', cost: 14, fromHub: 'Noi Bai / Hanoi', toHub: 'Sa Pa',
-        preBufferMin: 90, postBufferMin: 15,
-        bufferNote: 'Fahrt zum Abfahrtsort + 15m zum Hotel',
+        mode: 'shuttle', cost: 14, fromHub: 'Noi Bai / Hanoi', toHub: 'Sa Pa (~310–320 km)',
+        preBufferMin: 60, postBufferMin: 15,
+        bufferNote: 'Bus/Van 5,5–6,5h (~8–13 € Schlafbus, ~12–18 € Limousine; RT ~20–36 €) · Nachtzug Lào Cai 8–9h (~15–20 € + 1h Bus; RT ~35–50 €)',
         options: [
-          { id: 'mid', slot: 'Vorm.', train: 'Limousine-Bus', dep: '10:05', arr: '15:45', durMin: 340, note: 'Direktbus · Zeiten 2026, Abfahrtsort prüfen', recommended: true }
+          { id: 'van', slot: 'Vorm.', train: 'Limousinen-Van (~12–18 €)', dep: '09:00', arr: '14:45', durMin: 345, note: '9-Sitzer/Kabine über Autobahn · 5,5–6h (~20–36 € RT)', recommended: true },
+          { id: 'sleeper', slot: 'Früh', train: 'Schlafbus (~8–13 €)', dep: '07:00', arr: '13:00', durMin: 360, note: 'Günstigste Option · 5,5–6,5h' },
+          { id: 'night', slot: 'Nacht', train: 'Nachtzug Lào Cai + Bus (~18–25 €)', dep: '22:00', arr: '07:00', durMin: 540, note: '8h 4er-Softsleeper + 35 km/1h Minibus (~35–50 € RT, spart 1 Hotelnacht!)' }
         ]
       },
       'pek->spa': {
@@ -1444,18 +1453,19 @@
       'spa->hlb': {
         mode: 'shuttle', cost: 22, fromHub: 'Sa Pa', toHub: 'Cát Bà Town',
         preBufferMin: 30, postBufferMin: 15,
-        bufferNote: 'Direktbus inkl. Fähre',
+        bufferNote: 'Direktbus inkl. Fähre ohne Umweg über Hanoi-Zentrum! Spart 1 Fahrt & als Nachtbus 1 Hotelnacht (~22 €)',
         options: [
-          { id: 'day', slot: 'Tag', train: 'Direktbus', dep: '07:30', arr: '17:30', durMin: 600, note: 'Kostet einen ganzen Tag; Nachtbusse gibt es auch', recommended: true }
+          { id: 'night', slot: 'Nacht', train: 'Nachtbus Sa Pa→Cát Bà (~22 €)', dep: '18:30', arr: '05:00', durMin: 630, note: 'Spart 1 Fahrt + 1 Hotelnacht! (kein Umweg über Hanoi-Zentrum)', recommended: true },
+          { id: 'day', slot: 'Tag', train: 'Direktbus (~22 €)', dep: '07:30', arr: '17:30', durMin: 600, note: 'Kostet einen ganzen Tag; Zeiten prüfen' }
         ]
       },
       'han->hlb': {
-        mode: 'shuttle', cost: 15, fromHub: 'Hanoi Old Quarter', toHub: 'Cát Bà Town',
+        mode: 'shuttle', cost: 15, fromHub: 'Hanoi Zentrum (~150 km)', toHub: 'Cát Bà Town',
         preBufferMin: 20, postBufferMin: 15,
-        bufferNote: 'Abholung Hotel + Fähre/Bus',
+        bufferNote: 'Kombiticket Bus + Fähre + Inselbus (z. B. Good Morning Cát Bà, Daiichi) · ~9–20 € einfach / ~20–45 € RT',
         options: [
-          { id: 'early', slot: 'Früh', train: 'Shuttle', dep: '08:00', arr: '10:30', durMin: 150, note: 'Direkt-Shuttle · Nachmittag Strand', recommended: true },
-          { id: 'mid',   slot: 'Mittag', train: 'Shuttle', dep: '12:30', arr: '15:00', durMin: 150, note: 'Direkt-Shuttle · Vormittag Hanoi' }
+          { id: 'early', slot: 'Früh', train: 'Bus + Fähre Kombi (~9–20 €)', dep: '08:00', arr: '11:15', durMin: 195, note: '3–3,5h · Good Morning Cát Bà / Daiichi (~20–45 € RT)', recommended: true },
+          { id: 'mid', slot: 'Mittag', train: 'Bus + Fähre Kombi (~9–20 €)', dep: '12:30', arr: '15:45', durMin: 195, note: '3–3,5h · Vormittag noch in Hanoi' }
         ]
       },
       'hkg->han': {
@@ -1691,12 +1701,12 @@
         ]
       },
       'hlb->han': {
-        mode: 'shuttle', cost: 15, fromHub: 'Cát Bà Town', toHub: 'Hanoi Old Quarter',
+        mode: 'shuttle', cost: 15, fromHub: 'Cát Bà Town (~150 km)', toHub: 'Hanoi Zentrum',
         preBufferMin: 15, postBufferMin: 20,
-        bufferNote: 'Fähre + Direkt-Shuttle ins Old Quarter',
+        bufferNote: 'Kombiticket Inselbus + Fähre + Bus (z. B. Good Morning Cát Bà, Daiichi) · ~9–20 € einfach / ~20–45 € RT',
         options: [
-          { id: 'early', slot: 'Früh', train: 'Shuttle', dep: '08:30', arr: '11:00', durMin: 150, note: 'Direkt-Shuttle · Nachmittag Hanoi', recommended: true },
-          { id: 'mid', slot: 'Mittag', train: 'Shuttle', dep: '12:30', arr: '15:00', durMin: 150, note: 'Direkt-Shuttle · Vormittag Cát Bà' }
+          { id: 'early', slot: 'Früh', train: 'Bus + Fähre Kombi (~9–20 €)', dep: '08:30', arr: '11:45', durMin: 195, note: '3–3,5h · Nachmittag in Hanoi (~20–45 € RT)', recommended: true },
+          { id: 'mid', slot: 'Mittag', train: 'Bus + Fähre Kombi (~9–20 €)', dep: '12:30', arr: '15:45', durMin: 195, note: '3–3,5h · Vormittag noch auf Cát Bà' }
         ]
       }
     };
@@ -1704,8 +1714,8 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (DYNAMIC BY ROUTE MODE)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v15';
-    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v14';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v16';
+    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v15';
     const DEFAULT_MODE = 'aktuell';
 
     function getMode(modeId) {
@@ -2539,6 +2549,9 @@
         const cdStart = sched.schedule.condao.start;
         const cdEndMonth = sched.schedule.condao.end.getMonth(); alerts.push({ color: cdEndMonth >= 9 ? '#ff9500' : '#34c759', text: `Côn Đảo ${fmtDateShort(cdStart)}–${fmtDateShort(sched.schedule.condao.end)}: ~90 % von Vietnams Schildkröten-Nestern! Ende Sept. meist noch ruhige See (ab Okt. Wind-/Wellenwechsel). Bus 173 lt. Tuoi Tre bis Ende 2027 gratis.` });
         alerts.push({ color: '#007aff', text: 'Côn-Đảo-Spartipp: Fähre Trần Đề ↔ Côn Đảo (~363k VND ≈ 13 €, 2h 15m) ist viel günstiger als ATR-Flug (~70–89 €), kostet aber 1 Reisetag.' });
+      }
+      if ((state.days.han || 0) > 0 && ((state.days.hlb || 0) > 0 || (state.days.spa || 0) > 0)) {
+        alerts.push({ color: '#007aff', text: 'Nordvietnam ab Hanoi (~40–75 € gesamt): Cát Bà Kombi Bus+Fähre (~150 km, 3–3,5h, ~20–45 € RT) · Sa Pa Bus/Van (~310–320 km, 5,5–6,5h, ~20–36 € RT; Nachtzug ~35–50 €). Spartipp: direkter Nachtbus Sa Pa↔Cát Bà spart 1 Fahrt + 1 Hotelnacht!' });
       }
       if (sched.schedule.bali && sched.schedule.bali.nights > 0) {
         alerts.push({ color: '#ff9500', text: 'Bali aktiv (optional): +33 € Visum/Levy (bis 59 €) + Transfer DPS↔Amed (~44 € RT p. P.) werden automatisch dazugerechnet.' });
