@@ -636,13 +636,13 @@
         label: 'Aktuell: PEK→HKG→HAN→Bali (48 N.)',
         alertsTitle: 'Reise-Checks (23.08. – 11.10.2027)',
         startLabel: '24.08. PEK',
-        endLabel: '11.10. DPS/HAN',
+        endLabel: '11.10. DPS',
         arrivalDate: new Date(2027, 7, 24),
         targetNights: 48,
         maxChina: 30, // 28 Festland + 2 Hongkong (Hongkong zählt nicht zur 30-Tage-Regel)
         longHaulCost: 899,
         longHaulRange: [899, 899, 1000],
-        longHaulNote: 'LH/THAI 899 € (BER→PEK · HAN→BER; Rückflug ab DPS noch prüfen!)',
+        longHaulNote: 'Gabelflug geplant: BER→PEK · DPS→BER (899 € noch alter HAN-Platzhalter!)',
         firstStopId: 'pek',
         exitLabel: 'HKG→HAN',
         order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'han', 'hlb', 'spa', 'bali', 'sgn'],
@@ -662,12 +662,12 @@
         label: 'Standard: HKG→PEK→HAN→Bali (45 N.)',
         alertsTitle: 'Reise-Checks (26.08. – 11.10.2027)',
         startLabel: '27.08. HKG',
-        endLabel: '11.10. DPS/HAN',
+        endLabel: '11.10. DPS',
         arrivalDate: new Date(2027, 7, 27),
         targetNights: 45,
         longHaulCost: 639,
         longHaulRange: [639 * 0.95, 639, 639 * 1.2],
-        longHaulNote: 'Qatar 639/640 € inkl. ≥20 kg (BER→HKG · HAN→BER; Rückflug ab DPS prüfen!)',
+        longHaulNote: 'Gabelflug angepasst: BER→HKG · DPS→BER (639 € noch alter HAN-Platzhalter!)',
         firstStopId: 'hkg',
         exitLabel: 'PEK→HAN→Bali',
         order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'han', 'spa', 'hlb', 'bali', 'sgn'],
@@ -679,12 +679,12 @@
         label: 'Alt: PEK→HKG→HAN→Bali (41 N.)',
         alertsTitle: 'Reise-Checks Alt-Route (30.08. – 11.10.2027)',
         startLabel: '31.08. PKX',
-        endLabel: '11.10. DPS/HAN',
+        endLabel: '11.10. DPS',
         arrivalDate: new Date(2027, 7, 31),
         targetNights: 41,
         longHaulCost: 740,
         longHaulRange: [740, 740, 820],
-        longHaulNote: 'Qatar 740 € inkl. ≥20 kg (QR 80/892 · QR 983/83; Rückflug ab DPS prüfen!)',
+        longHaulNote: 'Gabelflug angepasst: BER→PKX · DPS→BER (740 € noch alter HAN-Platzhalter!)',
         flightLink: 'https://www.google.com/travel/flights/s/5UW9pXgvTk3RFY8R7',
         firstStopId: 'pek',
         exitLabel: 'HKG→HAN',
@@ -1110,7 +1110,7 @@
           reason: 'Schildkröten & Korallen direkt ab Strand, Lipah/Melasti fußläufig. Transfer DPS↔Amed ~44 € p. P. RT zu zweit (2,5–3h, kein Bus). Alternative: Nusa Lembongan (~12–23 €/Strecke) oder Gili Air (~30–55 €/Strecke).',
           lat: -8.3388, lon: 115.6673, radiusM: 2200
         },
-        nextLeg: { mode: 'flight', to: null, label: 'Rückflug DPS → BER prüfen / DPS → HAN', duration: '11.10.', cost: 0 },
+        nextLeg: { mode: 'flight', to: null, label: 'Gabelflug-Rückflug DPS → BER (Live-Preis offen)', duration: '11.10.', cost: 0 },
         hubs: [
           { name: 'Bali Airport Denpasar (DPS)', lat: -8.7482, lon: 115.1672, kind: 'air' },
           { name: 'Sanur Port (→ Nusa Lembongan)', lat: -8.6742, lon: 115.2633, kind: 'port' },
@@ -1159,7 +1159,7 @@
     const BUDGET_LIMIT_PP = 2500;
     const SB_OPTIONS_MASTER = [
       { id: 'simpleRooms', group: 'save', label: 'Günstigste gute Zimmer', desc: 'Verifizierte Trip.com-Tiefstpreise (Privatzimmer, zentral, Note 7+, teils Gem.-Bad)', defaultOn: true },
-      { id: 'streetfood', group: 'save', label: 'Konsequent Streetfood', desc: '15 % weniger für Essen, kaum Cafés', defaultOn: true },
+      { id: 'streetfood', group: 'save', label: 'Streetfood / Warungs (keine Cafés)', desc: '15 % weniger: westliche Küche & Cafés möglichst meiden', defaultOn: true },
       { id: 'lessShopping', group: 'save', label: 'Weniger Shopping', desc: '20 € statt 60 € für Mitbringsel', defaultOn: true },
       { id: 'studentZjj', group: 'save', label: 'Studententarif Zhangjiajie', desc: 'Nur mit gültigem Studentenausweis, ohne Garantie', defaultOn: false },
       { id: 'sharedBag', group: 'save', label: '1 gemeinsamer Koffer (Asien-Flüge)', desc: 'Handgepäck + ein Koffer zu zweit', defaultOn: true },
@@ -2338,11 +2338,11 @@
       if (noteEl) {
         noteEl.classList.remove('hidden');
         if (isFam) {
-          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Lufthansa, <strong>899 €</strong> inkl. 1 Koffer) → Peking mit Datong, Hangzhou, Shanghai → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>.<br><strong>+ Bali-Kosten:</strong> e-VOA + Tourist Levy <strong>~33 € Basis</strong> (500k + 150k IDR; Puffer bis 59 €) · Transfer <code>DPS↔Amed</code> <strong>~44 € p. P. RT</strong> (zu zweit).<br><strong>⚠️ Offen:</strong> Rückflug <code>BER→PEK | DPS→BER</code> prüfen oder <code>DPS→HAN</code> (~89–120 €) dazubuchen!<br><strong>Alternative zu Datong: Xi’an</strong> (Peking 6 → Xi’an 3 → Hangzhou 3 → Shanghai 4 N.).`;
+          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Lufthansa, <strong>899 €</strong> inkl. 1 Koffer) → Peking mit Datong, Hangzhou, Shanghai → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>.<br><strong>+ Bali-Kosten:</strong> e-VOA + Tourist Levy <strong>~33 € Basis</strong> (500k + 150k IDR; Puffer bis 59 €) · Transfer <code>DPS↔Amed</code> <strong>~44 € p. P. RT</strong> (zu zweit).<br><strong>Rückflug:</strong> Gabelflug direkt <strong><code>BER→PEK | DPS→BER</code></strong> (899 € noch alter HAN-Platzhalter, Live-Preis prüfen!). <strong>Essen:</strong> Warungs/Streetfood (keine Cafés/westl. Küche).<br><strong>Alternative zu Datong: Xi’an</strong> (Peking 6 → Xi’an 3 → Hangzhou 3 → Shanghai 4 N.).`;
         } else if (isAlt) {
-          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → Hanoi, Hạ Long → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>. ⚠️ Rückflug ab <code>DPS</code> vs. <code>DPS→HAN</code> prüfen! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
+          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → Hanoi, Hạ Long → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>. Rückflug direkt <code>DPS→BER</code> (740 € noch HAN-Platzhalter). <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
         } else {
-          noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→HAN</code> → Hanoi, Hạ Long → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>. ⚠️ Rückflug ab <code>DPS</code> vs. <code>DPS→HAN</code> prüfen!`;
+          noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→HAN</code> → Hanoi, Hạ Long → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>. Rückflug direkt <code>DPS→BER</code> (639 € noch HAN-Platzhalter).`;
         }
       }
 
@@ -2361,7 +2361,7 @@
         if (over) hasWarn = true;
         alerts.push({ color: over ? '#ff3b30' : '#34c759', text: `Festland-China: ${mainland} Nächte. Visumfrei höchstens 30 Tage, Ausreise vom Festland spätestens 23.09.` });
         if ((state.days.dat || 0) > 0) alerts.push({ color: '#ff9500', text: `Datong ab ${fmtDateShort(sched.schedule.dat.start)}: Tickets für Yungang-Grotten und Hängendes Kloster sind begrenzt, vorab buchen.` });
-        alerts.push({ color: '#ff9500', text: 'Rückflug prüfen: Bisheriges Ticket endet in Hanoi (HAN→BER 899 €, 11.10.). Für Ende auf Bali entweder BER→PEK | DPS→BER prüfen oder DPS→HAN (~89–120 € + Puffer-Nacht) einplanen!' });
+        alerts.push({ color: '#ff9500', text: 'Gabelflug wird auf BER→PEK | DPS→BER angepasst (direkt ab Bali). Die 899 € im Budget sind noch der alte HAN→BER-Platzhalter – Live-Endpreis prüfen!' });
       }
       if (isAlt) {
         alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Asien-Gepäck prüfen: HKG→HAN (~37 € HK Express) & HAN→DPS (~30 € VietJet geschätzt).' });
@@ -2450,7 +2450,7 @@
             : (s.id === 'spa' && (state.days.han || 0) > 0)
               ? '↩ Bus → Hanoi (HAN, ~5h 40m, 14 €) · ✈️ Rückflug HAN → BER (11.10.)'
               : (s.id === 'bali')
-                ? '⚠️ Rückflug DPS → BER noch prüfen (oder DPS → HAN ~89–120 € + HAN → BER)'
+                ? '✈️ Rückflug DPS → BER (Gabelflug · Live-Preis offen)'
                 : `✈️ Rückflug ${s.id === 'sgn' ? 'SGN' : 'HAN'} → BER (11.10.2027)`;
           connectorHtml = `<div class="mx-2 my-1 px-3 py-1.5 rounded-2xl text-[11px] font-semibold flex items-center gap-1.5" style="background:rgba(0,122,255,0.10);color:#0055c4;border:1px dashed rgba(0,122,255,0.35);">${backTxt}</div>`;
         }
@@ -2651,7 +2651,7 @@
           : (stop.id === 'spa' && (state.days.han || 0) > 0)
             ? '↩ Bus → HAN (~5h 40m, 14 €) + ✈️ HAN → BER'
             : stop.id === 'bali'
-              ? '⚠️ Rückflug DPS → BER prüfen (oder DPS → HAN ~89–120 €)'
+              ? '✈️ Rückflug DPS → BER (Gabelflug · Live-Preis offen)'
               : `✈️ Rückflug ${stop.id === 'sgn' ? 'SGN' : 'HAN'} → BER (${state.routeMode === 'aktuell' ? 'THAI/Lufthansa, 14:50' : 'Qatar' + (state.routeMode === 'alt_pek' ? ' QR 983/83' : '')})`;
         nextLegEl.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-semibold">${retTxt}</span><span class="font-bold tabular-nums opacity-80">11.10.2027</span></div>`;
       } else {
@@ -2718,7 +2718,7 @@
       const rows = [
         { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? `${m.longHaulNote} + Asien (1 Koffer zu zweit)` : `${m.longHaulNote} + Asien (je 1 Koffer)` },
         { name: `Unterkünfte (${sched.totalNights} N.)`, t: budget.groups.hotels, sub: `Privatzimmer zu zweit · CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N. · Bali ${sched.baliNights} N.` },
-        { name: `Essen (${sched.totalNights} T.)`, t: budget.groups.food, sub: 'Streetfood & lokale Lokale' },
+        { name: `Essen (${sched.totalNights} T.)`, t: budget.groups.food, sub: 'Streetfood & lokale Warungs (ohne westliche Küche/Cafés)' },
         { name: `Züge (${budget.railLegs} Fahrten)`, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht (keine Vermittlergebühr)' },
         { name: 'Metro, Bus, Roller', t: budget.groups.local, sub: 'Täglich vor Ort' },
         { name: 'Transfers & Shuttles', t: budget.groups.transfers, sub: 'Flughäfen, DPS↔Amed (~44 € RT p. P.), Datong, Longji, Wangxian, Sa Pa, Cát Bà, Yên Tử' },
