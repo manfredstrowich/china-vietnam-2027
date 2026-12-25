@@ -439,7 +439,7 @@
           <span id="timeline-start">27.08. HKG</span>
           <span id="timeline-mid">20.09. PEK→HAN</span>
           <span id="timeline-free-txt">45/45 N.</span>
-          <span id="timeline-end">11.10. HAN/SGN</span>
+          <span id="timeline-end">11.10. HAN</span>
         </div>
       </div>
     </div>
@@ -637,19 +637,19 @@
     const ROUTE_MODES = {
       aktuell: {
         id: 'aktuell',
-        label: 'Aktuell: PEK→HKG→HAN→Côn Đảo (48 N.)',
+        label: 'Aktuell: PEK→HKG→Côn Đảo→HAN (48 N.)',
         alertsTitle: 'Reise-Checks (23.08. – 11.10.2027)',
         startLabel: '24.08. PEK',
-        endLabel: '11.10. HAN/SGN',
+        endLabel: '11.10. HAN',
         arrivalDate: new Date(2027, 7, 24),
         targetNights: 48,
         maxChina: 30, // 28 Festland + 2 Hongkong (Hongkong zählt nicht zur 30-Tage-Regel)
         longHaulCost: 899,
-        longHaulRange: [899, 899, 932],
-        longHaulNote: 'LH/THAI 899 € (BER→PEK · HAN→BER; SGN→BER ~932 €)',
+        longHaulRange: [899, 899, 899],
+        longHaulNote: 'LH/THAI 899 € inkl. 1 Koffer (BER→PEK · HAN→BER)',
         firstStopId: 'pek',
-        exitLabel: 'HKG→HAN',
-        order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'han', 'hlb', 'spa', 'condao', 'sgn', 'bali'],
+        exitLabel: 'HKG→VCS',
+        order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'condao', 'han', 'hlb', 'spa', 'sgn', 'bali'],
         defaultDays: { pek: 6, dat: 1, pk2: 1, hgh: 3, sha: 5, wxv: 0, frg: 0, zjj: 4, ckg: 2, gln: 3, szx: 3, hkg: 2, han: 4, hlb: 3, spa: 3, condao: 8, sgn: 0, bali: 0 },
         defaultRest: { pek: 1, sha: 1, han: 1, condao: 2 },
         legs: {
@@ -663,27 +663,27 @@
       },
       standard: {
         id: 'standard',
-        label: 'Standard: HKG→PEK→HAN→Côn Đảo (45 N.)',
+        label: 'Standard: HKG→PEK→Côn Đảo→HAN (45 N.)',
         alertsTitle: 'Reise-Checks (26.08. – 11.10.2027)',
         startLabel: '27.08. HKG',
-        endLabel: '11.10. HAN/SGN',
+        endLabel: '11.10. HAN',
         arrivalDate: new Date(2027, 7, 27),
         targetNights: 45,
         longHaulCost: 639,
         longHaulRange: [639 * 0.95, 639, 639 * 1.2],
-        longHaulNote: 'Qatar 639/640 € inkl. ≥20 kg (BER→HKG · HAN/SGN→BER)',
+        longHaulNote: 'Qatar 639/640 € inkl. ≥20 kg (BER→HKG · HAN→BER)',
         firstStopId: 'hkg',
-        exitLabel: 'PEK→HAN→VCS',
-        order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'han', 'spa', 'hlb', 'condao', 'sgn', 'bali'],
+        exitLabel: 'PEK→VCS',
+        order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'condao', 'han', 'spa', 'hlb', 'sgn', 'bali'],
         defaultDays: null, // uses STOPS_MASTER defaultDays
         defaultRest: null
       },
       alt_pek: {
         id: 'alt_pek',
-        label: 'Alt: PEK→HKG→HAN→Côn Đảo (41 N.)',
+        label: 'Alt: PEK→HKG→Côn Đảo→HAN (41 N.)',
         alertsTitle: 'Reise-Checks Alt-Route (30.08. – 11.10.2027)',
         startLabel: '31.08. PKX',
-        endLabel: '11.10. HAN/SGN',
+        endLabel: '11.10. HAN',
         arrivalDate: new Date(2027, 7, 31),
         targetNights: 41,
         longHaulCost: 740,
@@ -691,8 +691,8 @@
         longHaulNote: 'Qatar 740 € inkl. ≥20 kg (QR 80/892 · QR 983/83)',
         flightLink: 'https://www.google.com/travel/flights/s/5UW9pXgvTk3RFY8R7',
         firstStopId: 'pek',
-        exitLabel: 'HKG→HAN',
-        order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'han', 'spa', 'hlb', 'condao', 'sgn', 'bali'],
+        exitLabel: 'HKG→VCS',
+        order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'condao', 'han', 'spa', 'hlb', 'sgn', 'bali'],
         defaultDays: { pek: 4, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 4, ckg: 3, gln: 3, szx: 4, hkg: 1, han: 4, spa: 0, hlb: 3, condao: 8, sgn: 0, bali: 0 },
         defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, han: 1, spa: 0, hlb: 0, condao: 2, sgn: 0, bali: 0 }
       }
@@ -1084,7 +1084,7 @@
           reason: 'Direkt an Bootspier & Nationalpark; ~45 Min. zum Airport HPH.',
           lat: 20.7270, lon: 107.0480, radiusM: 2800
         },
-        nextLeg: { mode: 'flight', to: 'condao', label: 'Shuttle HAN + Flug HAN → Côn Đảo (VCS)', duration: '~2h 15m', cost: 80 },
+        nextLeg: { mode: 'shuttle', to: null, label: 'Shuttle → HAN Airport → BER', duration: '~2h 30m', cost: 15 },
         hubs: [
           { name: 'Haiphong Airport (HPH)', lat: 20.8194, lon: 106.7250, kind: 'air' },
           { name: 'Ben Beo Bootspier', lat: 20.7215, lon: 107.0620, kind: 'port' }
@@ -1111,10 +1111,10 @@
         sleepZone: {
           title: 'Côn Sơn Zentrum (nahe Markt & Pier)',
           priceLabel: '~9 € p. P./N. (Low ~6,50 €, Schätzung)',
-          reason: 'Günstige Guesthouses (350k–700k VND/Zimmer), Streetfood, Roller-Verleih & Bus 173 ab Airport (~1,40 €).',
+          reason: 'Günstige Guesthouses (350k–700k VND/Zimmer), Markt-Streetfood (35–50k VND; Seafood teurer!), Bus 173 lt. Tuoi Tre bis Ende 2027 gratis.',
           lat: 8.6860, lon: 106.6085, radiusM: 1800
         },
-        nextLeg: { mode: 'flight', to: 'sgn', label: 'Rückflug VCS → HAN (~80 €) / SGN (~45–65 €)', duration: '1h', cost: 58 },
+        nextLeg: { mode: 'flight', to: 'han', label: 'Flug VCS → HAN (~80 €; ggf. via SGN)', duration: '2h 15m', cost: 80 },
         hubs: [
           { name: 'Côn Đảo Airport (VCS)', lat: 8.7322, lon: 106.6289, kind: 'air' },
           { name: 'Bến Đầm / Touristen-Pier (Boote)', lat: 8.6476, lon: 106.5612, kind: 'port' }
@@ -1173,7 +1173,7 @@
           reason: 'Sights, Streetfood & Teehäuser zu Fuß; 25 Min. zum Airport SGN.',
           lat: 10.7740, lon: 106.6950, radiusM: 1800
         },
-        nextLeg: { mode: 'flight', to: null, label: 'Rückflug HAN/SGN → BER (Qatar)', duration: '11.10. (QR 983/83)', cost: 0 },
+        nextLeg: { mode: 'flight', to: null, label: 'Rückflug HAN → BER (Qatar)', duration: '11.10. (QR 983/83)', cost: 0 },
         hubs: [{ name: 'Tan Son Nhat Airport (SGN)', lat: 10.8185, lon: 106.6588, kind: 'air' }],
         activities: [
           { id: 'sgn-war', title: '🏛️ War Remnants Museum & Palast', must: true, effort: 0.75, time: 'Vorm.', cost: 5, tip: 'Vietnamkriegs-Geschichte in D1/D3', lat: 10.7795, lon: 106.6921 , photo: wmImg('Ho_Chi_Minh_City,_Vietnam,_War_Remnants_Museum.jpg') },
@@ -1490,6 +1490,47 @@
           { id: 'vj', slot: 'Tag', train: 'Bus + VietJet Nonstop', dep: '10:20', arr: '16:25', durMin: 305, note: 'Max. 120 € + 14 € Bus · Tipp: 1 Puffer-Nacht in Hanoi einplanen!', recommended: true }
         ]
       },
+      'hkg->condao': {
+        mode: 'flight', cost: 165, bagFullPP: 30, bagSharedPP: 15, mapLabel: '✈️ HKG→SGN→VCS (~165 €)',
+        fromHub: 'HKG Airport', toHub: 'Côn Đảo (VCS) via SGN',
+        preBufferMin: 150, postBufferMin: 165,
+        bufferNote: 'Kein Nonstop HKG→VCS! HKG→SGN (~95–110 € + Koffer bei VietJet) + ATR-72 SGN→VCS (~56–70 €, VNA/VASCO inkl. Gepäck). Bus 173 bis Ende 2027 gratis (Taxi ~11–16 €).',
+        options: [
+          { id: 'via_sgn', slot: 'Tag', train: 'VietJet + VNA/VASCO', dep: '08:40', arr: '15:15', durMin: 395, note: 'Zuverlässigster Weg (~13× tgl. SGN→VCS ATR-72) · Puffer in SGN lassen!', recommended: true },
+          { id: 'via_han', slot: 'Alt.', train: 'HK Express + VNA/VJ', dep: '12:55', arr: '19:00', durMin: 365, note: 'Umweg über HAN (HKG→HAN ≤70 € + HAN→VCS ~70–87 €)' }
+        ]
+      },
+      'pek->condao': {
+        mode: 'flight', cost: 195, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ PEK→SGN/HAN→VCS (~195 €)',
+        fromHub: 'Peking (PEK/PKX)', toHub: 'Côn Đảo (VCS) 1 Stop',
+        preBufferMin: 180, postBufferMin: 120,
+        bufferNote: '1 Stop via SGN oder HAN (Stand 12/2026 Richtwert, Live-2027 prüfen)',
+        options: [{ id: 'via_sgn', slot: 'Tag', train: 'VNA / China-Airlines', dep: '09:00', arr: '17:30', durMin: 510, note: 'Kein Nonstop PEK→VCS · via SGN zuverlässiger als C909 ab HAN', recommended: true }]
+      },
+      'condao->han': {
+        mode: 'flight', cost: 80, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ VCS→HAN (~80 €)',
+        fromHub: 'Côn Đảo (VCS)', toHub: 'Hanoi (HAN)',
+        preBufferMin: 100, postBufferMin: 60,
+        bufferNote: 'VietJet C909 direkt (~2h 15m, unregelmäßig!) ODER zuverlässig mit VNA/VASCO via SGN (~4,5–6h, PNR). Früh buchen!',
+        options: [
+          { id: 'vj_dir', slot: 'Tag', train: 'VietJet (C909) / VNA', dep: '11:30', arr: '13:45', durMin: 135, note: 'Direktflug nicht immer dauerhaft im Plan → Alternative via SGN prüfen!', recommended: true },
+          { id: 'ferry_fly', slot: 'Spar', train: 'Fähre Trần Đề + VCA→HAN', dep: '08:00', arr: '17:30', durMin: 570, note: 'Fähre ~13 € + Inlandsflug ab Cần Thơ (~1 Reisetag)' }
+        ]
+      },
+      'condao->hlb': {
+        mode: 'flight', cost: 80, shuttlePP: 15, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ VCS→HAN + Shuttle Cát Bà',
+        fromHub: 'Côn Đảo (VCS)', toHub: 'Cát Bà (via HAN)',
+        preBufferMin: 100, postBufferMin: 180,
+        bufferNote: 'Flug VCS→HAN (~80 €) + ~2,5h Shuttle nach Cát Bà (~15 €)',
+        options: [{ id: 'vna', slot: 'Tag', train: 'VCS→HAN + Bus', dep: '10:00', arr: '15:30', durMin: 330, note: 'Falls Hanoi 0 N.: direkter Weitertransfer', recommended: true }]
+      },
+      'condao->spa': {
+        mode: 'flight', cost: 80, shuttlePP: 14, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ VCS→HAN + Bus Sa Pa',
+        fromHub: 'Côn Đảo (VCS)', toHub: 'Sa Pa (via HAN)',
+        preBufferMin: 100, postBufferMin: 340,
+        bufferNote: 'Flug VCS→HAN (~80 €) + ~5h 40m Bus nach Sa Pa (~14 €)',
+        options: [{ id: 'vna', slot: 'Tag', train: 'VCS→HAN + Bus', dep: '09:00', arr: '17:30', durMin: 510, note: 'Falls Hanoi 0 N.: Bus direkt ab Airport HAN', recommended: true }]
+      },
       'han->condao': {
         mode: 'flight', cost: 80, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ HAN→VCS Côn Đảo (~80 €)',
         fromHub: 'Hanoi (HAN)', toHub: 'Côn Đảo (VCS) + Bus 173',
@@ -1639,8 +1680,8 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (DYNAMIC BY ROUTE MODE)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v13';
-    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v12';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v14';
+    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v13';
     const DEFAULT_MODE = 'aktuell';
 
     function getMode(modeId) {
@@ -2429,11 +2470,11 @@
       if (noteEl) {
         noteEl.classList.remove('hidden');
         if (isFam) {
-          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Lufthansa, <strong>899 €</strong> inkl. 1 Koffer) → Peking mit Datong, Hangzhou, Shanghai → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ✈️ <code>HAN→VCS</code> (<strong>~70–87 €</strong>) → <strong>Côn Đảo (8 N., 0 € Visum!)</strong> → ↩ <code>VCS→HAN</code> (~80 €) + <code>HAN→BER</code> <em>(oder über Saigon: <code>VCS→SGN</code> ~58 € + <code>SGN→BER</code> ~932 €)</em>.<br><strong>Bali:</strong> jetzt <strong>optional (0 T.)</strong> über den Button „+ Bali“ zuschaltbar. <strong>Essen:</strong> konsequent Streetfood/Warungs (ohne westl. Küche/Cafés).<br><strong>Alternative zu Datong: Xi’an</strong> (Peking 6 → Xi’an 3 → Hangzhou 3 → Shanghai 4 N.).`;
+          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Lufthansa, <strong>899 €</strong> inkl. 1 Koffer) → Peking mit Datong, Hangzhou, Shanghai → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (<strong>~165 € + Koffer</strong>) → <strong>Côn Đảo (8 N., 23.09.–01.10., Top-Saison!)</strong> → ✈️ <code>VCS→HAN</code> (~80 €) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ↩ <code>HAN→BER</code> (899 €, ohne Insel-Risiko am Abflugtag!).<br><strong>Bali:</strong> <strong>optional (0 T.)</strong> per Button „+ Bali“. <strong>Essen:</strong> Markt-Streetfood auf Côn Đảo (~35–50k VND), Seafood ist dort deutlich teurer.<br><strong>Alternative zu Datong: Xi’an</strong> (Peking 6 → Xi’an 3 → Hangzhou 3 → Shanghai 4 N.).`;
         } else if (isAlt) {
-          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → Hanoi, Hạ Long → ✈️ <code>HAN→VCS</code> → <strong>Côn Đảo</strong> → ↩ <code>HAN/SGN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
+          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (~165 €) → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
         } else {
-          noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→HAN</code> → Hanoi, Hạ Long → ✈️ <code>HAN→VCS</code> → <strong>Côn Đảo</strong> → ↩ <code>HAN/SGN→BER</code>. Bali optional!`;
+          noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→SGN/HAN→VCS</code> → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Sa Pa, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional!`;
         }
       }
 
@@ -2452,10 +2493,10 @@
         if (over) hasWarn = true;
         alerts.push({ color: over ? '#ff3b30' : '#34c759', text: `Festland-China: ${mainland} Nächte. Visumfrei höchstens 30 Tage, Ausreise vom Festland spätestens 23.09.` });
         if ((state.days.dat || 0) > 0) alerts.push({ color: '#ff9500', text: `Datong ab ${fmtDateShort(sched.schedule.dat.start)}: Tickets für Yungang-Grotten und Hängendes Kloster sind begrenzt, vorab buchen.` });
-        alerts.push({ color: '#34c759', text: 'Rückflug wieder über Vietnam: HAN→BER 899 € (11.10., 2 Stopps) oder SGN→BER (~932 €). Spart das Bali-Visum (0 €) – Côn-Đảo-Flüge sind aber oft teuer (~70–89 €/Strecke)!' });
+        alerts.push({ color: '#34c759', text: 'Côn Đảo zuerst → sicherer Rückflug ab Hanoi (HAN→BER 899 €, 11.10., kein Propellerflug am Abflugtag!) & besseres Insel-Wetter Ende Sept.' });
       }
       if (isAlt) {
-        alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Vietnam-Flüge: HKG→HAN (max. 70 €, Koffer prüfen), HAN↔VCS (~70–89 €, bei VNA meist inkl. 23 kg).' });
+        alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Vietnam: HKG→SGN→VCS (~165 € + Koffer HKG→SGN), VCS→HAN (~80 €, VNA via SGN zuverlässiger als C909).' });
         alerts.push({ color: '#ff9500', text: 'Rückflug QR 983 (HAN→DOH) startet früh (~08:45) → Hotel-Abfahrt ~05:45, aber Ankunft BER am selben Abend (~20:00–20:35, nur ~3,5h in Doha).' });
       }
       alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
@@ -2472,7 +2513,7 @@
       if (sched.freeNights > 0) alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 11.10. verfügbar.` });
       if (sched.schedule.condao && sched.schedule.condao.nights > 0) {
         const cdStart = sched.schedule.condao.start;
-        alerts.push({ color: '#ff9500', text: `Côn Đảo ab ${fmtDate(cdStart)}: Baby-Schildkröten-Schlupf bis Okt./Nov., aber ab Okt. Wind-/Wellenwechsel (Bootstouren wetterabhängig!).` });
+        const cdEndMonth = sched.schedule.condao.end.getMonth(); alerts.push({ color: cdEndMonth >= 9 ? '#ff9500' : '#34c759', text: `Côn Đảo ${fmtDateShort(cdStart)}–${fmtDateShort(sched.schedule.condao.end)}: ~90 % von Vietnams Schildkröten-Nestern! Ende Sept. meist noch ruhige See (ab Okt. Wind-/Wellenwechsel). Bus 173 lt. Tuoi Tre bis Ende 2027 gratis.` });
         alerts.push({ color: '#007aff', text: 'Côn-Đảo-Spartipp: Fähre Trần Đề ↔ Côn Đảo (~363k VND ≈ 13 €, 2h 15m) ist viel günstiger als ATR-Flug (~70–89 €), kostet aber 1 Reisetag.' });
       }
       if (sched.schedule.bali && sched.schedule.bali.nights > 0) {
