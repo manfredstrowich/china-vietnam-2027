@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#d4e7f7" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <title>China, Vietnam & Bali 2027 — Reisekarte</title>
+  <title>China & Vietnam 2027 (Côn Đảo, opt. Bali)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -348,6 +348,9 @@
         <button id="btn-spa-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
                 style="background:rgba(52,199,89,0.18);color:#15803d;"></button>
+        <button id="btn-bali-quick"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
+                style="background:rgba(0,122,255,0.14);color:#0055c4;"></button>
         <button id="btn-reset"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold opacity-80 hover:opacity-100 cursor-pointer liquid-card">
           SB-Standard
@@ -458,6 +461,7 @@
             <button id="btn-ckg-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
             <button id="btn-hanoi-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
             <button id="btn-spa-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
+            <button id="btn-bali-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
           </span>
         </div>
         <div id="stops-list" class="space-y-2"></div>
@@ -609,7 +613,7 @@
         <div>
           <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Kosten je Ort (teuerster zuerst)</div>
           <div id="budget-stops-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
-          <div class="text-[10.5px] opacity-60 mt-1 px-1">Zimmer, Essen, Eintritt und Fahrten im Ort. „Streichen spart“ zählt die An- und Weiterreise mit und verlegt die Nächte nach Bali (bzw. Saigon).</div>
+          <div class="text-[10.5px] opacity-60 mt-1 px-1">Zimmer, Essen, Eintritt und Fahrten im Ort. „Streichen spart“ zählt die An- und Weiterreise mit und verlegt die Nächte nach Côn Đảo (bzw. Saigon).</div>
         </div>
 
         <div>
@@ -633,21 +637,21 @@
     const ROUTE_MODES = {
       aktuell: {
         id: 'aktuell',
-        label: 'Aktuell: PEK→HKG→HAN→Bali (48 N.)',
+        label: 'Aktuell: PEK→HKG→HAN→Côn Đảo (48 N.)',
         alertsTitle: 'Reise-Checks (23.08. – 11.10.2027)',
         startLabel: '24.08. PEK',
-        endLabel: '11.10. DPS',
+        endLabel: '11.10. HAN/SGN',
         arrivalDate: new Date(2027, 7, 24),
         targetNights: 48,
         maxChina: 30, // 28 Festland + 2 Hongkong (Hongkong zählt nicht zur 30-Tage-Regel)
         longHaulCost: 899,
-        longHaulRange: [899, 899, 1000],
-        longHaulNote: 'Gabelflug geplant: BER→PEK · DPS→BER (899 € noch alter HAN-Platzhalter!)',
+        longHaulRange: [899, 899, 932],
+        longHaulNote: 'LH/THAI 899 € (BER→PEK · HAN→BER; SGN→BER ~932 €)',
         firstStopId: 'pek',
         exitLabel: 'HKG→HAN',
-        order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'han', 'hlb', 'spa', 'bali', 'sgn'],
-        defaultDays: { pek: 6, dat: 1, pk2: 1, hgh: 3, sha: 5, wxv: 0, frg: 0, zjj: 4, ckg: 2, gln: 3, szx: 3, hkg: 2, han: 4, hlb: 3, spa: 3, bali: 8, sgn: 0 },
-        defaultRest: { pek: 1, sha: 1, han: 1, bali: 2 },
+        order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'han', 'hlb', 'spa', 'condao', 'sgn', 'bali'],
+        defaultDays: { pek: 6, dat: 1, pk2: 1, hgh: 3, sha: 5, wxv: 0, frg: 0, zjj: 4, ckg: 2, gln: 3, szx: 3, hkg: 2, han: 4, hlb: 3, spa: 3, condao: 8, sgn: 0, bali: 0 },
+        defaultRest: { pek: 1, sha: 1, han: 1, condao: 2 },
         legs: {
           'hkg->han': {
             mode: 'flight', cost: 70, bagFullPP: 37, bagSharedPP: 18.5, mapLabel: '✈️ HKG→HAN (max. 70 €)', fromHub: 'HKG Airport', toHub: 'Hanoi (HAN)',
@@ -659,38 +663,38 @@
       },
       standard: {
         id: 'standard',
-        label: 'Standard: HKG→PEK→HAN→Bali (45 N.)',
+        label: 'Standard: HKG→PEK→HAN→Côn Đảo (45 N.)',
         alertsTitle: 'Reise-Checks (26.08. – 11.10.2027)',
         startLabel: '27.08. HKG',
-        endLabel: '11.10. DPS',
+        endLabel: '11.10. HAN/SGN',
         arrivalDate: new Date(2027, 7, 27),
         targetNights: 45,
         longHaulCost: 639,
         longHaulRange: [639 * 0.95, 639, 639 * 1.2],
-        longHaulNote: 'Gabelflug angepasst: BER→HKG · DPS→BER (639 € noch alter HAN-Platzhalter!)',
+        longHaulNote: 'Qatar 639/640 € inkl. ≥20 kg (BER→HKG · HAN/SGN→BER)',
         firstStopId: 'hkg',
-        exitLabel: 'PEK→HAN→Bali',
-        order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'han', 'spa', 'hlb', 'bali', 'sgn'],
+        exitLabel: 'PEK→HAN→VCS',
+        order: ['hkg', 'szx', 'gln', 'ckg', 'zjj', 'frg', 'wxv', 'hgh', 'sha', 'pek', 'han', 'spa', 'hlb', 'condao', 'sgn', 'bali'],
         defaultDays: null, // uses STOPS_MASTER defaultDays
         defaultRest: null
       },
       alt_pek: {
         id: 'alt_pek',
-        label: 'Alt: PEK→HKG→HAN→Bali (41 N.)',
+        label: 'Alt: PEK→HKG→HAN→Côn Đảo (41 N.)',
         alertsTitle: 'Reise-Checks Alt-Route (30.08. – 11.10.2027)',
         startLabel: '31.08. PKX',
-        endLabel: '11.10. DPS',
+        endLabel: '11.10. HAN/SGN',
         arrivalDate: new Date(2027, 7, 31),
         targetNights: 41,
         longHaulCost: 740,
         longHaulRange: [740, 740, 820],
-        longHaulNote: 'Gabelflug angepasst: BER→PKX · DPS→BER (740 € noch alter HAN-Platzhalter!)',
+        longHaulNote: 'Qatar 740 € inkl. ≥20 kg (QR 80/892 · QR 983/83)',
         flightLink: 'https://www.google.com/travel/flights/s/5UW9pXgvTk3RFY8R7',
         firstStopId: 'pek',
         exitLabel: 'HKG→HAN',
-        order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'han', 'spa', 'hlb', 'bali', 'sgn'],
-        defaultDays: { pek: 4, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 4, ckg: 3, gln: 3, szx: 4, hkg: 1, han: 4, spa: 0, hlb: 3, bali: 8, sgn: 0 },
-        defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, han: 1, spa: 0, hlb: 0, bali: 2, sgn: 0 }
+        order: ['pek', 'sha', 'hgh', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'han', 'spa', 'hlb', 'condao', 'sgn', 'bali'],
+        defaultDays: { pek: 4, sha: 4, hgh: 3, wxv: 0, frg: 0, zjj: 4, ckg: 3, gln: 3, szx: 4, hkg: 1, han: 4, spa: 0, hlb: 3, condao: 8, sgn: 0, bali: 0 },
+        defaultRest: { pek: 1, sha: 1, hgh: 0, wxv: 0, frg: 0, zjj: 0, ckg: 0, gln: 1, szx: 1, hkg: 0, han: 1, spa: 0, hlb: 0, condao: 2, sgn: 0, bali: 0 }
       }
     };
 
@@ -1080,7 +1084,7 @@
           reason: 'Direkt an Bootspier & Nationalpark; ~45 Min. zum Airport HPH.',
           lat: 20.7270, lon: 107.0480, radiusM: 2800
         },
-        nextLeg: { mode: 'flight', to: 'bali', label: 'Shuttle HAN + Nonstop HAN → Bali', duration: '5h 05m', cost: 120 },
+        nextLeg: { mode: 'flight', to: 'condao', label: 'Shuttle HAN + Flug HAN → Côn Đảo (VCS)', duration: '~2h 15m', cost: 80 },
         hubs: [
           { name: 'Haiphong Airport (HPH)', lat: 20.8194, lon: 106.7250, kind: 'air' },
           { name: 'Ben Beo Bootspier', lat: 20.7215, lon: 107.0620, kind: 'port' }
@@ -1097,11 +1101,39 @@
         ]
       },
       {
-        id: 'bali', name: 'Bali · Amed (Schnorcheln)', shortName: 'Bali', country: 'indonesia',
+        id: 'condao', name: 'Côn Đảo (Schildkröten)', shortName: 'Côn Đảo', country: 'vietnam',
+        lat: 8.6836, lon: 106.6064,
+        photo: wmImg('Côn_Đảo_National_Park.jpg'),
+        whyTags: ['Schildkröten-Insel (90 % Nester)', 'Nationalpark & Riffe', '0 € Visum'],
+        defaultDays: 11, defaultRest: 2, minDays: 0, maxDays: 14, transferDeduction: 0.4,
+        // transferPP: Bus 173 VCS<->Con Son ~1,40 € one-way, Taxi ~7-11 €/Auto -> Basis 8 € RT p. P.
+        hotelPerNightPP: 9, hotelLowPP: 6.5, hotelHighPP: 15, transferPP: 8, foodPerDayPP: 9.5, localTransportPerDayPP: 3.5,
+        sleepZone: {
+          title: 'Côn Sơn Zentrum (nahe Markt & Pier)',
+          priceLabel: '~9 € p. P./N. (Low ~6,50 €, Schätzung)',
+          reason: 'Günstige Guesthouses (350k–700k VND/Zimmer), Streetfood, Roller-Verleih & Bus 173 ab Airport (~1,40 €).',
+          lat: 8.6860, lon: 106.6085, radiusM: 1800
+        },
+        nextLeg: { mode: 'flight', to: 'sgn', label: 'Rückflug VCS → HAN (~80 €) / SGN (~45–65 €)', duration: '1h', cost: 58 },
+        hubs: [
+          { name: 'Côn Đảo Airport (VCS)', lat: 8.7322, lon: 106.6289, kind: 'air' },
+          { name: 'Bến Đầm / Touristen-Pier (Boote)', lat: 8.6476, lon: 106.5612, kind: 'port' }
+        ],
+        activities: [
+          { id: 'cd-snorkel', title: 'Bootstour Bảy Cạnh & Hòn Tài (Schildkröten)', must: true, effort: 1.0, time: 'Ganztags', cost: 35, tip: '~1 Mio. VND inkl. Ausrüstung & Guide (Oktober: Schlupf-Chance!)', lat: 8.6680, lon: 106.6780, photo: wmImg('Côn_Đảo_National_Park.jpg') },
+          { id: 'cd-beach', title: 'Strände: Bãi Đầm Trầu & Bãi Nhát', must: true, effort: 0.75, time: 'Nachm.', cost: 0, tip: 'Per Roller/Rad erreichbar; sehr ruhige Buchten ohne Massentourismus', lat: 8.7295, lon: 106.6155, photo: wmImg('Con_Dao_sunset.jpg') },
+          { id: 'cd-ongdung', title: 'Bãi Ông Đụng (Nationalpark & Ufer-Schnorcheln)', must: true, effort: 0.5, time: 'Vorm.', cost: 2, tip: 'Nationalpark-Eintritt 60k VND (~2 €); Dschungelpfad direkt ans Riff', lat: 8.7040, lon: 106.5780, photo: wmImg('Côn_Đảo_National_Park.jpg') },
+          { id: 'cd-prison', title: '🏛️ Côn Đảo Prison & Tiger Cages (Geschichte)', must: true, effort: 0.5, time: 'Vorm.', cost: 2, tip: 'Ehemalige Gefängnisinsel (franz. Kolonialzeit & Vietnamkrieg)', lat: 8.6872, lon: 106.6122, photo: wmImg('Nhà_tù_Côn_Đảo.JPG') },
+          { id: 'cd-relax', title: 'Strand-, Streetfood- & Sunset-Tage', must: true, effort: 1.0, time: 'Flexibel', cost: 0, tip: 'Ruhige Insel ohne Nachtleben; lokale Lokale statt teurer Resorts', lat: 8.6836, lon: 106.6064, photo: wmImg('Con_Dao_sunset.jpg') },
+          { id: 'cd-turtle-night', title: 'Bảy Cạnh Nacht-Tour (Babyschildkröten)', must: false, effort: 1.0, time: 'Abends/Nachts', cost: 70, tip: '1,5–3,0 Mio. VND im Ranger-Camp (limitierte Plätze, 1 Wo. vorab buchen!)', lat: 8.6685, lon: 106.6900, photo: wmImg('Con_Dao_sunset.jpg') }
+        ]
+      },
+      {
+        id: 'bali', name: 'Bali · Amed (Optional)', shortName: 'Bali', country: 'indonesia', isOptionalStop: true,
         lat: -8.3400, lon: 115.6650,
         photo: wmImg('Amed_beach.jpg'),
-        whyTags: ['Schildkröten ab Strand', 'Mehrere Buchten', 'Wracks & Trockenzeit'],
-        defaultDays: 11, defaultRest: 2, minDays: 0, maxDays: 14, transferDeduction: 0.6,
+        whyTags: ['Optional (+33 € Visum)', 'Schildkröten ab Strand', 'Trockenzeit Okt.'],
+        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 14, transferDeduction: 0.6,
         // transferPP = Hin- & Rücktransfer DPS <-> Amed zu zweit geteilt (~2 × 22 € p. P.; Spanne ~30–60 € RT)
         hotelPerNightPP: 11, hotelLowPP: 7, hotelHighPP: 22, transferPP: 44, foodPerDayPP: 10, localTransportPerDayPP: 3,
         sleepZone: {
@@ -1166,7 +1198,7 @@
       { id: 'yentuCable', group: 'extra', label: 'Seilbahn Yên Tử Mountain', desc: 'Statt komplett zu Fuß', costPP: 15, stopId: 'hlb', defaultOn: false },
       { id: 'wallCable', group: 'extra', label: 'Seilbahn & Rodelbahn Mauer', desc: 'Mutianyu hoch & runter', costPP: 18, stopId: 'pek', defaultOn: false },
       { id: 'glassBridge', group: 'extra', label: 'Glasbrücke Zhangjiajie', desc: 'Synchron mit Aktivität', defaultOn: false, linkedActivity: { stopId: 'zjj', actId: 'zjj-glass' } },
-      { id: 'privateBoat', group: 'extra', label: 'Amed: Privates Jukung-Boot', desc: 'Aufpreis zur geteilten Schnorcheltour (4 Spots)', costPP: 20, stopId: 'bali', defaultOn: false },
+      { id: 'turtleNight', group: 'extra', label: 'Côn Đảo: Nacht-Schildkröten-Tour (Bảy Cạnh)', desc: 'Ranger-Camp mit Baby-Schildkröten (Sept./Okt.)', defaultOn: false, linkedActivity: { stopId: 'condao', actId: 'cd-turtle-night' } },
       { id: 'szxGuided', group: 'extra', label: 'Shenzhen: Guided Tech-Tour', desc: 'GYG/Klook statt DIY', costPP: 55, stopId: 'szx', defaultOn: false },
       { id: 'factoryTour', group: 'extra', label: 'Factory Tour Shanghai (WeChat)', desc: 'Baosteel / SAIC VW DIY', defaultOn: true, linkedActivity: { stopId: 'sha', actId: 'sha-factory' } }
     ];
@@ -1458,6 +1490,61 @@
           { id: 'vj', slot: 'Tag', train: 'Bus + VietJet Nonstop', dep: '10:20', arr: '16:25', durMin: 305, note: 'Max. 120 € + 14 € Bus · Tipp: 1 Puffer-Nacht in Hanoi einplanen!', recommended: true }
         ]
       },
+      'han->condao': {
+        mode: 'flight', cost: 80, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ HAN→VCS Côn Đảo (~80 €)',
+        fromHub: 'Hanoi (HAN)', toHub: 'Côn Đảo (VCS) + Bus 173',
+        preBufferMin: 120, postBufferMin: 45,
+        bufferNote: 'Check-in + Bus 173 (~1,40 €) / Taxi (~7–11 €) · 70–87 € (Vietnam Airlines/Trip.com, inkl. 23 kg prüfen)',
+        options: [
+          { id: 'vna', slot: 'Tag', train: 'VNA / Sun PhuQuoc', dep: '10:00', arr: '12:15', durMin: 135, note: 'Oft via SGN · ~70–87 € Richtwert 12/2026', recommended: true }
+        ]
+      },
+      'hlb->condao': {
+        mode: 'flight', cost: 80, bagFullPP: 0, bagSharedPP: 0, shuttlePP: 15, mapLabel: '✈️ HAN→VCS Côn Đảo (~80 €)',
+        fromHub: 'Cát Bà → HAN (Bus)', toHub: 'Côn Đảo (VCS)',
+        preBufferMin: 240, postBufferMin: 45,
+        bufferNote: '2,5h Bus nach HAN + Check-in + Flug (meist via SGN) · ~70–87 € Richtwert',
+        options: [
+          { id: 'vna', slot: 'Tag', train: 'Bus + VNA', dep: '10:00', arr: '12:15', durMin: 135, note: '+15 € Bus nach HAN · inkl. 23 kg prüfen', recommended: true }
+        ]
+      },
+      'spa->condao': {
+        mode: 'flight', cost: 80, bagFullPP: 0, bagSharedPP: 0, shuttlePP: 14, mapLabel: '✈️ HAN→VCS Côn Đảo (~80 €)',
+        fromHub: 'Sa Pa → HAN (Bus)', toHub: 'Côn Đảo (VCS)',
+        preBufferMin: 440, postBufferMin: 45,
+        bufferNote: '5h 40m Bus nach HAN + Check-in + Flug · Tipp: Puffer-Nacht in Hanoi!',
+        options: [
+          { id: 'vna', slot: 'Tag', train: 'Bus + VNA', dep: '10:00', arr: '12:15', durMin: 135, note: '+14 € Bus nach HAN · ~70–87 € Richtwert', recommended: true }
+        ]
+      },
+      'condao->sgn': {
+        mode: 'flight', cost: 58, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ VCS→SGN (~30–65 €)',
+        fromHub: 'Côn Đảo (VCS)', toHub: 'Saigon (SGN)',
+        preBufferMin: 90, postBufferMin: 45,
+        bufferNote: 'ATR-72 Nonstop ~55m · VietJet ~30–65 € / VASCO ~58 € (ab 1,65 Mio. VND)',
+        options: [
+          { id: 'vasco', slot: 'Mittag', train: 'VASCO / VNA', dep: '11:30', arr: '12:30', durMin: 60, note: 'Nonstop · ~58 € (23 kg prüfen)', recommended: true },
+          { id: 'vj', slot: 'Nachm.', train: 'VietJet', dep: '15:00', arr: '16:00', durMin: 60, note: 'Günstiger ab ~30 € ohne Koffer' }
+        ]
+      },
+      'condao->bali': {
+        mode: 'flight', cost: 165, bagFullPP: 30, bagSharedPP: 15, mapLabel: '✈️ VCS→SGN→DPS (~165 €)',
+        fromHub: 'Côn Đảo (VCS)', toHub: 'Bali (DPS) + Transfer Amed',
+        preBufferMin: 120, postBufferMin: 210,
+        bufferNote: 'Nur falls Bali optional aktiviert · VCS→SGN + SGN→DPS (geschätzt, live prüfen)',
+        options: [
+          { id: 'est', slot: 'Tag', train: 'via SGN (1 Stopp)', dep: '08:00', arr: '16:30', durMin: 510, note: 'Grobe Schätzung', recommended: true }
+        ]
+      },
+      'sgn->bali': {
+        mode: 'flight', cost: 110, bagFullPP: 30, bagSharedPP: 15, mapLabel: '✈️ SGN→DPS (~110 €)',
+        fromHub: 'Saigon (SGN)', toHub: 'Bali (DPS) + Transfer Amed',
+        preBufferMin: 150, postBufferMin: 210,
+        bufferNote: 'Nur falls Bali optional aktiviert · Nonstop ~4h (geschätzt)',
+        options: [
+          { id: 'est', slot: 'Tag', train: 'VietJet (Richtwert)', dep: '10:00', arr: '15:00', durMin: 240, note: 'Grobe Schätzung', recommended: true }
+        ]
+      },
       'bali->sgn': {
         mode: 'flight', cost: 95, bagFullPP: 30, bagSharedPP: 15, mapLabel: '✈️ DPS→SGN (~95 €)',
         fromHub: 'Bali (DPS)', toHub: 'Saigon (SGN)',
@@ -1552,8 +1639,8 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (DYNAMIC BY ROUTE MODE)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v12';
-    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v11';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v13';
+    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v12';
     const DEFAULT_MODE = 'aktuell';
 
     function getMode(modeId) {
@@ -1854,6 +1941,10 @@
       if (lastActiveStop && (lastActiveStop.id === 'hlb' || lastActiveStop.id === 'spa') && (state.days.han || 0) > 0) {
         returnShuttleToHan = lastActiveStop.id === 'hlb' ? 15 : 14;
         pct(transfers, returnShuttleToHan, 0.8, 1.3);
+      } else if (lastActiveStop && lastActiveStop.id === 'condao') {
+        // Rückflug VCS -> HAN (Basis 80 €) ODER VCS -> SGN (~58 € + SGN->BER Aufpreis ~33 € = ~91 €)
+        asiaFlights++;
+        pct(flights, 80, 0.85, 1.15);
       }
       if (asiaFlights && o.sharedBag && !explicitBagUsed) add(flights, -25, -25, -25);
 
@@ -1885,7 +1976,7 @@
       let once = s.transferPP + computeStopScore(s).activityCost;
       if (s.id === 'hlb' && state.activeActs.hlb['hlb-yentu']) once += 25;
       SB_OPTIONS_MASTER.forEach(x => { if (x.costPP && o[x.id] && x.stopId === s.id) once += x.costPP; });
-      const to = s.id === 'bali' ? 'sgn' : 'bali';
+      const to = s.id === 'condao' ? 'sgn' : 'condao';
       const keep = { ...state.days };
       const before = computeBudget(computeSchedule()).totalPP;
       state.days[s.id] = 0; state.days[to] = (state.days[to] || 0) + d;
@@ -2338,11 +2429,11 @@
       if (noteEl) {
         noteEl.classList.remove('hidden');
         if (isFam) {
-          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Lufthansa, <strong>899 €</strong> inkl. 1 Koffer) → Peking mit Datong, Hangzhou, Shanghai → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>.<br><strong>+ Bali-Kosten:</strong> e-VOA + Tourist Levy <strong>~33 € Basis</strong> (500k + 150k IDR; Puffer bis 59 €) · Transfer <code>DPS↔Amed</code> <strong>~44 € p. P. RT</strong> (zu zweit).<br><strong>Rückflug:</strong> Gabelflug direkt <strong><code>BER→PEK | DPS→BER</code></strong> (899 € noch alter HAN-Platzhalter, Live-Preis prüfen!). <strong>Essen:</strong> Warungs/Streetfood (keine Cafés/westl. Küche).<br><strong>Alternative zu Datong: Xi’an</strong> (Peking 6 → Xi’an 3 → Hangzhou 3 → Shanghai 4 N.).`;
+          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Lufthansa, <strong>899 €</strong> inkl. 1 Koffer) → Peking mit Datong, Hangzhou, Shanghai → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ✈️ <code>HAN→VCS</code> (<strong>~70–87 €</strong>) → <strong>Côn Đảo (8 N., 0 € Visum!)</strong> → ↩ <code>VCS→HAN</code> (~80 €) + <code>HAN→BER</code> <em>(oder über Saigon: <code>VCS→SGN</code> ~58 € + <code>SGN→BER</code> ~932 €)</em>.<br><strong>Bali:</strong> jetzt <strong>optional (0 T.)</strong> über den Button „+ Bali“ zuschaltbar. <strong>Essen:</strong> konsequent Streetfood/Warungs (ohne westl. Küche/Cafés).<br><strong>Alternative zu Datong: Xi’an</strong> (Peking 6 → Xi’an 3 → Hangzhou 3 → Shanghai 4 N.).`;
         } else if (isAlt) {
-          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → Hanoi, Hạ Long → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>. Rückflug direkt <code>DPS→BER</code> (740 € noch HAN-Platzhalter). <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
+          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→HAN</code> (<strong>max. 70 €</strong>) → Hanoi, Hạ Long → ✈️ <code>HAN→VCS</code> → <strong>Côn Đảo</strong> → ↩ <code>HAN/SGN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
         } else {
-          noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→HAN</code> → Hanoi, Hạ Long → ✈️ <code>HAN→DPS</code> (<strong>max. 120 €</strong>) → <strong>Bali (Amed)</strong>. Rückflug direkt <code>DPS→BER</code> (639 € noch HAN-Platzhalter).`;
+          noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→HAN</code> → Hanoi, Hạ Long → ✈️ <code>HAN→VCS</code> → <strong>Côn Đảo</strong> → ↩ <code>HAN/SGN→BER</code>. Bali optional!`;
         }
       }
 
@@ -2361,10 +2452,10 @@
         if (over) hasWarn = true;
         alerts.push({ color: over ? '#ff3b30' : '#34c759', text: `Festland-China: ${mainland} Nächte. Visumfrei höchstens 30 Tage, Ausreise vom Festland spätestens 23.09.` });
         if ((state.days.dat || 0) > 0) alerts.push({ color: '#ff9500', text: `Datong ab ${fmtDateShort(sched.schedule.dat.start)}: Tickets für Yungang-Grotten und Hängendes Kloster sind begrenzt, vorab buchen.` });
-        alerts.push({ color: '#ff9500', text: 'Gabelflug wird auf BER→PEK | DPS→BER angepasst (direkt ab Bali). Die 899 € im Budget sind noch der alte HAN→BER-Platzhalter – Live-Endpreis prüfen!' });
+        alerts.push({ color: '#34c759', text: 'Rückflug wieder über Vietnam: HAN→BER 899 € (11.10., 2 Stopps) oder SGN→BER (~932 €). Spart das Bali-Visum (0 €) – Côn-Đảo-Flüge sind aber oft teuer (~70–89 €/Strecke)!' });
       }
       if (isAlt) {
-        alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Asien-Gepäck prüfen: HKG→HAN (~37 € HK Express) & HAN→DPS (~30 € VietJet geschätzt).' });
+        alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Vietnam-Flüge: HKG→HAN (max. 70 €, Koffer prüfen), HAN↔VCS (~70–89 €, bei VNA meist inkl. 23 kg).' });
         alerts.push({ color: '#ff9500', text: 'Rückflug QR 983 (HAN→DOH) startet früh (~08:45) → Hotel-Abfahrt ~05:45, aber Ankunft BER am selben Abend (~20:00–20:35, nur ~3,5h in Doha).' });
       }
       alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
@@ -2379,10 +2470,13 @@
         alerts.push({ color: '#ff9500', text: `Mondfest Mi 15.09.: ${travel ? 'Reisetag nach' : 'du bist in'} ${moonStop.shortName}. Volle Züge, teurere Zimmer: früh buchen.` });
       }
       if (sched.freeNights > 0) alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 11.10. verfügbar.` });
+      if (sched.schedule.condao && sched.schedule.condao.nights > 0) {
+        const cdStart = sched.schedule.condao.start;
+        alerts.push({ color: '#ff9500', text: `Côn Đảo ab ${fmtDate(cdStart)}: Baby-Schildkröten-Schlupf bis Okt./Nov., aber ab Okt. Wind-/Wellenwechsel (Bootstouren wetterabhängig!).` });
+        alerts.push({ color: '#007aff', text: 'Côn-Đảo-Spartipp: Fähre Trần Đề ↔ Côn Đảo (~363k VND ≈ 13 €, 2h 15m) ist viel günstiger als ATR-Flug (~70–89 €), kostet aber 1 Reisetag.' });
+      }
       if (sched.schedule.bali && sched.schedule.bali.nights > 0) {
-        const baliStart = sched.schedule.bali.start;
-        alerts.push({ color: '#34c759', text: `Bali (Amed) ab ${fmtDate(baliStart)}: Trockenzeit (Apr–Okt) → ruhiges Meer & Top-Sichtweite für Schildkröten!` });
-        alerts.push({ color: '#ff9500', text: 'Bali-Einreise: e-VOA 500k IDR (~25,50 €) + Tourist Levy 150k IDR (~7,60 €) = ~33 € Basis (Erhöhung auf 750k–1.000k IDR möglich!). All Indonesia Arrival Card = 0 €.' });
+        alerts.push({ color: '#ff9500', text: 'Bali aktiv (optional): +33 € Visum/Levy (bis 59 €) + Transfer DPS↔Amed (~44 € RT p. P.) werden automatisch dazugerechnet.' });
       }
       const shaSched = sched.schedule.sha;
       if (shaSched.nights > 0) {
@@ -2404,6 +2498,9 @@
       const spaDays = state.days.spa || 0;
       document.getElementById('btn-spa-quick').textContent = spaDays > 0 ? `Sa Pa entfernen (${spaDays} T.)` : '+ Sa Pa (3 T.) testen';
       document.getElementById('btn-spa-inline').textContent = spaDays > 0 ? '− Sa Pa' : '+ Sa Pa';
+      const baliDays = state.days.bali || 0;
+      document.getElementById('btn-bali-quick').textContent = baliDays > 0 ? `Bali entfernen (${baliDays} T.)` : '+ Bali (opt., 5 T.)';
+      document.getElementById('btn-bali-inline').textContent = baliDays > 0 ? '− Bali' : '+ Bali';
     }
 
     function renderTimeline(sched) {
@@ -2449,8 +2546,10 @@
             ? '↩ Shuttle → Hanoi (HAN, ~2h 30m, 15 €) · ✈️ Rückflug HAN → BER (11.10.)'
             : (s.id === 'spa' && (state.days.han || 0) > 0)
               ? '↩ Bus → Hanoi (HAN, ~5h 40m, 14 €) · ✈️ Rückflug HAN → BER (11.10.)'
-              : (s.id === 'bali')
-                ? '✈️ Rückflug DPS → BER (Gabelflug · Live-Preis offen)'
+              : (s.id === 'condao')
+                ? '✈️ Rückflug VCS → HAN (~80 €) → BER (oder VCS→SGN ~58 € + SGN→BER ~932 €)'
+                : (s.id === 'bali')
+                  ? '✈️ Rückflug DPS → BER (Gabelflug · Live-Preis offen)'
                 : `✈️ Rückflug ${s.id === 'sgn' ? 'SGN' : 'HAN'} → BER (11.10.2027)`;
           connectorHtml = `<div class="mx-2 my-1 px-3 py-1.5 rounded-2xl text-[11px] font-semibold flex items-center gap-1.5" style="background:rgba(0,122,255,0.10);color:#0055c4;border:1px dashed rgba(0,122,255,0.35);">${backTxt}</div>`;
         }
@@ -2650,8 +2749,10 @@
           ? '↩ Shuttle → HAN (~2h 30m, 15 €) + ✈️ HAN → BER' + (state.routeMode === 'alt_pek' ? ' (QR 983/83)' : '')
           : (stop.id === 'spa' && (state.days.han || 0) > 0)
             ? '↩ Bus → HAN (~5h 40m, 14 €) + ✈️ HAN → BER'
-            : stop.id === 'bali'
-              ? '✈️ Rückflug DPS → BER (Gabelflug · Live-Preis offen)'
+            : stop.id === 'condao'
+              ? '✈️ VCS → HAN (~80 €) → BER (od. SGN ~58 € + 932 €)'
+              : stop.id === 'bali'
+                ? '✈️ Rückflug DPS → BER (Gabelflug · Live-Preis offen)'
               : `✈️ Rückflug ${stop.id === 'sgn' ? 'SGN' : 'HAN'} → BER (${state.routeMode === 'aktuell' ? 'THAI/Lufthansa, 14:50' : 'Qatar' + (state.routeMode === 'alt_pek' ? ' QR 983/83' : '')})`;
         nextLegEl.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-semibold">${retTxt}</span><span class="font-bold tabular-nums opacity-80">11.10.2027</span></div>`;
       } else {
@@ -2711,17 +2812,17 @@
         .map(s => ({ s, c: stopCost(s) })).sort((a, b) => b.c.total - a.c.total).map(({ s, c }) => `
         <div class="p-3 flex items-center justify-between gap-2">
           <div class="min-w-0"><div class="font-semibold">${s.shortName} (${c.d} N.)</div><div class="text-[11px] opacity-65">Jede weitere Nacht ~${fmtEur(Math.round(c.night * budget.mult))}</div></div>
-          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === getMode().firstStopId ? 'Ankunftsort, bleibt' : (s.id === 'bali' ? 'Ziel-Hotspot, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`)}</div></div>
+          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === getMode().firstStopId ? 'Ankunftsort, bleibt' : (s.id === 'condao' ? 'Pflicht-Insel, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`)}</div></div>
         </div>`).join('');
 
       const m = getMode();
       const rows = [
         { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? `${m.longHaulNote} + Asien (1 Koffer zu zweit)` : `${m.longHaulNote} + Asien (je 1 Koffer)` },
-        { name: `Unterkünfte (${sched.totalNights} N.)`, t: budget.groups.hotels, sub: `Privatzimmer zu zweit · CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N. · Bali ${sched.baliNights} N.` },
+        { name: `Unterkünfte (${sched.totalNights} N.)`, t: budget.groups.hotels, sub: `Privatzimmer zu zweit · CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` + (sched.baliNights > 0 ? ` · Bali ${sched.baliNights} N.` : '') },
         { name: `Essen (${sched.totalNights} T.)`, t: budget.groups.food, sub: 'Streetfood & lokale Warungs (ohne westliche Küche/Cafés)' },
         { name: `Züge (${budget.railLegs} Fahrten)`, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht (keine Vermittlergebühr)' },
         { name: 'Metro, Bus, Roller', t: budget.groups.local, sub: 'Täglich vor Ort' },
-        { name: 'Transfers & Shuttles', t: budget.groups.transfers, sub: 'Flughäfen, DPS↔Amed (~44 € RT p. P.), Datong, Longji, Wangxian, Sa Pa, Cát Bà, Yên Tử' },
+        { name: 'Transfers & Shuttles', t: budget.groups.transfers, sub: 'Flughäfen, Côn Đảo Bus 173/Taxi (~8 € RT), Datong, Longji, Sa Pa, Cát Bà, Yên Tử' + (sched.baliNights > 0 ? ', DPS↔Amed' : '') },
         { name: 'Eintritte & Touren', t: budget.groups.acts, sub: 'Live aus gewählten Aktivitäten' },
         ...FIXED_COSTS.filter(f => !f.stopId || (state.days[f.stopId] || 0) > 0).map(f => ({ name: f.label, t: f.id === 'shopping' && state.options.lessShopping ? [10, 20, 40] : f.v, sub: f.id === 'insurance' ? `Muss ≥ ${state.routeMode === 'aktuell' ? 51 : 46} Tage am Stück gelten!` : (f.id === 'baliVisa' ? 'Stand 12/2026 (19.700 IDR = 1 €); 59 € falls VOA-Erhöhung greift!' : '') }))
       ];
@@ -2818,17 +2919,20 @@
         showLimitToast(`${stop.shortName} entfernt${back.length ? ' · zurück: ' + back.join(', ') : ''}`);
       }
     }
-    const toggleHanoiTest = () => toggleOptionalStop('han', 2, ['bali', 'hlb', 'sgn', 'bali']);
+    const toggleHanoiTest = () => toggleOptionalStop('han', 2, ['condao', 'hlb', 'sgn', 'condao']);
     const toggleChongqing = () => toggleOptionalStop('ckg', 3, ['szx', 'sha', 'szx', 'pek']);
-    const toggleSapa = () => toggleOptionalStop('spa', 3, ['bali', 'hlb', 'bali', 'sgn']);
+    const toggleSapa = () => toggleOptionalStop('spa', 3, ['condao', 'hlb', 'condao', 'sgn']);
+    const toggleBali = () => toggleOptionalStop('bali', 5, ['condao', 'hlb', 'sgn', 'condao']);
     document.getElementById('btn-spa-quick').addEventListener('click', toggleSapa);
     document.getElementById('btn-spa-inline').addEventListener('click', toggleSapa);
+    document.getElementById('btn-bali-quick').addEventListener('click', toggleBali);
+    document.getElementById('btn-bali-inline').addEventListener('click', toggleBali);
     document.getElementById('btn-ckg-quick').addEventListener('click', toggleChongqing);
     document.getElementById('btn-ckg-inline').addEventListener('click', toggleChongqing);
 
     // Sparplan: weniger Orte + alle sicheren Sparhebel. Zweiter Klick stellt den vorherigen Plan wieder her.
     const SAVE_PLAN = {
-      days: { hkg: 2, szx: 5, gln: 0, ckg: 0, zjj: 4, frg: 0, wxv: 0, hgh: 3, sha: 4, pek: 0, han: 0, spa: 0, hlb: 8, bali: 10, sgn: 7 },
+      days: { hkg: 2, szx: 5, gln: 0, ckg: 0, zjj: 4, frg: 0, wxv: 0, hgh: 3, sha: 4, pek: 0, han: 0, spa: 0, hlb: 8, condao: 10, sgn: 7, bali: 0 },
       options: ['simpleRooms', 'streetfood', 'lessShopping', 'sharedBag'],
       dropActs: { sha: ['sha-factory'], hlb: ['hlb-yentu'], sgn: ['sgn-cuchi'] }
     };
@@ -2842,7 +2946,7 @@
         const before = JSON.stringify(state);
         const p = createDefaultState();
         p.days = { ...SAVE_PLAN.days };
-        Object.keys(p.rest).forEach(k => { p.rest[k] = k === 'bali' ? 1 : 0; });
+        Object.keys(p.rest).forEach(k => { p.rest[k] = k === 'condao' ? 1 : 0; });
         SAVE_PLAN.options.forEach(id => { p.options[id] = true; });
         Object.entries(SAVE_PLAN.dropActs).forEach(([k, ids]) => ids.forEach(id => { p.activeActs[k][id] = false; }));
         p.options.factoryTour = false;
@@ -2875,10 +2979,10 @@
       renderAll();
       fitOverview(false);
       showLimitToast(targetMode === 'aktuell'
-        ? 'Aktueller Plan geladen: Peking → HKG → HAN → Bali (48 N.)'
+        ? 'Aktueller Plan geladen: Peking → HKG → HAN → Côn Đảo (48 N.)'
         : targetMode === 'alt_pek'
-        ? 'Alt-Route geladen: PEK → HKG → HAN → Bali (41 N.)'
-        : 'Standard geladen: HKG → PEK → HAN → Bali (45 N.)');
+        ? 'Alt-Route geladen: PEK → HKG → HAN → Côn Đảo (41 N.)'
+        : 'Standard geladen: HKG → PEK → HAN → Côn Đảo (45 N.)');
     }
 
     document.getElementById('btn-mode-fam').addEventListener('click', () => switchRouteMode('aktuell'));
