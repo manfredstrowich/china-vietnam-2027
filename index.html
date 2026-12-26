@@ -338,6 +338,73 @@
       opacity: 0.55;
     }
     details.budget-acc[open] > summary .acc-chev { transform: rotate(90deg); }
+
+    /* Graphical 24h Travel Timeline */
+    .tl-track {
+      position: relative;
+      height: 22px;
+      border-radius: 7px;
+      overflow: hidden;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.08) 0%,
+        rgba(15, 23, 42, 0.08) 33.33%,
+        rgba(255, 255, 255, 0.78) 33.33%,
+        rgba(255, 255, 255, 0.78) 87.5%,
+        rgba(15, 23, 42, 0.08) 87.5%,
+        rgba(15, 23, 42, 0.08) 100%
+      );
+      border: 1px solid rgba(15, 23, 42, 0.09);
+    }
+    .tl-grid-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(15, 23, 42, 0.10);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .tl-seg {
+      position: absolute;
+      top: 1px; bottom: 1px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 3px;
+      z-index: 3;
+      letter-spacing: -0.01em;
+    }
+    .tl-seg.onsite { background: linear-gradient(180deg, #22c55e, #16a34a); }
+    .tl-seg.flight { background: linear-gradient(180deg, #0ea5e9, #007aff); }
+    .tl-seg.rail { background: linear-gradient(180deg, #f43f5e, #dc2626); }
+    .tl-seg.night { background: linear-gradient(180deg, #6366f1, #4f46e5); }
+    .tl-seg.bus { background: linear-gradient(180deg, #fb923c, #ea580c); }
+    .tl-seg.ferry { background: linear-gradient(180deg, #22d3ee, #0891b2); }
+    .tl-seg.buffer {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.42),
+        rgba(245, 158, 11, 0.42) 4px,
+        rgba(245, 158, 11, 0.18) 4px,
+        rgba(245, 158, 11, 0.18) 8px
+      );
+      color: #92400e;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      z-index: 2;
+    }
+    .tl-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -470,14 +537,15 @@
 
     <!-- Header + iOS Segmented Control -->
     <div class="px-3.5 pt-1 lg:pt-3.5 pb-2.5 shrink-0 space-y-2">
-      <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-3 text-xs font-semibold">
+      <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-4 text-[11.5px] font-semibold">
         <button id="tab-route" class="py-1.5 rounded-xl transition cursor-pointer">Route</button>
+        <button id="tab-timeline" class="py-1.5 rounded-xl transition cursor-pointer">Zeitachse</button>
         <button id="tab-stop" class="py-1.5 rounded-xl transition cursor-pointer">Ort &amp; Foto</button>
         <button id="tab-budget" class="py-1.5 rounded-xl transition cursor-pointer">Budget</button>
       </div>
 
-      <!-- Compact Timeline Strip -->
-      <div>
+      <!-- Compact Timeline Strip (clickable -> opens Zeitachse) -->
+      <div id="timeline-strip-btn" class="cursor-pointer" title="Zeitachse öffnen">
         <div id="timeline-bar" class="w-full h-2 rounded-full overflow-hidden flex bg-black/10"></div>
         <div class="flex justify-between text-[10.5px] opacity-70 mt-1 tabular-nums font-medium">
           <span id="timeline-start">27.08. HKG</span>
@@ -510,6 +578,51 @@
           </span>
         </div>
         <div id="stops-list" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 1B: GRAPHICAL 24H TIMELINE (ZEITACHSE) -->
+      <div id="view-timeline" class="hidden space-y-3">
+        <div class="liquid-card rounded-2xl p-3 space-y-2">
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider opacity-65">Zeitbilanz (Wachzeit 08–21 Uhr)</div>
+              <div class="text-lg font-extrabold tracking-tight tabular-nums mt-0.5" id="tl-summary-headline">–</div>
+            </div>
+            <div class="text-right text-[11px] tabular-nums" id="tl-summary-right"></div>
+          </div>
+          <div id="tl-ratio-bar" class="w-full h-3 rounded-full overflow-hidden flex bg-black/10"></div>
+          <div id="tl-summary-chips" class="flex flex-wrap gap-1.5 text-[10.5px] font-semibold tabular-nums"></div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider opacity-65">24h-Reise-Zeitachse</div>
+            <div class="liquid-seg-bg rounded-xl p-0.5 grid grid-cols-2 text-[10.5px] font-bold">
+              <button id="btn-tl-compact" type="button" class="px-2.5 py-1 rounded-lg transition cursor-pointer">Kompakt</button>
+              <button id="btn-tl-all" type="button" class="px-2.5 py-1 rounded-lg transition cursor-pointer">Alle Tage</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] opacity-75 px-0.5">
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#16a34a;"></span>Vor Ort (08–21h)</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#007aff;"></span>Flug</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#dc2626;"></span>Zug</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#4f46e5;"></span>Nachtfahrt</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#ea580c;"></span>Bus</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#0891b2;"></span>Fähre</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#f59e0b;"></span>Puffer</span>
+          </div>
+          <div class="liquid-card rounded-2xl overflow-hidden">
+            <div class="px-3 py-1.5 border-b border-black/10 bg-white/40 flex justify-between text-[9.5px] font-bold opacity-65 tabular-nums">
+              <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+            </div>
+            <div id="tl-gantt-list" class="divide-y divide-black/10"></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65">Echte Zeit vor Ort je Stopp (antippen → Ort)</div>
+          <div id="tl-stops-bars" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
+        </div>
       </div>
 
       <!-- TAB 2: PHOTO-FIRST STOP INSPECTOR -->
@@ -665,7 +778,7 @@
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Shuttles, Transfers & Nachtbus</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Nachtzüge, Fähren & Shuttles</div>
           <div id="budget-shuttles-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
         </div>
 
@@ -1417,8 +1530,11 @@
       'dat->pk2': {
         mode: 'rail', cost: 22, fromHub: 'Datong South', toHub: 'Beijing North / Qinghe',
         preBufferMin: 60, postBufferMin: 60,
-        bufferNote: '60m Check-in + 60m Hutongs',
-        options: [{ id: 'eve', slot: 'Abend', train: 'G-Zug (~2h)', dep: '17:30', arr: '19:30', durMin: 120, note: '143–170 CNY · Uhrzeit Richtwert, in 12306 prüfen', recommended: true }]
+        bufferNote: '60m Check-in + 60m Hutongs / Bahnhofwechsel',
+        options: [
+          { id: 'eve', slot: 'Abend', train: 'G-Zug (~2h)', dep: '17:30', arr: '19:30', durMin: 120, note: '131–170 CNY · bei Übernachtung in Peking', recommended: true },
+          { id: 'mid', slot: 'Nachm.', train: 'G2548 (~1h 53m)', dep: '14:43', arr: '16:36', durMin: 113, note: '131–170 CNY · passt als Anschluss auf Nachtzug Z281 (19:10 ab Fengtai)!' }
+        ]
       },
       'pek->pk2': {
         mode: 'shuttle', cost: 0, fromHub: 'Peking', toHub: 'Peking', preBufferMin: 0, postBufferMin: 0, bufferNote: 'Gleiches Hotel',
@@ -1427,14 +1543,29 @@
       'pk2->hgh': {
         mode: 'rail', cost: 93, fromHub: 'Beijing South', toHub: 'Hangzhou East',
         preBufferMin: 60, postBufferMin: 40,
-        bufferNote: '60m Metro/Check-in + 40m Westsee',
-        options: [{ id: 'mid', slot: 'Vorm.', train: 'G-Zug (~4,5–7h)', dep: '10:00', arr: '15:00', durMin: 300, note: '581–749 CNY · Uhrzeit Richtwert, schnellen Zug wählen', recommended: true }]
+        bufferNote: 'G-Zug ab Beijing South (~4,5–7h, 601–748 CNY) ODER Nachtzug Z281 Hard Sleeper ab Beijing Fengtai (331,5–351 CNY ≈ 48 €, spart 1 Hotelnacht!)',
+        options: [
+          { id: 'mid', slot: 'Tag', shortLabel: 'G-Zug (Tag)', train: 'G-Zug (~4,5–7h)', dep: '10:00', arr: '15:00', durMin: 300, cost: 93, note: '601–748 CNY · 12306 Direktpreis, schnellen Zug wählen', recommended: true },
+          { id: 'z281', slot: 'Nacht', shortLabel: 'Nachtzug Z281', train: 'Z281 Hard Sleeper (~48 €)', dep: '19:10', arr: '10:36', durMin: 926, cost: 48, saveHotelStop: 'pk2', fromHub: 'Beijing Fengtai', toHub: 'Hangzhou', preBufferMin: 60, postBufferMin: 35, note: '331,5–351 CNY (Hard Sleeper, 12306) · spart ~45 € Ticket + 1 Hotelnacht!' }
+        ]
+      },
+      'pek->hgh': {
+        mode: 'rail', cost: 93, fromHub: 'Beijing South', toHub: 'Hangzhou East',
+        preBufferMin: 60, postBufferMin: 40,
+        bufferNote: 'G-Zug ab Beijing South (~4,5–7h, 601–748 CNY) ODER Nachtzug Z281 Hard Sleeper ab Beijing Fengtai (331,5–351 CNY ≈ 48 €, spart 1 Hotelnacht!)',
+        options: [
+          { id: 'mid', slot: 'Tag', shortLabel: 'G-Zug (Tag)', train: 'G-Zug (~4,5–7h)', dep: '10:00', arr: '15:00', durMin: 300, cost: 93, note: '601–748 CNY · 12306 Direktpreis (ohne Datong direkt ab Peking)', recommended: true },
+          { id: 'z281', slot: 'Nacht', shortLabel: 'Nachtzug Z281', train: 'Z281 Hard Sleeper (~48 €)', dep: '19:10', arr: '10:36', durMin: 926, cost: 48, saveHotelStop: 'pek', fromHub: 'Beijing Fengtai', toHub: 'Hangzhou', preBufferMin: 60, postBufferMin: 35, note: '331,5–351 CNY (Hard Sleeper, 12306) · spart ~45 € Ticket + 1 Hotelnacht!' }
+        ]
       },
       'sha->zjj': {
         mode: 'rail', cost: 104, fromHub: 'Shanghai Hongqiao', toHub: 'Zhangjiajie West',
         preBufferMin: 60, postBufferMin: 50,
-        bufferNote: '60m Metro/Check-in + 50m nach Wulingyuan',
-        options: [{ id: 'early', slot: 'Früh', train: 'G219', dep: '07:04', arr: '14:19', durMin: 435, note: 'Schnellster Direktzug (Stand 10/2026) · ~700–800 CNY', recommended: true }]
+        bufferNote: 'G219 ab Hongqiao (7h 15m, ~753–833 CNY) ODER Nachtzug K71 Hard Sleeper ab Shanghai Songjiang (~1,5–2h Metro Anfahrt, 325,5 CNY ≈ 46 €, spart 1 Hotelnacht!)',
+        options: [
+          { id: 'early', slot: 'Tag', shortLabel: 'G219 (Tag)', train: 'G219 (~7h 15m)', dep: '07:04', arr: '14:19', durMin: 435, cost: 104, note: 'Schnellster Direktzug (Stand 12/2026) · ~753–786 CNY (12306)', recommended: true },
+          { id: 'k71', slot: 'Nacht', shortLabel: 'Nachtzug K71', train: 'K71 Hard Sleeper (~46 €)', dep: '14:20', arr: '08:40', durMin: 1100, cost: 46, saveHotelStop: 'sha', fromHub: 'Shanghai Songjiang', toHub: 'Zhangjiajie West', preBufferMin: 120, postBufferMin: 50, note: '325,5 CNY (Hard Sleeper, 12306) · spart ~58 € Ticket + 1 Hotelnacht! (~1,5–2h Metro nach Songjiang)' }
+        ]
       },
       'hlb->spa': {
         mode: 'shuttle', cost: 22, fromHub: 'Cát Bà Town', toHub: 'Sa Pa',
@@ -2138,14 +2269,28 @@
         const spec = getLegSpec(active[i], active[i + 1]);
         const chosenId = state.legChoice[spec.key];
         const opt = spec.options.find(o => o.id === chosenId) || spec.options.find(o => o.recommended) || spec.options[0];
-        const doorDepMin = parseHM(opt.dep) - spec.preBufferMin;
-        const doorArrMin = parseHM(opt.arr) + spec.postBufferMin;
+        const preBuf = opt.preBufferMin != null ? opt.preBufferMin : spec.preBufferMin;
+        const postBuf = opt.postBufferMin != null ? opt.postBufferMin : spec.postBufferMin;
+        const depMin = parseHM(opt.dep);
+        const arrMin = parseHM(opt.arr);
+        const isOvernight = opt.durMin >= 420 && (arrMin <= depMin || (depMin + opt.durMin >= 1440));
+        const doorDepMin = depMin - preBuf;
+        const doorArrMin = arrMin + postBuf;
         const optCost = opt.cost != null ? opt.cost : spec.cost;
         const optBagFull = opt.bagFullPP != null ? opt.bagFullPP : spec.bagFullPP;
         const optBagShared = opt.bagSharedPP != null ? opt.bagSharedPP : spec.bagSharedPP;
         const optFerry = opt.ferryExactPP || 0;
         const optFerryLabel = opt.ferryLabel || '';
-        legs.push({ ...spec, cost: optCost, bagFullPP: optBagFull, bagSharedPP: optBagShared, ferryExactPP: optFerry, ferryLabel: optFerryLabel, selected: opt, doorDepMin, doorArrMin });
+        const optFromHub = opt.fromHub || spec.fromHub;
+        const optToHub = opt.toHub || spec.toHub;
+        legs.push({
+          ...spec,
+          fromHub: optFromHub, toHub: optToHub,
+          preBufferMin: preBuf, postBufferMin: postBuf,
+          cost: optCost, bagFullPP: optBagFull, bagSharedPP: optBagShared,
+          ferryExactPP: optFerry, ferryLabel: optFerryLabel,
+          isOvernight, selected: opt, doorDepMin, doorArrMin
+        });
       }
       return legs;
     }
@@ -2311,9 +2456,14 @@
       const activeStopsList = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
       const lastActiveStop = activeStopsList[activeStopsList.length - 1];
       let savedNightStops = [];
-      // Nachtbus Cát Bà -> Sa Pa spart 1 Cát-Bà-Hotelnacht
-      const hlbSpaLeg = sched.activeLegs.find(l => l.key === 'hlb->spa');
-      if (hlbSpaLeg && getShuttleOpt('hlbSpa').saveHotelStop === 'hlb') savedNightStops.push({ stopId: 'hlb', reason: 'Nachtbus Cát Bà → Sa Pa' });
+      // Nachtzüge & Nachtbusse sparen 1 Hotelnacht am Abfahrtsort
+      sched.activeLegs.forEach(l => {
+        if (l.key === 'hlb->spa') {
+          if (getShuttleOpt('hlbSpa').saveHotelStop === 'hlb') savedNightStops.push({ stopId: 'hlb', reason: 'Nachtbus Cát Bà → Sa Pa' });
+        } else if (l.selected && l.selected.saveHotelStop) {
+          savedNightStops.push({ stopId: l.selected.saveHotelStop, reason: `${l.selected.shortLabel || l.selected.train} (${l.from.shortName} → ${l.to.shortName})` });
+        }
+      });
 
       if (lastActiveStop && (lastActiveStop.id === 'hlb' || lastActiveStop.id === 'spa') && (state.days.han || 0) > 0) {
         const retKey = lastActiveStop.id === 'hlb' ? 'hlbHanReturn' : 'spaHanReturn';
@@ -2503,7 +2653,13 @@
       SB_OPTIONS_MASTER.forEach(x => { if (x.costPP && o[x.id] && x.stopId === s.id) once += x.costPP * [0.9, 1, 1.15][aIdx]; });
       const activeLegsNow = getActiveLegs();
       let savedN = 0;
-      if (s.id === 'hlb' && activeLegsNow.some(l => l.key === 'hlb->spa') && getShuttleOpt('hlbSpa').saveHotelStop === 'hlb') savedN++;
+      activeLegsNow.forEach(l => {
+        if (l.key === 'hlb->spa') {
+          if (s.id === 'hlb' && getShuttleOpt('hlbSpa').saveHotelStop === 'hlb') savedN++;
+        } else if (l.selected && l.selected.saveHotelStop === s.id) {
+          savedN++;
+        }
+      });
       const activeStopsList = getOrderedStops().filter(x => (state.days[x.id] || 0) > 0);
       const last = activeStopsList[activeStopsList.length - 1];
       if (s.id === 'spa' && last && last.id === 'spa' && (state.days.han || 0) > 0 && getShuttleOpt('spaHanReturn').saveHotelStop === 'spa') savedN++;
@@ -2892,6 +3048,10 @@
       if (legKey === 'hlb->spa' && SHUTTLE_OPTIONS_DEF.hlbSpa.opts.some(o => o.id === optId)) {
         state.shuttleChoices.hlbSpa = optId;
       }
+      if (legKey === 'pk2->hgh' && optId === 'z281' && (state.days.pk2 || 0) === 1 && (state.days.dat || 0) > 0 && state.legChoice['dat->pk2'] !== 'mid') {
+        state.legChoice['dat->pk2'] = 'mid';
+        showLimitToast('Anschluss angepasst: Datong→Peking auf G2548 (14:43–16:36) für Z281');
+      }
       saveState();
       renderAll();
     }
@@ -2912,21 +3072,23 @@
       }
       const chips = leg.options.map(o => {
         const isAct = o.id === sel.id;
+        const isOv = o.durMin >= 420 && (parseHM(o.arr) <= parseHM(o.dep) || parseHM(o.dep) + o.durMin >= 1440);
+        const priceTag = o.cost != null ? ` · ~${o.cost} €` : '';
         return `
           <button type="button" class="leg-chip ${modeCls} ${isAct ? 'active' : ''}" data-leg-key="${leg.key}" data-leg-opt="${o.id}">
-            <div class="font-bold">${o.slot} · ${o.train}</div>
-            <div class="text-[10px] opacity-85 tabular-nums">${o.dep}→${o.arr} (${fmtDur(o.durMin)})</div>
+            <div class="font-bold">${o.saveHotelStop ? '🌙 ' : ''}${o.slot} · ${o.train}</div>
+            <div class="text-[10px] opacity-85 tabular-nums">${o.dep}→${o.arr}${isOv ? '+1' : ''} (${fmtDur(o.durMin)})${priceTag}</div>
           </button>`;
       }).join('');
 
       return `
         <div class="${compact ? `leg-connector ${modeCls}` : ''} space-y-1.5" onclick="event.stopPropagation()">
           <div class="flex items-center justify-between gap-2 text-[11px]">
-            <span class="font-bold truncate">${modeIcon} ${leg.from.shortName} → ${leg.to.shortName}</span>
+            <span class="font-bold truncate">${leg.isOvernight ? '🌙' : modeIcon} ${leg.from.shortName} → ${leg.to.shortName}</span>
             <span class="font-bold tabular-nums shrink-0 opacity-80">${sel.train} · ${fmtDur(sel.durMin)}${leg.cost > 0 ? ' · ~' + leg.cost + ' €' : ''}</span>
           </div>
           <div class="text-[10.5px] opacity-75 leading-snug tabular-nums">
-            Hotel ab <strong>~${fmtHM(leg.doorDepMin)}</strong> · ${leg.fromHub} <strong>${sel.dep} → ${sel.arr}</strong> · vor Ort <strong>~${fmtHM(leg.doorArrMin)}</strong>
+            Hotel ab <strong>~${fmtHM(leg.doorDepMin)}</strong> · ${leg.fromHub} <strong>${sel.dep} → ${sel.arr}${leg.isOvernight ? '+1' : ''}</strong> · vor Ort <strong>~${fmtHM(leg.doorArrMin)}</strong>
             <span class="opacity-80">(${sel.note})</span>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-0.5">${chips}</div>
@@ -3466,6 +3628,35 @@
 
       const shuttlesEl = document.getElementById('budget-shuttles-list');
       let shuttleHtml = '';
+      const rFactor = [0.9, 1, 1.2][getTierIdx('rail')];
+      const sleeperRailLegs = [
+        { leg: sched.activeLegs.find(l => l.key === 'pk2->hgh' || l.key === 'pek->hgh'), title: '🚄/🌙 Peking → Hangzhou', sub: 'Nachtzug Z281 (Hard Sleeper, 19:10→10:36+1) spart Ticket + 1 Hotelnacht' },
+        { leg: sched.activeLegs.find(l => l.key === 'sha->zjj'), title: '🚄/🌙 Shanghai → Zhangjiajie', sub: 'Nachtzug K71 (Hard Sleeper, 14:20→08:40+1 ab Songjiang) spart Ticket + 1 Hotelnacht' }
+      ];
+      sleeperRailLegs.forEach(({ leg, title, sub }) => {
+        if (!leg || !leg.options || leg.options.length < 2) return;
+        const curOpt = leg.selected.id;
+        shuttleHtml += `
+          <div class="p-2.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold">${title}</div>
+                <div class="text-[10.5px] opacity-60">${sub}</div>
+              </div>
+              <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(leg.cost * rFactor))}</div>
+            </div>
+            <div class="grid grid-cols-2 gap-1 p-0.5 rounded-[10px] bg-black/[0.08]">
+              ${leg.options.map(opt => {
+                const isNight = !!opt.saveHotelStop;
+                const price = (opt.cost != null ? opt.cost : leg.cost) * rFactor;
+                return `<button type="button" class="tier-btn ${curOpt === opt.id ? `active ${isNight ? 'save' : ''}` : ''}" data-leg-quick="${leg.key}" data-leg-opt="${opt.id}">
+                  <div>${isNight ? '🌙 ' : '🚄 '}${opt.shortLabel || opt.train}</div>
+                  <div class="text-[9.5px] opacity-65 tabular-nums">~${fmtEur(budget.r(price))} · ${isNight ? '−1 Hoteln.' : fmtDur(opt.durMin)}</div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      });
       const hkgCdLeg = sched.activeLegs.find(l => l.key === 'hkg->condao');
       if (hkgCdLeg) {
         const curOpt = state.legChoice['hkg->condao'] || 'via_sgn';
@@ -3658,8 +3849,356 @@
       });
     }
 
+    let timelineViewMode = 'compact'; // 'compact' | 'all'
+
+    function dateKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function subtractIntervals(baseStart, baseEnd, busyList) {
+      const clipped = busyList
+        .map(b => [Math.max(baseStart, b.startMin), Math.min(baseEnd, b.endMin)])
+        .filter(([a, b]) => b > a)
+        .sort((x, y) => x[0] - y[0]);
+      const merged = [];
+      clipped.forEach(([a, b]) => {
+        if (!merged.length || a > merged[merged.length - 1][1]) merged.push([a, b]);
+        else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], b);
+      });
+      const free = [];
+      let cur = baseStart;
+      merged.forEach(([a, b]) => {
+        if (a > cur) free.push([cur, a]);
+        cur = Math.max(cur, b);
+      });
+      if (cur < baseEnd) free.push([cur, baseEnd]);
+      return free;
+    }
+
+    function buildDailyTimeline(sched) {
+      const m = getMode();
+      const activeStops = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
+      if (!activeStops.length) return { days: [], totals: {}, activeStops: [] };
+
+      const arrival = getArrivalDate();
+      const firstDate = addDays(arrival, -1); // Abflugtag BER
+      const lastDate = addDays(arrival, sched.totalNights); // Rückflugtag BER
+
+      const days = [];
+      const byKey = {};
+      for (let d = new Date(firstDate.getTime()); d <= lastDate; d = addDays(d, 1)) {
+        const key = dateKey(d);
+        const rec = { date: new Date(d.getTime()), key, stop: null, nextStop: null, title: '', events: [], isHomeDep: key === dateKey(firstDate), isHomeRet: key === dateKey(lastDate) };
+        days.push(rec);
+        byKey[key] = rec;
+      }
+
+      // Jedem Kalendertag den zugehörigen Aufenthaltsort zuordnen
+      activeStops.forEach(s => {
+        const st = sched.schedule[s.id];
+        for (let i = 0; i < st.nights; i++) {
+          const rec = byKey[dateKey(addDays(st.start, i))];
+          if (rec) rec.stop = s;
+        }
+      });
+      const lastStop = activeStops[activeStops.length - 1];
+      if (byKey[dateKey(lastDate)]) byKey[dateKey(lastDate)].stop = lastStop;
+
+      const pushEv = (key, startMin, endMin, kind, label, shortLabel) => {
+        const rec = byKey[key];
+        if (!rec) return;
+        const a = Math.max(0, Math.min(1440, Math.round(startMin)));
+        const b = Math.max(0, Math.min(1440, Math.round(endMin)));
+        if (b <= a) return;
+        rec.events.push({ startMin: a, endMin: b, kind, label, shortLabel });
+      };
+
+      // 1. Hinflug BER -> erster Stopp
+      const firstStop = activeStops[0];
+      const depKey = dateKey(firstDate), arrKey = dateKey(arrival);
+      if (m.id === 'aktuell') {
+        pushEv(depKey, 16 * 60 + 30, 19 * 60 + 30, 'buffer', 'BER Check-in & Boarding', 'BER');
+        pushEv(depKey, 19 * 60 + 30, 1440, 'flight', '✈️ Hinflug BER → Peking (LH)', '✈️ BER→PEK');
+        pushEv(arrKey, 0, 12 * 60 + 30, 'flight', '✈️ Ankunft Peking (PEK, Ortszeit)', '✈️ →PEK');
+        pushEv(arrKey, 12 * 60 + 30, 13 * 60 + 45, 'buffer', 'Einreise & Transfer Peking', 'Transfer');
+      } else if (m.id === 'alt_pek') {
+        pushEv(depKey, 13 * 60 + 30, 16 * 60 + 30, 'buffer', 'BER Check-in (Qatar QR 80)', 'BER');
+        pushEv(depKey, 16 * 60 + 30, 1440, 'flight', '✈️ Hinflug BER → Doha → PKX', '✈️ BER→PKX');
+        pushEv(arrKey, 0, 15 * 60, 'flight', '✈️ Weiterflug Doha → Peking (PKX)', '✈️ →PKX');
+        pushEv(arrKey, 15 * 60, 16 * 60 + 15, 'buffer', 'Einreise & Transfer Peking', 'Transfer');
+      } else {
+        pushEv(depKey, 13 * 60 + 30, 16 * 60 + 30, 'buffer', 'BER Check-in (Qatar)', 'BER');
+        pushEv(depKey, 16 * 60 + 30, 1440, 'flight', '✈️ Hinflug BER → Doha → HKG', '✈️ BER→HKG');
+        pushEv(arrKey, 0, 21 * 60 + 55, 'flight', '✈️ Weiterflug Doha → Hongkong (QR 816)', '✈️ →HKG');
+        pushEv(arrKey, 21 * 60 + 55, 23 * 60 + 15, 'buffer', 'Einreise & Transfer HKG', 'Transfer');
+      }
+      byKey[depKey].title = `Abflug Berlin → ${firstStop.shortName}`;
+
+      // 2. Alle aktiven Etappen unterwegs
+      sched.activeLegs.forEach(leg => {
+        const sel = leg.selected;
+        if (!sel || sel.durMin === 0) return;
+        const transDate = sched.schedule[leg.to.id].start;
+        const transKey = dateKey(transDate);
+        const depMin = parseHM(sel.dep);
+        const arrMin = parseHM(sel.arr);
+        const baseKind = leg.mode === 'flight' ? 'flight' : (leg.mode === 'rail' ? 'rail' : 'bus');
+        const modeIco = leg.isOvernight ? '🌙' : (baseKind === 'flight' ? '✈️' : (baseKind === 'rail' ? '🚄' : '🚐'));
+        const lblShort = sel.shortLabel || sel.train;
+
+        if (leg.isOvernight) {
+          const prevDate = addDays(transDate, -1);
+          const prevKey = dateKey(prevDate);
+          pushEv(prevKey, depMin - leg.preBufferMin, depMin, 'buffer', `Transfer/Check-in ${leg.fromHub}`, 'Puffer');
+          pushEv(prevKey, depMin, 1440, 'night', `🌙 ${lblShort} (${leg.from.shortName} → ${leg.to.shortName})`, `🌙 ${lblShort}`);
+          pushEv(transKey, 0, arrMin, 'night', `🌙 ${lblShort} → Ankunft ${leg.toHub}`, `🌙 →${leg.to.shortName}`);
+          pushEv(transKey, arrMin, arrMin + leg.postBufferMin, 'buffer', `Transfer → ${leg.to.shortName}`, 'Transfer');
+          if (byKey[prevKey]) byKey[prevKey].nextStop = leg.to;
+        } else {
+          const safeArr = Math.min(1440, Math.max(depMin + 20, arrMin));
+          pushEv(transKey, depMin - leg.preBufferMin, depMin, 'buffer', `Transfer/Check-in ${leg.fromHub}`, 'Puffer');
+          if (leg.ferryExactPP > 0 && leg.key === 'hkg->condao') {
+            const split = Math.min(safeArr - 120, depMin + 170);
+            pushEv(transKey, depMin, split, 'flight', '✈️ Flug HKG → Saigon (SGN)', '✈️ HKG→SGN');
+            pushEv(transKey, split, safeArr, 'ferry', `⛴️ ${leg.ferryLabel || 'Fähre → Côn Đảo'}`, '⛴️ Fähre');
+          } else if (leg.ferryExactPP > 0 && leg.key === 'condao->han') {
+            const split = Math.max(depMin + 150, safeArr - 150);
+            pushEv(transKey, depMin, split, 'ferry', `⛴️ ${leg.ferryLabel || 'Fähre ab Côn Đảo'}`, '⛴️ Fähre');
+            pushEv(transKey, split, safeArr, 'flight', '✈️ Inlandsflug → Hanoi (HAN)', '✈️ →HAN');
+          } else {
+            pushEv(transKey, depMin, safeArr, baseKind, `${modeIco} ${lblShort} (${leg.from.shortName} → ${leg.to.shortName})`, `${modeIco} ${leg.from.shortName}→${leg.to.shortName}`);
+          }
+          pushEv(transKey, safeArr, safeArr + leg.postBufferMin, 'buffer', `Transfer → ${leg.to.shortName}`, 'Transfer');
+          if (byKey[transKey]) byKey[transKey].fromStop = leg.from;
+        }
+      });
+
+      // 3. Rückshuttle (falls Sa Pa oder Cát Bà letzter Stopp) + Rückflug nach Berlin
+      const retKey = dateKey(lastDate);
+      const retPrevKey = dateKey(addDays(lastDate, -1));
+      const retFlightDep = m.id === 'aktuell' ? 14 * 60 + 50 : (m.id === 'alt_pek' ? 8 * 60 + 45 : 20 * 60);
+      const retCheckIn = retFlightDep - 180;
+      if (lastStop && lastStop.id === 'spa' && (state.days.han || 0) > 0) {
+        const spaOpt = getShuttleOpt('spaHanReturn');
+        if (spaOpt.id === 'night') {
+          pushEv(retPrevKey, 19 * 60 + 30, 20 * 60 + 30, 'buffer', 'Minibus Sa Pa → Lào Cai', 'Bus');
+          pushEv(retPrevKey, 20 * 60 + 30, 1440, 'night', '🌙 Nachtzug Lào Cai → Hanoi', '🌙 →HAN');
+          pushEv(retKey, 0, 5 * 60 + 30, 'night', '🌙 Ankunft Hanoi', '🌙 HAN');
+        } else if (retCheckIn >= 360) {
+          pushEv(retKey, retCheckIn - 345, retCheckIn, 'bus', `🚐 ${spaOpt.label} Sa Pa → HAN`, '🚐 →HAN');
+        } else {
+          pushEv(retPrevKey, 13 * 60, 18 * 60 + 45, 'bus', `🚐 ${spaOpt.label} Sa Pa → Hanoi (Vorabend)`, '🚐 →HAN');
+        }
+      } else if (lastStop && lastStop.id === 'hlb' && (state.days.han || 0) > 0) {
+        const hlbOpt = getShuttleOpt('hlbHanReturn');
+        if (retCheckIn >= 210) {
+          pushEv(retKey, retCheckIn - 195, retCheckIn, 'bus', `🚐 ${hlbOpt.label} Cát Bà → HAN`, '🚐 →HAN');
+        } else {
+          pushEv(retPrevKey, 14 * 60, 17 * 60 + 15, 'bus', `🚐 ${hlbOpt.label} Cát Bà → Hanoi (Vorabend)`, '🚐 →HAN');
+        }
+      } else if (lastStop && lastStop.id === 'condao') {
+        pushEv(retKey, Math.max(0, retCheckIn - 150), retCheckIn, 'flight', '✈️ Rückflug Côn Đảo → HAN/SGN', '✈️ VCS→HAN');
+      }
+      const retHub = lastStop && lastStop.id === 'sgn' ? 'SGN' : (lastStop && lastStop.id === 'bali' ? 'DPS' : 'HAN');
+      pushEv(retKey, retCheckIn, retFlightDep, 'buffer', `Airport ${retHub} Check-in`, 'Check-in');
+      pushEv(retKey, retFlightDep, 1440, 'flight', `✈️ Rückflug ${retHub} → Berlin`, `✈️ ${retHub}→BER`);
+
+      // 4. Vor-Ort-Zeiten (08:00–21:00) & Gesamt-Summen berechnen
+      const totals = {
+        onsiteDayMin: 0, flightDayMin: 0, railDayMin: 0, nightDayMin: 0, busDayMin: 0, ferryDayMin: 0, bufferDayMin: 0,
+        flightAllMin: 0, railAllMin: 0, nightAllMin: 0, busAllMin: 0, ferryAllMin: 0, bufferAllMin: 0,
+        totalDayWindowMin: 0
+      };
+
+      days.forEach(day => {
+        day.events.sort((a, b) => a.startMin - b.startMin);
+        const dayEvOverlap = (a, b) => Math.max(0, Math.min(DAY_END_MIN, b) - Math.max(DAY_START_MIN, a));
+        day.events.forEach(ev => {
+          const dur = ev.endMin - ev.startMin;
+          const dayDur = dayEvOverlap(ev.startMin, ev.endMin);
+          totals[`${ev.kind}AllMin`] += dur;
+          if (!day.isHomeDep) totals[`${ev.kind}DayMin`] += dayDur;
+        });
+
+        day.onsiteSegs = [];
+        day.onsiteMin = 0;
+        if (!day.isHomeDep) {
+          totals.totalDayWindowMin += (DAY_END_MIN - DAY_START_MIN);
+          const free = subtractIntervals(DAY_START_MIN, DAY_END_MIN, day.events);
+          free.forEach(([a, b]) => {
+            if (b - a >= 15) {
+              day.onsiteSegs.push({ startMin: a, endMin: b, kind: 'onsite', label: `Vor Ort (${day.stop ? day.stop.shortName : ''})`, shortLabel: `${((b - a) / 60).toFixed(1).replace('.', ',')}h` });
+              day.onsiteMin += (b - a);
+              totals.onsiteDayMin += (b - a);
+            }
+          });
+        }
+        day.isTravelDay = day.events.length > 0;
+      });
+
+      return { days, totals, activeStops };
+    }
+
+    function renderTimelineView(sched) {
+      const tl = buildDailyTimeline(sched);
+      const { days, totals, activeStops } = tl;
+      const isCompact = timelineViewMode === 'compact';
+
+      document.getElementById('btn-tl-compact').className = `px-2.5 py-1 rounded-lg transition cursor-pointer ${isCompact ? 'liquid-seg-active' : 'opacity-70'}`;
+      document.getElementById('btn-tl-all').className = `px-2.5 py-1 rounded-lg transition cursor-pointer ${!isCompact ? 'liquid-seg-active' : 'opacity-70'}`;
+
+      const onsiteH = Math.round(totals.onsiteDayMin / 60);
+      const onsiteDays = (totals.onsiteDayMin / (DAY_END_MIN - DAY_START_MIN));
+      const pctOnsite = totals.totalDayWindowMin > 0 ? Math.round((totals.onsiteDayMin / totals.totalDayWindowMin) * 100) : 0;
+      const transitDayMin = totals.flightDayMin + totals.railDayMin + totals.nightDayMin + totals.busDayMin + totals.ferryDayMin + totals.bufferDayMin;
+      const transitAllH = Math.round((totals.flightAllMin + totals.railAllMin + totals.nightAllMin + totals.busAllMin + totals.ferryAllMin) / 60);
+
+      document.getElementById('tl-summary-headline').textContent = `${onsiteDays.toFixed(1).replace('.', ',')} Netto-Tage vor Ort (${pctOnsite} %)`;
+      document.getElementById('tl-summary-right').innerHTML = `<div class="font-bold">${onsiteH} h nutzbar</div><div class="opacity-65">~${transitAllH} h reine Fahrt/Flug</div>`;
+
+      const ratioTotal = Math.max(1, totals.onsiteDayMin + transitDayMin);
+      const ratioSegs = [
+        { min: totals.onsiteDayMin, col: '#16a34a', lbl: 'Vor Ort' },
+        { min: totals.flightDayMin, col: '#007aff', lbl: 'Flug (tags)' },
+        { min: totals.railDayMin, col: '#dc2626', lbl: 'Zug (tags)' },
+        { min: totals.nightDayMin, col: '#4f46e5', lbl: 'Nachtfahrt (tags)' },
+        { min: totals.busDayMin, col: '#ea580c', lbl: 'Bus' },
+        { min: totals.ferryDayMin, col: '#0891b2', lbl: 'Fähre' },
+        { min: totals.bufferDayMin, col: '#f59e0b', lbl: 'Puffer' }
+      ].filter(x => x.min > 0);
+      document.getElementById('tl-ratio-bar').innerHTML = ratioSegs.map(x =>
+        `<div style="width:${((x.min / ratioTotal) * 100).toFixed(2)}%;background:${x.col};" title="${x.lbl}: ${fmtDur(Math.round(x.min))}"></div>`
+      ).join('');
+
+      const chipItems = [
+        { show: totals.flightAllMin > 0, col: '#007aff', bg: 'rgba(0,122,255,0.12)', text: `✈️ Flug ${fmtDur(Math.round(totals.flightAllMin))}` },
+        { show: totals.railAllMin > 0, col: '#dc2626', bg: 'rgba(220,38,38,0.12)', text: `🚄 Zug ${fmtDur(Math.round(totals.railAllMin))}` },
+        { show: totals.nightAllMin > 0, col: '#4f46e5', bg: 'rgba(79,70,229,0.14)', text: `🌙 Nachtfahrt ${fmtDur(Math.round(totals.nightAllMin))}` },
+        { show: totals.busAllMin > 0, col: '#c2410c', bg: 'rgba(234,88,12,0.12)', text: `🚐 Bus ${fmtDur(Math.round(totals.busAllMin))}` },
+        { show: totals.ferryAllMin > 0, col: '#0e7490', bg: 'rgba(8,145,178,0.14)', text: `⛴️ Fähre ${fmtDur(Math.round(totals.ferryAllMin))}` },
+        { show: totals.bufferAllMin > 0, col: '#92400e', bg: 'rgba(245,158,11,0.16)', text: `⏱️ Puffer ${fmtDur(Math.round(totals.bufferAllMin))}` }
+      ].filter(x => x.show);
+      document.getElementById('tl-summary-chips').innerHTML = chipItems.map(c =>
+        `<span class="px-2 py-0.5 rounded-full" style="background:${c.bg};color:${c.col};">${c.text}</span>`
+      ).join('');
+
+      // --- 24H GANTT ROWS (kompakt oder alle Tage) ---
+      const rows = [];
+      if (isCompact) {
+        let i = 0;
+        while (i < days.length) {
+          const d = days[i];
+          if (!d.isTravelDay && d.stop) {
+            let j = i;
+            while (j + 1 < days.length && !days[j + 1].isTravelDay && days[j + 1].stop && days[j + 1].stop.id === d.stop.id) j++;
+            rows.push({ type: 'stay', startDay: d, endDay: days[j], count: j - i + 1, stop: d.stop });
+            i = j + 1;
+          } else {
+            rows.push({ type: 'day', day: d });
+            i++;
+          }
+        }
+      } else {
+        days.forEach(d => rows.push({ type: 'day', day: d }));
+      }
+
+      const fmtHM24 = m => (m >= 1440 ? '24:00' : fmtHM(m));
+      const renderTrackSegs = (segs) => segs.map(seg => {
+        const leftPct = (seg.startMin / 1440) * 100;
+        const widthPct = Math.max(1.2, ((seg.endMin - seg.startMin) / 1440) * 100);
+        const showTxt = widthPct >= 13 ? seg.shortLabel : (widthPct >= 7 && seg.kind !== 'buffer' ? seg.shortLabel.split(' ')[0] : '');
+        const tip = `${seg.label}: ${fmtHM(seg.startMin)}–${fmtHM24(seg.endMin)} (${fmtDur(seg.endMin - seg.startMin)})`;
+        return `<div class="tl-seg ${seg.kind}" style="left:${leftPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%;" title="${tip}">${showTxt}</div>`;
+      }).join('');
+
+      const ganttEl = document.getElementById('tl-gantt-list');
+      ganttEl.innerHTML = rows.map(r => {
+        if (r.type === 'stay') {
+          const spanLabel = r.count === 1 ? fmtDateShort(r.startDay.date) : `${fmtDateShort(r.startDay.date)} – ${fmtDateShort(r.endDay.date)}`;
+          const totalH = r.count * 13;
+          return `
+            <div class="px-3 py-2 cursor-pointer hover:bg-white/30 transition" data-tl-stop="${r.stop.id}">
+              <div class="flex items-baseline justify-between gap-2 text-[11px] mb-1">
+                <div class="font-bold truncate" style="color:#15803d;">${spanLabel} · ${r.count} volle${r.count === 1 ? 'r Tag' : ' Tage'} ${r.stop.shortName}</div>
+                <div class="font-bold tabular-nums shrink-0 text-[10.5px]" style="color:#15803d;">${totalH} h vor Ort</div>
+              </div>
+              <div class="tl-track">
+                <div class="tl-grid-line" style="left:25%;"></div>
+                <div class="tl-grid-line" style="left:50%;"></div>
+                <div class="tl-grid-line" style="left:75%;"></div>
+                <div class="tl-seg onsite" style="left:33.33%;width:54.17%;" title="Vor Ort ${r.stop.shortName}: je 08:00–21:00 (${totalH}h gesamt)">Vor Ort · je 08:00–21:00</div>
+              </div>
+            </div>`;
+        }
+
+        const d = r.day;
+        const allSegs = [...d.onsiteSegs, ...d.events].sort((a, b) => a.startMin - b.startMin);
+        let headline = d.title;
+        if (!headline) {
+          if (d.isHomeRet) headline = `Rückreise ab ${d.stop ? d.stop.shortName : 'Hanoi'} → Berlin`;
+          else if (d.fromStop && d.stop && d.fromStop.id !== d.stop.id) headline = `${d.fromStop.shortName} → ${d.stop.shortName}`;
+          else if (d.nextStop && d.stop) headline = `${d.stop.shortName} → ${d.nextStop.shortName} (Nacht)`;
+          else if (d.stop) headline = d.stop.shortName;
+        }
+        const onsiteTxt = d.isHomeDep ? 'Abflugtag' : (d.onsiteMin > 0 ? `${(d.onsiteMin / 60).toFixed(1).replace('.', ',')}h vor Ort` : 'Reisetag');
+        const clockSummary = allSegs.map(s => {
+          const prefix = s.kind === 'onsite' ? 'Vor Ort' : s.shortLabel;
+          return `${prefix} ${fmtHM(s.startMin)}–${fmtHM24(s.endMin)}`;
+        }).join(' · ');
+
+        return `
+          <div class="px-3 py-2 ${d.stop ? 'cursor-pointer hover:bg-white/30' : ''} transition" ${d.stop ? `data-tl-stop="${d.stop.id}"` : ''}>
+            <div class="flex items-baseline justify-between gap-2 text-[11px] mb-1">
+              <div class="font-semibold truncate"><span class="tabular-nums opacity-75">${fmtDateShort(d.date)}</span> · <span class="font-bold">${headline}</span></div>
+              <div class="font-bold tabular-nums shrink-0 text-[10.5px]" style="color:${d.onsiteMin >= 360 ? '#15803d' : (d.onsiteMin > 0 ? '#c96a00' : '#007aff')};">${onsiteTxt}</div>
+            </div>
+            <div class="tl-track">
+              <div class="tl-grid-line" style="left:25%;"></div>
+              <div class="tl-grid-line" style="left:50%;"></div>
+              <div class="tl-grid-line" style="left:75%;"></div>
+              ${renderTrackSegs(allSegs)}
+            </div>
+            <div class="text-[10px] opacity-65 mt-1 leading-snug tabular-nums">${clockSummary}</div>
+          </div>`;
+      }).join('');
+
+      ganttEl.querySelectorAll('[data-tl-stop]').forEach(row => {
+        row.addEventListener('click', () => selectStopAndShowPhoto(row.getAttribute('data-tl-stop'), true));
+      });
+
+      // --- PRO-ORT NETTO-ZEIT-VERGLEICH ---
+      const maxDays = Math.max(1, ...activeStops.map(s => state.days[s.id] || 0));
+      const stopsBarsEl = document.getElementById('tl-stops-bars');
+      stopsBarsEl.innerHTML = activeStops.map(s => {
+        const os = computeOnSiteTime(s.id, sched.activeLegs);
+        const bookedW = (os.days / maxDays) * 100;
+        const netW = Math.min(100, (os.netDays / maxDays) * 100);
+        const pct = os.days > 0 ? Math.min(100, Math.round((os.netDays / os.days) * 100)) : 0;
+        const st = sched.schedule[s.id];
+        return `
+          <div class="p-2.5 cursor-pointer hover:bg-white/30 transition space-y-1" data-tl-stop-bar="${s.id}">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-semibold truncate">${s.shortName} <span class="font-normal text-[10.5px] opacity-65 tabular-nums">(${fmtDate(st.start)}–${fmtDate(st.end)} · ${os.days} N.)</span></div>
+              <div class="font-bold tabular-nums shrink-0" style="color:${pct >= 85 ? '#15803d' : '#c96a00'};">${os.netDays.toFixed(1).replace('.', ',')} T. <span class="font-normal text-[10px] opacity-65">(${Math.round(os.netHours)}h)</span></div>
+            </div>
+            <div class="relative h-2.5 rounded-full bg-black/10 overflow-hidden">
+              <div class="absolute inset-y-0 left-0 rounded-full" style="width:${bookedW.toFixed(1)}%;background:rgba(15,23,42,0.14);" title="Gebuchte Nächte: ${os.days} T."></div>
+              <div class="absolute inset-y-0 left-0 rounded-full" style="width:${netW.toFixed(1)}%;background:${s.country === 'china' ? '#ef4444' : '#16a34a'};" title="Echte Zeit vor Ort: ${os.netDays.toFixed(1)} T. (${Math.round(os.netHours)}h)"></div>
+            </div>
+            <div class="flex justify-between text-[10px] opacity-65 tabular-nums">
+              <span>An ~${fmtHM(os.doorArrMin)}${os.inLeg && os.inLeg.isOvernight ? ' (🌙 Nacht)' : ''} · Ab ~${fmtHM(os.doorDepMin)}${os.outLeg && os.outLeg.isOvernight ? ' (🌙 Nacht)' : ''}</span>
+              <span>${pct} % nutzbar</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      stopsBarsEl.querySelectorAll('[data-tl-stop-bar]').forEach(row => {
+        row.addEventListener('click', () => selectStopAndShowPhoto(row.getAttribute('data-tl-stop-bar'), true));
+      });
+    }
+
     function renderTabs() {
-      ['route', 'stop', 'budget'].forEach(t => {
+      ['route', 'timeline', 'stop', 'budget'].forEach(t => {
         const isAct = state.activeTab === t;
         document.getElementById(`tab-${t}`).className = `py-1.5 rounded-xl transition cursor-pointer ${isAct ? 'liquid-seg-active' : 'opacity-70'}`;
         document.getElementById(`view-${t}`).classList.toggle('hidden', !isAct);
@@ -3671,6 +4210,7 @@
       const budget = computeBudget(sched);
       renderTopBarAndAlerts(sched, budget);
       renderTimeline(sched);
+      renderTimelineView(sched);
       renderStopsList(sched);
       renderStopDetail(sched);
       renderBudgetPanel(sched, budget);
@@ -3700,9 +4240,12 @@
       setTimeout(() => openSleepCard(stop), 320);
     });
 
-    ['route', 'stop', 'budget'].forEach(t => {
+    ['route', 'timeline', 'stop', 'budget'].forEach(t => {
       document.getElementById(`tab-${t}`).addEventListener('click', () => { state.activeTab = t; saveState(); renderTabs(); });
     });
+    document.getElementById('timeline-strip-btn').addEventListener('click', () => { state.activeTab = 'timeline'; saveState(); renderTabs(); });
+    document.getElementById('btn-tl-compact').addEventListener('click', () => { timelineViewMode = 'compact'; renderTimelineView(computeSchedule()); });
+    document.getElementById('btn-tl-all').addEventListener('click', () => { timelineViewMode = 'all'; renderTimelineView(computeSchedule()); });
 
     document.getElementById('btn-price-pp').addEventListener('click', () => { state.priceMode = 'pp'; saveState(); renderAll(); });
     document.getElementById('btn-price-total').addEventListener('click', () => { state.priceMode = 'total'; saveState(); renderAll(); });
@@ -3799,6 +4342,10 @@
       state.parentsSupport = cloneParentsSupport();
       if (LEG_CATALOG['hlb->spa']) state.legChoice['hlb->spa'] = 'night';
       if (LEG_CATALOG['hkg->condao']) state.legChoice['hkg->condao'] = 'via_sgn';
+      if (LEG_CATALOG['condao->han']) state.legChoice['condao->han'] = 'vj_dir';
+      if (LEG_CATALOG['pk2->hgh']) state.legChoice['pk2->hgh'] = 'mid';
+      if (LEG_CATALOG['pek->hgh']) state.legChoice['pek->hgh'] = 'mid';
+      if (LEG_CATALOG['sha->zjj']) state.legChoice['sha->zjj'] = 'early';
       saveState();
       renderAll();
       showLimitToast('Auf Standard-Basis zurückgesetzt');
