@@ -297,6 +297,47 @@
       border-color: #15803d;
       box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
     }
+
+    /* Budget Tier Pills & Expandable Breakdown */
+    .tier-seg {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2px;
+      padding: 2px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .tier-btn {
+      padding: 4px 5px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .tier-btn:hover { background: rgba(255, 255, 255, 0.45); }
+    .tier-btn.active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
+    }
+    .tier-btn.active.save { color: #15803d; }
+    .tier-btn.active.high { color: #c2410c; }
+    details.budget-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    details.budget-acc > summary::-webkit-details-marker { display: none; }
+    details.budget-acc > summary .acc-chev {
+      display: inline-block;
+      transition: transform 0.18s ease;
+      opacity: 0.55;
+    }
+    details.budget-acc[open] > summary .acc-chev { transform: rotate(90deg); }
   </style>
 </head>
 <body>
@@ -590,22 +631,46 @@
             </div>
             <div class="text-right text-xs">
               <div class="opacity-65">Dein Limit</div>
-              <div class="font-bold tabular-nums" id="budget-target-range">2.500 €</div>
-              <div class="font-bold tabular-nums" id="budget-gap"></div>
+              <div class="inline-flex items-center gap-1 justify-end mt-0.5">
+                <button id="btn-limit-minus" type="button" class="w-5 h-5 rounded-md bg-black/10 hover:bg-black/15 font-bold leading-none cursor-pointer" title="Limit −100 €">−</button>
+                <div class="font-bold tabular-nums min-w-[58px] text-center" id="budget-target-range">2.500 €</div>
+                <button id="btn-limit-plus" type="button" class="w-5 h-5 rounded-md bg-black/10 hover:bg-black/15 font-bold leading-none cursor-pointer" title="Limit +100 €">+</button>
+              </div>
+              <div class="font-bold tabular-nums mt-0.5" id="budget-gap"></div>
             </div>
           </div>
+          <div class="text-[11px] font-semibold mt-1 text-emerald-700 hidden" id="budget-savings-badge"></div>
           <div class="mt-2.5">
             <div class="w-full h-2.5 rounded-full bg-black/10 overflow-hidden relative">
-              <div class="absolute top-0 bottom-0 w-0.5 z-10 bg-slate-900/40" style="left:62.5%;"></div>
+              <div id="budget-limit-marker" class="absolute top-0 bottom-0 w-0.5 z-10 bg-slate-900/45" style="left:62.5%;"></div>
               <div id="budget-progress-bar" class="h-full rounded-full transition-all duration-300"></div>
             </div>
             <div id="budget-span" class="text-[11px] opacity-70 mt-1.5 tabular-nums"></div>
-            <button id="btn-save-plan" class="mt-2.5 w-full py-2 rounded-xl text-xs font-bold cursor-pointer transition active:scale-[0.99]" style="background:rgba(52,199,89,0.18);color:#15803d;"></button>
+            <div class="grid grid-cols-2 gap-1.5 mt-2.5">
+              <button id="btn-budget-all-low" type="button" class="py-1.5 px-2 rounded-xl text-[11px] font-bold cursor-pointer transition active:scale-[0.98]" style="background:rgba(52,199,89,0.18);color:#15803d;">Alles sparsam</button>
+              <button id="btn-budget-all-base" type="button" class="py-1.5 px-2 rounded-xl text-[11px] font-bold cursor-pointer transition active:scale-[0.98]" style="background:rgba(15,23,42,0.08);color:#334155;">Standard-Basis</button>
+            </div>
+            <button id="btn-save-plan" type="button" class="mt-1.5 w-full py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer transition active:scale-[0.99] opacity-85 hover:opacity-100" style="background:rgba(0,122,255,0.11);color:#005ec4;"></button>
           </div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Sparhebel</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Mit Eltern unterwegs (An/Aus-Hebel)</div>
+          <div id="budget-parents-list" class="liquid-card rounded-2xl overflow-hidden text-xs"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Kostenstufen direkt wählen</div>
+          <div id="budget-tiers-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Shuttles, Transfers & Nachtbus</div>
+          <div id="budget-shuttles-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Weitere Sparhebel</div>
           <div id="budget-save-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
         </div>
 
@@ -621,7 +686,7 @@
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Alle Kosten: Basis, darunter günstig – teuer</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Alle Kosten im Detail (antippen zum Aufklappen)</div>
           <div id="budget-breakdown-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
         </div>
       </div>
@@ -1194,8 +1259,8 @@
 
     const BUDGET_LIMIT_PP = 2500;
     const SB_OPTIONS_MASTER = [
-      { id: 'simpleRooms', group: 'save', label: 'Günstigste gute Zimmer', desc: 'Verifizierte Trip.com-Tiefstpreise (Privatzimmer, zentral, Note 7+, teils Gem.-Bad)', defaultOn: true },
-      { id: 'streetfood', group: 'save', label: 'Streetfood / Warungs (keine Cafés)', desc: '15 % weniger: westliche Küche & Cafés möglichst meiden', defaultOn: true },
+      { id: 'simpleRooms', group: 'tier', label: 'Günstigste gute Zimmer', desc: 'Verifizierte Trip.com-Tiefstpreise (Privatzimmer, zentral, Note 7+, teils Gem.-Bad)', defaultOn: true },
+      { id: 'streetfood', group: 'tier', label: 'Streetfood / Warungs (keine Cafés)', desc: '15 % weniger: westliche Küche & Cafés möglichst meiden', defaultOn: true },
       { id: 'lessShopping', group: 'save', label: 'Weniger Shopping', desc: '20 € statt 60 € für Mitbringsel', defaultOn: true },
       { id: 'studentZjj', group: 'save', label: 'Studententarif Zhangjiajie', desc: 'Nur mit gültigem Studentenausweis, ohne Garantie', defaultOn: false },
       { id: 'sharedBag', group: 'save', label: '1 gemeinsamer Koffer (Asien-Flüge)', desc: 'Handgepäck + ein Koffer zu zweit', defaultOn: true },
@@ -1207,6 +1272,120 @@
       { id: 'factoryTour', group: 'extra', label: 'Factory Tour Shanghai (WeChat)', desc: 'Baosteel / SAIC VW DIY', defaultOn: true, linkedActivity: { stopId: 'sha', actId: 'sha-factory' } }
     ];
 
+    const DEFAULT_COST_TIERS = {
+      flights: 'base',
+      hotels: 'low',
+      food: 'low',
+      rail: 'base',
+      local: 'base',
+      transfers: 'base',
+      acts: 'base',
+      extras: 'base'
+    };
+
+    const BUDGET_TIERS_DEF = [
+      { id: 'flights', label: 'Flüge', labels: ['Günstig', 'Basis', 'Teuer'], hint: 'Asien-Flüge + Gepäck-Spanne' },
+      { id: 'hotels', label: 'Unterkünfte', labels: ['Sparsam', 'Normal', 'Komfort'], hint: 'Trip.com Tiefstpreis / Schnitt / höherwertig' },
+      { id: 'food', label: 'Essen', labels: ['Streetfood', 'Lokal-Mix', 'Inkl. Cafés'], hint: 'Warungs (−15 %) / normal / westl. Küche (+25 %)' },
+      { id: 'rail', label: 'Schnellzüge', labels: ['Günstig', 'Basis', 'Teuer'], hint: 'Schwankung 12306 (z. B. Zugtyp/Rabatt)' },
+      { id: 'local', label: 'Metro & Roller', labels: ['ÖPNV', 'Mix', 'DiDi/Grab'], hint: 'Mehr Fußweg/Metro vs. häufiger Taxi/App' },
+      { id: 'transfers', label: 'Übrige Ortstransfers', labels: ['Bus/ÖPNV', 'Mix', 'Taxi'], hint: 'Skaliert nicht einzeln wählbare Airport-/Stadttransfers' },
+      { id: 'acts', label: 'Eintritte & Touren', labels: ['Günstig', 'Basis', 'Teuer'], hint: 'Preis-/Wechselkursschwankung der Tickets' },
+      { id: 'extras', label: 'Fixkosten & Puffer', labels: ['Minimal', 'Basis', 'Komfort'], hint: 'u. a. Unvorhergesehenes: 0 / 60 / 150 €' }
+    ];
+
+    const DEFAULT_SHUTTLE_CHOICES = {
+      condaoTransfer: 'bus173',
+      hanHlb: 'std',
+      hlbSpa: 'night',
+      spaHanReturn: 'van',
+      hlbHanReturn: 'std',
+      datTransfer: 'std',
+      pekTransfer: 'std',
+      yentuTransfer: 'std'
+    };
+
+    const DEFAULT_PARENTS_SUPPORT = {
+      enabled: false,
+      stops: { pek: true, pk2: true, hgh: true, sha: true, dat: false, otherChina: false },
+      items: { hotels: true, food: true, local: false, transfers: false, acts: false, rail: false }
+    };
+
+    const SHUTTLE_OPTIONS_DEF = {
+      condaoTransfer: {
+        label: 'Côn Đảo Airport ↔ Ort',
+        sub: 'Bus 173 lt. Tuoi Tre bis Ende 2027 gratis',
+        opts: [
+          { id: 'bus173', label: 'Bus 173', cost: 0, note: 'gratis' },
+          { id: 'mix', label: 'Mix', cost: 4, note: '1× Taxi' },
+          { id: 'taxi', label: 'Taxi RT', cost: 8, note: 'geteilt' }
+        ]
+      },
+      hanHlb: {
+        label: 'Hanoi ↔ Cát Bà',
+        sub: 'Bus + Fähre + Inselbus (einfach)',
+        opts: [
+          { id: 'budget', label: 'Günstig', cost: 10, note: 'Normalbus' },
+          { id: 'std', label: 'Kombi', cost: 15, note: 'Standard' },
+          { id: 'limo', label: 'Limousine', cost: 20, note: 'Komfort' }
+        ]
+      },
+      hlbSpa: {
+        label: 'Cát Bà → Sa Pa',
+        sub: 'Nachtbus zieht 1 Cát-Bà-Hotelnacht automatisch ab',
+        opts: [
+          { id: 'night', label: 'Nachtbus', cost: 22, saveHotelStop: 'hlb', note: '−1 N.' },
+          { id: 'day', label: 'Tagbus', cost: 22, note: 'tagsüber' },
+          { id: 'van', label: 'Komfort/Van', cost: 32, note: 'schneller' }
+        ]
+      },
+      spaHanReturn: {
+        label: 'Rückfahrt Sa Pa → Hanoi',
+        sub: 'Automatisch am Reiseende (Abflug ab HAN)',
+        opts: [
+          { id: 'sleeper', label: 'Schlafbus', cost: 10, note: 'günstig' },
+          { id: 'van', label: 'Van', cost: 14, note: 'direkt' },
+          { id: 'night', label: 'Nachtzug', cost: 22, saveHotelStop: 'spa', note: '−1 N.' }
+        ]
+      },
+      hlbHanReturn: {
+        label: 'Rückfahrt Cát Bà → Hanoi',
+        sub: 'Automatisch am Reiseende (Abflug ab HAN)',
+        opts: [
+          { id: 'budget', label: 'Günstig', cost: 10, note: 'Normalbus' },
+          { id: 'std', label: 'Kombi', cost: 15, note: 'Standard' },
+          { id: 'limo', label: 'Limousine', cost: 20, note: 'Komfort' }
+        ]
+      },
+      datTransfer: {
+        label: 'Datong Transfers & Grotten',
+        sub: 'Bahnhof ↔ Altstadt ↔ Yungang/Kloster',
+        opts: [
+          { id: 'bus', label: 'ÖPNV/Bus', cost: 8, note: 'günstig' },
+          { id: 'std', label: 'Mix', cost: 15, note: 'Standard' },
+          { id: 'private', label: 'Taxi/Tour', cost: 28, note: 'bequem' }
+        ]
+      },
+      pekTransfer: {
+        label: 'Peking Airport ↔ Stadt',
+        sub: 'Metro/Airport-Bus vs. Taxi/DiDi',
+        opts: [
+          { id: 'metro', label: 'Metro/Bus', cost: 6, note: 'günstig' },
+          { id: 'std', label: 'Mix', cost: 14, note: 'Standard' },
+          { id: 'taxi', label: 'DiDi/Taxi', cost: 25, note: 'tür-zu-tür' }
+        ]
+      },
+      yentuTransfer: {
+        label: 'Yên Tử Shuttle (ab Hạ Long)',
+        sub: 'Nur aktiv, wenn Yên Tử gewählt ist',
+        opts: [
+          { id: 'bus', label: 'Bus', cost: 15, note: 'günstig' },
+          { id: 'std', label: 'Kombi', cost: 25, note: 'Standard' },
+          { id: 'private', label: 'Privat', cost: 40, note: 'direkt' }
+        ]
+      }
+    };
+
     // Fixkosten je Person: [günstig, Basis, teuer]
     const FIXED_COSTS = [
       { id: 'baliVisa', label: 'Bali: e-VOA (500k IDR) + Tourist Levy (150k IDR)', v: [33, 33, 59], stopId: 'bali' },
@@ -1215,7 +1394,7 @@
       { id: 'laundry', label: 'Wäsche (5–6×)', v: [10, 20, 30] },
       { id: 'fees', label: 'Karten- & Automatengebühren', v: [5, 10, 25] },
       { id: 'kit', label: 'Reiseapotheke, Adapter, Powerbank', v: [5, 15, 40] },
-      { id: 'home', label: 'Fahrt zum BER + Essen in Doha', v: [5, 18, 30] },
+      { id: 'home', label: 'Fahrt zum BER + Essen am Flughafen', v: [5, 18, 30] },
       { id: 'shopping', label: 'Mitbringsel & Shopping', v: [20, 60, 100] },
       { id: 'buffer', label: 'Unvorhergesehenes', v: [0, 60, 150] }
     ];
@@ -1260,10 +1439,11 @@
       'hlb->spa': {
         mode: 'shuttle', cost: 22, fromHub: 'Cát Bà Town', toHub: 'Sa Pa',
         preBufferMin: 30, postBufferMin: 15,
-        bufferNote: 'Direktbus inkl. Fähre ohne Umweg über Hanoi-Zentrum! Spart 1 Fahrt & als Nachtbus 1 Hotelnacht (~22 €)',
+        bufferNote: 'Direktbus inkl. Fähre ohne Umweg über Hanoi-Zentrum! Als Nachtbus spart ihr 1 Hotelnacht (~5,50–6 € p. P. Hotel auf Cát Bà).',
         options: [
-          { id: 'night', slot: 'Nacht', train: 'Nachtbus Cát Bà→Sa Pa (~22 €)', dep: '19:00', arr: '05:30', durMin: 630, note: 'Spart 1 Fahrt + 1 Hotelnacht! (kein Umweg über Hanoi-Zentrum)', recommended: true },
-          { id: 'day', slot: 'Tag', train: 'Direktbus (~22 €)', dep: '07:30', arr: '17:30', durMin: 600, note: 'Kostet einen ganzen Tag; Zeiten prüfen' }
+          { id: 'night', slot: 'Nacht', train: 'Nachtbus Cát Bà→Sa Pa (~22 €)', dep: '19:00', arr: '05:30', durMin: 630, cost: 22, saveHotelStop: 'hlb', note: 'Spart 1 Fahrt + 1 Hotelnacht (~5,50–6 € p. P. abgezogen!)', recommended: true },
+          { id: 'day', slot: 'Tag', train: 'Direktbus (~22 €)', dep: '07:30', arr: '17:30', durMin: 600, cost: 22, note: 'Kostet einen ganzen Tag; Zeiten prüfen' },
+          { id: 'van', slot: 'Komfort', train: 'Limousine/Van (~32 €)', dep: '08:00', arr: '16:30', durMin: 510, cost: 32, note: 'Bequemer & schneller, +10 € p. P.' }
         ]
       },
       'spa->han': {
@@ -1510,8 +1690,8 @@
         preBufferMin: 150, postBufferMin: 165,
         bufferNote: 'Kein Nonstop HKG→VCS! HKG→SGN (~95–110 € + Koffer bei VietJet) + ATR-72 SGN→VCS (~56–70 €, VNA/VASCO inkl. Gepäck). Bus 173 bis Ende 2027 gratis (Taxi ~11–16 €).',
         options: [
-          { id: 'via_sgn', slot: 'Tag', train: 'VietJet + VNA/VASCO', dep: '08:40', arr: '15:15', durMin: 395, note: 'Zuverlässigster Weg (~13× tgl. SGN→VCS ATR-72) · Puffer in SGN lassen!', recommended: true },
-          { id: 'via_han', slot: 'Alt.', train: 'HK Express + VNA/VJ', dep: '12:55', arr: '19:00', durMin: 365, note: 'Umweg über HAN (HKG→HAN ≤70 € + HAN→VCS ~70–87 €)' }
+          { id: 'via_sgn', slot: 'Tag', train: 'VietJet + VNA/VASCO', dep: '08:40', arr: '15:15', durMin: 395, cost: 165, bagFullPP: 30, bagSharedPP: 15, note: 'Zuverlässigster Weg (~13× tgl. SGN→VCS ATR-72) · Puffer in SGN lassen!', recommended: true },
+          { id: 'via_han', slot: 'Alt.', train: 'HK Express + VNA/VJ', dep: '12:55', arr: '19:00', durMin: 365, cost: 150, bagFullPP: 37, bagSharedPP: 18.5, note: 'Umweg über HAN (HKG→HAN ≤70 € + HAN→VCS ~80 €)' }
         ]
       },
       'pek->condao': {
@@ -1714,8 +1894,8 @@
     // =========================================================================
     // 2. STATE & HARD NIGHT CAPS (DYNAMIC BY ROUTE MODE)
     // =========================================================================
-    const STORAGE_KEY = 'china_vietnam_leaflet_v16';
-    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v15';
+    const STORAGE_KEY = 'china_vietnam_leaflet_v17';
+    const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v16';
     const DEFAULT_MODE = 'aktuell';
 
     function getMode(modeId) {
@@ -1728,6 +1908,15 @@
       const order = getMode(modeId).order;
       const byId = Object.fromEntries(STOPS_MASTER.map(s => [s.id, s]));
       return order.map(id => byId[id]).filter(Boolean);
+    }
+
+    function cloneParentsSupport(src) {
+      const p = src || {};
+      return {
+        enabled: !!p.enabled,
+        stops: { ...DEFAULT_PARENTS_SUPPORT.stops, ...(p.stops || {}) },
+        items: { ...DEFAULT_PARENTS_SUPPORT.items, ...(p.items || {}) }
+      };
     }
 
     function createDefaultState(modeId = 'standard') {
@@ -1750,6 +1939,10 @@
         routeMode: m.id,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
+        costTiers: { ...DEFAULT_COST_TIERS },
+        shuttleChoices: { ...DEFAULT_SHUTTLE_CHOICES },
+        parentsSupport: cloneParentsSupport(),
+        budgetLimitPP: BUDGET_LIMIT_PP,
         selectedStopId: m.firstStopId === 'pek' ? 'pek' : 'ckg',
         activeTab: 'route', priceMode: 'pp'
       };
@@ -1757,16 +1950,39 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
-          // Neue Route wird Startansicht; eigene Änderungen an den alten Routen bleiben im Umschalter erhalten.
-          const fresh = createDefaultState(DEFAULT_MODE);
           const old = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || 'null');
           if (old && old.days) {
-            const oldMode = ROUTE_MODES[old.routeMode] ? old.routeMode : 'standard';
-            fresh.modeCache = { ...(old.modeCache || {}), [oldMode]: { days: old.days, rest: old.rest || {}, selectedStopId: old.selectedStopId || 'pek' } };
+            const oldMode = ROUTE_MODES[old.routeMode] ? old.routeMode : DEFAULT_MODE;
+            const defOld = createDefaultState(oldMode);
+            const migrated = {
+              ...defOld, ...old,
+              routeMode: oldMode,
+              modeCache: old.modeCache || {},
+              days: { ...defOld.days, ...(old.days || {}) },
+              rest: { ...defOld.rest, ...(old.rest || {}) },
+              options: { ...defOld.options, ...(old.options || {}) },
+              legChoice: { ...defOld.legChoice, ...(old.legChoice || {}) },
+              costTiers: {
+                ...DEFAULT_COST_TIERS,
+                hotels: old.options && old.options.simpleRooms === false ? 'base' : 'low',
+                food: old.options && old.options.streetfood === false ? 'base' : 'low'
+              },
+              shuttleChoices: {
+                ...DEFAULT_SHUTTLE_CHOICES,
+                hlbSpa: (old.legChoice && old.legChoice['hlb->spa']) || DEFAULT_SHUTTLE_CHOICES.hlbSpa
+              },
+              parentsSupport: cloneParentsSupport(),
+              budgetLimitPP: BUDGET_LIMIT_PP,
+              activeActs: Object.fromEntries(
+                STOPS_MASTER.map(s => [s.id, { ...defOld.activeActs[s.id], ...((old.activeActs && old.activeActs[s.id]) || {}) }])
+              )
+            };
+            if (!ROUTE_MODES[oldMode].order.includes(migrated.selectedStopId)) migrated.selectedStopId = ROUTE_MODES[oldMode].firstStopId;
+            return migrated;
           }
-          return fresh;
+          return createDefaultState(DEFAULT_MODE);
         }
         const parsed = JSON.parse(raw);
         const modeId = ROUTE_MODES[parsed.routeMode] ? parsed.routeMode : DEFAULT_MODE;
@@ -1779,10 +1995,17 @@
           rest: { ...def.rest, ...(parsed.rest || {}) },
           options: { ...def.options, ...(parsed.options || {}) },
           legChoice: { ...def.legChoice, ...(parsed.legChoice || {}) },
+          costTiers: { ...DEFAULT_COST_TIERS, ...(parsed.costTiers || {}) },
+          shuttleChoices: { ...DEFAULT_SHUTTLE_CHOICES, ...(parsed.shuttleChoices || {}) },
+          parentsSupport: cloneParentsSupport(parsed.parentsSupport),
+          budgetLimitPP: Number.isFinite(parsed.budgetLimitPP) && parsed.budgetLimitPP >= 1000 ? parsed.budgetLimitPP : BUDGET_LIMIT_PP,
           activeActs: Object.fromEntries(
             STOPS_MASTER.map(s => [s.id, { ...def.activeActs[s.id], ...((parsed.activeActs && parsed.activeActs[s.id]) || {}) }])
           )
         };
+        merged.options.simpleRooms = merged.costTiers.hotels === 'low';
+        merged.options.streetfood = merged.costTiers.food === 'low';
+        if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
         if (!ROUTE_MODES[modeId].order.includes(merged.selectedStopId)) merged.selectedStopId = ROUTE_MODES[modeId].firstStopId;
         const target = ROUTE_MODES[modeId].targetNights;
         let total = 0, china = 0;
@@ -1914,7 +2137,10 @@
         const opt = spec.options.find(o => o.id === chosenId) || spec.options.find(o => o.recommended) || spec.options[0];
         const doorDepMin = parseHM(opt.dep) - spec.preBufferMin;
         const doorArrMin = parseHM(opt.arr) + spec.postBufferMin;
-        legs.push({ ...spec, selected: opt, doorDepMin, doorArrMin });
+        const optCost = opt.cost != null ? opt.cost : spec.cost;
+        const optBagFull = opt.bagFullPP != null ? opt.bagFullPP : spec.bagFullPP;
+        const optBagShared = opt.bagSharedPP != null ? opt.bagSharedPP : spec.bagSharedPP;
+        legs.push({ ...spec, cost: optCost, bagFullPP: optBagFull, bagSharedPP: optBagShared, selected: opt, doorDepMin, doorArrMin });
       }
       return legs;
     }
@@ -1988,16 +2214,50 @@
       return { days, rest, available, selectedEffort, mustEffort, score, label, color, bg, activityCost, onSite };
     }
 
-    // Jeder Posten ist ein Tripel [günstig, Basis, teuer] je Person. Keine versteckten Rabatte.
+    function getShuttleOpt(key) {
+      const def = SHUTTLE_OPTIONS_DEF[key];
+      const chosenId = (state.shuttleChoices && state.shuttleChoices[key]) || DEFAULT_SHUTTLE_CHOICES[key];
+      return def.opts.find(o => o.id === chosenId) || def.opts[0];
+    }
+    function getShuttleRange(key) {
+      const costs = SHUTTLE_OPTIONS_DEF[key].opts.map(o => o.cost);
+      return [Math.min(...costs), Math.max(...costs)];
+    }
+    function getTierIdx(key) {
+      const t = (state.costTiers && state.costTiers[key]) || DEFAULT_COST_TIERS[key] || 'base';
+      return t === 'low' ? 0 : t === 'high' ? 2 : 1;
+    }
+    function getFixedCostLabel(f) {
+      if (f.id === 'home') {
+        return getMode().id === 'aktuell' ? 'Fahrt zum BER + Flughafen-Snack' : 'Fahrt zum BER + Essen in Doha';
+      }
+      return f.label;
+    }
+    function getStopTransferMeta(s) {
+      if (s.id === 'condao') return { key: 'condaoTransfer', opt: getShuttleOpt('condaoTransfer'), explicit: true };
+      if (s.id === 'dat') return { key: 'datTransfer', opt: getShuttleOpt('datTransfer'), explicit: true };
+      if (s.id === 'pek') return { key: 'pekTransfer', opt: getShuttleOpt('pekTransfer'), explicit: true };
+      return { key: null, cost: s.transferPP, explicit: false };
+    }
+
+    // Jeder Posten ist ein Tripel [günstig, Basis, teuer] je Person + gewählte Stufe (selectedGroups). Keine versteckten Rabatte.
     function computeBudget(sched) {
       const m = getMode();
       const mult = state.priceMode === 'total' ? 2 : 1;
       const o = state.options;
+      const tiers = state.costTiers || DEFAULT_COST_TIERS;
       const add = (t, lo, b, hi) => { t[0] += lo; t[1] += b; t[2] += hi; };
       const pct = (t, b, lo, hi) => add(t, b * lo, b, b * hi);
-      const flights = [0, 0, 0], hotels = [0, 0, 0], food = [0, 0, 0], rail = [0, 0, 0], local = [0, 0, 0], transfers = [0, 0, 0], acts = [0, 0, 0], extras = [0, 0, 0];
+      const flights = [0, 0, 0], hotels = [0, 0, 0], food = [0, 0, 0], rail = [0, 0, 0], local = [0, 0, 0], acts = [0, 0, 0], extras = [0, 0, 0];
+      const trfVar = [0, 0, 0]; // skalierbare Ortstransfers
+      let trfExact = 0, trfExactLo = 0, trfExactHi = 0; // explizit gewählte Shuttles/Transfers
 
+      const details = { flights: [], hotels: [], food: [], rail: [], local: [], transfers: [], acts: [], extras: [] };
+
+      // --- FLÜGE ---
       add(flights, ...m.longHaulRange);
+      details.flights.push({ label: m.longHaulNote, val: m.longHaulRange[getTierIdx('flights')] });
+      const flightFactor = [0.9, 1, 1.25][getTierIdx('flights')];
       let asiaFlights = 0, railLegs = 0, explicitBagUsed = false;
       sched.activeLegs.forEach(l => {
         if (l.mode === 'flight') {
@@ -2005,59 +2265,244 @@
           const bagExtra = (l.bagFullPP != null) ? (o.sharedBag ? l.bagSharedPP : l.bagFullPP) : 0;
           if (l.bagFullPP != null) explicitBagUsed = true;
           pct(flights, l.cost + bagExtra, 0.9, 1.25);
+          const bagText = bagExtra > 0 ? ` + ${bagExtra} € Koffer` : '';
+          details.flights.push({ label: `${l.from.shortName} → ${l.to.shortName}${bagText}`, val: (l.cost + bagExtra) * flightFactor, sub: l.selected ? l.selected.train : '' });
+        } else if (l.mode === 'rail') {
+          railLegs++;
+          pct(rail, l.cost, 0.9, 1.2);
+          const rFactor = [0.9, 1, 1.2][getTierIdx('rail')];
+          details.rail.push({ label: `${l.from.shortName} → ${l.to.shortName}`, val: l.cost * rFactor, sub: l.selected ? l.selected.train : '' });
+        } else {
+          // Shuttle-Leg
+          if (l.key === 'han->hlb') {
+            const opt = getShuttleOpt('hanHlb');
+            const [lo, hi] = getShuttleRange('hanHlb');
+            trfExact += opt.cost; trfExactLo += lo; trfExactHi += hi;
+            details.transfers.push({ label: `Hanoi → Cát Bà (${opt.label})`, val: opt.cost });
+          } else if (l.key === 'hlb->spa') {
+            const opt = getShuttleOpt('hlbSpa');
+            const [lo, hi] = getShuttleRange('hlbSpa');
+            trfExact += opt.cost; trfExactLo += lo; trfExactHi += hi;
+            details.transfers.push({ label: `Cát Bà → Sa Pa (${opt.label})`, val: opt.cost });
+          } else {
+            pct(trfVar, l.cost, 0.8, 1.3);
+            const tFactor = [0.8, 1, 1.3][getTierIdx('transfers')];
+            details.transfers.push({ label: `${l.from.shortName} → ${l.to.shortName}`, val: l.cost * tFactor });
+          }
         }
-        else if (l.mode === 'rail') { railLegs++; pct(rail, l.cost, 0.9, 1.2); }
-        else pct(transfers, l.cost, 0.8, 1.3);
-        if (l.shuttlePP) pct(transfers, l.shuttlePP, 0.8, 1.3);
+        if (l.shuttlePP) {
+          pct(trfVar, l.shuttlePP, 0.8, 1.3);
+          const tFactor = [0.8, 1, 1.3][getTierIdx('transfers')];
+          details.transfers.push({ label: `Zubringer (${l.from.shortName}→${l.to.shortName})`, val: l.shuttlePP * tFactor });
+        }
       });
+
       const activeStopsList = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
       const lastActiveStop = activeStopsList[activeStopsList.length - 1];
-      let returnShuttleToHan = 0;
+      let savedNightStops = [];
+      // Nachtbus Cát Bà -> Sa Pa spart 1 Cát-Bà-Hotelnacht
+      const hlbSpaLeg = sched.activeLegs.find(l => l.key === 'hlb->spa');
+      if (hlbSpaLeg && getShuttleOpt('hlbSpa').saveHotelStop === 'hlb') savedNightStops.push({ stopId: 'hlb', reason: 'Nachtbus Cát Bà → Sa Pa' });
+
       if (lastActiveStop && (lastActiveStop.id === 'hlb' || lastActiveStop.id === 'spa') && (state.days.han || 0) > 0) {
-        returnShuttleToHan = lastActiveStop.id === 'hlb' ? 15 : 14;
-        pct(transfers, returnShuttleToHan, 0.8, 1.3);
+        const retKey = lastActiveStop.id === 'hlb' ? 'hlbHanReturn' : 'spaHanReturn';
+        const opt = getShuttleOpt(retKey);
+        const [lo, hi] = getShuttleRange(retKey);
+        trfExact += opt.cost; trfExactLo += lo; trfExactHi += hi;
+        details.transfers.push({ label: `Rückfahrt ${lastActiveStop.shortName} → Hanoi (${opt.label})`, val: opt.cost });
+        if (opt.saveHotelStop) savedNightStops.push({ stopId: opt.saveHotelStop, reason: `Nachtzug ${lastActiveStop.shortName} → Hanoi` });
       } else if (lastActiveStop && lastActiveStop.id === 'condao') {
-        // Rückflug VCS -> HAN (Basis 80 €) ODER VCS -> SGN (~58 € + SGN->BER Aufpreis ~33 € = ~91 €)
         asiaFlights++;
         pct(flights, 80, 0.85, 1.15);
+        details.flights.push({ label: 'Rückflug Côn Đảo → Hanoi (VCS→HAN)', val: 80 * flightFactor });
       }
-      if (asiaFlights && o.sharedBag && !explicitBagUsed) add(flights, -25, -25, -25);
+      if (asiaFlights && o.sharedBag && !explicitBagUsed) {
+        add(flights, -25, -25, -25);
+        details.flights.push({ label: 'Geteilter Koffer (Asien-Rabatt)', val: -25 });
+      }
+
+      // --- ORTSKOSTEN ---
+      const hIdx = getTierIdx('hotels');
+      const fIdx = getTierIdx('food');
+      const lIdx = getTierIdx('local');
+      const tIdx = getTierIdx('transfers');
+      const aIdx = getTierIdx('acts');
+      const localFactor = [0.8, 1, 1.3][lIdx];
+      const trfVarFactor = [0.8, 1, 1.4][tIdx];
+      const actFactor = [0.9, 1, 1.15][aIdx];
+
+      let savedNightHotelPP = 0;
+      const ps = cloneParentsSupport(state.parentsSupport);
+      const isParentsStop = (s) => {
+        if (s.country !== 'china' || s.id === 'hkg') return false;
+        if (s.id === 'pek' || s.id === 'pk2') return !!ps.stops.pek;
+        if (s.id === 'hgh') return !!ps.stops.hgh;
+        if (s.id === 'sha') return !!ps.stops.sha;
+        if (s.id === 'dat') return !!ps.stops.dat;
+        return !!ps.stops.otherChina;
+      };
+      let familyPotentialPP = 0;
+      const familyDetails = [];
 
       STOPS_MASTER.forEach(s => {
         const d = state.days[s.id] || 0;
         if (d <= 0) return;
-        add(hotels, d * s.hotelLowPP, d * (o.simpleRooms ? s.hotelLowPP : s.hotelPerNightPP), d * s.hotelHighPP);
-        pct(food, d * s.foodPerDayPP * (o.streetfood ? 0.85 : 1), o.streetfood ? 0.95 : 0.8, 1.25);
+        const hSavedHere = savedNightStops.filter(x => x.stopId === s.id).length;
+        const hNights = Math.max(0, d - hSavedHere);
+        const hLo = hNights * s.hotelLowPP, hBa = hNights * s.hotelPerNightPP, hHi = hNights * s.hotelHighPP;
+        add(hotels, hLo, hBa, hHi);
+        const hSel = [hLo, hBa, hHi][hIdx];
+        const hRate = [s.hotelLowPP, s.hotelPerNightPP, s.hotelHighPP][hIdx];
+        if (hSavedHere > 0) savedNightHotelPP += hSavedHere * hRate;
+        details.hotels.push({ label: `${s.shortName} (${hNights}/${d} N. × ${hRate.toLocaleString('de-DE')} €)`, val: hSel, sub: hSavedHere > 0 ? `−${hSavedHere} N. durch Nachtfahrt` : '' });
+
+        const fLo = d * s.foodPerDayPP * 0.85, fBa = d * s.foodPerDayPP, fHi = d * s.foodPerDayPP * 1.25;
+        add(food, fLo, fBa, fHi);
+        const fSel = [fLo, fBa, fHi][fIdx];
+        details.food.push({ label: `${s.shortName} (${d} T.)`, val: fSel });
+
         pct(local, d * s.localTransportPerDayPP, 0.8, 1.3);
-        pct(transfers, s.transferPP, 0.8, 1.4);
-        pct(acts, computeStopScore(s, sched.activeLegs).activityCost, 0.9, 1.15);
+        const lSel = d * s.localTransportPerDayPP * localFactor;
+        details.local.push({ label: `${s.shortName} (${d} T.)`, val: lSel });
+
+        const tMeta = getStopTransferMeta(s);
+        let tSelHere = 0;
+        if (tMeta.explicit) {
+          const [lo, hi] = getShuttleRange(tMeta.key);
+          trfExact += tMeta.opt.cost; trfExactLo += lo; trfExactHi += hi;
+          tSelHere = tMeta.opt.cost;
+          if (tMeta.opt.cost > 0 || s.id === 'condao') {
+            details.transfers.push({ label: `${s.shortName} (${tMeta.opt.label})`, val: tMeta.opt.cost });
+          }
+        } else if (tMeta.cost > 0) {
+          pct(trfVar, tMeta.cost, 0.8, 1.4);
+          tSelHere = tMeta.cost * trfVarFactor;
+          details.transfers.push({ label: `${s.shortName} (Ortstransfer)`, val: tSelHere });
+        }
+
+        const actBase = computeStopScore(s, sched.activeLegs).activityCost;
+        let actSelHere = 0;
+        if (actBase > 0) {
+          pct(acts, actBase, 0.9, 1.15);
+          actSelHere = actBase * actFactor;
+          details.acts.push({ label: s.shortName, val: actSelHere });
+        }
+
+        if (isParentsStop(s)) {
+          let sub = 0;
+          const parts = [];
+          if (ps.items.hotels && hSel > 0) { sub += hSel; parts.push('Hotel'); }
+          if (ps.items.food && fSel > 0) { sub += fSel; parts.push('Essen'); }
+          if (ps.items.local && lSel > 0) { sub += lSel; parts.push('Metro'); }
+          if (ps.items.transfers && tSelHere > 0) { sub += tSelHere; parts.push('Transfer'); }
+          if (ps.items.acts && actSelHere > 0) { sub += actSelHere; parts.push('Eintritte'); }
+          if (sub > 0) {
+            familyPotentialPP += sub;
+            familyDetails.push({ label: `${s.shortName} (${parts.join(', ')})`, val: -sub });
+          }
+        }
       });
-      if ((state.days.hlb || 0) > 0 && state.activeActs.hlb['hlb-yentu']) pct(transfers, 25, 0.7, 1.6);
-      SB_OPTIONS_MASTER.forEach(x => { if (x.costPP && o[x.id] && (state.days[x.stopId] || 0) > 0) pct(acts, x.costPP, 0.9, 1.15); });
-      if (o.studentZjj && (state.days.zjj || 0) > 0 && state.activeActs.zjj['zjj-avatar']) add(acts, -17, -17, -17);
-      FIXED_COSTS.forEach(f => { if (f.stopId && (state.days[f.stopId] || 0) <= 0) return; f.id === 'shopping' && o.lessShopping ? add(extras, 10, 20, 40) : add(extras, ...f.v); });
+
+      if ((state.days.hlb || 0) > 0 && state.activeActs.hlb['hlb-yentu']) {
+        const yOpt = getShuttleOpt('yentuTransfer');
+        const [lo, hi] = getShuttleRange('yentuTransfer');
+        trfExact += yOpt.cost; trfExactLo += lo; trfExactHi += hi;
+        details.transfers.push({ label: `Yên Tử Shuttle (${yOpt.label})`, val: yOpt.cost });
+      }
+      SB_OPTIONS_MASTER.forEach(x => {
+        if (x.costPP && o[x.id] && (state.days[x.stopId] || 0) > 0) {
+          const val = x.costPP * actFactor;
+          pct(acts, x.costPP, 0.9, 1.15);
+          details.acts.push({ label: x.label, val });
+          const stObj = STOPS_MASTER.find(s => s.id === x.stopId);
+          if (stObj && ps.items.acts && isParentsStop(stObj)) {
+            familyPotentialPP += val;
+            familyDetails.push({ label: `${x.label}`, val: -val });
+          }
+        }
+      });
+      if (o.studentZjj && (state.days.zjj || 0) > 0 && state.activeActs.zjj['zjj-avatar']) {
+        add(acts, -17, -17, -17);
+        details.acts.push({ label: 'Studententarif Zhangjiajie', val: -17 });
+      }
+
+      const eIdx = getTierIdx('extras');
+      FIXED_COSTS.forEach(f => {
+        if (f.stopId && (state.days[f.stopId] || 0) <= 0) return;
+        const v = f.id === 'shopping' && o.lessShopping ? [10, 20, 40] : f.v;
+        add(extras, ...v);
+        details.extras.push({ label: getFixedCostLabel(f), val: v[eIdx], sub: f.id === 'insurance' ? `≥ ${m.id === 'aktuell' ? 51 : 46} Tage am Stück` : '' });
+      });
+
+      const transfers = [trfVar[0] + trfExactLo, trfVar[1] + trfExact, trfVar[2] + trfExactHi];
+      const trfSelected = trfVar[tIdx] + trfExact;
 
       const groups = { flights, hotels, food, rail, local, transfers, acts, extras };
-      const sum = i => Object.values(groups).reduce((acc, t) => acc + t[i], 0);
-      const low = Math.min(sum(0), sum(1)), totalPP = Math.round(sum(1));
+      const selectedGroups = {
+        flights: flights[getTierIdx('flights')],
+        hotels: hotels[hIdx],
+        food: food[fIdx],
+        rail: rail[getTierIdx('rail')],
+        local: local[lIdx],
+        transfers: trfSelected,
+        acts: acts[aIdx],
+        extras: extras[eIdx]
+      };
+
+      // Optionale Züge zwischen gewählten Eltern-Städten
+      if (ps.items.rail) {
+        const rFactor = [0.9, 1, 1.2][getTierIdx('rail')];
+        sched.activeLegs.forEach(l => {
+          if (l.mode === 'rail' && isParentsStop(l.from) && isParentsStop(l.to)) {
+            const val = l.cost * rFactor;
+            familyPotentialPP += val;
+            familyDetails.push({ label: `Zug ${l.from.shortName} → ${l.to.shortName}`, val: -val });
+          }
+        });
+      }
+      const familyCreditPP = ps.enabled ? familyPotentialPP : 0;
+
+      const rawLow = Object.values(groups).reduce((acc, t) => acc + t[0], 0);
+      const rawHigh = Object.values(groups).reduce((acc, t) => acc + t[2], 0);
+      const rawSelected = Object.values(selectedGroups).reduce((acc, v) => acc + v, 0);
+      const grossPP = Math.round(rawSelected);
+      const totalPP = Math.max(0, Math.round(rawSelected - familyCreditPP));
       const r = v => Math.round(v * mult);
-      return { mult, groups, low: r(low), total: totalPP * mult, high: r(sum(2)), totalPP, railLegs, asiaFlights, r };
+      return {
+        mult, groups, selectedGroups, details,
+        low: r(Math.max(0, rawLow - familyCreditPP)),
+        high: r(Math.max(0, rawHigh - familyCreditPP)),
+        grossPP, familyCreditPP, familyPotentialPP, familyDetails,
+        totalPP, total: totalPP * mult,
+        railLegs, asiaFlights, savedNightHotelPP, savedNightStops, r
+      };
     }
 
     // Was ein Ort kostet: vor Ort (Summe), je weitere Nacht, und was Streichen spart, wenn die Nächte woanders bleiben.
     function stopCost(s) {
       const d = state.days[s.id] || 0, o = state.options;
-      const night = (o.simpleRooms ? s.hotelLowPP : s.hotelPerNightPP) + s.foodPerDayPP * (o.streetfood ? 0.85 : 1) + s.localTransportPerDayPP;
-      let once = s.transferPP + computeStopScore(s).activityCost;
-      if (s.id === 'hlb' && state.activeActs.hlb['hlb-yentu']) once += 25;
-      SB_OPTIONS_MASTER.forEach(x => { if (x.costPP && o[x.id] && x.stopId === s.id) once += x.costPP; });
+      const hIdx = getTierIdx('hotels'), fIdx = getTierIdx('food'), lIdx = getTierIdx('local'), tIdx = getTierIdx('transfers'), aIdx = getTierIdx('acts');
+      const hRate = [s.hotelLowPP, s.hotelPerNightPP, s.hotelHighPP][hIdx];
+      const fRate = s.foodPerDayPP * [0.85, 1, 1.25][fIdx];
+      const lRate = s.localTransportPerDayPP * [0.8, 1, 1.3][lIdx];
+      const night = hRate + fRate + lRate;
+      const tMeta = getStopTransferMeta(s);
+      let once = (tMeta.explicit ? tMeta.opt.cost : tMeta.cost * [0.8, 1, 1.4][tIdx]) + computeStopScore(s).activityCost * [0.9, 1, 1.15][aIdx];
+      if (s.id === 'hlb' && state.activeActs.hlb['hlb-yentu']) once += getShuttleOpt('yentuTransfer').cost;
+      SB_OPTIONS_MASTER.forEach(x => { if (x.costPP && o[x.id] && x.stopId === s.id) once += x.costPP * [0.9, 1, 1.15][aIdx]; });
+      const activeLegsNow = getActiveLegs();
+      let savedN = 0;
+      if (s.id === 'hlb' && activeLegsNow.some(l => l.key === 'hlb->spa') && getShuttleOpt('hlbSpa').saveHotelStop === 'hlb') savedN++;
+      const activeStopsList = getOrderedStops().filter(x => (state.days[x.id] || 0) > 0);
+      const last = activeStopsList[activeStopsList.length - 1];
+      if (s.id === 'spa' && last && last.id === 'spa' && (state.days.han || 0) > 0 && getShuttleOpt('spaHanReturn').saveHotelStop === 'spa') savedN++;
       const to = s.id === 'condao' ? 'sgn' : 'condao';
       const keep = { ...state.days };
       const before = computeBudget(computeSchedule()).totalPP;
       state.days[s.id] = 0; state.days[to] = (state.days[to] || 0) + d;
       const after = computeBudget(computeSchedule()).totalPP;
       state.days = keep;
-      return { d, night, total: d * night + once, saves: before - after };
+      return { d, night, total: Math.max(0, d - savedN) * hRate + d * (fRate + lRate) + once, saves: before - after };
     }
 
     // Echte Wirkung eines Schalters: einmal mit, einmal ohne rechnen.
@@ -2433,6 +2878,9 @@
 
     function setLegOption(legKey, optId) {
       state.legChoice[legKey] = optId;
+      if (legKey === 'hlb->spa' && SHUTTLE_OPTIONS_DEF.hlbSpa.opts.some(o => o.id === optId)) {
+        state.shuttleChoices.hlbSpa = optId;
+      }
       saveState();
       renderAll();
     }
@@ -2841,77 +3289,331 @@
       }
     }
 
+    const openBudgetAccordions = new Set();
+
     function renderBudgetPanel(sched, budget) {
       const isTotal = state.priceMode === 'total';
-      const maxVal = isTotal ? 8000 : 4000;
+      const limitPP = state.budgetLimitPP || BUDGET_LIMIT_PP;
+      const limitShown = limitPP * budget.mult;
+      const maxVal = Math.max(isTotal ? 8000 : 4000, Math.ceil((Math.max(budget.total, limitShown) * 1.1) / 500) * 500);
+      const m = getMode();
 
       document.getElementById('btn-price-pp').className = `py-1.5 rounded-lg transition cursor-pointer ${!isTotal ? 'liquid-seg-active' : 'opacity-70'}`;
       document.getElementById('btn-price-total').className = `py-1.5 rounded-lg transition cursor-pointer ${isTotal ? 'liquid-seg-active' : 'opacity-70'}`;
       document.getElementById('budget-header-mode').textContent = isTotal ? 'Gesamtbudget (2 Personen)' : 'Gesamtbudget p. P.';
       document.getElementById('budget-grand-total').textContent = fmtEur(budget.total);
-      document.getElementById('budget-target-range').textContent = fmtEur(BUDGET_LIMIT_PP * budget.mult);
-      const gap = budget.total - BUDGET_LIMIT_PP * budget.mult;
-      document.getElementById('budget-span').textContent = `Spanne: ${fmtEur(budget.low)} (alles günstig) bis ${fmtEur(budget.high)} (alles teuer)`;
+      document.getElementById('budget-target-range').textContent = fmtEur(limitShown);
+
+      const badgeParts = [];
+      if (budget.savedNightHotelPP > 0) badgeParts.push(`Nachtfahrt spart −${fmtEur(budget.r(budget.savedNightHotelPP))} Hotel`);
+      if (budget.familyCreditPP > 0) badgeParts.push(`Eltern-Anteil −${fmtEur(budget.r(budget.familyCreditPP))}`);
+      const badgeEl = document.getElementById('budget-savings-badge');
+      if (badgeParts.length) {
+        badgeEl.textContent = badgeParts.join(' · ');
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      const gap = budget.total - limitShown;
+      document.getElementById('budget-span').textContent = `Mögliche Spanne (gleiche Route): ${fmtEur(budget.low)} – ${fmtEur(budget.high)}`;
       const gapEl = document.getElementById('budget-gap');
-      gapEl.textContent = gap > 0 ? `${fmtEur(gap)} über deinem Limit` : `${fmtEur(-gap)} unter deinem Limit`;
+      gapEl.textContent = gap > 0 ? `${fmtEur(gap)} über Limit` : `${fmtEur(-gap)} unter Limit`;
       gapEl.style.color = gap > 0 ? '#d70015' : '#15803d';
 
-      document.getElementById('btn-save-plan').textContent = state.beforePlan ? '↩ Zurück zu meinem vorherigen Plan' : 'Sparplan unter 2.500 € laden (43 Nächte)';
+      document.getElementById('btn-save-plan').textContent = state.beforePlan
+        ? '↩ Zurück zu meinem vorherigen Plan'
+        : 'Alternative 43-N. Sparroute laden (Qatar 639 €, anderer Flug!)';
+
+      const markerEl = document.getElementById('budget-limit-marker');
+      if (markerEl) markerEl.style.left = `${Math.min(98, (limitShown / maxVal) * 100)}%`;
       const pBar = document.getElementById('budget-progress-bar');
       pBar.style.width = `${Math.min(100, (budget.total / maxVal) * 100)}%`;
-      pBar.style.background = budget.totalPP <= BUDGET_LIMIT_PP ? '#34c759' : budget.totalPP <= 2750 ? '#ff9500' : '#ff3b30';
+      pBar.style.background = budget.totalPP <= limitPP ? '#34c759' : budget.totalPP <= limitPP + 300 ? '#ff9500' : '#ff3b30';
 
-      ['save', 'extra'].forEach(group => {
-      const optList = document.getElementById(group === 'save' ? 'budget-save-list' : 'budget-options-list');
-      optList.innerHTML = SB_OPTIONS_MASTER.filter(o => o.group === group).map(o => {
-        const checked = !!state.options[o.id];
-        const deltaShown = optionEffect(o);
-        const deltaText = deltaShown === 0 ? '0 €' : (deltaShown > 0 ? `+${fmtEur(deltaShown)}` : fmtEur(deltaShown));
+      // --- 1. KOSTENSTUFEN (3-stufig pro Block) ---
+      const tiersEl = document.getElementById('budget-tiers-list');
+      const tierRowsHtml = BUDGET_TIERS_DEF.map(t => {
+        const cur = (state.costTiers && state.costTiers[t.id]) || DEFAULT_COST_TIERS[t.id] || 'base';
+        const vals = budget.groups[t.id];
+        const curVal = budget.selectedGroups[t.id];
+        const keys = ['low', 'base', 'high'];
         return `
-          <div class="p-3 flex items-center justify-between gap-3 text-xs">
-            <div class="min-w-0">
-              <div class="font-semibold">${o.label} <span class="font-normal opacity-65 tabular-nums">(${deltaText})</span></div>
-              <div class="text-[11px] opacity-65">${o.desc}</div>
+          <div class="p-2.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-semibold">${t.label} <span class="font-normal text-[10.5px] opacity-60">· ${t.hint}</span></div>
+              <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(curVal))}</div>
             </div>
-            <label class="ios-switch"><input type="checkbox" data-sb-opt="${o.id}" ${checked ? 'checked' : ''} /><span class="ios-slider"></span></label>
+            <div class="tier-seg">
+              ${keys.map((k, idx) => `
+                <button type="button" class="tier-btn ${cur === k ? `active ${k === 'low' ? 'save' : k === 'high' ? 'high' : ''}` : ''}" data-tier-key="${t.id}" data-tier-val="${k}">
+                  <div>${t.labels[idx]}</div>
+                  <div class="text-[9.5px] opacity-65 tabular-nums">${fmtEur(budget.r(vals[idx]))}</div>
+                </button>`).join('')}
+            </div>
           </div>`;
       }).join('');
 
-      optList.querySelectorAll('[data-sb-opt]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          const id = cb.getAttribute('data-sb-opt');
-          state.options[id] = cb.checked;
-          const opt = SB_OPTIONS_MASTER.find(x => x.id === id);
-          if (opt && opt.linkedActivity) state.activeActs[opt.linkedActivity.stopId][opt.linkedActivity.actId] = cb.checked;
+      tiersEl.innerHTML = tierRowsHtml;
+
+      tiersEl.querySelectorAll('[data-tier-key][data-tier-val]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-tier-key');
+          const v = btn.getAttribute('data-tier-val');
+          state.costTiers[k] = v;
+          if (k === 'hotels') state.options.simpleRooms = (v === 'low');
+          if (k === 'food') state.options.streetfood = (v === 'low');
           saveState();
           renderAll();
         });
       });
+
+      // --- 1B. MIT ELTERN UNTERWEGS (AN/AUS-HEBEL) ---
+      const ps = cloneParentsSupport(state.parentsSupport);
+      const parentsEl = document.getElementById('budget-parents-list');
+      const stopChips = [
+        ['pek', 'Peking'],
+        ['hgh', 'Hangzhou'],
+        ['sha', 'Shanghai'],
+        ['dat', 'Datong'],
+        ['otherChina', 'Übriges China']
+      ];
+      const itemChips = [
+        ['hotels', 'Hotel'],
+        ['food', 'Essen'],
+        ['local', 'Metro/Lokal'],
+        ['transfers', 'Transfers'],
+        ['acts', 'Eintritte'],
+        ['rail', 'Züge dazwischen']
+      ];
+      const activeCityNames = stopChips.filter(([k]) => ps.stops[k]).map(([, lbl]) => lbl).join(', ') || 'keine Stadt';
+      const activeItemNames = itemChips.filter(([k]) => ps.items[k]).map(([, lbl]) => lbl).join(', ') || 'nichts';
+      const potShown = budget.r(budget.familyPotentialPP);
+      parentsEl.innerHTML = `
+        <div class="p-3 flex items-center justify-between gap-3" style="${ps.enabled ? 'background:rgba(52,199,89,0.10);' : ''}">
+          <div class="min-w-0">
+            <div class="font-semibold">Eltern zahlen in PEK, Hangzhou & Shanghai <span class="font-normal tabular-nums" style="color:${ps.enabled ? '#15803d' : 'inherit'};opacity:${ps.enabled ? '1' : '0.65'};">(${ps.enabled ? `−${fmtEur(potShown)}` : `spart −${fmtEur(potShown)}`})</span></div>
+            <div class="text-[10.5px] opacity-65">${ps.enabled ? `Aktiv für: ${activeItemNames} in ${activeCityNames}` : 'Einschalten, um Hotel/Essen u. a. mit deinen Eltern auszublenden'}</div>
+          </div>
+          <label class="ios-switch"><input id="toggle-parents-support" type="checkbox" ${ps.enabled ? 'checked' : ''} /><span class="ios-slider"></span></label>
+        </div>
+        ${ps.enabled ? `
+          <div class="px-3 pb-3 pt-2 border-t border-black/10 space-y-2" style="background:rgba(52,199,89,0.05);">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-1">Welche Städte?</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${stopChips.map(([k, lbl]) => `
+                  <button type="button" class="leg-chip shuttle ${ps.stops[k] ? 'active' : ''}" data-ps-stop="${k}">${ps.stops[k] ? '✓ ' : ''}${lbl}</button>`).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-1">Welche Nebenkosten übernehmen sie?</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${itemChips.map(([k, lbl]) => `
+                  <button type="button" class="leg-chip shuttle ${ps.items[k] ? 'active' : ''}" data-ps-item="${k}">${ps.items[k] ? '✓ ' : ''}${lbl}</button>`).join('')}
+              </div>
+            </div>
+          </div>` : ''}`;
+
+      document.getElementById('toggle-parents-support').addEventListener('change', (e) => {
+        state.parentsSupport = cloneParentsSupport(state.parentsSupport);
+        state.parentsSupport.enabled = e.target.checked;
+        saveState();
+        renderAll();
+      });
+      parentsEl.querySelectorAll('[data-ps-stop]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-ps-stop');
+          state.parentsSupport = cloneParentsSupport(state.parentsSupport);
+          state.parentsSupport.stops[k] = !state.parentsSupport.stops[k];
+          saveState();
+          renderAll();
+        });
+      });
+      parentsEl.querySelectorAll('[data-ps-item]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-ps-item');
+          state.parentsSupport = cloneParentsSupport(state.parentsSupport);
+          state.parentsSupport.items[k] = !state.parentsSupport.items[k];
+          saveState();
+          renderAll();
+        });
       });
 
+      // --- 2. SHUTTLES, TRANSFERS & NACHTBUS ---
+      const activeStopsList = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
+      const lastActiveStop = activeStopsList[activeStopsList.length - 1];
+      const shuttleKeys = [];
+      if ((state.days.condao || 0) > 0) shuttleKeys.push('condaoTransfer');
+      if (sched.activeLegs.some(l => l.key === 'han->hlb')) shuttleKeys.push('hanHlb');
+      if (sched.activeLegs.some(l => l.key === 'hlb->spa')) shuttleKeys.push('hlbSpa');
+      if (lastActiveStop && lastActiveStop.id === 'spa' && (state.days.han || 0) > 0) shuttleKeys.push('spaHanReturn');
+      if (lastActiveStop && lastActiveStop.id === 'hlb' && (state.days.han || 0) > 0) shuttleKeys.push('hlbHanReturn');
+      if ((state.days.dat || 0) > 0) shuttleKeys.push('datTransfer');
+      if ((state.days.pek || 0) > 0) shuttleKeys.push('pekTransfer');
+      if ((state.days.hlb || 0) > 0 && state.activeActs.hlb['hlb-yentu']) shuttleKeys.push('yentuTransfer');
+
+      const shuttlesEl = document.getElementById('budget-shuttles-list');
+      let shuttleHtml = '';
+      const hkgCdLeg = sched.activeLegs.find(l => l.key === 'hkg->condao');
+      if (hkgCdLeg) {
+        const curOpt = state.legChoice['hkg->condao'] || 'via_sgn';
+        shuttleHtml += `
+          <div class="p-2.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-semibold">✈️ HKG → Côn Đảo <span class="font-normal text-[10.5px] opacity-60">· Routing wählen</span></div>
+              <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(hkgCdLeg.cost + (state.options.sharedBag ? hkgCdLeg.bagSharedPP : hkgCdLeg.bagFullPP)))}</div>
+            </div>
+            <div class="grid grid-cols-2 gap-1 p-0.5 rounded-[10px] bg-black/[0.08]">
+              ${hkgCdLeg.options.map(opt => {
+                const tot = opt.cost + (state.options.sharedBag ? opt.bagSharedPP : opt.bagFullPP);
+                return `<button type="button" class="tier-btn ${curOpt === opt.id ? 'active' : ''}" data-leg-quick="hkg->condao" data-leg-opt="${opt.id}">
+                  <div>${opt.id === 'via_sgn' ? 'Via SGN (zuverlässig)' : 'Via HAN (Umweg)'}</div>
+                  <div class="text-[9.5px] opacity-65 tabular-nums">~${fmtEur(budget.r(tot))} inkl. Koffer</div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      shuttleHtml += shuttleKeys.map(key => {
+        const def = SHUTTLE_OPTIONS_DEF[key];
+        const cur = getShuttleOpt(key);
+        return `
+          <div class="p-2.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold">${def.label}</div>
+                <div class="text-[10.5px] opacity-60">${def.sub}</div>
+              </div>
+              <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(cur.cost))}</div>
+            </div>
+            <div class="tier-seg">
+              ${def.opts.map(opt => `
+                <button type="button" class="tier-btn ${cur.id === opt.id ? `active ${opt.cost === 0 || opt.saveHotelStop ? 'save' : ''}` : ''}" data-shuttle-key="${key}" data-shuttle-opt="${opt.id}">
+                  <div>${opt.label}</div>
+                  <div class="text-[9.5px] opacity-65 tabular-nums">${fmtEur(budget.r(opt.cost))} · ${opt.note}</div>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+      shuttlesEl.innerHTML = shuttleHtml || `<div class="p-3 opacity-65">Keine anpassbaren Shuttles in der aktuellen Route aktiv.</div>`;
+
+      shuttlesEl.querySelectorAll('[data-shuttle-key][data-shuttle-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-shuttle-key');
+          const v = btn.getAttribute('data-shuttle-opt');
+          state.shuttleChoices[k] = v;
+          if (k === 'hlbSpa' && LEG_CATALOG['hlb->spa'].options.some(o => o.id === v)) {
+            state.legChoice['hlb->spa'] = v;
+          }
+          saveState();
+          renderAll();
+        });
+      });
+      shuttlesEl.querySelectorAll('[data-leg-quick][data-leg-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLegOption(btn.getAttribute('data-leg-quick'), btn.getAttribute('data-leg-opt'));
+        });
+      });
+
+      // --- 3. WEITERE SPARHEBEL & EXTRAS ---
+      ['save', 'extra'].forEach(group => {
+        const optList = document.getElementById(group === 'save' ? 'budget-save-list' : 'budget-options-list');
+        optList.innerHTML = SB_OPTIONS_MASTER.filter(o => o.group === group).map(o => {
+          const checked = !!state.options[o.id];
+          const deltaShown = optionEffect(o);
+          const deltaText = deltaShown === 0 ? '0 €' : (deltaShown > 0 ? `+${fmtEur(deltaShown)}` : fmtEur(deltaShown));
+          return `
+            <div class="p-3 flex items-center justify-between gap-3 text-xs">
+              <div class="min-w-0">
+                <div class="font-semibold">${o.label} <span class="font-normal opacity-65 tabular-nums">(${deltaText})</span></div>
+                <div class="text-[11px] opacity-65">${o.desc}</div>
+              </div>
+              <label class="ios-switch"><input type="checkbox" data-sb-opt="${o.id}" ${checked ? 'checked' : ''} /><span class="ios-slider"></span></label>
+            </div>`;
+        }).join('');
+
+        optList.querySelectorAll('[data-sb-opt]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = cb.getAttribute('data-sb-opt');
+            state.options[id] = cb.checked;
+            const opt = SB_OPTIONS_MASTER.find(x => x.id === id);
+            if (opt && opt.linkedActivity) state.activeActs[opt.linkedActivity.stopId][opt.linkedActivity.actId] = cb.checked;
+            saveState();
+            renderAll();
+          });
+        });
+      });
+
+      // --- 4. KOSTEN JE ORT ---
       document.getElementById('budget-stops-list').innerHTML = STOPS_MASTER.filter(s => (state.days[s.id] || 0) > 0)
         .map(s => ({ s, c: stopCost(s) })).sort((a, b) => b.c.total - a.c.total).map(({ s, c }) => `
         <div class="p-3 flex items-center justify-between gap-2">
           <div class="min-w-0"><div class="font-semibold">${s.shortName} (${c.d} N.)</div><div class="text-[11px] opacity-65">Jede weitere Nacht ~${fmtEur(Math.round(c.night * budget.mult))}</div></div>
-          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === getMode().firstStopId ? 'Ankunftsort, bleibt' : (s.id === 'condao' ? 'Pflicht-Insel, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`)}</div></div>
+          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(c.total))}</div><div class="text-[10.5px] opacity-60">${s.id === m.firstStopId ? 'Ankunftsort, bleibt' : (s.id === 'condao' ? 'Pflicht-Insel, bleibt' : `Streichen ${c.saves >= 0 ? 'spart' : 'kostet'} ${fmtEur(Math.abs(c.saves) * budget.mult)}`)}</div></div>
         </div>`).join('');
 
-      const m = getMode();
+      // --- 5. TRANSPARENTE DETAIL-AUFSCHLÜSSELUNG (AUFKLAPPBAR) ---
+      const nightNote = budget.savedNightHotelPP > 0 ? ` · −${budget.savedNightStops.length} N. Nachtfahrt` : '';
       const rows = [
-        { name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, t: budget.groups.flights, sub: state.options.sharedBag ? `${m.longHaulNote} + Asien (1 Koffer zu zweit)` : `${m.longHaulNote} + Asien (je 1 Koffer)` },
-        { name: `Unterkünfte (${sched.totalNights} N.)`, t: budget.groups.hotels, sub: `Privatzimmer zu zweit · CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` + (sched.baliNights > 0 ? ` · Bali ${sched.baliNights} N.` : '') },
-        { name: `Essen (${sched.totalNights} T.)`, t: budget.groups.food, sub: 'Streetfood & lokale Warungs (ohne westliche Küche/Cafés)' },
-        { name: `Züge (${budget.railLegs} Fahrten)`, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht (keine Vermittlergebühr)' },
-        { name: 'Metro, Bus, Roller', t: budget.groups.local, sub: 'Täglich vor Ort' },
-        { name: 'Transfers & Shuttles', t: budget.groups.transfers, sub: 'Flughäfen, Côn Đảo Bus 173/Taxi (~8 € RT), Datong, Longji, Sa Pa, Cát Bà, Yên Tử' + (sched.baliNights > 0 ? ', DPS↔Amed' : '') },
-        { name: 'Eintritte & Touren', t: budget.groups.acts, sub: 'Live aus gewählten Aktivitäten' },
-        ...FIXED_COSTS.filter(f => !f.stopId || (state.days[f.stopId] || 0) > 0).map(f => ({ name: f.label, t: f.id === 'shopping' && state.options.lessShopping ? [10, 20, 40] : f.v, sub: f.id === 'insurance' ? `Muss ≥ ${state.routeMode === 'aktuell' ? 51 : 46} Tage am Stück gelten!` : (f.id === 'baliVisa' ? 'Stand 12/2026 (19.700 IDR = 1 €); 59 € falls VOA-Erhöhung greift!' : '') }))
+        { key: 'flights', name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, sel: budget.selectedGroups.flights, t: budget.groups.flights, sub: state.options.sharedBag ? `${m.longHaulNote} + Asien (1 Koffer zu zweit)` : `${m.longHaulNote} + Asien (je 1 Koffer)`, items: budget.details.flights },
+        { key: 'hotels', name: `Unterkünfte (${sched.totalNights} N.)`, sel: budget.selectedGroups.hotels, t: budget.groups.hotels, sub: `CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` + (sched.baliNights > 0 ? ` · Bali ${sched.baliNights} N.` : '') + nightNote, items: budget.details.hotels },
+        { key: 'food', name: `Essen (${sched.totalNights} T.)`, sel: budget.selectedGroups.food, t: budget.groups.food, sub: state.costTiers.food === 'low' ? 'Streetfood & lokale Warungs (−15 %)' : state.costTiers.food === 'high' ? 'Inkl. Cafés & westl. Küche (+25 %)' : 'Lokal-Mix', items: budget.details.food },
+        { key: 'rail', name: `Züge (${budget.railLegs} Fahrten)`, sel: budget.selectedGroups.rail, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht', items: budget.details.rail },
+        { key: 'local', name: 'Metro, Bus, Roller', sel: budget.selectedGroups.local, t: budget.groups.local, sub: 'Täglich vor Ort', items: budget.details.local },
+        { key: 'transfers', name: 'Transfers & Shuttles', sel: budget.selectedGroups.transfers, t: budget.groups.transfers, sub: 'Einzeln aufgelistet inkl. Rückfahrt', items: budget.details.transfers },
+        { key: 'acts', name: 'Eintritte & Touren', sel: budget.selectedGroups.acts, t: budget.groups.acts, sub: 'Live aus gewählten Aktivitäten', items: budget.details.acts },
+        { key: 'extras', name: 'Fixkosten & Puffer', sel: budget.selectedGroups.extras, t: budget.groups.extras, sub: m.id === 'aktuell' ? 'Versicherung ≥ 51 T., eSIM, Puffer etc.' : 'Versicherung ≥ 46 T., eSIM, Puffer etc.', items: budget.details.extras }
       ];
-      document.getElementById('budget-breakdown-list').innerHTML = rows.map(r => `
-        <div class="p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0"><div class="font-semibold">${r.name}</div>${r.sub ? `<div class="text-[11px] opacity-65">${r.sub}</div>` : ''}</div>
-          <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(r.t[1]))}</div><div class="text-[10.5px] opacity-60">${fmtEur(budget.r(Math.min(r.t[0], r.t[1])))} – ${fmtEur(budget.r(r.t[2]))}</div></div>
-        </div>`).join('');
+
+      const bdEl = document.getElementById('budget-breakdown-list');
+      let bdHtml = rows.map(r => {
+        const isOpen = openBudgetAccordions.has(r.key);
+        const itemsHtml = r.items.map(it => `
+          <div class="flex items-baseline justify-between gap-2 text-[11px] py-0.5">
+            <div class="min-w-0 opacity-80 truncate">${it.label}${it.sub ? ` <span class="opacity-60">(${it.sub})</span>` : ''}</div>
+            <div class="tabular-nums font-medium shrink-0">${fmtEur(budget.r(it.val))}</div>
+          </div>`).join('');
+        return `
+          <details class="budget-acc" data-bd-key="${r.key}" ${isOpen ? 'open' : ''}>
+            <summary class="p-3 flex items-center justify-between gap-2 hover:bg-white/30 transition">
+              <div class="min-w-0 flex items-start gap-1.5">
+                <span class="acc-chev text-[10px] mt-0.5">▶</span>
+                <div class="min-w-0"><div class="font-semibold">${r.name}</div>${r.sub ? `<div class="text-[10.5px] opacity-65">${r.sub}</div>` : ''}</div>
+              </div>
+              <div class="text-right shrink-0 tabular-nums"><div class="font-bold">${fmtEur(budget.r(r.sel))}</div><div class="text-[10px] opacity-60">${fmtEur(budget.r(Math.min(r.t[0], r.t[1])))} – ${fmtEur(budget.r(r.t[2]))}</div></div>
+            </summary>
+            <div class="px-3 pb-2.5 pt-0.5 pl-6 space-y-0.5 border-t border-black/5 bg-white/25">${itemsHtml}</div>
+          </details>`;
+      }).join('');
+
+      if (budget.familyCreditPP > 0) {
+        const isFamOpen = openBudgetAccordions.has('parents');
+        const famItemsHtml = budget.familyDetails.map(it => `
+          <div class="flex items-baseline justify-between gap-2 text-[11px] py-0.5" style="color:#15803d;">
+            <div class="min-w-0 truncate">${it.label}</div>
+            <div class="tabular-nums font-medium shrink-0">${fmtEur(budget.r(it.val))}</div>
+          </div>`).join('');
+        bdHtml += `
+          <details class="budget-acc" data-bd-key="parents" ${isFamOpen ? 'open' : ''} style="background:rgba(52,199,89,0.10);color:#15803d;">
+            <summary class="p-3 flex items-center justify-between gap-2 hover:bg-white/20 transition">
+              <div class="min-w-0 flex items-start gap-1.5">
+                <span class="acc-chev text-[10px] mt-0.5">▶</span>
+                <div><div class="font-bold">Abzgl. Eltern-Anteil</div><div class="text-[10.5px] opacity-80">Gewählte Städte & Nebenkosten (An/Aus-Hebel aktiv)</div></div>
+              </div>
+              <div class="font-bold tabular-nums shrink-0">−${fmtEur(budget.r(budget.familyCreditPP))}</div>
+            </summary>
+            <div class="px-3 pb-2.5 pt-0.5 pl-6 space-y-0.5 border-t border-emerald-700/10">${famItemsHtml}</div>
+          </details>`;
+      }
+      bdEl.innerHTML = bdHtml;
+      bdEl.querySelectorAll('details[data-bd-key]').forEach(d => {
+        d.addEventListener('toggle', () => {
+          const k = d.getAttribute('data-bd-key');
+          if (d.open) openBudgetAccordions.add(k); else openBudgetAccordions.delete(k);
+        });
+      });
     }
 
     function renderTabs() {
@@ -3014,7 +3716,53 @@
     document.getElementById('btn-ckg-quick').addEventListener('click', toggleChongqing);
     document.getElementById('btn-ckg-inline').addEventListener('click', toggleChongqing);
 
-    // Sparplan: weniger Orte + alle sicheren Sparhebel. Zweiter Klick stellt den vorherigen Plan wieder her.
+    document.getElementById('btn-limit-minus').addEventListener('click', () => {
+      state.budgetLimitPP = Math.max(1000, (state.budgetLimitPP || BUDGET_LIMIT_PP) - 100);
+      saveState();
+      renderAll();
+    });
+    document.getElementById('btn-limit-plus').addEventListener('click', () => {
+      state.budgetLimitPP = Math.min(6000, (state.budgetLimitPP || BUDGET_LIMIT_PP) + 100);
+      saveState();
+      renderAll();
+    });
+    document.getElementById('btn-budget-all-low').addEventListener('click', () => {
+      Object.keys(DEFAULT_COST_TIERS).forEach(k => { state.costTiers[k] = 'low'; });
+      state.options.simpleRooms = true;
+      state.options.streetfood = true;
+      state.options.lessShopping = true;
+      state.options.sharedBag = true;
+      state.shuttleChoices = {
+        condaoTransfer: 'bus173',
+        hanHlb: 'budget',
+        hlbSpa: 'night',
+        spaHanReturn: 'sleeper',
+        hlbHanReturn: 'budget',
+        datTransfer: 'bus',
+        pekTransfer: 'metro',
+        yentuTransfer: 'bus'
+      };
+      if (LEG_CATALOG['hlb->spa']) state.legChoice['hlb->spa'] = 'night';
+      saveState();
+      renderAll();
+      showLimitToast('Alle Stufen & Shuttles auf sparsam (gleiche Route)');
+    });
+    document.getElementById('btn-budget-all-base').addEventListener('click', () => {
+      state.costTiers = { ...DEFAULT_COST_TIERS };
+      state.options.simpleRooms = true;
+      state.options.streetfood = true;
+      state.options.lessShopping = true;
+      state.options.sharedBag = true;
+      state.shuttleChoices = { ...DEFAULT_SHUTTLE_CHOICES };
+      state.parentsSupport = cloneParentsSupport();
+      if (LEG_CATALOG['hlb->spa']) state.legChoice['hlb->spa'] = 'night';
+      if (LEG_CATALOG['hkg->condao']) state.legChoice['hkg->condao'] = 'via_sgn';
+      saveState();
+      renderAll();
+      showLimitToast('Auf Standard-Basis zurückgesetzt');
+    });
+
+    // Alternative 43-N. Sparroute (wechselt explizit auf standard / Qatar 639 €). Zweiter Klick stellt vorherigen Plan wieder her.
     const SAVE_PLAN = {
       days: { hkg: 2, szx: 5, gln: 0, ckg: 0, zjj: 4, frg: 0, wxv: 0, hgh: 3, sha: 4, pek: 0, han: 0, spa: 0, hlb: 8, condao: 10, sgn: 7, bali: 0 },
       options: ['simpleRooms', 'streetfood', 'lessShopping', 'sharedBag'],
@@ -3028,14 +3776,16 @@
         showLimitToast('Vorheriger Plan wiederhergestellt');
       } else {
         const before = JSON.stringify(state);
-        const p = createDefaultState();
+        const p = createDefaultState('standard');
         p.days = { ...SAVE_PLAN.days };
         Object.keys(p.rest).forEach(k => { p.rest[k] = k === 'condao' ? 1 : 0; });
         SAVE_PLAN.options.forEach(id => { p.options[id] = true; });
         Object.entries(SAVE_PLAN.dropActs).forEach(([k, ids]) => ids.forEach(id => { p.activeActs[k][id] = false; }));
         p.options.factoryTour = false;
-        state = { ...p, legChoice: state.legChoice, priceMode: state.priceMode, activeTab: 'budget', selectedStopId: 'sha', beforePlan: before };
-        showLimitToast('Sparplan geladen: 43 Nächte, ohne Longji, Wangxian und Peking');
+        p.costTiers = { ...DEFAULT_COST_TIERS, hotels: 'low', food: 'low' };
+        p.shuttleChoices = { ...DEFAULT_SHUTTLE_CHOICES, condaoTransfer: 'bus173' };
+        state = { ...p, legChoice: { ...state.legChoice }, priceMode: state.priceMode, budgetLimitPP: state.budgetLimitPP, activeTab: 'budget', selectedStopId: 'sha', beforePlan: before };
+        showLimitToast('43-N. Sparroute (Qatar 639 €) geladen — ohne Peking');
       }
       saveState();
       renderAll();
