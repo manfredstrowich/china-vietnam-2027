@@ -1688,10 +1688,12 @@
         mode: 'flight', cost: 165, bagFullPP: 30, bagSharedPP: 15, mapLabel: '✈️ HKG→SGN→VCS (~165 €)',
         fromHub: 'HKG Airport', toHub: 'Côn Đảo (VCS) via SGN',
         preBufferMin: 150, postBufferMin: 165,
-        bufferNote: 'Kein Nonstop HKG→VCS! HKG→SGN (~95–110 € + Koffer bei VietJet) + ATR-72 SGN→VCS (~56–70 €, VNA/VASCO inkl. Gepäck). Bus 173 bis Ende 2027 gratis (Taxi ~11–16 €).',
+        bufferNote: 'Kein Nonstop HKG→VCS! HKG→SGN (~95–110 € + Koffer) + ATR-72 SGN→VCS (~56–70 €) ODER Fähre ab HCMC (~35 €, ab 02/2027) / Trần Đề (~13 € + ~8 € Bus). Bus 173 gratis.',
         options: [
-          { id: 'via_sgn', slot: 'Tag', train: 'VietJet + VNA/VASCO', dep: '08:40', arr: '15:15', durMin: 395, cost: 165, bagFullPP: 30, bagSharedPP: 15, note: 'Zuverlässigster Weg (~13× tgl. SGN→VCS ATR-72) · Puffer in SGN lassen!', recommended: true },
-          { id: 'via_han', slot: 'Alt.', train: 'HK Express + VNA/VJ', dep: '12:55', arr: '19:00', durMin: 365, cost: 150, bagFullPP: 37, bagSharedPP: 18.5, note: 'Umweg über HAN (HKG→HAN ≤70 € + HAN→VCS ~80 €)' }
+          { id: 'via_sgn', slot: 'Flug', shortLabel: 'Flug via SGN', train: 'VietJet + VNA/VASCO', dep: '08:40', arr: '15:15', durMin: 395, cost: 165, bagFullPP: 30, bagSharedPP: 15, ferryExactPP: 0, note: 'Zuverlässigster Weg (~13× tgl. SGN→VCS ATR-72)', recommended: true },
+          { id: 'via_han', slot: 'Flug', shortLabel: 'Flug via HAN', train: 'HK Express + VNA/VJ', dep: '12:55', arr: '19:00', durMin: 365, cost: 150, bagFullPP: 37, bagSharedPP: 18.5, ferryExactPP: 0, note: 'Umweg über HAN (HKG→HAN ≤70 € + HAN→VCS ~80 €)' },
+          { id: 'ferry_hcmc', slot: 'Fähre', shortLabel: 'Fähre HCMC', train: 'Flug + Schnellfähre HCMC', dep: '08:40', arr: '18:30', durMin: 590, cost: 102, bagFullPP: 30, bagSharedPP: 15, ferryExactPP: 35, ferryLabel: 'Fähre HCMC → Côn Đảo', note: 'Ab 13.02.2027 (~990k VND ≈ 35 €) · ~1 Reisetag inkl. Transfer' },
+          { id: 'ferry_trande', slot: 'Spar', shortLabel: 'Fähre Trần Đề', train: 'Flug + Bus + Fähre Trần Đề', dep: '08:40', arr: '20:00', durMin: 680, cost: 102, bagFullPP: 30, bagSharedPP: 15, ferryExactPP: 21, ferryLabel: 'Bus + Fähre Trần Đề → Côn Đảo', note: 'Günstigste Option (~8 € Bus + ~13 € Fähre) · ~1 Reisetag!' }
         ]
       },
       'pek->condao': {
@@ -1705,10 +1707,11 @@
         mode: 'flight', cost: 80, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ VCS→HAN (~80 €)',
         fromHub: 'Côn Đảo (VCS)', toHub: 'Hanoi (HAN)',
         preBufferMin: 100, postBufferMin: 60,
-        bufferNote: 'VietJet C909 direkt (~2h 15m, unregelmäßig!) ODER zuverlässig mit VNA/VASCO via SGN (~4,5–6h, PNR). Früh buchen!',
+        bufferNote: 'VietJet C909 direkt (~2h 15m, unregelmäßig!) ODER VNA/VASCO via SGN. Fähren sparen v. a., falls VCS→HAN live >100 € liegt (~1 Reisetag!).',
         options: [
-          { id: 'vj_dir', slot: 'Tag', train: 'VietJet (C909) / VNA', dep: '11:30', arr: '13:45', durMin: 135, note: 'Direktflug nicht immer dauerhaft im Plan → Alternative via SGN prüfen!', recommended: true },
-          { id: 'ferry_fly', slot: 'Spar', train: 'Fähre Trần Đề + VCA→HAN', dep: '08:00', arr: '17:30', durMin: 570, note: 'Fähre ~13 € + Inlandsflug ab Cần Thơ (~1 Reisetag)' }
+          { id: 'vj_dir', slot: 'Flug', shortLabel: 'Flug VCS→HAN', train: 'VietJet (C909) / VNA', dep: '11:30', arr: '13:45', durMin: 135, cost: 80, ferryExactPP: 0, note: 'Schnellste Option · ggf. via SGN buchen', recommended: true },
+          { id: 'ferry_fly', slot: 'Spar', shortLabel: 'Fähre Trần Đề', train: 'Fähre Trần Đề + VCA→HAN', dep: '08:00', arr: '17:30', durMin: 570, cost: 50, ferryExactPP: 21, ferryLabel: 'Fähre Trần Đề + Bus → VCA', note: '~13 € Fähre + ~8 € Bus + ~50 € Flug (Richtwert) · ~1 Reisetag' },
+          { id: 'ferry_hcmc', slot: 'Fähre', shortLabel: 'Fähre HCMC', train: 'Fähre HCMC + SGN→HAN', dep: '08:00', arr: '18:30', durMin: 630, cost: 50, ferryExactPP: 35, ferryLabel: 'Fähre Côn Đảo → HCMC', note: '~35 € Fähre + ~50 € Flug SGN→HAN (Richtwert) · ~1 Reisetag' }
         ]
       },
       'condao->hlb': {
@@ -2140,7 +2143,9 @@
         const optCost = opt.cost != null ? opt.cost : spec.cost;
         const optBagFull = opt.bagFullPP != null ? opt.bagFullPP : spec.bagFullPP;
         const optBagShared = opt.bagSharedPP != null ? opt.bagSharedPP : spec.bagSharedPP;
-        legs.push({ ...spec, cost: optCost, bagFullPP: optBagFull, bagSharedPP: optBagShared, selected: opt, doorDepMin, doorArrMin });
+        const optFerry = opt.ferryExactPP || 0;
+        const optFerryLabel = opt.ferryLabel || '';
+        legs.push({ ...spec, cost: optCost, bagFullPP: optBagFull, bagSharedPP: optBagShared, ferryExactPP: optFerry, ferryLabel: optFerryLabel, selected: opt, doorDepMin, doorArrMin });
       }
       return legs;
     }
@@ -2294,6 +2299,12 @@
           pct(trfVar, l.shuttlePP, 0.8, 1.3);
           const tFactor = [0.8, 1, 1.3][getTierIdx('transfers')];
           details.transfers.push({ label: `Zubringer (${l.from.shortName}→${l.to.shortName})`, val: l.shuttlePP * tFactor });
+        }
+        if (l.ferryExactPP) {
+          trfExact += l.ferryExactPP;
+          trfExactLo += l.ferryExactPP;
+          trfExactHi += l.ferryExactPP;
+          details.transfers.push({ label: l.ferryLabel || `Fähre (${l.from.shortName}→${l.to.shortName})`, val: l.ferryExactPP });
         }
       });
 
@@ -3458,18 +3469,49 @@
       const hkgCdLeg = sched.activeLegs.find(l => l.key === 'hkg->condao');
       if (hkgCdLeg) {
         const curOpt = state.legChoice['hkg->condao'] || 'via_sgn';
+        const curBag = state.options.sharedBag ? hkgCdLeg.bagSharedPP : hkgCdLeg.bagFullPP;
+        const curTot = hkgCdLeg.cost + curBag + (hkgCdLeg.ferryExactPP || 0);
         shuttleHtml += `
           <div class="p-2.5 space-y-1.5">
             <div class="flex items-baseline justify-between gap-2">
-              <div class="font-semibold">✈️ HKG → Côn Đảo <span class="font-normal text-[10.5px] opacity-60">· Routing wählen</span></div>
-              <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(hkgCdLeg.cost + (state.options.sharedBag ? hkgCdLeg.bagSharedPP : hkgCdLeg.bagFullPP)))}</div>
+              <div class="min-w-0">
+                <div class="font-semibold">✈️/⛴️ HKG → Côn Đảo</div>
+                <div class="text-[10.5px] opacity-60">Flug vs. Fähre inkl. Koffer (Fähre: ca. 1 Reisetag!)</div>
+              </div>
+              <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(curTot))}</div>
             </div>
             <div class="grid grid-cols-2 gap-1 p-0.5 rounded-[10px] bg-black/[0.08]">
               ${hkgCdLeg.options.map(opt => {
-                const tot = opt.cost + (state.options.sharedBag ? opt.bagSharedPP : opt.bagFullPP);
-                return `<button type="button" class="tier-btn ${curOpt === opt.id ? 'active' : ''}" data-leg-quick="hkg->condao" data-leg-opt="${opt.id}">
-                  <div>${opt.id === 'via_sgn' ? 'Via SGN (zuverlässig)' : 'Via HAN (Umweg)'}</div>
-                  <div class="text-[9.5px] opacity-65 tabular-nums">~${fmtEur(budget.r(tot))} inkl. Koffer</div>
+                const tot = opt.cost + (state.options.sharedBag ? opt.bagSharedPP : opt.bagFullPP) + (opt.ferryExactPP || 0);
+                const isFerry = (opt.ferryExactPP || 0) > 0;
+                return `<button type="button" class="tier-btn ${curOpt === opt.id ? `active ${isFerry ? 'save' : ''}` : ''}" data-leg-quick="hkg->condao" data-leg-opt="${opt.id}">
+                  <div>${isFerry ? '⛴️ ' : '✈️ '}${opt.shortLabel || opt.train}</div>
+                  <div class="text-[9.5px] opacity-65 tabular-nums">~${fmtEur(budget.r(tot))}${isFerry ? ' · inkl. Fähre' : ' · inkl. Koffer'}</div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+      const cdHanLeg = sched.activeLegs.find(l => l.key === 'condao->han');
+      if (cdHanLeg) {
+        const curOpt = state.legChoice['condao->han'] || 'vj_dir';
+        const curTot = cdHanLeg.cost + (cdHanLeg.ferryExactPP || 0);
+        shuttleHtml += `
+          <div class="p-2.5 space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold">✈️/⛴️ Côn Đảo → Hanoi</div>
+                <div class="text-[10.5px] opacity-60">Fähre + ~50 € Flug (Richtwert; spart v. a. wenn VCS→HAN &gt;100 €)</div>
+              </div>
+              <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(curTot))}</div>
+            </div>
+            <div class="tier-seg">
+              ${cdHanLeg.options.map(opt => {
+                const tot = opt.cost + (opt.ferryExactPP || 0);
+                const isFerry = (opt.ferryExactPP || 0) > 0;
+                return `<button type="button" class="tier-btn ${curOpt === opt.id ? `active ${isFerry ? 'save' : ''}` : ''}" data-leg-quick="condao->han" data-leg-opt="${opt.id}">
+                  <div>${opt.shortLabel || opt.train}</div>
+                  <div class="text-[9.5px] opacity-65 tabular-nums">~${fmtEur(budget.r(tot))}${isFerry ? ' · +1 Tag' : ' · schnell'}</div>
                 </button>`;
               }).join('')}
             </div>
