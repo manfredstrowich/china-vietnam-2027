@@ -904,7 +904,7 @@
         activities: [
           { id: 'hkg-peak', title: 'Victoria Peak & Star Ferry', must: true, effort: 0.5, time: 'Abends', cost: 10, tip: 'Sonnenuntergang am Peak, dann Fähre zurück', lat: 22.2759, lon: 114.1455 , photo: wmImg('Star_Ferry_Hong_Kong_(073843).jpg') },
           { id: 'hkg-kowloon', title: 'Mong Kok & Temple Street', must: true, effort: 0.5, time: 'Abends', cost: 0, tip: 'Neon-Schilder & Streetfood vor der Tür', lat: 22.3193, lon: 114.1694 , photo: wmImg('Hong_Kong_Temple_Street_night_market_IMG_4773.JPG') },
-          { id: 'hkg-central', title: 'Central, Mid-Levels & Tram', must: true, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Doppeldecker-Tram durch HK Island', lat: 22.2819, lon: 114.1588 , photo: wmImg('HK_Central_Pier_View.jpg') },
+          { id: 'hkg-central', title: 'Central, Mid-Levels & Tram', must: false, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Doppeldecker-Tram durch HK Island', lat: 22.2819, lon: 114.1588 , photo: wmImg('HK_Central_Pier_View.jpg') },
           { id: 'hkg-cat', title: 'Katzencafé (Catfe / Mong Kok)', must: false, effort: 0.25, time: 'Nachm.', cost: 12, tip: '~30 Rescue-Katzen mit Outdoor-Bereich', lat: 22.3168, lon: 114.1705 , photo: wmImg('Tabby_Cat_at_a_Cat_Cafe_(Taipei).jpg') },
           { id: 'hkg-shop', title: 'Adidas Causeway Bay (CNY)', must: false, effort: 0.25, time: 'Flexibel', cost: 0, tip: 'Nach China-Exclusives schauen', lat: 22.2800, lon: 114.1850 , photo: wmImg('Sport_jacket_I_love_Tokyo_by_Adidas_Originals.jpg') },
           { id: 'hkg-peng', title: 'Insel Peng Chau (Cat Garden)', must: false, effort: 0.5, time: 'Vorm.', cost: 6, tip: '30 Min. Fähre ab Central Pier 6', lat: 22.2855, lon: 114.0410 , photo: wmImg('Peng_Chau_Ferry_Pier_(Hong_Kong).jpg') },
@@ -2080,7 +2080,7 @@
       });
       return {
         routeMode: m.id,
-        museumPick: 1,
+        museumPick: 2,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2152,7 +2152,9 @@
           [['szx', 'szx-msci'], ['ckg', 'ckg-mplan'], ['sha', 'sha-mastro'], ['sha', 'sha-mplan'], ['hgh', 'hgh-mtea']]
             .forEach(([stopId, actId]) => { merged.activeActs[stopId][actId] = true; });
         }
-        merged.museumPick = 1;
+        // Central & Tram einmalig auf optional (Hongkong war zu voll)
+        if ((parsed.museumPick || 0) < 2) merged.activeActs.hkg['hkg-central'] = false;
+        merged.museumPick = 2;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
