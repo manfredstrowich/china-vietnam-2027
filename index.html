@@ -846,7 +846,9 @@
         exitLabel: 'HKG→VCS',
         order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'condao', 'han', 'hlb', 'spa', 'sgn', 'bali'],
         defaultDays: { pek: 7, dat: 0, pk2: 0, hgh: 4, sha: 5, wxv: 0, frg: 0, zjj: 3, ckg: 4, gln: 0, szx: 5, hkg: 2, han: 4, hlb: 3, spa: 3, condao: 8, sgn: 0, bali: 0 },
-        defaultRest: { pek: 1, sha: 1, ckg: 1, szx: 1, han: 1, condao: 2 },
+        defaultRest: { pek: 1, sha: 1, ckg: 0, szx: 1, han: 1, condao: 2 },
+        // Tagestrips gelten nur in dieser Route als Standard
+        defaultActs: ['pek-chengde', 'hgh-jingshan', 'sha-suzhou', 'ckg-wulong'],
         legs: {
           'hkg->han': {
             mode: 'flight', cost: 70, bagFullPP: 37, bagSharedPP: 18.5, mapLabel: '✈️ HKG→HAN (max. 70 €)', fromHub: 'HKG Airport', toHub: 'Hanoi (HAN)',
@@ -1016,7 +1018,7 @@
           { id: 'ckg-hotpot', title: 'Chongqing-Hotpot', must: true, effort: 0.25, time: 'Abends', cost: 8, tip: 'Aufschlag zum normalen Essensbudget; „weila“ = wenig scharf', lat: 29.5580, lon: 106.5760, photo: wmImg('Chongqing Hot Pot.jpg') },
           { id: 'ckg-old', title: 'Altstadt Ciqikou & Drei-Schluchten-Museum', must: true, effort: 0.6, time: 'Vorm.', cost: 0, tip: 'Museum montags zu, vorab reservieren', lat: 29.5790, lon: 106.4480, photo: wmImg('20070923 chongqing panorama.jpg') },
           { id: 'ckg-dazu', title: 'Dazu-Felsskulpturen (UNESCO)', must: false, effort: 1.0, time: 'Ganztags', cost: 32, tip: 'Kombiticket 140 CNY + Anfahrt ~12 € (geschätzt)', lat: 29.7500, lon: 105.7950, photo: wmImg('Dazu Stone Carving.jpg') },
-          { id: 'ckg-wulong', title: 'Wulong: Drei Naturbrücken', must: false, effort: 1.0, time: 'Ganztags', cost: 45, tip: 'Grob geschätzt inkl. Anfahrt, ~2–3h je Weg', lat: 29.4330, lon: 107.7990, photo: wmImg('20070923 chongqing panorama.jpg') },
+          { id: 'ckg-wulong', title: 'Wulong: Drei Naturbrücken', must: false, effort: 1.0, time: 'Ganztags', cost: 32, tip: 'Tagestrip: Zug Chongqing Ost → Wulong Süd ~35–60 Min., dann Bus. Zug 50–104 CNY hin & zurück, Eintritt ~125 CNY. Am besten Mo/Di, 15.09. ist Mondfest', lat: 29.4330, lon: 107.7990, photo: wmImg('20070923 chongqing panorama.jpg') },
           { id: 'ckg-msci', title: '🔬 Chongqing Science & Tech Museum (0 €)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Physik, Transport & Alltagstechnik interaktiv in Jiangbeizui (Mo zu, Pass)', lat: 29.5718, lon: 106.5785 },
           { id: 'ckg-mind', title: '🏭 Chongqing Industrial Museum (Stahlwerk, 0 €)', must: false, effort: 0.4, time: 'Nachm.', cost: 0, tip: 'Altes Stahlwerk Dadukou: 120 J. Schwerindustrie & „Soul of Steel“', lat: 29.4765, lon: 106.4895 },
           { id: 'ckg-mplan', title: '🏙️ Chongqing Planning Exhibition Hall (0 €)', must: true, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Beleuchtetes 1:8000-Modell der vertikalen Bergstadt am Fluss (Mo zu)', lat: 29.5665, lon: 106.5880 },
@@ -1132,7 +1134,7 @@
           { id: 'hgh-hupao', title: '🌿 Hupao-Quelle (Tiger-Quelle)', must: false, effort: 0.25, time: 'Vorm.', cost: 2, tip: 'Waldpark mit der Quelle für Longjing-Tee, 7–17:30 Uhr, ~15 CNY. Pin ungefähr', lat: 30.21, lon: 120.13 },
           { id: 'hgh-yunqi', title: '🌿 Yunqi-Bambuspfad', must: false, effort: 0.35, time: 'Vorm.', cost: 1, tip: 'Spazierweg durch hohen Bambuswald, 7–17 Uhr, ~8 CNY', lat: 30.1932, lon: 120.0857 },
           { id: 'hgh-jiuxi', title: '🌿 Neun Bäche (Jiuxi, 0 €)', must: true, effort: 0.4, time: 'Vorm.', cost: 0, tip: 'Wanderweg mit Bächen zwischen Teefeldern und Wald, immer offen', lat: 30.203, lon: 120.1201 },
-          { id: 'hgh-jingshan', title: '🌿 Jingshan-Tempel (Ursprung der Zen-Teekultur)', must: false, effort: 1.0, time: 'Ganztags', cost: 4, tip: 'Bergkloster weit außerhalb, japanische Mönche lernten hier. ~30 CNY + Anfahrt, Preis & Zeiten vorab prüfen', lat: 30.382, lon: 119.7611 }
+          { id: 'hgh-jingshan', title: '🌿 Jingshan-Tempel (Ursprung der Zen-Teekultur)', must: false, effort: 1.0, time: 'Ganztags', cost: 12, tip: 'Tagestrip: Bergkloster, japanische Mönche lernten hier. Taxi ~50–70 Min., 90–130 CNY je Auto (zu viert geteilt) + ~30 CNY Eintritt, vorab prüfen', lat: 30.382, lon: 119.7611 }
         ]
       },
       {
@@ -1207,6 +1209,7 @@
           { id: 'pek-civav', title: '✈️ Civil Aviation Museum (A320-Simulator, 0 €)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: '10+ echte Flugzeuge, Mao-IL-14 begehbar; Simulator ~7–13 € extra (nahe PEK)', lat: 40.0258, lon: 116.5190 },
           { id: 'pek-rail', title: '🚄 China Railway Museum (CRH-3 Simulator, 0 €)', must: false, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Schnellzug-Simulator-Cockpit südlich vom Tian’anmen (Mo zu)', lat: 39.9008, lon: 116.4013 },
           { id: 'pek-auto', title: '🚗 Beijing Auto Museum (Fertigung & F1-Sim)', must: false, effort: 0.5, time: 'Nachm.', cost: 4, tip: 'Produktionslinien-Modelle, Design- & F1-Simulatoren in Fengtai (~30 CNY)', lat: 39.8300, lon: 116.2925 },
+          { id: 'pek-chengde', title: '🏯 Chengde: Sommerresidenz & Tempel (UNESCO)', must: false, effort: 1.0, time: 'Ganztags', cost: 55, tip: 'Tagestrip: Schnellzug ~1 Std., 66–124 CNY je Weg. Sommerresidenz 130 CNY + Potala-Tempel 80 CNY; Pass mitnehmen, vorab buchen', lat: 40.9948, lon: 117.9352 },
           { id: 'pek-dajue', title: '🌿 Dajue-Tempel (Quelle & alte Bäume)', must: false, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Ruhiger Tempel in den Westbergen, 9–17 Uhr, ~20 CNY. Teehaus-Betrieb vorab prüfen', lat: 40.0512, lon: 116.0993 },
           { id: 'pek-tanzhe', title: '🌿 Tanzhe-Tempel (Westberge)', must: false, effort: 0.6, time: 'Ganztags', cost: 7, tip: 'Großes Bergkloster mit Pagodenwald, 50 CNY (Studierende halb). Lange Anfahrt', lat: 39.9028, lon: 116.0244 },
           { id: 'pek-no9', title: '♨️ No. 9 Hot Spring (24h-Badehaus)', must: false, effort: 0.5, time: 'Abends', cost: 52, tip: '40.000 m² modernes Badehaus nahe Sihui (Linie 1): 6h ~369 / 18h ~439 CNY (WE teurer) inkl. Buffet, Obst, Sauna & Kleidung', lat: 39.9037, lon: 116.4962 },
@@ -1429,7 +1432,6 @@
       {"stop": "hgh", "country": "china", "title": "Qingshan-See", "tip": "Seengebiet westlich von Hangzhou (Lin’an).", "km": 36, "lat": 30.2373, "lon": 119.7724, "url": "https://www.google.com/maps/place/Qingshanhu+Scenic+Area/data=!4m2!3m1!1s0x344b0b592525abc7:0xa608743aa5f6c0cd"},
       {"stop": "sha", "country": "china", "title": "Zhongshu-Buchhandlung", "tip": "Buchhandlung, bekannt für ihre Innenarchitektur.", "km": 4, "lat": 31.2384, "lon": 121.4363, "url": "https://www.google.com/maps/place/Zhongshu+Bookstore/data=!4m2!3m1!1s0x35b26fe6681ec8cf:0x6c6fd58cb679fb3a"},
       {"stop": "pek", "country": "china", "title": "Gubei Water Town (Wtown)", "tip": "Nachgebaute Wasserstadt am Mauerabschnitt Simatai; Tagesausflug.", "km": 109, "lat": 40.6512, "lon": 117.275, "url": "https://www.google.com/maps/place/Beijing+Wtown/data=!4m2!3m1!1s0x35f41bfa12cd7bf5:0x1ac5dac14d4f36cb"},
-      {"stop": "pek", "country": "china", "title": "Chengde: Kaiserliche Sommerresidenz", "tip": "Palast- und Parkanlage der Qing-Kaiser, UNESCO-Welterbe; weiter Ausflug.", "km": 175, "lat": 40.9948, "lon": 117.9352, "url": "https://www.google.com/maps/place/Chengde+Mountain+Resort/data=!4m2!3m1!1s0x35f5078d483b4389:0xd4bf876c33c8d9c0"},
       {"stop": "pek", "country": "china", "title": "Yuanmingyuan (Alter Sommerpalast)", "tip": "Ruinen und Park des alten Sommerpalasts im Nordwesten.", "km": 11, "lat": 39.9987, "lon": 116.3246, "url": "https://www.google.com/maps/place/Yuanmingyuan+Park/data=!4m2!3m1!1s0x35f056a75a2bd8d3:0xf09f95ad33241d4c"},
       {"stop": "pek", "country": "china", "title": "Wulan Butong", "tip": "Grasland in der Inneren Mongolei; liegt weit abseits der Route.", "km": 293, "lat": 42.4849, "lon": 117.2777, "url": "https://www.google.com/maps/place/Wulan+Butong+Tourist+Attraction/data=!4m2!3m1!1s0x5e1c5ce78243d4b1:0x39a3764befa2b1b7"},
       {"stop": "sha", "country": "china", "title": "Wasserdorf Zhouzhuang", "tip": "Altes Kanaldorf westlich von Shanghai; Tagesausflug.", "km": 61, "lat": 31.1263, "lon": 120.8452, "url": "https://www.google.com/maps/place/Zhouzhuang+Ancient+Town+%EF%BC%88Northeast+Gate%EF%BC%89/data=!4m2!3m1!1s0x35b303d3ee057eb5:0xd754f58b44911277"},
@@ -2194,6 +2196,11 @@
       };
     }
 
+    function isDefaultAct(a, m) { return a.must || (m.defaultActs || []).includes(a.id); }
+    function tripIds() {
+      const ids = ROUTE_MODES.aktuell.defaultActs;
+      return STOPS_MASTER.flatMap(s => s.activities.filter(a => ids.includes(a.id)).map(a => [s.id, a.id]));
+    }
     function createDefaultState(modeId = 'standard') {
       const m = ROUTE_MODES[modeId] || ROUTE_MODES.standard;
       const days = {}, rest = {}, activeActs = {};
@@ -2201,7 +2208,7 @@
         days[s.id] = m.defaultDays ? (m.defaultDays[s.id] || 0) : s.defaultDays;
         rest[s.id] = m.defaultRest ? (m.defaultRest[s.id] || 0) : s.defaultRest;
         activeActs[s.id] = {};
-        s.activities.forEach(a => { activeActs[s.id][a.id] = a.must; });
+        s.activities.forEach(a => { activeActs[s.id][a.id] = isDefaultAct(a, m); });
       });
       const options = {};
       SB_OPTIONS_MASTER.forEach(o => { options[o.id] = o.defaultOn; });
@@ -2212,7 +2219,7 @@
       });
       return {
         routeMode: m.id,
-        museumPick: 7,
+        museumPick: 8,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2301,7 +2308,17 @@
         }
         // Flüge über Saigon nach und von Côn Đảo sind Standard (vorher kurz die Fähre)
         if ((parsed.museumPick || 0) < 7) Object.assign(merged.legChoice, { 'hkg->condao': 'via_sgn', 'condao->han': 'vj_dir' });
-        merged.museumPick = 7;
+        // Tagestrips (28.12.2026) einmalig übernehmen, Chongqing dafür ohne Leer-Tag
+        if ((parsed.museumPick || 0) < 8) {
+          const addTrips = st => {
+            if (!st) return;
+            if (st.activeActs) [['pek', 'pek-chengde'], ['hgh', 'hgh-jingshan'], ['sha', 'sha-suzhou'], ['ckg', 'ckg-wulong']]
+              .forEach(([stopId, actId]) => { if (st.activeActs[stopId]) st.activeActs[stopId][actId] = true; });
+            if (st.rest && st.rest.ckg === 1) st.rest.ckg = 0;
+          };
+          addTrips(modeId === 'aktuell' ? merged : merged.modeCache.aktuell);
+        }
+        merged.museumPick = 8;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
@@ -4751,7 +4768,8 @@
       state.modeCache[state.routeMode] = {
         days: { ...state.days },
         rest: { ...state.rest },
-        selectedStopId: state.selectedStopId
+        selectedStopId: state.selectedStopId,
+        trips: tripIds().filter(([stopId, id]) => state.activeActs[stopId][id]).map(([, id]) => id)
       };
       const cached = state.modeCache[targetMode];
       const def = createDefaultState(targetMode);
@@ -4759,6 +4777,9 @@
       state.days = cached ? { ...def.days, ...cached.days } : { ...def.days };
       state.rest = cached ? { ...def.rest, ...cached.rest } : { ...def.rest };
       state.selectedStopId = cached ? cached.selectedStopId : def.selectedStopId;
+      // Tagestrips je Route getrennt merken
+      const trips = (cached && cached.trips) || ROUTE_MODES[targetMode].defaultActs || [];
+      tripIds().forEach(([stopId, id]) => { state.activeActs[stopId][id] = trips.includes(id); });
       delete state.beforePlan;
       saveState();
       renderAll();
