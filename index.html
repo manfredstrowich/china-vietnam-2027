@@ -44,7 +44,7 @@
     }
 
     /* ============================================================
-       AUTHENTIC iOS 26 LIQUID GLASS SURFACES
+       AUTHENTIC iOS 26 SURFACES
        Translucent specular glass that visibly refracts live map tiles
        ============================================================ */
     .liquid-glass {
@@ -132,7 +132,7 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.22);
       transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
     }
-    .ios-switch input:checked + .ios-slider { background: #34c759; }
+    .ios-switch input:checked + .ios-slider { background: #00875a; }
     .ios-switch input:checked + .ios-slider::before { transform: translateX(18px); }
 
     /* Draggable Apple Maps Bottom Sheet (Mobile) & Floating Side Sheet (Desktop) */
@@ -183,8 +183,8 @@
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .city-pill-marker.selected {
-      border-color: #007aff;
-      box-shadow: 0 6px 20px rgba(0,122,255,0.34);
+      border-color: #177191;
+      box-shadow: 0 6px 20px rgba(23,113,145,0.34);
       transform: translate(-50%, -50%) scale(1.06);
     }
     .city-num {
@@ -202,22 +202,22 @@
     }
     .poi-dot-marker.selected-poi {
       transform: translate(-50%, -50%) scale(1.28);
-      box-shadow: 0 0 0 5px rgba(0,122,255,0.28), 0 4px 14px rgba(15,23,42,0.35);
+      box-shadow: 0 0 0 5px rgba(23,113,145,0.28), 0 4px 14px rgba(15,23,42,0.35);
     }
     .hub-pin-marker {
       width: 24px; height: 24px; border-radius: 7px;
-      background: #007aff; color: #fff;
+      background: #177191; color: #fff;
       display: flex; align-items: center; justify-content: center;
       border: 2px solid #ffffff;
-      box-shadow: 0 3px 10px rgba(0,122,255,0.34);
+      box-shadow: 0 3px 10px rgba(23,113,145,0.34);
       transform: translate(-50%, -50%);
     }
     .sleep-pin-marker {
       width: 30px; height: 30px; border-radius: 999px;
-      background: #5856d6; color: #fff;
+      background: #177191; color: #fff;
       display: flex; align-items: center; justify-content: center;
       border: 2.5px solid #ffffff;
-      box-shadow: 0 4px 14px rgba(88,86,214,0.45);
+      box-shadow: 0 4px 14px rgba(23,113,145,0.45);
       transform: translate(-50%, -50%);
     }
     .leaflet-div-icon { background: transparent !important; border: none !important; }
@@ -263,10 +263,10 @@
       position: relative;
       margin: -2px 0 -2px 14px;
       padding: 8px 10px 8px 12px;
-      border-left: 2.5px dashed rgba(0, 122, 255, 0.35);
+      border-left: 2.5px dashed rgba(23,113,145, 0.35);
     }
-    .leg-connector.rail { border-left-color: rgba(255, 59, 48, 0.42); }
-    .leg-connector.shuttle { border-left-color: rgba(52, 199, 89, 0.48); }
+    .leg-connector.rail { border-left-color: rgba(197,14,31, 0.42); }
+    .leg-connector.shuttle { border-left-color: rgba(0,135,90, 0.48); }
     .leg-chip {
       padding: 4px 8px;
       border-radius: 10px;
@@ -282,19 +282,19 @@
     }
     .leg-chip:hover { background: rgba(255, 255, 255, 0.85); }
     .leg-chip.active {
-      background: #007aff;
+      background: #177191;
       color: #ffffff;
-      border-color: #007aff;
-      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.28);
+      border-color: #177191;
+      box-shadow: 0 2px 8px rgba(23,113,145, 0.28);
     }
     .leg-chip.rail.active {
-      background: #d70015;
-      border-color: #d70015;
+      background: #c50e1f;
+      border-color: #c50e1f;
       box-shadow: 0 2px 8px rgba(215, 0, 21, 0.25);
     }
     .leg-chip.shuttle.active {
-      background: #15803d;
-      border-color: #15803d;
+      background: #00875a;
+      border-color: #00875a;
       box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
     }
 
@@ -324,8 +324,8 @@
       color: #0f172a;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
     }
-    .tier-btn.active.save { color: #15803d; }
-    .tier-btn.active.high { color: #c2410c; }
+    .tier-btn.active.save { color: #00875a; }
+    .tier-btn.active.high { color: #8f5f00; }
     details.budget-acc > summary {
       list-style: none;
       cursor: pointer;
@@ -381,12 +381,12 @@
       z-index: 3;
       letter-spacing: -0.01em;
     }
-    .tl-seg.onsite { background: linear-gradient(180deg, #22c55e, #16a34a); }
-    .tl-seg.flight { background: linear-gradient(180deg, #0ea5e9, #007aff); }
-    .tl-seg.rail { background: linear-gradient(180deg, #f43f5e, #dc2626); }
-    .tl-seg.night { background: linear-gradient(180deg, #6366f1, #4f46e5); }
-    .tl-seg.bus { background: linear-gradient(180deg, #fb923c, #ea580c); }
-    .tl-seg.ferry { background: linear-gradient(180deg, #22d3ee, #0891b2); }
+    .tl-seg.onsite { background: linear-gradient(180deg, #00875a, #00875a); }
+    .tl-seg.flight { background: linear-gradient(180deg, #177191, #177191); }
+    .tl-seg.rail { background: linear-gradient(180deg, #177191, #177191); }
+    .tl-seg.night { background: linear-gradient(180deg, #1b2228, #1b2228); }
+    .tl-seg.bus { background: linear-gradient(180deg, #177191, #177191); }
+    .tl-seg.ferry { background: linear-gradient(180deg, #177191, #177191); }
     .tl-seg.buffer {
       background: repeating-linear-gradient(
         -45deg,
@@ -395,7 +395,7 @@
         rgba(245, 158, 11, 0.18) 4px,
         rgba(245, 158, 11, 0.18) 8px
       );
-      color: #92400e;
+      color: #5c6268;
       border: 1px solid rgba(217, 119, 6, 0.35);
       z-index: 2;
     }
@@ -406,18 +406,125 @@
       flex-shrink: 0;
     }
   </style>
+<style>
+/* Helle Tafel, abgeglichen mit den Ilmer-Erklärvideos (28.12.2026) */
+:root{--grund:#f4f5f4;--blatt:#fff;--flaeche:#eceff1;--raster:#e2e5e4;--kante:#b2b8bc;--leise:#5c6268;--tinte:#1b2228;--blau:#177191;--rot:#c50e1f;--gruen:#00875a;--ocker:#8f5f00;--sw:448px}
+html,body{font-family:Bahnschrift,"DIN Alternate","Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--tinte);background:var(--grund);font-variant-numeric:tabular-nums}
+button,input{font-family:inherit}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+.leaflet-tile-pane{filter:grayscale(.85) contrast(.92) brightness(1.06)}
+#map{background:var(--flaeche)}
+/* feste Flächen statt Glas */
+.liquid-glass,.liquid-pill,.liquid-card,.liquid-seg-bg,.liquid-seg-active,.city-pill-marker{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.liquid-glass{background:var(--blatt);border:1px solid var(--kante)}
+.liquid-pill{background:var(--blatt);border:1px solid var(--kante)}
+.liquid-card{background:var(--blatt);border:1px solid var(--raster)}
+.liquid-seg-bg{background:var(--flaeche)}
+.liquid-seg-active{background:var(--tinte);color:#fff}
+#sheet .bg-white\/40,#sheet .bg-white\/55{background:var(--grund)}
+.city-pill-marker{background:var(--blatt);border:1.5px solid var(--tinte);color:var(--tinte);font-size:13px}
+.city-pill-marker.selected{border-color:var(--blau);border-width:2.5px}
+.city-pill-marker.nur-nr{padding:3px;gap:0}.city-pill-marker.nur-nr>span:not(.city-num){display:none}
+.city-num{font-size:12px}
+.poi-dot-marker,.hub-pin-marker,.sleep-pin-marker{box-shadow:0 0 0 1px var(--tinte)!important}
+/* Lesbarkeit */
+#sheet [class*="text-[9"],#sheet [class*="text-[10"]{font-size:12.5px!important}
+#sheet [class*="text-[11"]{font-size:13px!important}
+#sheet .text-xs,#poi-popup-card,#alerts-drawer,#btn-status-pill{font-size:14px!important;line-height:1.4}
+#sheet .leg-chip,#sheet .tier-btn{font-size:12.5px}
+#sheet .opacity-65:not(.hero-photo-wrap *),#sheet .opacity-70:not(.hero-photo-wrap *),#sheet .opacity-75:not(.hero-photo-wrap *),#sheet .opacity-60{opacity:1;color:var(--leise)}
+#sheet .uppercase{text-transform:none;letter-spacing:0;font-size:16px!important;color:var(--tinte)!important}
+.leg-chip,.tier-btn{background:var(--blatt);border:1px solid var(--kante);color:var(--tinte)}
+.leg-chip.active,.leg-chip.rail.active,.leg-chip.shuttle.active{background:var(--tinte);border-color:var(--tinte);box-shadow:none}
+.tier-btn.active{background:var(--tinte);color:#fff!important;box-shadow:none}
+.leg-connector,.leg-connector.rail,.leg-connector.shuttle{border-left:2px solid var(--kante)}
+.tl-seg{background-image:none!important;font-size:11px}
+.tl-seg.onsite{background-color:var(--gruen)}.tl-seg.flight,.tl-seg.rail,.tl-seg.bus,.tl-seg.ferry{background-color:var(--blau)}.tl-seg.night{background-color:var(--tinte)}
+.tl-seg.buffer{background-color:var(--kante)!important;border:0;color:var(--tinte)}
+.hero-photo-wrap{box-shadow:none!important}
+/* Aktivitäten */
+.akt-kopf{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:16px;margin:18px 0 4px}
+.akt-kopf small{font-weight:400;font-size:13px;color:var(--leise)}
+.akt{display:grid;grid-template-columns:22px 60px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--raster)}
+.akt input{width:20px;height:20px;accent-color:var(--blau);cursor:pointer}
+.akt-bild{width:60px;height:46px;object-fit:cover;background:var(--flaeche);display:flex;align-items:center;justify-content:center;color:var(--leise)}
+.akt-bild svg{width:22px;height:22px}
+.akt-t{font-weight:600;font-size:15px;line-height:1.25;text-wrap:balance}
+.akt-m{font-size:13px;color:var(--leise);margin-top:2px}
+.akt label{cursor:pointer;min-width:0}
+.akt-pin{min-width:44px;min-height:44px;color:var(--blau);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.akt-pin svg{width:20px;height:20px}
+details.mehr>summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:600;font-size:15px;color:var(--blau);min-height:44px}
+details.mehr>summary::after{content:" anzeigen"}details.mehr[open]>summary::after{content:" ausblenden"}
+/* ===== A: Tafel – angedocktes Blatt, nur Linien ===== */
+[class*="rounded"]:not(.city-num):not(.w-1\.5):not(.ios-slider){border-radius:2px!important}
+.city-pill-marker{border-radius:2px}.hero-photo-wrap,.leg-chip,.tl-track,.tl-seg{border-radius:0}
+#sheet .liquid-card{border:0;border-bottom:1px solid var(--raster);padding-left:0;padding-right:0}
+#sheet .stop-row{padding:12px 0}
+#sheet .stop-row.ring-2{box-shadow:inset 4px 0 0 var(--blau)!important;padding-left:14px}
+#sheet .liquid-seg-bg:has(#tab-route){background:none;border-bottom:1px solid var(--kante);padding:0}
+#tab-route,#tab-timeline,#tab-stop,#tab-budget{font-size:15px;padding:10px 0;color:var(--tinte);opacity:1}
+#tab-route.liquid-seg-active,#tab-timeline.liquid-seg-active,#tab-stop.liquid-seg-active,#tab-budget.liquid-seg-active{background:none;color:var(--blau);box-shadow:inset 0 -3px 0 var(--blau)!important}
+@media(min-width:1024px){body{--sw:464px}#sheet{top:0;left:0;bottom:0;width:448px;border-radius:0;border-width:0 1px 0 0}}
+
+.city-pill-marker{width:max-content}
+@media(max-width:1023px){.fixed.right-3.top-16{z-index:390!important}#sheet{border-radius:14px 14px 0 0;left:0;right:0;bottom:0}}
+
+#sheet .tier-btn.active *,#sheet .leg-chip.active *{color:#fff!important}
+
+/* Titel und Zeiten wie in den Videos */
+#sheet #detail-name{font-size:34px;font-weight:600;letter-spacing:-.01em;white-space:normal}
+#budget-grand-total{font-size:44px!important;font-weight:600!important}
+.klapp-titel{font-size:19px;font-weight:600;color:var(--tinte);cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px}
+.klapp-titel::before{content:"";width:8px;height:8px;margin-left:3px;border:solid var(--blau);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);flex:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.klapp-titel[aria-expanded="false"]::before{transform:rotate(-45deg)}
+.klapp-zu>*:not(.klapp-kopf){display:none!important}
+.klapp-zu .klapp-kopf>*:not(.klapp-titel):not(:has(.klapp-titel)){display:none!important}
+#view-budget>div,#view-stop>div:not(.hero-photo-wrap){border-bottom:1px solid var(--raster)}
+.akt-kopf{font-size:15px;margin-top:10px}
+.zeit{font-family:Consolas,"JetBrains Mono",monospace;font-size:14px}
+#btn-menue svg,#btn-karte-zu svg{width:20px;height:20px}
+.knoepfe-zu>*:not(#btn-karte-zu){display:none!important}
+body.menue-zu{--sw:16px}
+body.menue-zu #sheet{display:none}
+/* Markierung: graues Band mit Balken links */
+#sheet .stop-row.ring-2{background:var(--flaeche)!important;box-shadow:inset 4px 0 0 var(--blau)!important}
+.akt:not(:has(input:checked)) .akt-t{color:var(--leise)}
+.tier-btn.active,.leg-chip.active,.leg-chip.rail.active,.leg-chip.shuttle.active{background:var(--flaeche);border-color:var(--kante);box-shadow:inset 4px 0 0 var(--blau)}
+#sheet .tier-btn.active,#sheet .tier-btn.active *,#sheet .leg-chip.active,#sheet .leg-chip.active *{color:var(--tinte)!important}
+.tier-btn{min-height:40px}
+/* Stationslinie */
+#stops-list>*{margin-top:0!important}
+#sheet #stops-list .stop-row{position:relative;padding:12px 10px 12px 46px;border:0}
+#stops-list>.stop-row::before,#stops-list>.leg-connector::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:4px;background:var(--blau)}
+#stops-list>.stop-row:first-child::before{top:36px}
+#stops-list>.stop-row::after{content:"";position:absolute;left:12px;top:27px;width:18px;height:18px;border-radius:50%;background:var(--blatt);border:4px solid var(--tinte)}
+#stops-list>.stop-row.ring-2::after{background:var(--blau);border-color:var(--blau)}
+#stops-list>.leg-connector{position:relative;margin:0;border:0!important;padding:4px 10px 6px 46px}
+#stops-list>.leg-connector::before{background:repeating-linear-gradient(var(--blau) 0 6px,var(--blatt) 6px 11px)}
+#stops-list .stop-row .truncate.font-bold{font-size:18px!important}
+#stops-list>.stop-row>div:nth-child(2){display:none}#stops-list>.stop-row.ring-2>div:nth-child(2){display:grid}
+#sheet #stops-list details.mehr .stop-row{padding-left:0}
+.leg-kopf{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;gap:10px;align-items:center;min-height:40px;font-size:14px;list-style:none}
+summary.leg-kopf{cursor:pointer}.leg-kopf::-webkit-details-marker{display:none}
+.leg-preis{text-align:right;color:var(--blau);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{content:""}
+#tl-summary-chips span{background:var(--flaeche)!important;color:var(--tinte)!important}
+</style>
 </head>
 <body>
   <!-- FULLSCREEN REAL STREET MAP (LEAFLET + CARTODB VOYAGER) -->
   <div id="map"></div>
 
-  <!-- TOP FLOATING LIQUID GLASS STATUS BAR -->
-  <div class="fixed top-3 left-3 right-3 lg:left-[448px] lg:right-4 z-[450] pointer-events-none flex flex-col gap-2"
+  <!-- TOP FLOATING STATUS BAR -->
+  <div class="fixed top-3 left-3 right-3 lg:left-[var(--sw)] lg:right-4 z-[450] pointer-events-none flex flex-col gap-2"
        style="padding-top: env(safe-area-inset-top, 0px);">
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <button id="btn-menue" class="pointer-events-auto liquid-pill w-11 h-11 flex items-center justify-center shrink-0 cursor-pointer" aria-controls="sheet"></button>
       <button id="btn-status-pill"
               class="pointer-events-auto liquid-pill rounded-full px-3.5 py-2 flex items-center gap-2 text-xs cursor-pointer max-w-full transition active:scale-[0.98]">
-        <span id="status-dot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#34c759;"></span>
+        <span id="status-dot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#00875a;"></span>
         <span class="font-bold tracking-tight truncate">China &amp; Vietnam</span>
         <span class="opacity-30">|</span>
         <span id="pill-nights" class="font-semibold tabular-nums shrink-0">43/43 N.</span>
@@ -430,7 +537,7 @@
 
       <button id="btn-overview-pill"
               class="hidden pointer-events-auto liquid-pill rounded-full px-3 py-2 text-xs font-bold flex items-center gap-1 cursor-pointer transition active:scale-95 shrink-0"
-              style="color:#007aff;">
+              style="color:#177191;">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         <span>Übersicht</span>
       </button>
@@ -441,30 +548,30 @@
          class="hidden pointer-events-auto liquid-glass rounded-3xl p-3.5 text-xs space-y-2.5 max-w-md">
       <div class="flex items-center justify-between">
         <span id="alerts-title" class="font-bold text-[13px]">Reise-Checks (26.08. – 11.10.2027)</span>
-        <button id="btn-close-alerts" class="font-semibold px-2 py-0.5 cursor-pointer" style="color:#007aff;">Fertig</button>
+        <button id="btn-close-alerts" class="font-semibold px-2 py-0.5 cursor-pointer" style="color:#177191;">Fertig</button>
       </div>
       <div id="alerts-list" class="space-y-1.5"></div>
       <div class="pt-2 border-t border-black/10 flex flex-wrap items-center gap-2">
         <button id="btn-hanoi-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
-                style="background:rgba(52,199,89,0.18);color:#15803d;">
+                style="background:rgba(0,135,90,0.18);color:#00875a;">
           + Hanoi (2 T.) testen
         </button>
         <button id="btn-dat-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
-                style="background:rgba(52,199,89,0.14);color:#15803d;"></button>
+                style="background:rgba(0,135,90,0.14);color:#00875a;"></button>
         <button id="btn-gln-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
-                style="background:rgba(52,199,89,0.14);color:#15803d;"></button>
+                style="background:rgba(0,135,90,0.14);color:#00875a;"></button>
         <button id="btn-ckg-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
-                style="background:rgba(255,59,48,0.12);color:#b02e24;"></button>
+                style="background:rgba(197,14,31,0.12);color:#c50e1f;"></button>
         <button id="btn-spa-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
-                style="background:rgba(52,199,89,0.18);color:#15803d;"></button>
+                style="background:rgba(0,135,90,0.18);color:#00875a;"></button>
         <button id="btn-bali-quick"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition active:scale-95"
-                style="background:rgba(0,122,255,0.14);color:#0055c4;"></button>
+                style="background:rgba(23,113,145,0.14);color:#177191;"></button>
         <button id="btn-reset"
                 class="px-3 py-1.5 rounded-full text-xs font-semibold opacity-80 hover:opacity-100 cursor-pointer liquid-card">
           SB-Standard
@@ -473,9 +580,10 @@
     </div>
   </div>
 
-  <!-- RIGHT-EDGE FLOATING LIQUID GLASS MAP CONTROLS -->
+  <!-- RIGHT-EDGE FLOATING MAP CONTROLS -->
   <div class="fixed right-3 top-16 z-[440] flex flex-col gap-2.5"
        style="padding-top: env(safe-area-inset-top, 0px);">
+    <button id="btn-karte-zu" class="liquid-pill w-11 h-11 flex items-center justify-center cursor-pointer"></button>
     <div class="liquid-pill rounded-2xl flex flex-col overflow-hidden w-11">
       <button id="btn-zoom-in" class="h-11 flex items-center justify-center active:bg-black/10 cursor-pointer" aria-label="Reinzoomen">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -488,25 +596,25 @@
 
     <button id="btn-map-overview" class="liquid-pill rounded-2xl w-11 h-11 flex items-center justify-center active:scale-95 transition cursor-pointer"
             title="Gesamtroute" aria-label="Gesamtroute">
-      <svg class="w-4 h-4" style="color:#007aff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      <svg class="w-4 h-4" style="color:#177191;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
     </button>
 
     <button id="btn-map-style" class="liquid-pill rounded-2xl w-11 h-11 flex flex-col items-center justify-center active:scale-95 transition cursor-pointer text-[9.5px] font-bold leading-none gap-0.5"
             title="Kartenstil wechseln (Straße / OSM / Satellit)" aria-label="Kartenstil">
-      <svg class="w-4 h-4" style="color:#5856d6;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <svg class="w-4 h-4" style="color:#177191;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
       <span id="map-style-lbl">Karte</span>
     </button>
 
     <button id="btn-map-saved" class="liquid-pill rounded-2xl w-11 h-11 flex flex-col items-center justify-center active:scale-95 transition cursor-pointer text-[9.5px] font-bold leading-none gap-0.5"
             title="Google-Merkliste ein- oder ausblenden" aria-label="Google-Merkliste ein- oder ausblenden" aria-pressed="false">
-      <svg class="w-4 h-4" style="color:#af52de;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <svg class="w-4 h-4" style="color:#5c6268;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       <span>Ideen</span>
     </button>
   </div>
 
-  <!-- FLOATING LIQUID GLASS POI DETAIL CARD (Opens when tapping ANY Pin on Map — ZERO Text Clutter!) -->
+  <!-- FLOATING POI DETAIL CARD (Opens when tapping ANY Pin on Map — ZERO Text Clutter!) -->
   <div id="poi-popup-card"
-       class="hidden fixed left-3 right-3 lg:left-[448px] lg:right-auto lg:w-[360px] z-[450] liquid-glass rounded-3xl overflow-hidden text-xs transition"
+       class="hidden fixed left-3 right-3 lg:left-[var(--sw)] lg:right-auto lg:w-[360px] z-[450] liquid-glass rounded-3xl overflow-hidden text-xs transition"
        style="bottom: calc(44dvh + 18px);">
     <div id="poi-photo-wrap" class="hidden relative w-full h-28 bg-slate-200 overflow-hidden">
       <img id="poi-photo" src="" alt="" class="w-full h-full object-cover block" loading="lazy" />
@@ -520,7 +628,7 @@
         </div>
         <div id="poi-title" class="font-bold text-[14px] mt-1 leading-snug"></div>
         <p id="poi-tip" class="opacity-80 mt-0.5 leading-snug"></p>
-        <a id="poi-link" class="hidden inline-block mt-1.5 font-bold" style="color:#007aff;" target="_blank" rel="noopener noreferrer">In Google Maps öffnen</a>
+        <a id="poi-link" class="hidden inline-block mt-1.5 font-bold" style="color:#177191;" target="_blank" rel="noopener noreferrer">In Google Maps öffnen</a>
       </div>
       <button id="btn-close-poi" class="w-7 h-7 rounded-full liquid-card flex items-center justify-center shrink-0 font-bold opacity-70 cursor-pointer">✕</button>
     </div>
@@ -537,9 +645,9 @@
   <!-- LIMIT FEEDBACK TOAST -->
   <div id="limit-toast"
        class="fixed top-16 left-1/2 -translate-x-1/2 z-[500] pointer-events-none opacity-0 -translate-y-2 liquid-pill rounded-full px-4 py-2 text-xs font-bold text-center whitespace-nowrap"
-       style="color:#c96a00;"></div>
+       style="color:#8f5f00;"></div>
 
-  <!-- LIQUID GLASS DRAGGABLE BOTTOM SHEET (Mobile) / FLOATING SIDEBAR (Desktop) -->
+  <!-- DRAGGABLE BOTTOM SHEET (Mobile) / FLOATING SIDEBAR (Desktop) -->
   <aside id="sheet" class="liquid-glass" style="height: 43dvh;">
     <div id="sheet-grabber-area" class="pt-2.5 pb-1.5 flex flex-col items-center cursor-ns-resize touch-none select-none shrink-0">
       <div class="w-10 h-1.5 rounded-full bg-black/20"></div>
@@ -571,23 +679,25 @@
 
       <!-- TAB 1: ROUTE LIST WITH THUMBNAIL PHOTOS & SLIDERS -->
       <div id="view-route" class="space-y-2">
+        <details class="mehr umbau"><summary>Route umbauen</summary><div class="space-y-2">
         <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-3 text-[11px] font-bold">
           <button id="btn-mode-fam" class="py-1.5 rounded-xl transition cursor-pointer">Neu: 23.08. (48 N.)</button>
           <button id="btn-mode-std" class="py-1.5 rounded-xl transition cursor-pointer">Alt: ab HKG (45 N.)</button>
           <button id="btn-mode-alt" class="py-1.5 rounded-xl transition cursor-pointer">Alt: 30.08. (41 N.)</button>
         </div>
-        <div id="route-mode-note" class="hidden liquid-card rounded-2xl px-3 py-2 text-[11px] leading-snug"></div>
+        <details class="mehr"><summary>Route in Worten</summary><div id="route-mode-note" class="hidden liquid-card rounded-2xl px-3 py-2 text-[11px] leading-snug"></div></details>
         <div class="flex items-center justify-between text-xs pb-0.5">
           <span class="font-semibold opacity-75">Ort antippen → Details</span>
           <span class="flex flex-wrap justify-end items-center gap-x-2.5 gap-y-1">
-            <button id="btn-dat-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
-            <button id="btn-gln-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
-            <button id="btn-ckg-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
-            <button id="btn-hanoi-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
-            <button id="btn-spa-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
-            <button id="btn-bali-inline" class="font-bold cursor-pointer" style="color:#007aff;"></button>
+            <button id="btn-dat-inline" class="font-bold cursor-pointer" style="color:#177191;"></button>
+            <button id="btn-gln-inline" class="font-bold cursor-pointer" style="color:#177191;"></button>
+            <button id="btn-ckg-inline" class="font-bold cursor-pointer" style="color:#177191;"></button>
+            <button id="btn-hanoi-inline" class="font-bold cursor-pointer" style="color:#177191;"></button>
+            <button id="btn-spa-inline" class="font-bold cursor-pointer" style="color:#177191;"></button>
+            <button id="btn-bali-inline" class="font-bold cursor-pointer" style="color:#177191;"></button>
           </span>
         </div>
+        </div></details>
         <div id="stops-list" class="space-y-2"></div>
       </div>
 
@@ -596,7 +706,7 @@
         <div class="liquid-card rounded-2xl p-3 space-y-2">
           <div class="flex items-baseline justify-between gap-2">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider opacity-65">Zeitbilanz (Wachzeit 08–21 Uhr)</div>
+              <div class="klapp-titel" data-klapp="zeit-bilanz" data-auf>Zeitbilanz</div>
               <div class="text-lg font-extrabold tracking-tight tabular-nums mt-0.5" id="tl-summary-headline">–</div>
             </div>
             <div class="text-right text-[11px] tabular-nums" id="tl-summary-right"></div>
@@ -607,20 +717,20 @@
 
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="text-[11px] font-bold uppercase tracking-wider opacity-65">24h-Reise-Zeitachse</div>
+            <div class="klapp-titel" data-klapp="zeit-achse" data-auf>24h-Reise-Zeitachse</div>
             <div class="liquid-seg-bg rounded-xl p-0.5 grid grid-cols-2 text-[10.5px] font-bold">
               <button id="btn-tl-compact" type="button" class="px-2.5 py-1 rounded-lg transition cursor-pointer">Kompakt</button>
               <button id="btn-tl-all" type="button" class="px-2.5 py-1 rounded-lg transition cursor-pointer">Alle Tage</button>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] opacity-75 px-0.5">
-            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#16a34a;"></span>Vor Ort (08–21h)</span>
-            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#007aff;"></span>Flug</span>
-            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#dc2626;"></span>Zug</span>
-            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#4f46e5;"></span>Nachtfahrt</span>
-            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#ea580c;"></span>Bus</span>
-            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#0891b2;"></span>Fähre</span>
-            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#f59e0b;"></span>Puffer</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#00875a;"></span>Vor Ort (08–21h)</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#177191;"></span>Flug</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#177191;"></span>Zug</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#1b2228;"></span>Nachtfahrt</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#177191;"></span>Bus</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#177191;"></span>Fähre</span>
+            <span class="inline-flex items-center gap-1"><span class="tl-dot" style="background:#b2b8bc;"></span>Puffer</span>
           </div>
           <div class="liquid-card rounded-2xl overflow-hidden">
             <div class="px-3 py-1.5 border-b border-black/10 bg-white/40 flex justify-between text-[9.5px] font-bold opacity-65 tabular-nums">
@@ -631,7 +741,7 @@
         </div>
 
         <div class="space-y-1.5">
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65">Echte Zeit vor Ort je Stopp (antippen → Ort)</div>
+          <div class="klapp-titel" data-klapp="zeit-stopps">Echte Zeit vor Ort je Stopp</div>
           <div id="tl-stops-bars" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
         </div>
       </div>
@@ -648,7 +758,7 @@
             <div class="flex items-center gap-1.5 pointer-events-auto">
               <span id="detail-photo-counter" class="px-2 py-1 rounded-full text-[10.5px] font-bold backdrop-blur-md bg-black/45 text-white tabular-nums">1/3</span>
               <button id="btn-zoom-selected"
-                      class="px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md bg-white/85 text-[#007aff] cursor-pointer active:scale-95 transition">
+                      class="px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md bg-white/85 text-[#177191] cursor-pointer active:scale-95 transition">
                 Auf Karte
               </button>
             </div>
@@ -671,6 +781,7 @@
 
         <!-- Sliders + 100% Optimal Score Card -->
         <div class="liquid-card rounded-2xl p-3 space-y-2.5">
+          <div class="klapp-titel" data-klapp="ort-tage" data-auf>Tage und Auslastung</div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <div class="flex items-center justify-between text-xs mb-1">
@@ -691,7 +802,7 @@
           <div class="pt-2 border-t border-black/10">
             <div class="flex items-center justify-between text-xs mb-1">
               <span class="font-semibold">Echte Netto-Zeit vor Ort <span class="font-normal opacity-65">(08–21 Uhr)</span></span>
-              <span id="detail-net-time-val" class="font-extrabold tabular-nums" style="color:#007aff;"></span>
+              <span id="detail-net-time-val" class="font-extrabold tabular-nums" style="color:#177191;"></span>
             </div>
             <div id="detail-net-breakdown" class="grid grid-cols-3 gap-1.5 text-[10.5px] tabular-nums"></div>
           </div>
@@ -709,26 +820,28 @@
           </div>
         </div>
 
-        <!-- Compact Sleep Zone Pill -->
+        <div>
+        <div class="klapp-titel" data-klapp="ort-schlafen">Unterkunft</div>
         <button id="btn-focus-sleep" class="w-full text-left liquid-card rounded-2xl p-3 flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] transition">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0" style="background:#5856d6;">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0" style="background:#177191;">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
             </span>
             <div class="min-w-0">
-              <div class="text-[11px] font-bold" style="color:#5856d6;">Schlaf-Zone · <span id="detail-sleep-cost"></span></div>
+              <div class="text-[11px] font-bold" style="color:#177191;">Schlaf-Zone · <span id="detail-sleep-cost"></span></div>
               <div id="detail-sleep-area" class="font-bold text-xs truncate"></div>
             </div>
           </div>
-          <span class="text-xs font-bold shrink-0" style="color:#007aff;">Pin</span>
+          <span class="text-xs font-bold shrink-0" style="color:#177191;">Pin</span>
         </button>
-        <div id="detail-stay"></div>
+        <div id="detail-stay" class="mt-2"></div>
+        </div>
 
         <!-- Clean Scannable Activities List -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider opacity-65">Aktivitäten (Tippen = An/Aus)</span>
-            <div class="flex items-center gap-2 text-xs font-bold" style="color:#007aff;">
+            <span class="klapp-titel" data-klapp="ort-akt" data-auf>Aktivitäten</span>
+            <div class="flex items-center gap-2 text-xs font-bold" style="color:#177191;">
               <button id="btn-only-must" class="cursor-pointer">Nur Pflicht</button>
               <span class="opacity-30">·</span>
               <button id="btn-all-acts" class="cursor-pointer">Alle</button>
@@ -739,7 +852,10 @@
         </div>
 
         <!-- Interactive Next Leg / Train Selector -->
+        <div>
+        <div class="klapp-titel" data-klapp="ort-weiter" data-auf>Weiterreise</div>
         <div id="detail-next-leg" class="liquid-card rounded-2xl p-3 text-xs space-y-2"></div>
+        </div>
       </div>
 
       <!-- TAB 3: BUDGET & OPTIONS -->
@@ -773,46 +889,56 @@
             </div>
             <div id="budget-span" class="text-[11px] opacity-70 mt-1.5 tabular-nums"></div>
             <div class="grid grid-cols-2 gap-1.5 mt-2.5">
-              <button id="btn-budget-all-low" type="button" class="py-1.5 px-2 rounded-xl text-[11px] font-bold cursor-pointer transition active:scale-[0.98]" style="background:rgba(52,199,89,0.18);color:#15803d;">Alles sparsam</button>
+              <button id="btn-budget-all-low" type="button" class="py-1.5 px-2 rounded-xl text-[11px] font-bold cursor-pointer transition active:scale-[0.98]" style="background:rgba(0,135,90,0.18);color:#00875a;">Alles sparsam</button>
               <button id="btn-budget-all-base" type="button" class="py-1.5 px-2 rounded-xl text-[11px] font-bold cursor-pointer transition active:scale-[0.98]" style="background:rgba(15,23,42,0.08);color:#334155;">Standard-Basis</button>
             </div>
-            <button id="btn-save-plan" type="button" class="mt-1.5 w-full py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer transition active:scale-[0.99] opacity-85 hover:opacity-100" style="background:rgba(0,122,255,0.11);color:#005ec4;"></button>
+            <button id="btn-save-plan" type="button" class="mt-1.5 w-full py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer transition active:scale-[0.99] opacity-85 hover:opacity-100" style="background:rgba(23,113,145,0.11);color:#005ec4;"></button>
           </div>
         </div>
 
+        <div class="liquid-card rounded-2xl p-3 text-xs space-y-1.5">
+          <div class="klapp-titel" data-klapp="b-zimmer" data-auf>Zimmer Peking bis Shanghai</div>
+          <div class="tier-seg">
+            <button type="button" class="tier-btn" data-group-size="4">Zu viert</button>
+            <button type="button" class="tier-btn" data-group-size="5e">Zu fünft, jeder sein Zimmer</button>
+            <button type="button" class="tier-btn" data-group-size="5">Zu fünft, alles geteilt</button>
+          </div>
+          <div class="text-[11px] opacity-70">Stand der Preise: Zimmer 28.12.2026, nicht gebucht. Langstrecke ist dein Ziel, kein gefundener Preis. Kosten der neuen optionalen Orte sind grob geschätzt.</div>
+        </div>
+
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Mit Eltern unterwegs (An/Aus-Hebel)</div>
+          <div class="klapp-titel" data-klapp="b-eltern" data-auf>Mit Eltern unterwegs</div>
           <div id="budget-parents-list" class="liquid-card rounded-2xl overflow-hidden text-xs"></div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Kostenstufen direkt wählen</div>
+          <div class="klapp-titel" data-klapp="b-stufen">Kostenstufen direkt wählen</div>
           <div id="budget-tiers-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Nachtzüge, Fähren & Shuttles</div>
+          <div class="klapp-titel" data-klapp="b-shuttle">Nachtzüge, Fähren & Shuttles</div>
           <div id="budget-shuttles-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Weitere Sparhebel</div>
+          <div class="klapp-titel" data-klapp="b-spar">Weitere Sparhebel</div>
           <div id="budget-save-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Extras (kosten mehr)</div>
+          <div class="klapp-titel" data-klapp="b-extra">Extras</div>
           <div id="budget-options-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden"></div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Kosten je Ort (teuerster zuerst)</div>
+          <div class="klapp-titel" data-klapp="b-orte">Kosten je Ort</div>
           <div id="budget-stops-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
           <div class="text-[10.5px] opacity-60 mt-1 px-1">Zimmer, Essen, Eintritt und Fahrten im Ort. „Streichen spart“ zählt die An- und Weiterreise mit und verlegt die Nächte nach Côn Đảo (bzw. Saigon).</div>
         </div>
 
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Alle Kosten im Detail (antippen zum Aufklappen)</div>
+          <div class="klapp-titel" data-klapp="b-detail" data-auf>Alle Kosten im Detail</div>
           <div id="budget-breakdown-list" class="liquid-card rounded-2xl divide-y divide-black/10 overflow-hidden text-xs"></div>
         </div>
       </div>
@@ -824,6 +950,21 @@
     // =========================================================================
     // 1. MASTER DATA WITH VERIFIED WIKIMEDIA PHOTOS & REAL GPS COORDINATES
     // =========================================================================
+
+    const sv = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+    const SYM = {
+      pin: sv('<path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/>'),
+      museum: sv('<path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>'),
+      natur: sv('<path d="M12 21v-9M12 12c0-5 3-8 8-8 0 5-3 8-8 8zM12 15c0-3-2.5-5-7-5 0 3.5 2.5 5 7 5z"/>'),
+      bad: sv('<path d="M3 14c2 0 2 1.5 4.5 1.5S10 14 12 14s2 1.5 4.5 1.5S19 14 21 14M3 19c2 0 2 1.5 4.5 1.5S10 19 12 19s2 1.5 4.5 1.5S19 19 21 19M8 10c-1.5-2 1.5-3 0-5M13 10c-1.5-2 1.5-3 0-5"/>'),
+      technik: sv('<rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
+      abend: sv('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'),
+      ort: sv('<rect x="4" y="4" width="16" height="16"/><path d="M4 16l5-5 4 4 3-3 4 4"/>')
+    };
+    const ohneEmoji = t => t.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]+\s*/gu, '').trim();
+    const aktSymbol = t => /♨|🧖|Bad|Spring/.test(t) ? SYM.bad : /🏛|🎨|🏙|Museum|Hall/.test(t) ? SYM.museum : /🌿|🕳|🏖|🍵|🏝/.test(t) ? SYM.natur : /🔋|🤖|🏭|⚡|🌋|🌀|✈|🚄|🚗/.test(t) ? SYM.technik : /🎆|🎭|🗝/.test(t) ? SYM.abend : SYM.ort;
+    const emojiPutz = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (/\p{Extended_Pictographic}/u.test(n.data)) n.data = n.data.replace(/(?![©®™↩↔])[\p{Extended_Pictographic}\u{FE0F}\u{200D}]+ ?/gu, ''); };
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) emojiPutz(n); else if (n.nodeType === 3 && /\p{Extended_Pictographic}/u.test(n.data)) n.data = ohneEmoji(n.data); }))).observe(document.body, { childList: true, subtree: true });
     const FIXED_ARRIVAL_DATE = new Date(2027, 7, 27);
     const TOTAL_TARGET_NIGHTS = 45;
     const MAX_CHINA_NIGHTS = 28;
@@ -840,8 +981,8 @@
         targetNights: 48,
         maxChina: 30, // 28 Festland + 2 Hongkong (Hongkong zählt nicht zur 30-Tage-Regel)
         longHaulCost: 800,
-        longHaulRange: [800, 800, 800],
-        longHaulNote: 'Langstrecke max. 800 € (BER→PEK · HAN→BER)',
+        longHaulRange: [800, 800, 891],
+        longHaulNote: 'Langstrecke: dein Ziel 800 €, zuletzt gefunden 891 € (BER→PEK · HAN→BER)',
         firstStopId: 'pek',
         exitLabel: 'HKG→VCS',
         order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'condao', 'han', 'hlb', 'spa', 'sgn', 'bali'],
@@ -1473,8 +1614,8 @@
 
     const BUDGET_LIMIT_PP = 2500;
     const SB_OPTIONS_MASTER = [
-      { id: 'simpleRooms', group: 'tier', label: 'Günstigste gute Zimmer', desc: 'Verifizierte Trip.com-Tiefstpreise (Privatzimmer, zentral, Note 7+, teils Gem.-Bad)', defaultOn: true },
-      { id: 'streetfood', group: 'tier', label: 'Streetfood / Warungs (keine Cafés)', desc: '15 % weniger: westliche Küche & Cafés möglichst meiden', defaultOn: true },
+      { id: 'simpleRooms', group: 'tier', label: 'Günstigste gute Zimmer', desc: 'Geprüfte Preise vom 28.12.2026 (Privatzimmer, zentral, Note 7+, teils Gem.-Bad)', defaultOn: true },
+      { id: 'streetfood', group: 'tier', label: 'Streetfood (keine Cafés)', desc: '15 % weniger: westliche Küche & Cafés möglichst meiden', defaultOn: true },
       { id: 'lessShopping', group: 'save', label: 'Weniger Shopping', desc: '20 € statt 60 € für Mitbringsel', defaultOn: true },
       { id: 'studentZjj', group: 'save', label: 'Studententarif Zhangjiajie', desc: 'Nicht gesichert: gilt laut Reiseportalen nur bis Bachelor-Niveau, ausländische Ausweise nicht amtlich bestätigt', defaultOn: false },
       { id: 'sharedBag', group: 'save', label: '1 gemeinsamer Koffer (Asien-Flüge)', desc: 'Handgepäck + ein Koffer zu zweit', defaultOn: true },
@@ -1499,8 +1640,8 @@
 
     const BUDGET_TIERS_DEF = [
       { id: 'flights', label: 'Flüge', labels: ['Günstig', 'Basis', 'Teuer'], hint: 'Asien-Flüge + Gepäck-Spanne' },
-      { id: 'hotels', label: 'Unterkünfte', labels: ['Sparsam', 'Normal', 'Komfort'], hint: 'Trip.com Tiefstpreis / Schnitt / höherwertig' },
-      { id: 'food', label: 'Essen', labels: ['Streetfood', 'Lokal-Mix', 'Inkl. Cafés'], hint: 'Warungs (−15 %) / normal / westl. Küche (+25 %)' },
+      { id: 'hotels', label: 'Unterkünfte', labels: ['Sparsam', 'Normal', 'Komfort'], hint: 'Günstigstes geprüftes Zimmer / Schnitt / höherwertig' },
+      { id: 'food', label: 'Essen', labels: ['Streetfood', 'Lokal-Mix', 'Inkl. Cafés'], hint: 'einfach lokal (−15 %) / normal / westliche Küche (+25 %)' },
       { id: 'rail', label: 'Schnellzüge', labels: ['Günstig', 'Basis', 'Teuer'], hint: 'Schwankung 12306 (z. B. Zugtyp/Rabatt)' },
       { id: 'local', label: 'Metro & Roller', labels: ['ÖPNV', 'Mix', 'DiDi/Grab'], hint: 'Mehr Fußweg/Metro vs. häufiger Taxi/App' },
       { id: 'transfers', label: 'Übrige Ortstransfers', labels: ['Bus/ÖPNV', 'Mix', 'Taxi'], hint: 'Skaliert nicht einzeln wählbare Airport-/Stadttransfers' },
@@ -2145,7 +2286,7 @@
     // Unterkunft Peking bis Shanghai für 4–5 Personen (Trip.com live, 28.12.2026, nichts gebucht).
     // Gilt nur in der 48-Nächte-Route; rates = [günstig, Basis, teuer] p. P./Nacht, Basis = teurerer Fall von 4 und 5 Personen.
     const PEK_STAY = {
-      rates: [18.7, 22.5, 25], p4: '18,70 €', p5: '22,50 €', rooms: '2 bzw. 3 Zimmer à 262 € für 7 Nächte',
+      rates: { 4: 18.7, 5: 22.5, '5e': 18.7, hi: 25 }, p4: '18,70 €', p5: '22,50 €', rooms: '2 bzw. 3 Zimmer à 262 € für 7 Nächte',
       area: 'Nähe Sanlitun', note: '8,5',
       info: 'Zimmer mit Fenster und eigenem Bad, Doppelbett oder zwei Einzelbetten.',
       lat: 39.9352, lon: 116.4492
@@ -2154,13 +2295,13 @@
       pek: PEK_STAY,
       pk2: PEK_STAY,
       hgh: {
-        rates: [17.8, 21.4, 24], p4: '17,80 €', p5: '21,40 €', rooms: '2 bzw. 3 Zimmer à 107 € für 3 Nächte (4 Nächte noch nicht abgefragt)',
+        rates: { 4: 17.8, 5: 21.4, '5e': 17.8, hi: 24 }, p4: '17,80 €', p5: '21,40 €', rooms: '2 bzw. 3 Zimmer à 107 € für 3 Nächte (4 Nächte noch nicht abgefragt)',
         area: 'Westsee-Südseite, nah an den Teefeldern', note: '9,8',
         info: 'Zimmer mit zwei Doppelbetten, eigenem Bad und Frühstück für 2. Fenster vor dem Buchen prüfen.',
         lat: 30.2320, lon: 120.1180
       },
       sha: {
-        rates: [18.5, 23.2, 29], p4: '23,20 €', p5: '18,50 €', rooms: 'ganze Wohnung 463 € für 5 Nächte',
+        rates: { 4: 23.2, 5: 18.5, '5e': 18.5, hi: 29 }, p4: '23,20 €', p5: '18,50 €', rooms: 'ganze Wohnung 463 € für 5 Nächte',
         area: 'Jing’an, Nähe West Nanjing Road', note: '9,7',
         info: 'Zwei Schlafzimmer und Wohnzimmer mit je einem Doppelbett, aber nur ein Bad.',
         lat: 31.2291, lon: 121.4494
@@ -2168,10 +2309,11 @@
     };
     const GROUP_NEEDS = '4 Personen: 1 Doppelzimmer + 1 Zimmer mit zwei Betten. 5 Personen: 2 Doppelzimmer + 1 Einzelzimmer. Private Zimmer, möglichst eigenes Bad, gute Lage.';
     function groupStay(s) { return state && state.routeMode === 'aktuell' ? GROUP_STAYS[s.id] : undefined; }
-    function hotelRates(s) { const g = groupStay(s); return g ? g.rates : [s.hotelLowPP, s.hotelPerNightPP, s.hotelHighPP]; }
+    function groupSize() { return state && [4, 5].includes(state.groupSize) ? state.groupSize : '5e'; }
+    function hotelRates(s) { const g = groupStay(s); return g ? [g.rates[groupSize()], g.rates[groupSize()], g.rates.hi] : [s.hotelLowPP, s.hotelPerNightPP, s.hotelHighPP]; }
     function sleepOf(s) {
       const g = groupStay(s);
-      return g ? { title: g.area, priceLabel: `~${g.rates[1].toLocaleString('de-DE', { minimumFractionDigits: 2 })} € p. P./N. (4–5 Pers., Trip.com)`, reason: `${g.info} Vorschlag, nicht gebucht. Lage nur ungefähr.`, lat: g.lat, lon: g.lon, radiusM: 1200 } : s.sleepZone;
+      return g ? { title: g.area, priceLabel: `~${g.rates[groupSize()].toLocaleString('de-DE', { minimumFractionDigits: 2 })} € p. P./N. (zu ${groupSize() === 4 ? 'viert' : 'fünft'}, Trip.com)`, reason: `${g.info} Vorschlag, nicht gebucht. Lage nur ungefähr.`, lat: g.lat, lon: g.lon, radiusM: 1200 } : s.sleepZone;
     }
 
     const DEFAULT_MODE = 'aktuell';
@@ -2227,6 +2369,7 @@
         shuttleChoices: { ...DEFAULT_SHUTTLE_CHOICES },
         parentsSupport: cloneParentsSupport(),
         budgetLimitPP: BUDGET_LIMIT_PP,
+        groupSize: '5e',
         selectedStopId: m.firstStopId === 'pek' ? 'pek' : 'ckg',
         activeTab: 'route', priceMode: 'pp'
       };
@@ -2556,10 +2699,10 @@
       const available = Math.max(0.25, onSite.netDays - rest);
       const score = Math.round((selectedEffort / available) * 100);
       let label, color, bg;
-      if (score <= 65) { label = 'Entspannt'; color = '#007aff'; bg = 'rgba(0,122,255,0.16)'; }
-      else if (score <= 100) { label = 'Optimal'; color = '#15803d'; bg = 'rgba(52,199,89,0.20)'; }
-      else if (score <= 125) { label = 'Zu voll'; color = '#c96a00'; bg = 'rgba(255,149,0,0.20)'; }
-      else { label = 'Überladen'; color = '#d70015'; bg = 'rgba(255,59,48,0.18)'; }
+      if (score <= 65) { label = 'Entspannt'; color = '#5c6268'; bg = '#eceff1'; }
+      else if (score <= 100) { label = 'Optimal'; color = '#00875a'; bg = 'rgba(0,135,90,0.20)'; }
+      else if (score <= 125) { label = 'Zu voll'; color = '#8f5f00'; bg = 'rgba(183,121,0,0.20)'; }
+      else { label = 'Überladen'; color = '#c50e1f'; bg = 'rgba(197,14,31,0.18)'; }
       return { days, rest, available, selectedEffort, mustEffort, score, label, color, bg, activityCost, onSite };
     }
 
@@ -2934,7 +3077,7 @@
       const isDesktop = window.innerWidth >= 1024;
       const sheetH = Math.min(window.innerHeight * 0.46, document.getElementById('sheet').getBoundingClientRect().height || 260);
       return isDesktop
-        ? { paddingTopLeft: [445, 70], paddingBottomRight: [60, 40] }
+        ? { paddingTopLeft: [(parseInt(getComputedStyle(document.body).getPropertyValue('--sw')) || 445), 70], paddingBottomRight: [60, 40] }
         : { paddingTopLeft: [24, 72], paddingBottomRight: [54, Math.round(sheetH + 24)] };
     }
 
@@ -2980,7 +3123,7 @@
       document.getElementById('poi-photo-wrap').classList.add('hidden');
       const badge = document.getElementById('poi-badge');
       badge.textContent = 'Mögliches Wohnviertel';
-      badge.style.cssText = 'background:rgba(0,150,136,0.16);color:#00796b;';
+      badge.style.cssText = 'background:rgba(23,113,145,0.16);color:#177191;';
       document.getElementById('poi-meta').textContent = a.city;
       document.getElementById('poi-title').textContent = a.title;
       document.getElementById('poi-tip').textContent = a.tip;
@@ -2989,13 +3132,13 @@
       document.getElementById('poi-popup-card').classList.remove('hidden');
     }
     function renderStayAreas() {
-      STAY_AREAS.forEach(a => {
-        const c = L.circle([a.lat, a.lon], { radius: a.radiusM, color: '#009688', weight: 2, fillColor: '#009688', fillOpacity: 0.14 }).addTo(detailLayer);
+      STAY_AREAS.filter(a => a.stops.some(id => state.days[id] > 0)).forEach(a => {
+        const c = L.circle([a.lat, a.lon], { radius: a.radiusM, color: '#177191', weight: 2, fillColor: '#177191', fillOpacity: 0.14 }).addTo(detailLayer);
         const m = L.marker([a.lat, a.lon], {
           title: a.title,
           icon: L.divIcon({
             className: 'leaflet-div-icon',
-            html: `<div style="transform:translate(-50%,-50%);width:max-content;font-size:10px;font-weight:800;color:#fff;background:#00796b;border:1.5px solid #fff;padding:2px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,0.25);">${a.title.replace('Xi’an: am ', '')}</div>`
+            html: `<div style="transform:translate(-50%,-50%);width:max-content;font-size:10px;font-weight:800;color:#fff;background:#177191;border:1.5px solid #fff;padding:2px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,0.25);">${a.title.replace('Xi’an: am ', '')}</div>`
           })
         }).addTo(detailLayer);
         [c, m].forEach(x => x.on('click', (e) => { L.DomEvent.stopPropagation(e); openStayCard(a); }));
@@ -3005,7 +3148,7 @@
             title: a.title,
             icon: L.divIcon({
               className: 'leaflet-div-icon',
-              html: `<div style="transform:translate(-50%,-50%);width:max-content;font-size:11px;font-weight:800;color:#fff;background:#00796b;border:1.5px solid #fff;padding:3px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,0.25);">${a.city} · Wohnviertel</div>`
+              html: `<div style="transform:translate(-50%,-50%);width:max-content;font-size:11px;font-weight:800;color:#fff;background:#177191;border:1.5px solid #fff;padding:3px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,0.25);">${a.city} · Wohnviertel</div>`
             })
           }).addTo(overviewLayer).on('click', (e) => {
             L.DomEvent.stopPropagation(e);
@@ -3023,7 +3166,7 @@
         title: p.title,
         icon: L.divIcon({
           className: 'leaflet-div-icon',
-          html: '<div class="poi-dot-marker" style="background:#af52de;"><span style="width:7px;height:7px;border-radius:2px;background:#fff;display:block;"></span></div>'
+          html: '<div class="poi-dot-marker" style="background:#5c6268;"><span style="width:7px;height:7px;border-radius:2px;background:#fff;display:block;"></span></div>'
         })
       }).addTo(savedLayer);
       m.on('click', (e) => { L.DomEvent.stopPropagation(e); openSavedCard(p); });
@@ -3032,7 +3175,7 @@
       if (on) map.addLayer(savedLayer); else map.removeLayer(savedLayer);
       const b = document.getElementById('btn-map-saved');
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.style.boxShadow = on ? 'inset 0 0 0 2px #af52de' : '';
+      b.style.boxShadow = on ? 'inset 0 0 0 2px #5c6268' : '';
     }
     document.getElementById('btn-map-saved').addEventListener('click', () => {
       const on = !map.hasLayer(savedLayer);
@@ -3041,7 +3184,19 @@
       showLimitToast(on ? `${SAVED_PLACES.length} Ideen abseits der Route an` : 'Ideen ausgeblendet');
     });
 
+    function schilderOrdnen() {
+      const els = [...document.querySelectorAll('.city-pill-marker')];
+      els.forEach(e => e.classList.remove('nur-nr'));
+      els.sort((a, b) => b.classList.contains('selected') - a.classList.contains('selected'));
+      const belegt = [];
+      const frei = q => !belegt.some(p => q.left < p.right + 3 && q.right > p.left - 3 && q.top < p.bottom + 2 && q.bottom > p.top - 2);
+      els.forEach(e => e.classList.add('nur-nr'));
+      const klein = els.map(e => e.getBoundingClientRect());
+      els.forEach((e, i) => { e.classList.remove('nur-nr'); const q = e.getBoundingClientRect(); const k = klein.some((p, j) => j !== i && q.left < p.right && q.right > p.left && q.top < p.bottom && q.bottom > p.top); if (e.classList.contains('selected') || (!k && frei(q))) belegt.push(q); else e.classList.add('nur-nr'); });
+    }
+    map.on('zoomend moveend', () => setTimeout(schilderOrdnen, 30));
     function updateZoomLayers() {
+      setTimeout(schilderOrdnen, 30);
       const z = map.getZoom();
       const showDetail = z >= 8.8;
       document.getElementById('btn-overview-pill').classList.toggle('hidden', z < 7.2);
@@ -3071,7 +3226,7 @@
           interactive: false,
           icon: L.divIcon({
             className: 'leaflet-div-icon',
-            html: `<div style="transform:translate(-50%,-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#0055c4;background:rgba(255,255,255,0.92);border:1.5px solid #007aff;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.14);">${text}</div>`
+            html: `<div style="display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#177191;background:rgba(255,255,255,0.92);border:1.5px solid #177191;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.14);">${text}</div>`
           })
         }).addTo(routeLayer);
       };
@@ -3079,22 +3234,22 @@
         if (leg.mode === 'rail') {
           const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
           L.polyline(pts, { color: '#ffffff', weight: 6.5, opacity: 0.9 }).addTo(routeLayer);
-          L.polyline(pts, { color: '#ff3b30', weight: 3.4, opacity: 0.92 }).addTo(routeLayer);
+          L.polyline(pts, { color: '#1b2228', weight: 3.4, opacity: 0.92 }).addTo(routeLayer);
         } else if (leg.mode === 'flight') {
           if (leg.viaStopId && byIdMap[leg.viaStopId]) {
             const via = byIdMap[leg.viaStopId];
-            L.polyline([[leg.from.lat, leg.from.lon], [via.lat, via.lon]], { color: '#007aff', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
-            L.polyline([[via.lat, via.lon], [leg.to.lat, leg.to.lon]], { color: '#007aff', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            L.polyline([[leg.from.lat, leg.from.lon], [via.lat, via.lon]], { color: '#177191', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            L.polyline([[via.lat, via.lon], [leg.to.lat, leg.to.lon]], { color: '#177191', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
             addFlightPill((leg.from.lat + via.lat) / 2, (leg.from.lon + via.lon) / 2 + 1.8, '✈️ via HKG (200 €)');
           } else {
             const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
-            L.polyline(pts, { color: '#007aff', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
-            if (leg.mapLabel) addFlightPill((leg.from.lat + leg.to.lat) / 2, (leg.from.lon + leg.to.lon) / 2 + 1.2, leg.mapLabel);
+            L.polyline(pts, { color: '#177191', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            if (leg.mapLabel) addFlightPill(leg.from.lat * 0.7 + leg.to.lat * 0.3, leg.from.lon * 0.7 + leg.to.lon * 0.3, leg.mapLabel);
           }
         } else {
           const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
           L.polyline(pts, { color: '#ffffff', weight: 5, opacity: 0.9 }).addTo(routeLayer);
-          L.polyline(pts, { color: '#34c759', weight: 2.8, opacity: 0.92 }).addTo(routeLayer);
+          L.polyline(pts, { color: '#00875a', weight: 2.8, opacity: 0.92 }).addTo(routeLayer);
         }
       });
       // Return shuttle back to Hanoi Airport when ending at HLB or SPA after visiting Hanoi
@@ -3102,20 +3257,21 @@
       const lastAct = actOrdered[actOrdered.length - 1];
       if (lastAct && (lastAct.id === 'hlb' || lastAct.id === 'spa') && (state.days.han || 0) > 0) {
         const han = byIdMap.han;
-        L.polyline([[lastAct.lat, lastAct.lon], [han.lat, han.lon]], { color: '#15803d', weight: 2.4, dashArray: '5, 6', opacity: 0.85 }).addTo(routeLayer);
+        L.polyline([[lastAct.lat, lastAct.lon], [han.lat, han.lon]], { color: '#00875a', weight: 2.4, dashArray: '5, 6', opacity: 0.85 }).addTo(routeLayer);
       }
 
       // 2. Overview City Pills (Clean, Zero Activity Clutter!)
       getOrderedStops().forEach((s, idx) => {
-        if (s.hidePill) return; // liegt genau auf Peking
+        if (s.hidePill) return;
+        if (!(state.days[s.id] > 0) && state.selectedStopId !== s.id) return;
         const sc = computeStopScore(s, activeLegs);
         const isSel = state.selectedStopId === s.id;
         const isZero = sc.days === 0;
-        const numBg = isZero ? '#8e8e93' : (s.country === 'china' ? '#ff3b30' : (s.country === 'indonesia' ? '#007aff' : '#34c759'));
+        const numBg = isZero ? '#8e8e93' : isSel ? '#177191' : '#1b2228';
         const icon = L.divIcon({
           className: 'leaflet-div-icon',
           html: `<div class="city-pill-marker ${isSel ? 'selected' : ''}">
-                   <span class="city-num" style="background:${numBg};">${idx + 1}</span>
+                   <span class="city-num" style="background:${numBg};">${isZero ? '+' : getOrderedStops().filter(x => state.days[x.id] > 0).indexOf(s) + 1}</span>
                    <span>${s.shortName}</span>
                    <span style="color:${isZero ? '#8e8e93' : sc.color};font-weight:800;">${isZero ? '0T' : sc.days + 'T'}</span>
                  </div>`
@@ -3136,10 +3292,10 @@
         // Sleep Zone Circle
         L.circle([sleepOf(s).lat, sleepOf(s).lon], {
           radius: sleepOf(s).radiusM,
-          color: '#5856d6',
+          color: '#177191',
           weight: 2,
           dashArray: '6, 5',
-          fillColor: '#5856d6',
+          fillColor: '#177191',
           fillOpacity: isZero ? 0.08 : 0.18
         }).addTo(detailLayer);
 
@@ -3174,7 +3330,7 @@
         s.activities.forEach(a => {
           const isAct = !!state.activeActs[s.id][a.id];
           const isPoiSel = selectedPoi && selectedPoi.type === 'act' && selectedPoi.actId === a.id;
-          const bg = a.must ? (s.country === 'china' ? '#ff3b30' : '#34c759') : '#ff9500';
+          const bg = a.must ? (s.country === 'china' ? '#1b2228' : '#00875a') : '#5c6268';
           const dot = a.must
             ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
             : `<span style="width:7px;height:7px;border-radius:999px;background:#fff;display:block;"></span>`;
@@ -3220,7 +3376,7 @@
       }
       const badge = document.getElementById('poi-badge');
       badge.textContent = act.must ? 'Pflicht' : 'Optional';
-      badge.style.cssText = act.must ? 'background:rgba(255,59,48,0.16);color:#d70015;' : 'background:rgba(255,149,0,0.18);color:#c96a00;';
+      badge.style.cssText = act.must ? 'background:rgba(197,14,31,0.16);color:#c50e1f;' : 'background:rgba(183,121,0,0.18);color:#8f5f00;';
       document.getElementById('poi-meta').textContent = `${stop.shortName} · ${act.effort.toString().replace('.', ',')} T. · ${act.time} · ${act.cost > 0 ? '~' + act.cost + ' €' : '0 €'}`;
       document.getElementById('poi-title').textContent = act.title;
       document.getElementById('poi-tip').textContent = act.tip;
@@ -3239,7 +3395,7 @@
       const card = document.getElementById('poi-popup-card');
       const badge = document.getElementById('poi-badge');
       badge.textContent = 'Schlaf-Zone';
-      badge.style.cssText = 'background:rgba(88,86,214,0.18);color:#5856d6;';
+      badge.style.cssText = 'background:rgba(23,113,145,0.18);color:#177191;';
       document.getElementById('poi-meta').textContent = `${stop.shortName} · ${sleepOf(stop).priceLabel}`;
       document.getElementById('poi-title').textContent = sleepOf(stop).title;
       document.getElementById('poi-tip').textContent = sleepOf(stop).reason;
@@ -3255,7 +3411,7 @@
       const card = document.getElementById('poi-popup-card');
       const badge = document.getElementById('poi-badge');
       badge.textContent = hub.kind === 'air' ? 'Flughafen' : hub.kind === 'port' ? 'Hafen' : 'Schnellzug';
-      badge.style.cssText = 'background:rgba(0,122,255,0.16);color:#007aff;';
+      badge.style.cssText = 'background:rgba(23,113,145,0.16);color:#177191;';
       const outLeg = getActiveLegs().find(l => l.from.id === stop.id);
       document.getElementById('poi-meta').textContent = stop.shortName;
       document.getElementById('poi-title').textContent = hub.name;
@@ -3274,7 +3430,7 @@
       document.getElementById('poi-photo-wrap').classList.toggle('hidden', !p.photo);
       const badge = document.getElementById('poi-badge');
       badge.textContent = 'Merkliste';
-      badge.style.cssText = 'background:rgba(175,82,222,0.18);color:#8e3bb8;';
+      badge.style.cssText = 'background:rgba(92,98,104,0.18);color:#5c6268;';
       document.getElementById('poi-meta').textContent = stop ? `${stop.shortName} · ~${p.km} km Luftlinie` : 'Abseits der Route';
       document.getElementById('poi-title').textContent = p.title;
       document.getElementById('poi-tip').textContent = p.tip;
@@ -3333,6 +3489,7 @@
     // 6. UI RENDERERS
     // =========================================================================
     function selectStopAndShowPhoto(stopId, shouldZoom) {
+      if (document.body.classList.contains('menue-zu')) menueZu(false);
       state.selectedStopId = stopId;
       state.activeTab = 'stop';
       saveState();
@@ -3372,9 +3529,9 @@
         <div class="${compact ? `leg-connector ${modeCls}` : ''} space-y-1" onclick="event.stopPropagation()">
           <div class="flex items-center justify-between gap-2 text-[11px]">
             <span class="font-bold truncate">${modeIcon} ${leg.from.shortName} → ${leg.to.shortName}</span>
-            <span class="font-bold tabular-nums shrink-0" style="color:#c96a00;">grob ~${fmtDur(sel.durMin)} · ~${leg.cost} €</span>
+            <span class="font-bold tabular-nums shrink-0" style="color:#8f5f00;">grob ~${fmtDur(sel.durMin)} · ~${leg.cost} €</span>
           </div>
-          <div class="text-[10.5px] leading-snug" style="color:#c96a00;">⚠️ Verbindung nicht geprüft: Dauer und Preis nur aus der Entfernung geschätzt, evtl. mit Umstieg. ${leg.mode === 'rail' ? 'Vor dem Planen in der 12306-App nachsehen.' : 'Vor dem Planen Flüge vergleichen.'}</div>
+          <div class="text-[10.5px] leading-snug" style="color:#8f5f00;">⚠️ Verbindung nicht geprüft: Dauer und Preis nur aus der Entfernung geschätzt, evtl. mit Umstieg. ${leg.mode === 'rail' ? 'Vor dem Planen in der 12306-App nachsehen.' : 'Vor dem Planen Flüge vergleichen.'}</div>
         </div>`;
       }
       const chips = leg.options.map(o => {
@@ -3388,19 +3545,13 @@
           </button>`;
       }).join('');
 
-      return `
-        <div class="${compact ? `leg-connector ${modeCls}` : ''} space-y-1.5" onclick="event.stopPropagation()">
-          <div class="flex items-center justify-between gap-2 text-[11px]">
-            <span class="font-bold truncate">${leg.isOvernight ? '🌙' : modeIcon} ${leg.from.shortName} → ${leg.to.shortName}</span>
-            <span class="font-bold tabular-nums shrink-0 opacity-80">${sel.train} · ${fmtDur(sel.durMin)}${leg.cost > 0 ? ' · ~' + leg.cost + ' €' : ''}</span>
-          </div>
-          <div class="text-[10.5px] opacity-75 leading-snug tabular-nums">
-            Hotel ab <strong>~${fmtHM(leg.doorDepMin)}</strong> · ${leg.fromHub} <strong>${sel.dep} → ${sel.arr}${leg.isOvernight ? '+1' : ''}</strong> · vor Ort <strong>~${fmtHM(leg.doorArrMin)}</strong>
-            <span class="opacity-80">(${sel.note})</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5 pt-0.5">${chips}</div>
-        </div>`;
+      const kopf = `<span class="font-bold">${leg.from.shortName} → ${leg.to.shortName}</span><span class="zeit">${sel.dep}–${sel.arr}${leg.isOvernight ? ' +1' : ''}</span><span class="leg-preis">${leg.cost > 0 ? '~' + leg.cost + ' €' : ''}</span>`;
+      const rumpf = `<div class="text-[12px] leading-snug mt-1" style="color:var(--leise)">${sel.train.replace(/ \(~\d+ €\)/, '')}, ${fmtDur(sel.durMin)}. Am Hotel los ~${fmtHM(leg.doorDepMin)}, ab ${leg.fromHub}, vor Ort ~${fmtHM(leg.doorArrMin)}. ${sel.note}</div><div class="flex flex-wrap gap-1.5 pt-2">${chips}</div>`;
+      if (!compact) return `<div class="leg-kopf">${kopf}</div>${rumpf}`;
+      window.__legAuf = window.__legAuf || {};
+      return `<details class="leg-connector ${modeCls}" ${window.__legAuf[leg.key] ? 'open' : ''} ontoggle="window.__legAuf['${leg.key}']=this.open"><summary class="leg-kopf">${kopf}</summary>${rumpf}</details>`;
     }
+
 
     function bindLegChipHandlers(rootEl) {
       rootEl.querySelectorAll('[data-leg-key][data-leg-opt]').forEach(btn => {
@@ -3434,7 +3585,7 @@
         if (isFam) {
           noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Hin- und Rückflug <strong>max. 800 €</strong>) → Peking (7 N.), Hangzhou (4), Shanghai (5), <strong>Zhangjiajie (3), Chongqing (4)</strong>, <strong>Shenzhen (5)</strong>, HKG (2) <em>(Datong und Longji optional, 0 T.)</em>, <strong>Nachtzüge</strong> Peking→Hangzhou und Shanghai→Zhangjiajie, jeweils am Vorabend → ab <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (<strong>~157 € + Koffer</strong>, 1 Nacht in Saigon) → <strong>Côn Đảo (auf der Insel 24.09.–01.10.)</strong> → ✈️ <code>VCS→SGN→HAN</code> (~102 € + Koffer) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ↩ <code>HAN→BER</code> (in den 800 € drin, ohne Insel-Risiko am Abflugtag!).<br><strong>Bali:</strong> <strong>optional (0 T.)</strong> per Button „+ Bali“. <strong>Essen:</strong> Markt-Streetfood auf Côn Đảo (~35–50k VND), Seafood ist dort deutlich teurer.<br><strong>Datong:</strong> <strong>optional (0 T.)</strong> per Button „+ Datong“, 1 Nacht als Ausflug aus der Peking-Zeit.`;
         } else if (isAlt) {
-          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (~157 €) → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
+          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (~157 €) → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#177191;">Google Flights ↗</a>`;
         } else {
           noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→SGN/HAN→VCS</code> → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Sa Pa, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional!`;
         }
@@ -3444,59 +3595,59 @@
       let hasWarn = false;
       if (sched.chinaExitDate >= GOLDEN_WEEK_START) {
         hasWarn = true;
-        alerts.push({ color: '#ff3b30', text: `Golden Week ab 01.10.! China-Ausreise aktuell erst ${fmtDate(sched.chinaExitDate)}.` });
+        alerts.push({ color: '#1b2228', text: `Golden Week ab 01.10.! China-Ausreise aktuell erst ${fmtDate(sched.chinaExitDate)}.` });
       } else {
         const buf = Math.round((GOLDEN_WEEK_START - sched.chinaExitDate) / 86400000);
-        alerts.push({ color: '#34c759', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week).` });
+        alerts.push({ color: '#00875a', text: `China-Ausreise ${fmtDate(sched.chinaExitDate)} (${buf} T. vor Golden Week).` });
       }
       if (isFam) {
         const mainland = sched.chinaNights - (state.days.hkg || 0);
         const over = mainland > 30;
         if (over) hasWarn = true;
-        alerts.push({ color: over ? '#ff3b30' : '#34c759', text: `Festland-China: ${mainland} Nächte. Visumfrei höchstens 30 Tage, Ausreise vom Festland spätestens 23.09.` });
-        if ((state.days.dat || 0) > 0) alerts.push({ color: '#ff9500', text: `Datong ab ${fmtDateShort(sched.schedule.dat.start)}: Tickets für Yungang-Grotten und Hängendes Kloster sind begrenzt, vorab buchen.` });
+        alerts.push({ color: over ? '#1b2228' : '#00875a', text: `Festland-China: ${mainland} Nächte. Visumfrei höchstens 30 Tage, Ausreise vom Festland spätestens 23.09.` });
+        if ((state.days.dat || 0) > 0) alerts.push({ color: '#5c6268', text: `Datong ab ${fmtDateShort(sched.schedule.dat.start)}: Tickets für Yungang-Grotten und Hängendes Kloster sind begrenzt, vorab buchen.` });
         const cdIn = sched.activeLegs.find(l => l.key === 'hkg->condao'), cdOut = sched.activeLegs.find(l => l.key === 'condao->han');
         if (cdIn && cdOut) {
           const byFerry = cdIn.ferryExactPP > 0 || cdOut.ferryExactPP > 0;
           const x = sched.schedule.condao;
-          alerts.push({ color: '#ff9500', text: `Côn Đảo ${byFerry ? 'per Fähre' : 'per Flug über Saigon'}: auf der Insel ${fmtDateShort(addDays(x.start, cdIn.selected.arrDayOffset || 0))} bis ${fmtDateShort(addDays(x.end, -(cdOut.selected.depDayOffset || 0)))} ${byFerry ? 'Fährzeiten Stand 12/2026, hängen von Tide und Wetter ab.' : 'Getrennte Tickets, Flugzeiten Stand 12/2026 vor dem Buchen prüfen.'}` });
+          alerts.push({ color: '#5c6268', text: `Côn Đảo ${byFerry ? 'per Fähre' : 'per Flug über Saigon'}: auf der Insel ${fmtDateShort(addDays(x.start, cdIn.selected.arrDayOffset || 0))} bis ${fmtDateShort(addDays(x.end, -(cdOut.selected.depDayOffset || 0)))} ${byFerry ? 'Fährzeiten Stand 12/2026, hängen von Tide und Wetter ab.' : 'Getrennte Tickets, Flugzeiten Stand 12/2026 vor dem Buchen prüfen.'}` });
         }
-        alerts.push({ color: '#34c759', text: 'Côn Đảo zuerst → sicherer Rückflug ab Hanoi (HAN→BER, 11.10., kein Propellerflug am Abflugtag!) & besseres Insel-Wetter Ende Sept.' });
+        alerts.push({ color: '#00875a', text: 'Côn Đảo zuerst → sicherer Rückflug ab Hanoi (HAN→BER, 11.10., kein Propellerflug am Abflugtag!) & besseres Insel-Wetter Ende Sept.' });
       }
       if (isAlt) {
-        alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Vietnam: HKG→SGN→VCS (~157 € + Koffer HKG→SGN), VCS→SGN→HAN (~102 € + Koffer).' });
-        alerts.push({ color: '#ff9500', text: 'Rückflug QR 983 (HAN→DOH) startet früh (~08:45) → Hotel-Abfahrt ~05:45, aber Ankunft BER am selben Abend (~20:00–20:35, nur ~3,5h in Doha).' });
+        alerts.push({ color: '#00875a', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Vietnam: HKG→SGN→VCS (~157 € + Koffer HKG→SGN), VCS→SGN→HAN (~102 € + Koffer).' });
+        alerts.push({ color: '#5c6268', text: 'Rückflug QR 983 (HAN→DOH) startet früh (~08:45) → Hotel-Abfahrt ~05:45, aber Ankunft BER am selben Abend (~20:00–20:35, nur ~3,5h in Doha).' });
       }
-      alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
-      alerts.push({ color: '#ff9500', text: 'Zugzeiten = Fahrplan 2026 als Richtwert. Der Fahrplan für 09/2027 ist noch nicht veröffentlicht.' });
+      alerts.push({ color: '#177191', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
+      alerts.push({ color: '#5c6268', text: 'Zugzeiten = Fahrplan 2026 als Richtwert. Der Fahrplan für 09/2027 ist noch nicht veröffentlicht.' });
       const unchecked = sched.activeLegs.filter(l => l.estimated).map(l => `${l.from.shortName} → ${l.to.shortName}`);
-      if (unchecked.length) { hasWarn = true; alerts.push({ color: '#ff3b30', text: `Verbindung nicht geprüft: ${unchecked.join(', ')}.` }); }
+      if (unchecked.length) { hasWarn = true; alerts.push({ color: '#1b2228', text: `Verbindung nicht geprüft: ${unchecked.join(', ')}.` }); }
       const moon = new Date(2027, 8, 15);
       const moonStop = getOrderedStops().find(s => { const x = sched.schedule[s.id]; return s.country === 'china' && x.nights > 0 && x.start <= moon && moon < x.end; });
       if (moonStop) {
         const travel = +sched.schedule[moonStop.id].start === +moon;
         hasWarn = true;
-        alerts.push({ color: '#ff9500', text: `Mondfest Mi 15.09.: ${travel ? 'Reisetag nach' : 'du bist in'} ${moonStop.shortName}. Volle Züge, teurere Zimmer: früh buchen.` });
+        alerts.push({ color: '#5c6268', text: `Mondfest Mi 15.09.: ${travel ? 'Reisetag nach' : 'du bist in'} ${moonStop.shortName}. Volle Züge, teurere Zimmer: früh buchen.` });
       }
-      if (sched.freeNights > 0) alerts.push({ color: '#007aff', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 11.10. verfügbar.` });
+      if (sched.freeNights > 0) alerts.push({ color: '#177191', text: `Noch ${sched.freeNights} freie Nacht/Nächte bis 11.10. verfügbar.` });
       if (sched.schedule.condao && sched.schedule.condao.nights > 0) {
         const cdStart = sched.schedule.condao.start;
-        const cdEndMonth = sched.schedule.condao.end.getMonth(); alerts.push({ color: cdEndMonth >= 9 ? '#ff9500' : '#34c759', text: `Côn Đảo ${fmtDateShort(cdStart)}–${fmtDateShort(sched.schedule.condao.end)}: ~90 % von Vietnams Schildkröten-Nestern! Ende Sept. meist noch ruhige See (ab Okt. Wind-/Wellenwechsel). Bus 173 lt. Tuoi Tre bis Ende 2027 gratis.` });
-        alerts.push({ color: '#007aff', text: 'Côn-Đảo-Spartipp: Fähre Trần Đề ↔ Côn Đảo (~363k VND ≈ 13 €, 2h 15m) ist viel günstiger als ATR-Flug (~70–89 €), kostet aber 1 Reisetag.' });
+        const cdEndMonth = sched.schedule.condao.end.getMonth(); alerts.push({ color: cdEndMonth >= 9 ? '#5c6268' : '#00875a', text: `Côn Đảo ${fmtDateShort(cdStart)}–${fmtDateShort(sched.schedule.condao.end)}: ~90 % von Vietnams Schildkröten-Nestern! Ende Sept. meist noch ruhige See (ab Okt. Wind-/Wellenwechsel). Bus 173 lt. Tuoi Tre bis Ende 2027 gratis.` });
+        alerts.push({ color: '#177191', text: 'Côn-Đảo-Spartipp: Fähre Trần Đề ↔ Côn Đảo (~363k VND ≈ 13 €, 2h 15m) ist viel günstiger als ATR-Flug (~70–89 €), kostet aber 1 Reisetag.' });
       }
       if ((state.days.han || 0) > 0 && ((state.days.hlb || 0) > 0 || (state.days.spa || 0) > 0)) {
-        alerts.push({ color: '#007aff', text: 'Nordvietnam ab Hanoi (~40–75 € gesamt): Cát Bà Kombi Bus+Fähre (~150 km, 3–3,5h, ~20–45 € RT) · Sa Pa Bus/Van (~310–320 km, 5,5–6,5h, ~20–36 € RT; Nachtzug ~35–50 €). Spartipp: direkter Nachtbus Sa Pa↔Cát Bà spart 1 Fahrt + 1 Hotelnacht!' });
+        alerts.push({ color: '#177191', text: 'Nordvietnam ab Hanoi (~40–75 € gesamt): Cát Bà Kombi Bus+Fähre (~150 km, 3–3,5h, ~20–45 € RT) · Sa Pa Bus/Van (~310–320 km, 5,5–6,5h, ~20–36 € RT; Nachtzug ~35–50 €). Spartipp: direkter Nachtbus Sa Pa↔Cát Bà spart 1 Fahrt + 1 Hotelnacht!' });
       }
       if (sched.schedule.bali && sched.schedule.bali.nights > 0) {
-        alerts.push({ color: '#ff9500', text: 'Bali aktiv (optional): +33 € Visum/Levy (bis 59 €) + Transfer DPS↔Amed (~44 € RT p. P.) werden automatisch dazugerechnet.' });
+        alerts.push({ color: '#5c6268', text: 'Bali aktiv (optional): +33 € Visum/Levy (bis 59 €) + Transfer DPS↔Amed (~44 € RT p. P.) werden automatisch dazugerechnet.' });
       }
       const shaSched = sched.schedule.sha;
       if (shaSched.nights > 0) {
-        if (shaSched.weekdaysCount >= 2) alerts.push({ color: '#34c759', text: `Shanghai: ${shaSched.weekdaysCount} Werktage (Mo–Fr) für Factory Tours.` });
-        else { hasWarn = true; alerts.push({ color: '#ff9500', text: `Shanghai fast nur am Wochenende — Factory Tours nur Mo–Fr!` }); }
+        if (shaSched.weekdaysCount >= 2) alerts.push({ color: '#00875a', text: `Shanghai: ${shaSched.weekdaysCount} Werktage (Mo–Fr) für Factory Tours.` });
+        else { hasWarn = true; alerts.push({ color: '#5c6268', text: `Shanghai fast nur am Wochenende — Factory Tours nur Mo–Fr!` }); }
       }
 
-      document.getElementById('status-dot').style.background = hasWarn ? '#ff9500' : '#34c759';
+      document.getElementById('status-dot').style.background = hasWarn ? '#5c6268' : '#00875a';
       document.getElementById('alerts-list').innerHTML = alerts.map(a => `
         <div class="flex items-start gap-2"><span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background:${a.color};"></span><span>${a.text}</span></div>`).join('');
 
@@ -3528,12 +3679,12 @@
       const m = getMode();
       const target = getTargetNights();
       const bar = document.getElementById('timeline-bar');
-      const chinaCols = ['#d70015', '#ff3b30', '#ff5b4d', '#e04f3e', '#c83e31', '#b02e24', '#942119', '#7a1912'];
-      const vnCols = ['#248a3d', '#34c759', '#30b0c7', '#007aff'];
+      const chinaCols = ['#a3adb2', '#c4cacd'];
+      const vnCols = ['#7d868b', '#a3adb2'];
       let ci = 0, vi = 0;
       let html = getOrderedStops().filter(s => (state.days[s.id] || 0) > 0).map(s => {
         const d = state.days[s.id];
-        const bg = s.country === 'china' ? chinaCols[ci++ % chinaCols.length] : (s.country === 'indonesia' ? '#007aff' : vnCols[vi++ % vnCols.length]);
+        const bg = state.selectedStopId === s.id ? '#177191' : s.country === 'china' ? chinaCols[ci++ % chinaCols.length] : (s.country === 'indonesia' ? '#177191' : vnCols[vi++ % vnCols.length]);
         return `<div style="width:${((d / target) * 100).toFixed(2)}%;background:${bg};border-right:1px solid rgba(255,255,255,0.45);"></div>`;
       }).join('');
       if (sched.freeNights > 0) html += `<div style="width:${((sched.freeNights / target) * 100).toFixed(2)}%;background:rgba(15,23,42,0.15);"></div>`;
@@ -3548,14 +3699,15 @@
       const container = document.getElementById('stops-list');
       const legsByFrom = Object.fromEntries(sched.activeLegs.map(l => [l.from.id, l]));
 
-      container.innerHTML = getOrderedStops().map((s, idx) => {
+      const alleStops = getOrderedStops();
+      const stopHtml = alleStops.map((s, idx) => {
         const sc = computeStopScore(s, sched.activeLegs);
         const st = sched.schedule[s.id];
         const isSel = state.selectedStopId === s.id;
         const allowedMax = getAllowedMaxForStop(s.id);
         const dateStr = sc.days > 0 ? `${fmtDate(st.start)}–${fmtDate(st.end)}` : 'Optional (0 T.)';
         const netBadge = sc.days > 0
-          ? `<span class="font-bold" style="color:${sc.onSite.netDays < sc.days - 0.55 ? '#c96a00' : '#007aff'};">Netto ${sc.onSite.netDays.toFixed(1).replace('.', ',')} T. (${Math.round(sc.onSite.netHours)}h)</span>`
+          ? `<span class="font-bold" style="color:${sc.onSite.netDays < sc.days - 0.55 ? '#8f5f00' : '#177191'};">Netto ${sc.onSite.netDays.toFixed(1).replace('.', ',')} T. (${Math.round(sc.onSite.netHours)}h)</span>`
           : `<span class="opacity-65">Schieben zum Aktivieren</span>`;
 
         const outLeg = sc.days > 0 ? legsByFrom[s.id] : null;
@@ -3572,17 +3724,17 @@
                 : (s.id === 'bali')
                   ? '✈️ Rückflug DPS → BER (Gabelflug · Live-Preis offen)'
                 : `✈️ Rückflug ${s.id === 'sgn' ? 'SGN' : 'HAN'} → BER (11.10.2027)`;
-          connectorHtml = `<div class="mx-2 my-1 px-3 py-1.5 rounded-2xl text-[11px] font-semibold flex items-center gap-1.5" style="background:rgba(0,122,255,0.10);color:#0055c4;border:1px dashed rgba(0,122,255,0.35);">${backTxt}</div>`;
+          connectorHtml = `<div class="mx-2 my-1 px-3 py-1.5 rounded-2xl text-[11px] font-semibold flex items-center gap-1.5" style="background:rgba(23,113,145,0.10);color:#177191;border:1px dashed rgba(23,113,145,0.35);">${backTxt}</div>`;
         }
 
         return `
-          <div class="stop-row liquid-card rounded-2xl p-2.5 transition cursor-pointer ${isSel ? 'ring-2 ring-[#007aff]' : ''} ${sc.days === 0 ? 'opacity-75' : ''}" data-stop-id="${s.id}">
+          <div class="stop-row liquid-card rounded-2xl p-2.5 transition cursor-pointer ${isSel ? 'ring-2 ring-[#177191]' : ''} ${sc.days === 0 ? 'opacity-75' : ''}" data-stop-id="${s.id}">
             <div class="flex items-center gap-2.5">
               <img src="${s.photo}" alt="${s.name}" loading="lazy"
                    class="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-200 border border-white/70" />
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-1.5">
-                  <span class="font-bold text-[13.5px] truncate">${idx + 1}. ${s.name}</span>
+                  <span class="font-bold text-[13.5px] truncate">${s.name}</span>
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums shrink-0"
                         style="background:${sc.bg};color:${sc.color};">${sc.days > 0 ? sc.score + ' %' : '0 T.'}</span>
                 </div>
@@ -3607,7 +3759,12 @@
               </div>
             </div>
           </div>${connectorHtml}`;
-      }).join('');
+      });
+      const aktiv = i => (state.days[alleStops[i].id] || 0) > 0;
+      const inaktiv = stopHtml.filter((_, i) => !aktiv(i));
+      container.innerHTML = stopHtml.filter((_, i) => aktiv(i)).join('') + (inaktiv.length ? `<details class="mehr" ${window.__inaktivOffen ? 'open' : ''}><summary>${inaktiv.length} Orte ohne Nächte</summary>${inaktiv.join('')}</details>` : '');
+      const inEl = container.querySelector('details.mehr');
+      if (inEl) inEl.addEventListener('toggle', () => { window.__inaktivOffen = inEl.open; });
 
       container.querySelectorAll('.stop-row').forEach(row => {
         row.addEventListener('click', () => selectStopAndShowPhoto(row.getAttribute('data-stop-id'), true));
@@ -3673,7 +3830,7 @@
 
       const scoreHero = document.getElementById('detail-score-hero');
       scoreHero.textContent = sc.days > 0 ? `${sc.score} %` : '0 T.';
-      scoreHero.style.cssText = `background:${sc.score <= 100 && sc.days > 0 ? 'rgba(52,199,89,0.88)' : sc.score > 100 ? 'rgba(255,59,48,0.88)' : 'rgba(142,142,147,0.85)'};color:#fff;`;
+      scoreHero.style.cssText = `background:${sc.score <= 100 && sc.days > 0 ? 'rgba(0,135,90,0.88)' : sc.score > 100 ? 'rgba(197,14,31,0.88)' : 'rgba(142,142,147,0.85)'};color:#fff;`;
 
       document.getElementById('detail-why-tags').innerHTML = stop.whyTags.map(t =>
         `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/25 backdrop-blur-md border border-white/35">${t}</span>`
@@ -3699,17 +3856,17 @@
           <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
             <div class="opacity-65 text-[10px]">Ankunft vor Ort</div>
             <div class="font-bold truncate">${arrLabel}</div>
-            <div class="font-bold" style="color:#15803d;">+${os.arrUsableH.toFixed(1).replace('.', ',')} Std.</div>
+            <div class="font-bold" style="color:#00875a;">+${os.arrUsableH.toFixed(1).replace('.', ',')} Std.</div>
           </div>
           <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
             <div class="opacity-65 text-[10px]">Volle Tage</div>
             <div class="font-bold">${os.midDays} × 13 Std.</div>
-            <div class="font-bold" style="color:#007aff;">+${(os.midDays * FULL_DAY_H).toFixed(0)} Std.</div>
+            <div class="font-bold" style="color:#177191;">+${(os.midDays * FULL_DAY_H).toFixed(0)} Std.</div>
           </div>
           <div class="rounded-xl bg-white/55 px-2 py-1.5 border border-white/70">
             <div class="opacity-65 text-[10px]">Hotel-Abfahrt</div>
             <div class="font-bold truncate">${depLabel}</div>
-            <div class="font-bold" style="color:#15803d;">+${os.depUsableH.toFixed(1).replace('.', ',')} Std.</div>
+            <div class="font-bold" style="color:#00875a;">+${os.depUsableH.toFixed(1).replace('.', ',')} Std.</div>
           </div>`;
       } else {
         netValEl.textContent = '0,0 T.';
@@ -3745,7 +3902,7 @@
         </div>` : '';
       stayEl.innerHTML = grpHtml + (stays.length ? `
         <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Mögliche Wohnviertel</div>
-        <div class="flex flex-wrap gap-1.5">${stays.map((a, i) => `<button data-stay-focus="${i}" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer" style="background:rgba(0,150,136,0.14);color:#00695c;">${a.title}</button>`).join('')}</div>` : '');
+        <div class="flex flex-wrap gap-1.5">${stays.map((a, i) => `<button data-stay-focus="${i}" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer" style="background:rgba(23,113,145,0.14);color:#177191;">${a.title}</button>`).join('')}</div>` : '');
       stayEl.querySelectorAll('[data-stay-focus]').forEach(btn => {
         btn.addEventListener('click', () => {
           const a = stays[Number(btn.getAttribute('data-stay-focus'))];
@@ -3756,22 +3913,23 @@
       });
 
       const actContainer = document.getElementById('detail-activities');
-      actContainer.innerHTML = stop.activities.map(a => {
-        const checked = !!state.activeActs[stop.id][a.id];
-        return `
-          <div class="liquid-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2.5 transition ${checked ? '' : 'opacity-55'}">
-            <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
-              <input type="checkbox" data-act-toggle="${a.id}" ${checked ? 'checked' : ''} class="accent-[#007aff] cursor-pointer shrink-0" />
-              ${a.photo ? `<img src="${a.photo}" alt="${a.title}" loading="lazy" class="w-11 h-11 rounded-xl object-cover shrink-0 bg-slate-200 border border-white/70" />` : ''}
-              <div class="min-w-0">
-                <div class="font-bold text-xs truncate ${checked ? '' : 'line-through'}">${a.title}</div>
-                <div class="text-[11px] opacity-70 tabular-nums">${a.must ? '★ Pflicht' : 'Optional'} · ${a.effort.toString().replace('.', ',')} T. · ${a.time} · ${a.cost > 0 ? '~' + a.cost + ' €' : '0 €'}</div>
-              </div>
-            </label>
-            <button data-act-focus="${a.id}" class="px-2 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer"
-                    style="background:rgba(0,122,255,0.12);color:#007aff;">Pin</button>
-          </div>`;
-      }).join('');
+      const zeile = a => {
+        const an = !!state.activeActs[stop.id][a.id];
+        const kosten = a.cost > 0 ? '~' + a.cost + ' €' : '0 €';
+        return `<div class="akt">
+          <input type="checkbox" data-act-toggle="${a.id}" id="cb-${a.id}" ${an ? 'checked' : ''} aria-label="${ohneEmoji(a.title)} einplanen" />
+          <span class="akt-zeit">${a.time}</span>
+          ${a.photo ? `<img class="akt-bild" src="${a.photo.replace('width=900', 'width=480')}" alt="" loading="lazy" />` : `<span class="akt-bild">${aktSymbol(a.title)}</span>`}
+          <label for="cb-${a.id}"><div class="akt-t">${ohneEmoji(a.title)}</div><div class="akt-m">${a.time} · ${a.effort.toString().replace('.', ',')} Tage · ${kosten}</div></label>
+          <button class="akt-pin" data-act-focus="${a.id}" aria-label="Auf Karte zeigen" title="Auf Karte zeigen">${SYM.pin}</button></div>`;
+      };
+      const pf = stop.activities.filter(a => a.must), op = stop.activities.filter(a => !a.must);
+      const gew = op.filter(a => state.activeActs[stop.id][a.id]), rest = op.filter(a => !state.activeActs[stop.id][a.id]);
+      const gruppe = (t, l) => l.length ? `<div class="akt-kopf"><span>${t}</span><small>${l.length}</small></div><div class="akt-gruppe">${l.map(zeile).join('')}</div>` : '';
+      const offen = window.__mehrOffen === stop.id;
+      actContainer.innerHTML = gruppe('Pflicht', pf) + gruppe('Dazu gewählt', gew) + (rest.length ? `<details class="mehr" ${offen ? 'open' : ''}><summary>${rest.length} weitere Ideen</summary><div class="akt-gruppe">${rest.map(zeile).join('')}</div></details>` : '');
+      const mehrEl = actContainer.querySelector('details.mehr');
+      if (mehrEl) mehrEl.addEventListener('toggle', () => { window.__mehrOffen = mehrEl.open ? stop.id : null; });
 
       actContainer.querySelectorAll('[data-act-toggle]').forEach(cb => {
         cb.addEventListener('change', () => toggleActivity(stop.id, cb.getAttribute('data-act-toggle')));
@@ -3797,7 +3955,7 @@
               <div class="font-bold text-xs">${p.title}</div>
               <div class="text-[11px] opacity-70">${p.tip}</div>
             </div>
-            <button data-saved-focus="${i}" class="px-2 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer" style="background:rgba(175,82,222,0.14);color:#8e3bb8;">Pin</button>
+            <button data-saved-focus="${i}" class="px-2 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer" style="background:rgba(92,98,104,0.14);color:#5c6268;">Pin</button>
           </div>`).join('')}</div>` : '';
       savedEl.querySelectorAll('[data-saved-focus]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3811,7 +3969,7 @@
 
       const nextLegEl = document.getElementById('detail-next-leg');
       if (os.outLeg) {
-        nextLegEl.innerHTML = `<div class="text-[10.5px] font-bold uppercase tracking-wider opacity-60">Weiterreise zeitlich planen</div>` + renderLegSelectorHTML(os.outLeg, false);
+        nextLegEl.innerHTML = `` + renderLegSelectorHTML(os.outLeg, false);
         bindLegChipHandlers(nextLegEl);
       } else if (sc.days > 0 && !os.outLeg) {
         const retTxt = (stop.id === 'hlb' && (state.days.han || 0) > 0)
@@ -3859,8 +4017,9 @@
       document.getElementById('budget-span').textContent = `Mögliche Spanne (gleiche Route): ${fmtEur(budget.low)} – ${fmtEur(budget.high)}`;
       const gapEl = document.getElementById('budget-gap');
       gapEl.textContent = gap > 0 ? `${fmtEur(gap)} über Limit` : `${fmtEur(-gap)} unter Limit`;
-      gapEl.style.color = gap > 0 ? '#d70015' : '#15803d';
+      gapEl.style.color = gap > 0 ? '#c50e1f' : '#00875a';
 
+      document.getElementById('btn-save-plan').classList.toggle('hidden', !state.beforePlan);
       document.getElementById('btn-save-plan').textContent = state.beforePlan
         ? '↩ Zurück zu meinem vorherigen Plan'
         : 'Alternative 43-N. Sparroute laden (Qatar 639 €, anderer Flug!)';
@@ -3869,7 +4028,13 @@
       if (markerEl) markerEl.style.left = `${Math.min(98, (limitShown / maxVal) * 100)}%`;
       const pBar = document.getElementById('budget-progress-bar');
       pBar.style.width = `${Math.min(100, (budget.total / maxVal) * 100)}%`;
-      pBar.style.background = budget.totalPP <= limitPP ? '#34c759' : budget.totalPP <= limitPP + 300 ? '#ff9500' : '#ff3b30';
+      pBar.style.background = budget.totalPP <= limitPP ? '#00875a' : budget.totalPP <= limitPP + 300 ? '#5c6268' : '#1b2228';
+
+      document.querySelectorAll('[data-group-size]').forEach(btn => {
+        const g = btn.getAttribute('data-group-size'), n = g === '5e' ? g : Number(g);
+        btn.classList.toggle('active', groupSize() === n);
+        btn.onclick = () => { state.groupSize = n; saveState(); renderAll(); };
+      });
 
       // --- 1. KOSTENSTUFEN (3-stufig pro Block) ---
       const tiersEl = document.getElementById('budget-tiers-list');
@@ -3930,15 +4095,15 @@
       const activeItemNames = itemChips.filter(([k]) => ps.items[k]).map(([, lbl]) => lbl).join(', ') || 'nichts';
       const potShown = budget.r(budget.familyPotentialPP);
       parentsEl.innerHTML = `
-        <div class="p-3 flex items-center justify-between gap-3" style="${ps.enabled ? 'background:rgba(52,199,89,0.10);' : ''}">
+        <div class="p-3 flex items-center justify-between gap-3" style="${ps.enabled ? 'background:rgba(0,135,90,0.10);' : ''}">
           <div class="min-w-0">
-            <div class="font-semibold">Eltern zahlen in PEK, Hangzhou & Shanghai <span class="font-normal tabular-nums" style="color:${ps.enabled ? '#15803d' : 'inherit'};opacity:${ps.enabled ? '1' : '0.65'};">(${ps.enabled ? `−${fmtEur(potShown)}` : `spart −${fmtEur(potShown)}`})</span></div>
+            <div class="font-semibold">Eltern zahlen in PEK, Hangzhou & Shanghai <span class="font-normal tabular-nums" style="color:${ps.enabled ? '#00875a' : 'inherit'};opacity:${ps.enabled ? '1' : '0.65'};">(${ps.enabled ? `−${fmtEur(potShown)}` : `spart −${fmtEur(potShown)}`})</span></div>
             <div class="text-[10.5px] opacity-65">${ps.enabled ? `Aktiv für: ${activeItemNames} in ${activeCityNames}` : 'Einschalten, um Hotel/Essen u. a. mit deinen Eltern auszublenden'}</div>
           </div>
           <label class="ios-switch"><input id="toggle-parents-support" type="checkbox" ${ps.enabled ? 'checked' : ''} /><span class="ios-slider"></span></label>
         </div>
         ${ps.enabled ? `
-          <div class="px-3 pb-3 pt-2 border-t border-black/10 space-y-2" style="background:rgba(52,199,89,0.05);">
+          <div class="px-3 pb-3 pt-2 border-t border-black/10 space-y-2" style="background:rgba(0,135,90,0.05);">
             <div>
               <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-1">Welche Städte?</div>
               <div class="flex flex-wrap gap-1.5">
@@ -4160,7 +4325,7 @@
       const rows = [
         { key: 'flights', name: `Flüge (Langstrecke + ${budget.asiaFlights} in Asien)`, sel: budget.selectedGroups.flights, t: budget.groups.flights, sub: state.options.sharedBag ? `${m.longHaulNote} + Asien (1 Koffer zu zweit)` : `${m.longHaulNote} + Asien (je 1 Koffer)`, items: budget.details.flights },
         { key: 'hotels', name: `Unterkünfte (${sched.totalNights} N.)`, sel: budget.selectedGroups.hotels, t: budget.groups.hotels, sub: `CN ${sched.chinaNights} N. · VN ${sched.vietnamNights} N.` + (sched.baliNights > 0 ? ` · Bali ${sched.baliNights} N.` : '') + nightNote, items: budget.details.hotels },
-        { key: 'food', name: `Essen (${sched.totalNights} T.)`, sel: budget.selectedGroups.food, t: budget.groups.food, sub: state.costTiers.food === 'low' ? 'Streetfood & lokale Warungs (−15 %)' : state.costTiers.food === 'high' ? 'Inkl. Cafés & westl. Küche (+25 %)' : 'Lokal-Mix', items: budget.details.food },
+        { key: 'food', name: `Essen (${sched.totalNights} T.)`, sel: budget.selectedGroups.food, t: budget.groups.food, sub: state.costTiers.food === 'low' ? 'Streetfood & einfache Lokale (−15 %)' : state.costTiers.food === 'high' ? 'Inkl. Cafés & westl. Küche (+25 %)' : 'Lokal-Mix', items: budget.details.food },
         { key: 'rail', name: `Züge (${budget.railLegs} Fahrten)`, sel: budget.selectedGroups.rail, t: budget.groups.rail, sub: '2. Klasse, direkt über 12306 gebucht', items: budget.details.rail },
         { key: 'local', name: 'Metro, Bus, Roller', sel: budget.selectedGroups.local, t: budget.groups.local, sub: 'Täglich vor Ort', items: budget.details.local },
         { key: 'transfers', name: 'Transfers & Shuttles', sel: budget.selectedGroups.transfers, t: budget.groups.transfers, sub: 'Einzeln aufgelistet inkl. Rückfahrt', items: budget.details.transfers },
@@ -4192,12 +4357,12 @@
       if (budget.familyCreditPP > 0) {
         const isFamOpen = openBudgetAccordions.has('parents');
         const famItemsHtml = budget.familyDetails.map(it => `
-          <div class="flex items-baseline justify-between gap-2 text-[11px] py-0.5" style="color:#15803d;">
+          <div class="flex items-baseline justify-between gap-2 text-[11px] py-0.5" style="color:#00875a;">
             <div class="min-w-0 truncate">${it.label}</div>
             <div class="tabular-nums font-medium shrink-0">${fmtEur(budget.r(it.val))}</div>
           </div>`).join('');
         bdHtml += `
-          <details class="budget-acc" data-bd-key="parents" ${isFamOpen ? 'open' : ''} style="background:rgba(52,199,89,0.10);color:#15803d;">
+          <details class="budget-acc" data-bd-key="parents" ${isFamOpen ? 'open' : ''} style="background:rgba(0,135,90,0.10);color:#00875a;">
             <summary class="p-3 flex items-center justify-between gap-2 hover:bg-white/20 transition">
               <div class="min-w-0 flex items-start gap-1.5">
                 <span class="acc-chev text-[10px] mt-0.5">▶</span>
@@ -4431,25 +4596,25 @@
 
       const ratioTotal = Math.max(1, totals.onsiteDayMin + transitDayMin);
       const ratioSegs = [
-        { min: totals.onsiteDayMin, col: '#16a34a', lbl: 'Vor Ort' },
-        { min: totals.flightDayMin, col: '#007aff', lbl: 'Flug (tags)' },
-        { min: totals.railDayMin, col: '#dc2626', lbl: 'Zug (tags)' },
-        { min: totals.nightDayMin, col: '#4f46e5', lbl: 'Nachtfahrt (tags)' },
-        { min: totals.busDayMin, col: '#ea580c', lbl: 'Bus' },
-        { min: totals.ferryDayMin, col: '#0891b2', lbl: 'Fähre' },
-        { min: totals.bufferDayMin, col: '#f59e0b', lbl: 'Puffer' }
+        { min: totals.onsiteDayMin, col: '#00875a', lbl: 'Vor Ort' },
+        { min: totals.flightDayMin, col: '#177191', lbl: 'Flug (tags)' },
+        { min: totals.railDayMin, col: '#177191', lbl: 'Zug (tags)' },
+        { min: totals.nightDayMin, col: '#1b2228', lbl: 'Nachtfahrt (tags)' },
+        { min: totals.busDayMin, col: '#177191', lbl: 'Bus' },
+        { min: totals.ferryDayMin, col: '#177191', lbl: 'Fähre' },
+        { min: totals.bufferDayMin, col: '#b2b8bc', lbl: 'Puffer' }
       ].filter(x => x.min > 0);
       document.getElementById('tl-ratio-bar').innerHTML = ratioSegs.map(x =>
         `<div style="width:${((x.min / ratioTotal) * 100).toFixed(2)}%;background:${x.col};" title="${x.lbl}: ${fmtDur(Math.round(x.min))}"></div>`
       ).join('');
 
       const chipItems = [
-        { show: totals.flightAllMin > 0, col: '#007aff', bg: 'rgba(0,122,255,0.12)', text: `✈️ Flug ${fmtDur(Math.round(totals.flightAllMin))}` },
-        { show: totals.railAllMin > 0, col: '#dc2626', bg: 'rgba(220,38,38,0.12)', text: `🚄 Zug ${fmtDur(Math.round(totals.railAllMin))}` },
-        { show: totals.nightAllMin > 0, col: '#4f46e5', bg: 'rgba(79,70,229,0.14)', text: `🌙 Nachtfahrt ${fmtDur(Math.round(totals.nightAllMin))}` },
-        { show: totals.busAllMin > 0, col: '#c2410c', bg: 'rgba(234,88,12,0.12)', text: `🚐 Bus ${fmtDur(Math.round(totals.busAllMin))}` },
-        { show: totals.ferryAllMin > 0, col: '#0e7490', bg: 'rgba(8,145,178,0.14)', text: `⛴️ Fähre ${fmtDur(Math.round(totals.ferryAllMin))}` },
-        { show: totals.bufferAllMin > 0, col: '#92400e', bg: 'rgba(245,158,11,0.16)', text: `⏱️ Puffer ${fmtDur(Math.round(totals.bufferAllMin))}` }
+        { show: totals.flightAllMin > 0, col: '#177191', bg: 'rgba(23,113,145,0.12)', text: `✈️ Flug ${fmtDur(Math.round(totals.flightAllMin))}` },
+        { show: totals.railAllMin > 0, col: '#177191', bg: 'rgba(220,38,38,0.12)', text: `🚄 Zug ${fmtDur(Math.round(totals.railAllMin))}` },
+        { show: totals.nightAllMin > 0, col: '#1b2228', bg: 'rgba(79,70,229,0.14)', text: `🌙 Nachtfahrt ${fmtDur(Math.round(totals.nightAllMin))}` },
+        { show: totals.busAllMin > 0, col: '#8f5f00', bg: 'rgba(234,88,12,0.12)', text: `🚐 Bus ${fmtDur(Math.round(totals.busAllMin))}` },
+        { show: totals.ferryAllMin > 0, col: '#177191', bg: 'rgba(8,145,178,0.14)', text: `⛴️ Fähre ${fmtDur(Math.round(totals.ferryAllMin))}` },
+        { show: totals.bufferAllMin > 0, col: '#5c6268', bg: 'rgba(245,158,11,0.16)', text: `⏱️ Puffer ${fmtDur(Math.round(totals.bufferAllMin))}` }
       ].filter(x => x.show);
       document.getElementById('tl-summary-chips').innerHTML = chipItems.map(c =>
         `<span class="px-2 py-0.5 rounded-full" style="background:${c.bg};color:${c.col};">${c.text}</span>`
@@ -4492,8 +4657,8 @@
           return `
             <div class="px-3 py-2 cursor-pointer hover:bg-white/30 transition" data-tl-stop="${r.stop.id}">
               <div class="flex items-baseline justify-between gap-2 text-[11px] mb-1">
-                <div class="font-bold truncate" style="color:#15803d;">${spanLabel} · ${r.count} volle${r.count === 1 ? 'r Tag' : ' Tage'} ${r.stop.shortName}</div>
-                <div class="font-bold tabular-nums shrink-0 text-[10.5px]" style="color:#15803d;">${totalH} h vor Ort</div>
+                <div class="font-bold truncate" style="color:#00875a;">${spanLabel} · ${r.count} volle${r.count === 1 ? 'r Tag' : ' Tage'} ${r.stop.shortName}</div>
+                <div class="font-bold tabular-nums shrink-0 text-[10.5px]" style="color:#00875a;">${totalH} h vor Ort</div>
               </div>
               <div class="tl-track">
                 <div class="tl-grid-line" style="left:25%;"></div>
@@ -4523,7 +4688,7 @@
           <div class="px-3 py-2 ${d.stop ? 'cursor-pointer hover:bg-white/30' : ''} transition" ${d.stop ? `data-tl-stop="${d.stop.id}"` : ''}>
             <div class="flex items-baseline justify-between gap-2 text-[11px] mb-1">
               <div class="font-semibold truncate"><span class="tabular-nums opacity-75">${fmtDateShort(d.date)}</span> · <span class="font-bold">${headline}</span></div>
-              <div class="font-bold tabular-nums shrink-0 text-[10.5px]" style="color:${d.onsiteMin >= 360 ? '#15803d' : (d.onsiteMin > 0 ? '#c96a00' : '#007aff')};">${onsiteTxt}</div>
+              <div class="font-bold tabular-nums shrink-0 text-[10.5px]" style="color:${d.onsiteMin >= 360 ? '#00875a' : (d.onsiteMin > 0 ? '#8f5f00' : '#177191')};">${onsiteTxt}</div>
             </div>
             <div class="tl-track">
               <div class="tl-grid-line" style="left:25%;"></div>
@@ -4552,11 +4717,11 @@
           <div class="p-2.5 cursor-pointer hover:bg-white/30 transition space-y-1" data-tl-stop-bar="${s.id}">
             <div class="flex items-baseline justify-between gap-2">
               <div class="font-semibold truncate">${s.shortName} <span class="font-normal text-[10.5px] opacity-65 tabular-nums">(${fmtDate(st.start)}–${fmtDate(st.end)} · ${os.days} N.)</span></div>
-              <div class="font-bold tabular-nums shrink-0" style="color:${pct >= 85 ? '#15803d' : '#c96a00'};">${os.netDays.toFixed(1).replace('.', ',')} T. <span class="font-normal text-[10px] opacity-65">(${Math.round(os.netHours)}h)</span></div>
+              <div class="font-bold tabular-nums shrink-0" style="color:${pct >= 85 ? '#00875a' : '#8f5f00'};">${os.netDays.toFixed(1).replace('.', ',')} T. <span class="font-normal text-[10px] opacity-65">(${Math.round(os.netHours)}h)</span></div>
             </div>
             <div class="relative h-2.5 rounded-full bg-black/10 overflow-hidden">
               <div class="absolute inset-y-0 left-0 rounded-full" style="width:${bookedW.toFixed(1)}%;background:rgba(15,23,42,0.14);" title="Gebuchte Nächte: ${os.days} T."></div>
-              <div class="absolute inset-y-0 left-0 rounded-full" style="width:${netW.toFixed(1)}%;background:${s.country === 'china' ? '#ef4444' : '#16a34a'};" title="Echte Zeit vor Ort: ${os.netDays.toFixed(1)} T. (${Math.round(os.netHours)}h)"></div>
+              <div class="absolute inset-y-0 left-0 rounded-full" style="width:${netW.toFixed(1)}%;background:${s.country === 'china' ? '#177191' : '#00875a'};" title="Echte Zeit vor Ort: ${os.netDays.toFixed(1)} T. (${Math.round(os.netHours)}h)"></div>
             </div>
             <div class="flex justify-between text-[10px] opacity-65 tabular-nums">
               <span>An ~${fmtHM(os.doorArrMin)}${os.inLeg && os.inLeg.isOvernight ? ' (🌙 Nacht)' : ''} · Ab ~${fmtHM(os.doorDepMin)}${os.outLeg && os.outLeg.isOvernight ? ' (🌙 Nacht)' : ''}</span>
@@ -4861,8 +5026,49 @@
       renderAll();
     });
 
+    // Alles einklappbar: ganzes Menü, Kartenknöpfe, einzelne Abschnitte
+    const KLAPP_KEY = 'china_cockpit_klapp';
+    let klapp = {};
+    try { klapp = JSON.parse(localStorage.getItem(KLAPP_KEY) || '{}') || {}; } catch (e) { klapp = {}; }
+    const klappMerken = (k, val) => { klapp[k] = val; try { localStorage.setItem(KLAPP_KEY, JSON.stringify(klapp)); } catch (e) { /* ohne Speicher */ } };
+    const menueBtn = document.getElementById('btn-menue'), karteBtn = document.getElementById('btn-karte-zu');
+    function knopf(btn, zu, name, symbol) {
+      btn.innerHTML = sv(symbol);
+      btn.title = `${name} ${zu ? 'ausklappen' : 'einklappen'}`;
+      btn.setAttribute('aria-label', btn.title);
+      btn.setAttribute('aria-expanded', String(!zu));
+    }
+    function menueZu(zu) {
+      document.body.classList.toggle('menue-zu', zu);
+      knopf(menueBtn, zu, 'Menü', zu ? '<path d="M4 6h16M4 12h16M4 18h16"/>' : '<path d="M6 6l12 12M18 6L6 18"/>');
+      klappMerken('menue', zu);
+      positionPoiCard();
+    }
+    function karteZu(zu) {
+      karteBtn.parentElement.classList.toggle('knoepfe-zu', zu);
+      knopf(karteBtn, zu, 'Kartenknöpfe', zu ? '<path d="M6 9l6 6 6-6"/>' : '<path d="M6 15l6-6 6 6"/>');
+      klappMerken('karte', zu);
+    }
+    menueBtn.addEventListener('click', () => menueZu(!document.body.classList.contains('menue-zu')));
+    karteBtn.addEventListener('click', () => karteZu(!karteBtn.parentElement.classList.contains('knoepfe-zu')));
+    document.querySelectorAll('[data-klapp]').forEach(t => {
+      const k = t.dataset.klapp;
+      let kopf = t;
+      while (!kopf.parentElement.matches('.liquid-card, #view-stop > div, #view-budget > div, #view-timeline > div')) kopf = kopf.parentElement;
+      const box = kopf.parentElement;
+      kopf.classList.add('klapp-kopf');
+      const setze = auf => { box.classList.toggle('klapp-zu', !auf); t.setAttribute('aria-expanded', String(auf)); };
+      t.setAttribute('role', 'button'); t.tabIndex = 0;
+      setze(k in klapp ? klapp[k] : 'auf' in t.dataset);
+      const um = () => { const auf = box.classList.contains('klapp-zu'); setze(auf); klappMerken(k, auf); };
+      t.addEventListener('click', um);
+      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); um(); } });
+    });
+    menueZu(!!klapp.menue); karteZu(!!klapp.karte);
+
     // Initial boot
     renderAll();
+
     setTimeout(() => fitOverview(true), 80);
   </script>
 </body>
