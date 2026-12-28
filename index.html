@@ -1600,7 +1600,6 @@
     // Fixkosten je Person: [günstig, Basis, teuer]
     const FIXED_COSTS = [
       { id: 'baliVisa', label: 'Bali: e-VOA (500k IDR) + Tourist Levy (150k IDR)', v: [33, 33, 59], stopId: 'bali' },
-      { id: 'insurance', label: 'Auslandskrankenversicherung', v: [14, 31, 45] },
       { id: 'sim', label: 'eSIM + VPN (2 Länder)', v: [25, 40, 55] },
       { id: 'laundry', label: 'Wäsche (5–6×)', v: [10, 20, 30] },
       { id: 'fees', label: 'Karten- & Automatengebühren', v: [5, 10, 25] },
@@ -2761,7 +2760,7 @@
         if (f.stopId && (state.days[f.stopId] || 0) <= 0) return;
         const v = f.id === 'shopping' && o.lessShopping ? [10, 20, 40] : f.v;
         add(extras, ...v);
-        details.extras.push({ label: getFixedCostLabel(f), val: v[eIdx], sub: f.id === 'insurance' ? `≥ ${m.id === 'aktuell' ? 51 : 46} Tage am Stück` : '' });
+        details.extras.push({ label: getFixedCostLabel(f), val: v[eIdx], sub: '' });
       });
 
       const transfers = [trfVar[0] + trfExactLo, trfVar[1] + trfExact, trfVar[2] + trfExactHi];
@@ -4132,7 +4131,7 @@
         { key: 'local', name: 'Metro, Bus, Roller', sel: budget.selectedGroups.local, t: budget.groups.local, sub: 'Täglich vor Ort', items: budget.details.local },
         { key: 'transfers', name: 'Transfers & Shuttles', sel: budget.selectedGroups.transfers, t: budget.groups.transfers, sub: 'Einzeln aufgelistet inkl. Rückfahrt', items: budget.details.transfers },
         { key: 'acts', name: 'Eintritte & Touren', sel: budget.selectedGroups.acts, t: budget.groups.acts, sub: 'Live aus gewählten Aktivitäten', items: budget.details.acts },
-        { key: 'extras', name: 'Fixkosten & Puffer', sel: budget.selectedGroups.extras, t: budget.groups.extras, sub: m.id === 'aktuell' ? 'Versicherung ≥ 51 T., eSIM, Puffer etc.' : 'Versicherung ≥ 46 T., eSIM, Puffer etc.', items: budget.details.extras }
+        { key: 'extras', name: 'Fixkosten & Puffer', sel: budget.selectedGroups.extras, t: budget.groups.extras, sub: 'eSIM, Puffer etc.', items: budget.details.extras }
       ];
 
       const bdEl = document.getElementById('budget-breakdown-list');
