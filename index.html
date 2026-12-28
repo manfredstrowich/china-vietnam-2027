@@ -1901,10 +1901,10 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       'sha->zjj': {
         mode: 'rail', cost: 104, fromHub: 'Shanghai Hongqiao', toHub: 'Zhangjiajie West',
         preBufferMin: 60, postBufferMin: 50,
-        bufferNote: 'G219 ab Hongqiao (7h 15m, ~753–833 CNY) ODER Nachtzug K71 Hard Sleeper ab Shanghai Songjiang (~1,5–2h Metro Anfahrt, 325,5 CNY ≈ 46 €, spart 1 Hotelnacht!)',
+        bufferNote: 'G219 ab Hongqiao (7h 15m, ~753–833 CNY) ODER Nachtzug D381 ab Shanghai Süd mit Liege bis Changsha, dort umsteigen (zusammen ~69 €, spart 1 Hotelnacht!)',
         options: [
           { id: 'early', slot: 'Tag', shortLabel: 'G219 (Tag)', train: 'G219 (~7h 15m)', dep: '07:04', arr: '14:19', durMin: 435, cost: 104, note: 'Schnellster Direktzug (Stand 12/2026) · ~753–786 CNY (12306)' },
-          { id: 'k71', slot: 'Nacht', shortLabel: 'Nachtzug K71', train: 'K71 Hard Sleeper (~46 €)', dep: '14:20', arr: '08:40', durMin: 1100, cost: 46, saveHotelStop: 'sha', fromHub: 'Shanghai Songjiang', toHub: 'Zhangjiajie West', preBufferMin: 120, postBufferMin: 50, note: '325,5 CNY (Hard Sleeper, 12306) · spart ~58 € Ticket + 1 Hotelnacht! (~1,5–2h Metro nach Songjiang)', recommended: true }
+          { id: 'd381', slot: 'Nacht', shortLabel: 'Nachtzug D381', train: 'D381 + G-Zug ab Changsha (~69 €)', dep: '20:44', arr: '09:48', durMin: 784, cost: 69, saveHotelStop: 'sha', fromHub: 'Shanghai Süd', toHub: 'Zhangjiajie West', preBufferMin: 60, postBufferMin: 50, note: 'Beim Buchen „2nd Class Sleeper“ wählen (Liege, ~49 €), nicht „2nd Class“ (Sitz). Changsha an 06:54, weiter 08:00 mit Sitzplatz (~20 €). Trip.com, Stand 28.12.2026', recommended: true }
         ]
       },
       'hlb->spa': {
@@ -2544,11 +2544,13 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           if (modeId === 'aktuell') shiftDatong(merged.days);
           if (merged.modeCache.aktuell) shiftDatong(merged.modeCache.aktuell.days);
         }
-        // Nachtzüge Z281 und K71 sind seit 28.12.2026 Standard: einmalig in gespeicherte Stände übernehmen
+        // Nachtzüge Z281 und D381 sind seit 28.12.2026 Standard: einmalig in gespeicherte Stände übernehmen
         if ((parsed.museumPick || 0) < 5) {
-          Object.assign(merged.legChoice, { 'pek->hgh': 'z281', 'pk2->hgh': 'z281', 'sha->zjj': 'k71' });
+          Object.assign(merged.legChoice, { 'pek->hgh': 'z281', 'pk2->hgh': 'z281', 'sha->zjj': 'd381' });
           if ((merged.days.dat || 0) > 0) merged.legChoice['dat->pk2'] = 'mid';
         }
+        // K71 hält nicht mehr in Zhangjiajie: gespeicherte Wahl auf D381 umstellen
+        if (merged.legChoice['sha->zjj'] === 'k71') merged.legChoice['sha->zjj'] = 'd381';
         // Flüge über Saigon nach und von Côn Đảo sind Standard (vorher kurz die Fähre)
         if ((parsed.museumPick || 0) < 7) Object.assign(merged.legChoice, { 'hkg->condao': 'via_sgn', 'condao->han': 'vj_dir' });
         // Tagestrips (28.12.2026) einmalig übernehmen, Chongqing dafür ohne Leer-Tag
@@ -4478,7 +4480,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       const rFactor = [0.9, 1, 1.2][getTierIdx('rail')];
       const sleeperRailLegs = [
         { leg: sched.activeLegs.find(l => l.key === 'pk2->hgh' || l.key === 'pek->hgh'), title: '🚄/🌙 Peking → Hangzhou', sub: 'Nachtzug Z281 (Hard Sleeper, 19:10→10:36+1) spart Ticket + 1 Hotelnacht' },
-        { leg: sched.activeLegs.find(l => l.key === 'sha->zjj'), title: '🚄/🌙 Shanghai → Zhangjiajie', sub: 'Nachtzug K71 (Hard Sleeper, 14:20→08:40+1 ab Songjiang) spart Ticket + 1 Hotelnacht' }
+        { leg: sched.activeLegs.find(l => l.key === 'sha->zjj'), title: '🚄/🌙 Shanghai → Zhangjiajie', sub: 'Nachtzug D381 (Liege, 20:44 ab Shanghai Süd, Umstieg Changsha 06:54→08:00, an 09:48) spart Ticket + 1 Hotelnacht' }
       ];
       sleeperRailLegs.forEach(({ leg, title, sub }) => {
         if (!leg || !leg.options || leg.options.length < 2) return;
@@ -5222,7 +5224,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       if (LEG_CATALOG['condao->han']) state.legChoice['condao->han'] = 'vj_dir';
       if (LEG_CATALOG['pk2->hgh']) state.legChoice['pk2->hgh'] = 'z281';
       if (LEG_CATALOG['pek->hgh']) state.legChoice['pek->hgh'] = 'z281';
-      if (LEG_CATALOG['sha->zjj']) state.legChoice['sha->zjj'] = 'k71';
+      if (LEG_CATALOG['sha->zjj']) state.legChoice['sha->zjj'] = 'd381';
       saveState();
       renderAll();
       showLimitToast('Auf Standard-Basis zurückgesetzt');
