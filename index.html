@@ -1141,7 +1141,7 @@
         id: 'sha', name: 'Shanghai', shortName: 'Shanghai', country: 'china',
         lat: 31.2304, lon: 121.4737,
         photo: wmImg('Shanghai_Skyline_from_the_Bund.jpg'),
-        whyTags: ['Unitree Roboter', 'Baosteel / VW Werk', 'Bund Skyline'],
+        whyTags: ['Astronomiemuseum', 'Baosteel / VW Werk', 'Bund Skyline'],
         defaultDays: 4, defaultRest: 0, minDays: 0, maxDays: 7, transferDeduction: 0.15,
         hotelPerNightPP: 16, hotelLowPP: 12.5, hotelHighPP: 28, transferPP: 0, foodPerDayPP: 12.5, localTransportPerDayPP: 3,
         sleepZone: {
@@ -1153,7 +1153,7 @@
         nextLeg: { mode: 'rail', to: 'pek', label: 'Schnellzug → Peking Süd', duration: '4h 25m', cost: 80 },
         hubs: [{ name: 'Shanghai Hongqiao HSR', lat: 31.1940, lon: 121.3200, kind: 'rail' }],
         activities: [
-          { id: 'sha-unitree', title: 'Unitree Robotics Flagship (0 €)', must: true, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Jiuguang 2F: Humanoide G1/R1 & Go2 live', lat: 31.2245, lon: 121.4465 , photo: wmImg('220_MNACTEC_(Terrassa),_exposició_temporal_Robots,_Diablo,_RB_Summit_i_Unitree_A1.jpg') },
+          { id: 'sha-unitree', title: 'Unitree Robotics Flagship (0 €)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Jiuguang 2F: Humanoide G1/R1 & Go2 live', lat: 31.2245, lon: 121.4465 , photo: wmImg('220_MNACTEC_(Terrassa),_exposició_temporal_Robots,_Diablo,_RB_Summit_i_Unitree_A1.jpg') },
           { id: 'sha-factory', title: 'Factory Tour: Baosteel / SAIC VW', must: true, effort: 0.75, time: 'Vorm.', cost: 15, tip: 'Mo–Fr per WeChat (Reisepass!)', lat: 31.4150, lon: 121.4650, linkedOption: 'factoryTour' , photo: wmImg('Comau_robotics.jpg') },
           { id: 'sha-bund', title: 'The Bund, Pudong & Maglev', must: true, effort: 0.5, time: 'Abends', cost: 7, tip: 'Beleuchtete Skyline & 430 km/h Zug', lat: 31.2400, lon: 121.4905 , photo: wmImg('Shanghai_maglev_train.jpg') },
           { id: 'sha-ffc', title: 'French Concession & Yu Garden', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Platanen-Alleen, Cafés & Altstadt', lat: 31.2130, lon: 121.4620 , photo: wmImg('Yu_Garden,_Shanghai_(38043432695).jpg') },
@@ -2219,7 +2219,7 @@
       });
       return {
         routeMode: m.id,
-        museumPick: 9,
+        museumPick: 10,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2320,7 +2320,9 @@
         }
         // Museen, die Berlin ähnlich hat, einmalig auf optional (28.12.2026)
         if ((parsed.museumPick || 0) < 9) [['pek', 'pek-mplan'], ['sha', 'sha-mplan'], ['hgh', 'hgh-mart']].forEach(([stopId, actId]) => { merged.activeActs[stopId][actId] = false; });
-        merged.museumPick = 9;
+        // Unitree-Laden optional, Shanghai war zu voll
+        if ((parsed.museumPick || 0) < 10) merged.activeActs.sha['sha-unitree'] = false;
+        merged.museumPick = 10;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
