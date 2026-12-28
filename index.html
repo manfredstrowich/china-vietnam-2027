@@ -848,7 +848,7 @@
         defaultDays: { pek: 7, dat: 0, pk2: 0, hgh: 4, sha: 5, wxv: 0, frg: 0, zjj: 3, ckg: 4, gln: 0, szx: 5, hkg: 2, han: 4, hlb: 3, spa: 3, condao: 8, sgn: 0, bali: 0 },
         defaultRest: { pek: 1, sha: 1, ckg: 0, szx: 1, han: 1, condao: 2 },
         // Tagestrips gelten nur in dieser Route als Standard
-        defaultActs: ['pek-chengde', 'hgh-jingshan', 'sha-suzhou', 'ckg-wulong'],
+        defaultActs: ['hgh-jingshan', 'sha-suzhou', 'ckg-wulong'],
         legs: {
           'hkg->han': {
             mode: 'flight', cost: 70, bagFullPP: 37, bagSharedPP: 18.5, mapLabel: '✈️ HKG→HAN (max. 70 €)', fromHub: 'HKG Airport', toHub: 'Hanoi (HAN)',
@@ -2198,7 +2198,7 @@
 
     function isDefaultAct(a, m) { return a.must || (m.defaultActs || []).includes(a.id); }
     function tripIds() {
-      const ids = ROUTE_MODES.aktuell.defaultActs;
+      const ids = ['pek-chengde', ...ROUTE_MODES.aktuell.defaultActs];
       return STOPS_MASTER.flatMap(s => s.activities.filter(a => ids.includes(a.id)).map(a => [s.id, a.id]));
     }
     function createDefaultState(modeId = 'standard') {
@@ -2219,7 +2219,7 @@
       });
       return {
         routeMode: m.id,
-        museumPick: 11,
+        museumPick: 12,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2324,7 +2324,13 @@
         if ((parsed.museumPick || 0) < 10) merged.activeActs.sha['sha-unitree'] = false;
         // Bungee optional (279 €)
         if ((parsed.museumPick || 0) < 11) merged.activeActs.zjj['zjj-bungee'] = false;
-        merged.museumPick = 11;
+        // Chengde nur noch optional
+        if ((parsed.museumPick || 0) < 12) {
+          merged.activeActs.pek['pek-chengde'] = false;
+          const c = merged.modeCache.aktuell;
+          if (c && c.trips) c.trips = c.trips.filter(id => id !== 'pek-chengde');
+        }
+        merged.museumPick = 12;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
