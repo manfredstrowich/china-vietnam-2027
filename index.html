@@ -2122,6 +2122,41 @@
     // =========================================================================
     const STORAGE_KEY = 'china_vietnam_leaflet_v17';
     const OLD_STORAGE_KEY = 'china_vietnam_leaflet_v16';
+    // Unterkunft Peking bis Shanghai für 4–5 Personen (Trip.com live, 28.12.2026, nichts gebucht).
+    // Gilt nur in der 48-Nächte-Route; rates = [günstig, Basis, teuer] p. P./Nacht, Basis = teurerer Fall von 4 und 5 Personen.
+    const PEK_STAY = {
+      rates: [18.7, 22.5, 25], p4: '18,70 €', p5: '22,50 €', rooms: '2 bzw. 3 Zimmer à 262 € für 7 Nächte',
+      name: 'Huatong New Business Hotel', nameZh: '华通新商务酒店(北京三里屯工体店)', note: '8,5',
+      address: 'No. 1 Gongti North Road, Chaoyang, Peking (Nähe Sanlitun)',
+      info: 'Zimmer mit Fenster und eigenem Bad, Doppelbett oder zwei Einzelbetten. Metro Workers’ Stadium und Dongsi Shitiao.',
+      lat: 39.93493, lon: 116.43822, url: 'https://us.trip.com/hotels/detail/?cityId=1&hotelId=1372503'
+    };
+    const GROUP_STAYS = {
+      pek: PEK_STAY,
+      pk2: PEK_STAY,
+      hgh: {
+        rates: [17.8, 21.4, 24], p4: '17,80 €', p5: '21,40 €', rooms: '2 bzw. 3 Zimmer à 107 € für 3 Nächte',
+        name: 'Longjing Xinqing Inn', nameZh: '杭州西湖珑璟心情民宿', note: '9,8',
+        address: 'No. 11 Siyanjing, Hupao Road, Xihu, Hangzhou',
+        info: 'Zimmer mit zwei Doppelbetten, eigenem Bad und Frühstück für 2. Nah an Hupao-Park und Teefeldern. Fenster vor dem Buchen prüfen.',
+        lat: 30.22002, lon: 120.12942, url: 'https://us.trip.com/hotels/detail/?cityId=17&hotelId=2304833'
+      },
+      sha: {
+        rates: [18.5, 23.2, 29], p4: '23,20 €', p5: '18,50 €', rooms: 'ganze Wohnung 463 € für 5 Nächte',
+        name: 'Last Night Homestay („Marx Apartment“)', nameZh: '昨夜民宿(上海南京西路店)', note: '9,7, erst 87 Bewertungen',
+        address: 'No. 53, Lane 1081, Nanjing West Road, Jing’an, Shanghai',
+        info: 'Zwei Schlafzimmer und Wohnzimmer mit je einem Doppelbett, aber nur ein Bad. Metro West Nanjing Road.',
+        lat: 31.22957, lon: 121.45302, url: 'https://us.trip.com/hotels/detail/?cityId=2&hotelId=135854693'
+      }
+    };
+    const GROUP_NEEDS = '4 Personen: 1 Doppelzimmer + 1 Zimmer mit zwei Betten. 5 Personen: 2 Doppelzimmer + 1 Einzelzimmer. Private Zimmer, möglichst eigenes Bad, gute Lage.';
+    function groupStay(s) { return state && state.routeMode === 'aktuell' ? GROUP_STAYS[s.id] : undefined; }
+    function hotelRates(s) { const g = groupStay(s); return g ? g.rates : [s.hotelLowPP, s.hotelPerNightPP, s.hotelHighPP]; }
+    function sleepOf(s) {
+      const g = groupStay(s);
+      return g ? { title: g.name, priceLabel: `~${g.rates[1].toLocaleString('de-DE', { minimumFractionDigits: 2 })} € p. P./N. (4–5 Pers., Trip.com)`, reason: `${g.address}. ${g.info} Vorschlag, nicht gebucht.`, lat: g.lat, lon: g.lon, radiusM: 250 } : s.sleepZone;
+    }
+
     const DEFAULT_MODE = 'aktuell';
 
     function getMode(modeId) {
@@ -2613,10 +2648,10 @@
         if (d <= 0) return;
         const hSavedHere = savedNightStops.filter(x => x.stopId === s.id).length;
         const hNights = Math.max(0, d - hSavedHere);
-        const hLo = hNights * s.hotelLowPP, hBa = hNights * s.hotelPerNightPP, hHi = hNights * s.hotelHighPP;
+        const [hLo, hBa, hHi] = hotelRates(s).map(x => hNights * x);
         add(hotels, hLo, hBa, hHi);
         const hSel = [hLo, hBa, hHi][hIdx];
-        const hRate = [s.hotelLowPP, s.hotelPerNightPP, s.hotelHighPP][hIdx];
+        const hRate = hotelRates(s)[hIdx];
         if (hSavedHere > 0) savedNightHotelPP += hSavedHere * hRate;
         details.hotels.push({ label: `${s.shortName} (${hNights}/${d} N. × ${hRate.toLocaleString('de-DE')} €)`, val: hSel, sub: hSavedHere > 0 ? `−${hSavedHere} N. durch Nachtfahrt` : '' });
 
@@ -2746,7 +2781,7 @@
     function stopCost(s) {
       const d = state.days[s.id] || 0, o = state.options;
       const hIdx = getTierIdx('hotels'), fIdx = getTierIdx('food'), lIdx = getTierIdx('local'), tIdx = getTierIdx('transfers'), aIdx = getTierIdx('acts');
-      const hRate = [s.hotelLowPP, s.hotelPerNightPP, s.hotelHighPP][hIdx];
+      const hRate = hotelRates(s)[hIdx];
       const fRate = s.foodPerDayPP * [0.85, 1, 1.25][fIdx];
       const lRate = s.localTransportPerDayPP * [0.8, 1, 1.3][lIdx];
       const night = hRate + fRate + lRate;
@@ -2856,7 +2891,7 @@
       const stop = STOPS_MASTER.find(s => s.id === stopId);
       if (!stop) return;
       const pts = [
-        [stop.sleepZone.lat, stop.sleepZone.lon],
+        [sleepOf(stop).lat, sleepOf(stop).lon],
         ...stop.activities.map(a => [a.lat, a.lon]),
         ...(stop.hubs || []).map(h => [h.lat, h.lon])
       ];
@@ -3038,8 +3073,8 @@
         const isZero = (state.days[s.id] || 0) === 0;
 
         // Sleep Zone Circle
-        L.circle([s.sleepZone.lat, s.sleepZone.lon], {
-          radius: s.sleepZone.radiusM,
+        L.circle([sleepOf(s).lat, sleepOf(s).lon], {
+          radius: sleepOf(s).radiusM,
           color: '#5856d6',
           weight: 2,
           dashArray: '6, 5',
@@ -3054,7 +3089,7 @@
                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
                  </div>`
         });
-        const sm = L.marker([s.sleepZone.lat, s.sleepZone.lon], { icon: sleepIcon }).addTo(detailLayer);
+        const sm = L.marker([sleepOf(s).lat, sleepOf(s).lon], { icon: sleepIcon }).addTo(detailLayer);
         sm.on('click', (e) => {
           L.DomEvent.stopPropagation(e);
           openSleepCard(s);
@@ -3142,9 +3177,9 @@
       const badge = document.getElementById('poi-badge');
       badge.textContent = 'Schlaf-Zone';
       badge.style.cssText = 'background:rgba(88,86,214,0.18);color:#5856d6;';
-      document.getElementById('poi-meta').textContent = `${stop.shortName} · ${stop.sleepZone.priceLabel}`;
-      document.getElementById('poi-title').textContent = stop.sleepZone.title;
-      document.getElementById('poi-tip').textContent = stop.sleepZone.reason;
+      document.getElementById('poi-meta').textContent = `${stop.shortName} · ${sleepOf(stop).priceLabel}`;
+      document.getElementById('poi-title').textContent = sleepOf(stop).title;
+      document.getElementById('poi-tip').textContent = sleepOf(stop).reason;
       document.getElementById('poi-action-row').classList.add('hidden');
       positionPoiCard();
       card.classList.remove('hidden');
@@ -3616,15 +3651,27 @@
         ? `<span>Programm: <strong>${sc.selectedEffort.toFixed(2).replace('.', ',')} T.</strong></span><span>Netto minus Leer-T.: <strong>${sc.available.toFixed(2).replace('.', ',')} T.</strong></span>`
         : `<span>Mindestens 1 Nacht einstellen</span>`;
 
-      document.getElementById('detail-sleep-area').textContent = stop.sleepZone.title;
-      document.getElementById('detail-sleep-cost').textContent = stop.sleepZone.priceLabel;
+      document.getElementById('detail-sleep-area').textContent = sleepOf(stop).title;
+      document.getElementById('detail-sleep-cost').textContent = sleepOf(stop).priceLabel;
 
       // Mögliche Wohnviertel für diesen Stopp
       const stays = STAY_AREAS.filter(a => a.stops.includes(stop.id));
       const stayEl = document.getElementById('detail-stay');
-      stayEl.innerHTML = stays.length ? `
+      const grp = groupStay(stop);
+      const grpHtml = grp ? `
+        <div class="liquid-card rounded-2xl px-3 py-2.5 mb-2 text-xs leading-relaxed" data-group-stay>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1">Unterkunft für 4–5 Personen</div>
+          <div class="font-bold">${grp.name} · Note ${grp.note}</div>
+          <div class="opacity-75">${grp.nameZh}</div>
+          <div>${grp.address}</div>
+          <div class="mt-1"><strong>Zu viert ${grp.p4} · zu fünft ${grp.p5}</strong> p. P./Nacht (${grp.rooms})</div>
+          <div class="mt-1">${grp.info}</div>
+          <div class="mt-1 opacity-75">Anforderung: ${GROUP_NEEDS}</div>
+          <div class="mt-1 opacity-75">Stand 28.12.2026, nicht gebucht. <a href="${grp.url}" target="_blank" rel="noopener" style="color:#007aff;font-weight:700;">Bei Trip.com prüfen</a></div>
+        </div>` : '';
+      stayEl.innerHTML = grpHtml + (stays.length ? `
         <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Mögliche Wohnviertel</div>
-        <div class="flex flex-wrap gap-1.5">${stays.map((a, i) => `<button data-stay-focus="${i}" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer" style="background:rgba(0,150,136,0.14);color:#00695c;">${a.title}</button>`).join('')}</div>` : '';
+        <div class="flex flex-wrap gap-1.5">${stays.map((a, i) => `<button data-stay-focus="${i}" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer" style="background:rgba(0,150,136,0.14);color:#00695c;">${a.title}</button>`).join('')}</div>` : '');
       stayEl.querySelectorAll('[data-stay-focus]').forEach(btn => {
         btn.addEventListener('click', () => {
           const a = stays[Number(btn.getAttribute('data-stay-focus'))];
@@ -4482,7 +4529,7 @@
       const stop = STOPS_MASTER.find(s => s.id === state.selectedStopId);
       if (!stop) return;
       if (window.innerWidth < 1024) sheetEl.style.height = '140px';
-      map.flyTo([stop.sleepZone.lat, stop.sleepZone.lon], 13, { duration: 0.65 });
+      map.flyTo([sleepOf(stop).lat, sleepOf(stop).lon], 13, { duration: 0.65 });
       setTimeout(() => openSleepCard(stop), 320);
     });
 
