@@ -1341,7 +1341,7 @@
           reason: 'Günstige Guesthouses (350k–700k VND/Zimmer), Markt-Streetfood (35–50k VND; Seafood teurer!), Bus 173 lt. Tuoi Tre bis Ende 2027 gratis.',
           lat: 8.6860, lon: 106.6085, radiusM: 1800
         },
-        nextLeg: { mode: 'flight', to: 'han', label: 'Flug VCS → HAN (~80 €; ggf. via SGN)', duration: '2h 15m', cost: 80 },
+        nextLeg: { mode: 'flight', to: 'han', label: 'Flug VCS → SGN → HAN (~102 €)', duration: '6h 15m', cost: 102 },
         hubs: [
           { name: 'Côn Đảo Airport (VCS)', lat: 8.7322, lon: 106.6289, kind: 'air' },
           { name: 'Bến Đầm / Touristen-Pier (Boote)', lat: 8.6476, lon: 106.5612, kind: 'port' }
@@ -1912,19 +1912,21 @@
         ]
       },
       'hkg->condao': {
-        mode: 'flight', cost: 165, bagFullPP: 30, bagSharedPP: 15, mapLabel: '✈️ HKG→SGN→VCS (~165 €)',
+        mode: 'flight', cost: 157, bagFullPP: 20, bagSharedPP: 10, mapLabel: '✈️ HKG→SGN→VCS (~157 €)',
         fromHub: 'HKG Airport', toHub: 'Côn Đảo (VCS) via SGN',
         preBufferMin: 150, postBufferMin: 165,
-        bufferNote: 'Kein Nonstop HKG→VCS! HKG→SGN (~95–110 € + Koffer) + ATR-72 SGN→VCS (~56–70 €) ODER Fähre ab HCMC (~35 €, ab 02/2027) / Trần Đề (~13 € + ~8 € Bus). Bus 173 gratis.',
+        bufferNote: 'Kein Nonstop HKG→VCS: abends Vietjet HKG→SGN (94 €), 1 Nacht am Flughafen Saigon, morgens Vietnam Airlines SGN→VCS (63 €, 1 Koffer frei). Google Flights, Stand 28.12.2026.',
         options: [
-          { id: 'via_sgn', slot: 'Flug', shortLabel: 'Flug via SGN', train: 'VietJet + VNA/VASCO', dep: '08:40', arr: '15:15', durMin: 395, cost: 165, bagFullPP: 30, bagSharedPP: 15, ferryExactPP: 0, note: 'Zuverlässigster Weg (~13× tgl. SGN→VCS ATR-72)' },
+          { id: 'via_sgn', slot: 'Flug', shortLabel: 'Flug via SGN', train: 'Vietjet + Nacht in Saigon + Vietnam Airlines', dep: '19:50', arr: '07:10', durMin: 740, cost: 157, bagFullPP: 20, bagSharedPP: 10, ferryExactPP: 0, arrDayOffset: 1, preBufferMin: 150, postBufferMin: 50, mapLabel: '✈️ HKG→SGN→VCS (~157 €)',
+            segs: [[0, '17:20', '19:50', 'buffer', 'HKG Check-in'], [0, '19:50', '21:20', 'flight', '✈️ HKG → Saigon (Vietjet)'], [0, '21:20', '24:00', 'buffer', 'Einreise & Nacht am Flughafen Saigon'], [1, '04:50', '06:20', 'buffer', 'Saigon Check-in'], [1, '06:20', '07:10', 'flight', '✈️ Saigon → Côn Đảo (Vietnam Airlines)'], [1, '07:10', '08:00', 'buffer', 'Flughafen → Ort']],
+            note: '94 € + 63 € (Stand 28.12.2026). Koffer: Vietjet 20 kg ~20 € extra, Vietnam Airlines 1 Koffer frei. Später: 09:10 ab Saigon für 65 €', recommended: true },
           { id: 'via_han', slot: 'Flug', shortLabel: 'Flug via HAN', train: 'HK Express + VNA/VJ', dep: '12:55', arr: '19:00', durMin: 365, cost: 150, bagFullPP: 37, bagSharedPP: 18.5, ferryExactPP: 0, note: 'Umweg über HAN (HKG→HAN ≤70 € + HAN→VCS ~80 €)' },
-          { id: 'ferry_hcmc', slot: 'Fähre', shortLabel: 'Fähre HCMC', train: 'Flug + Fähre ab Saigon', dep: '08:40', arr: '11:45', durMin: 3065, cost: 102, bagFullPP: 30, bagSharedPP: 15, ferryExactPP: 36, ferryLabel: 'Fähre Saigon → Côn Đảo', arrDayOffset: 2, postBufferMin: 45, mapLabel: '⛴️ HKG→Saigon→Côn Đảo',
-            segs: [[0, '06:10', '08:40', 'buffer', 'HKG Check-in'], [0, '08:40', '10:20', 'flight', '✈️ HKG → Saigon'], [0, '10:20', '21:00', 'buffer', 'Saigon: Warten auf die Fähre'], [1, '08:00', '21:00', 'buffer', 'Saigon: Warten auf die Fähre'], [2, '05:30', '06:30', 'buffer', 'Hafen Nhà Rồng'], [2, '06:30', '11:45', 'ferry', '⛴️ Saigon → Côn Đảo'], [2, '11:45', '12:30', 'buffer', 'Hafen Bến Đầm → Ort']],
+          { id: 'ferry_hcmc', slot: 'Fähre', shortLabel: 'Fähre HCMC', train: 'Flug + Fähre ab Saigon', dep: '08:25', arr: '11:45', durMin: 3080, cost: 114, bagFullPP: 30, bagSharedPP: 15, ferryExactPP: 36, ferryLabel: 'Fähre Saigon → Côn Đảo', arrDayOffset: 2, postBufferMin: 45, mapLabel: '⛴️ HKG→Saigon→Côn Đảo',
+            segs: [[0, '05:55', '08:25', 'buffer', 'HKG Check-in'], [0, '08:25', '12:15', 'flight', '✈️ HKG → Da Nang → Saigon'], [0, '12:15', '21:00', 'buffer', 'Saigon: Warten auf die Fähre'], [1, '08:00', '21:00', 'buffer', 'Saigon: Warten auf die Fähre'], [2, '05:30', '06:30', 'buffer', 'Hafen Nhà Rồng'], [2, '06:30', '11:45', 'ferry', '⛴️ Saigon → Côn Đảo'], [2, '11:45', '12:30', 'buffer', 'Hafen Bến Đầm → Ort']],
             note: 'Fährt nur Mo/Mi/Sa 06:30 (5h 15m, Stand 03/2027): bei Ankunft Do erst Sa auf der Insel. ab 990.000 VND' },
-          { id: 'ferry_trande', slot: 'Fähre', shortLabel: 'Fähre Trần Đề', train: 'Flug + Nachtbus + Fähre Trần Đề', dep: '08:40', arr: '10:30', durMin: 1610, cost: 102, bagFullPP: 30, bagSharedPP: 15, ferryExactPP: 24, ferryLabel: 'Nachtbus + Fähre Trần Đề → Côn Đảo', arrDayOffset: 1, saveHotelStop: 'condao', postBufferMin: 60, mapLabel: '⛴️ HKG→Saigon→Trần Đề→Côn Đảo',
-            segs: [[0, '06:10', '08:40', 'buffer', 'HKG Check-in'], [0, '08:40', '10:20', 'flight', '✈️ HKG → Saigon'], [0, '10:20', '21:30', 'buffer', 'Einreise & Nachmittag in Saigon'], [0, '21:30', '24:00', 'night', '🌙 Nachtbus Saigon → Trần Đề (Uhrzeit ca.)'], [1, '00:00', '05:00', 'night', '🌙 Nachtbus → Trần Đề'], [1, '05:00', '08:00', 'buffer', 'Hafen Trần Đề'], [1, '08:00', '10:30', 'ferry', '⛴️ Trần Đề → Côn Đảo'], [1, '10:30', '11:30', 'buffer', 'Hafen Bến Đầm → Ort']],
-            note: 'Fähre täglich 08:00–10:30 (390–450k VND), Nachtbus ~180–220k VND spart 1 Hotelnacht. Ankunft am Folgetag. Abfahrt kann je nach Tide auf 05:00–07:30 rutschen', recommended: true }
+          { id: 'ferry_trande', slot: 'Fähre', shortLabel: 'Fähre Trần Đề', train: 'Flug + Nachtbus + Fähre Trần Đề', dep: '08:25', arr: '10:30', durMin: 1625, cost: 114, bagFullPP: 30, bagSharedPP: 15, ferryExactPP: 24, ferryLabel: 'Nachtbus + Fähre Trần Đề → Côn Đảo', arrDayOffset: 1, saveHotelStop: 'condao', postBufferMin: 60, mapLabel: '⛴️ HKG→Saigon→Trần Đề→Côn Đảo',
+            segs: [[0, '05:55', '08:25', 'buffer', 'HKG Check-in'], [0, '08:25', '12:15', 'flight', '✈️ HKG → Da Nang → Saigon'], [0, '12:15', '21:30', 'buffer', 'Einreise & Nachmittag in Saigon'], [0, '21:30', '24:00', 'night', '🌙 Nachtbus Saigon → Trần Đề (Uhrzeit ca.)'], [1, '00:00', '05:00', 'night', '🌙 Nachtbus → Trần Đề'], [1, '05:00', '08:00', 'buffer', 'Hafen Trần Đề'], [1, '08:00', '10:30', 'ferry', '⛴️ Trần Đề → Côn Đảo'], [1, '10:30', '11:30', 'buffer', 'Hafen Bến Đầm → Ort']],
+            note: 'Fähre täglich 08:00–10:30 (390–450k VND), Nachtbus ~180–220k VND spart 1 Hotelnacht. Ankunft am Folgetag. Abfahrt kann je nach Tide auf 05:00–07:30 rutschen' }
         ]
       },
       'pek->condao': {
@@ -1935,18 +1937,20 @@
         options: [{ id: 'via_sgn', slot: 'Tag', train: 'VNA / China-Airlines', dep: '09:00', arr: '17:30', durMin: 510, note: 'Kein Nonstop PEK→VCS · via SGN zuverlässiger als C909 ab HAN' }]
       },
       'condao->han': {
-        mode: 'flight', cost: 80, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ VCS→HAN (~80 €)',
+        mode: 'flight', cost: 102, bagFullPP: 8, bagSharedPP: 4, mapLabel: '✈️ VCS→SGN→HAN (~102 €)',
         fromHub: 'Côn Đảo (VCS)', toHub: 'Hanoi (HAN)',
         preBufferMin: 100, postBufferMin: 60,
-        bufferNote: 'VietJet C909 direkt (~2h 15m, unregelmäßig!) ODER VNA/VASCO via SGN. Fähren sparen v. a., falls VCS→HAN live >100 € liegt (~1 Reisetag!).',
+        bufferNote: 'Vietnam Airlines VCS→SGN (62 €) + Vietjet SGN→HAN (40 €), getrennte Tickets mit 3 Std. Puffer. Ein Vietjet-Direktflug ist bei Google Flights nicht gelistet (Stand 28.12.2026).',
         options: [
-          { id: 'vj_dir', slot: 'Flug', shortLabel: 'Flug VCS→HAN', train: 'VietJet (C909) / VNA', dep: '11:30', arr: '13:45', durMin: 135, cost: 80, ferryExactPP: 0, note: 'Schnellste Option · ggf. via SGN buchen' },
-          { id: 'ferry_fly', slot: 'Fähre', shortLabel: 'Fähre Trần Đề', train: 'Fähre + Nacht in Cần Thơ + Flug', dep: '13:30', arr: '10:15', durMin: 1245, cost: 50, bagFullPP: 10, bagSharedPP: 5, ferryExactPP: 20, ferryLabel: 'Fähre Trần Đề + Transfer Cần Thơ', depDayOffset: 1, preBufferMin: 90, postBufferMin: 60, mapLabel: '⛴️ Côn Đảo→Cần Thơ→HAN',
-            segs: [[-1, '12:00', '13:30', 'buffer', 'Ort → Hafen Bến Đầm'], [-1, '13:30', '16:00', 'ferry', '⛴️ Côn Đảo → Trần Đề'], [-1, '16:00', '18:30', 'bus', '🚐 Trần Đề → Cần Thơ'], [-1, '18:30', '21:00', 'buffer', 'Abend & Nacht in Cần Thơ'], [0, '06:00', '08:05', 'buffer', 'Cần Thơ Airport'], [0, '08:05', '10:15', 'flight', '✈️ Cần Thơ → Hanoi'], [0, '10:15', '11:15', 'buffer', 'Transfer Hanoi']],
-            note: 'Fähre täglich 13:30–16:00, ~2h Transfer, 1 Nacht Cần Thơ, morgens Flug (~50 €, Beispiel VJ460 08:05). Transferpreis geschätzt', recommended: true },
-          { id: 'ferry_hcmc', slot: 'Fähre', shortLabel: 'Fähre HCMC', train: 'Fähre + Nacht in Saigon + Flug', dep: '12:00', arr: '10:15', durMin: 1335, cost: 50, bagFullPP: 10, bagSharedPP: 5, ferryExactPP: 36, ferryLabel: 'Fähre Côn Đảo → Saigon', depDayOffset: 1, preBufferMin: 90, postBufferMin: 60, mapLabel: '⛴️ Côn Đảo→Saigon→HAN',
+          { id: 'vj_dir', slot: 'Flug', shortLabel: 'Flug via SGN', train: 'Vietnam Airlines + Vietjet', dep: '10:45', arr: '17:00', durMin: 375, cost: 102, bagFullPP: 8, bagSharedPP: 4, ferryExactPP: 0, preBufferMin: 90, postBufferMin: 60, mapLabel: '✈️ VCS→SGN→HAN (~102 €)',
+            segs: [[0, '09:15', '10:45', 'buffer', 'Ort → Flughafen Côn Đảo'], [0, '10:45', '11:50', 'flight', '✈️ Côn Đảo → Saigon (Vietnam Airlines)'], [0, '11:50', '14:50', 'buffer', 'Umstieg Saigon, Koffer neu aufgeben'], [0, '14:50', '17:00', 'flight', '✈️ Saigon → Hanoi (Vietjet)'], [0, '17:00', '18:00', 'buffer', 'Transfer Hanoi']],
+            note: '62 € + 40 € (Stand 28.12.2026), getrennte Tickets. Koffer: Vietjet 20 kg ~8 € extra. Früher: 07:50 ab Côn Đảo, 11:20 ab Saigon für 95 €', recommended: true },
+          { id: 'ferry_fly', slot: 'Fähre', shortLabel: 'Fähre Trần Đề', train: 'Fähre + Nacht in Cần Thơ + Flug', dep: '13:30', arr: '10:40', durMin: 1270, cost: 40, bagFullPP: 8, bagSharedPP: 4, ferryExactPP: 20, ferryLabel: 'Fähre Trần Đề + Transfer Cần Thơ', depDayOffset: 1, preBufferMin: 90, postBufferMin: 60, mapLabel: '⛴️ Côn Đảo→Cần Thơ→HAN',
+            segs: [[-1, '12:00', '13:30', 'buffer', 'Ort → Hafen Bến Đầm'], [-1, '13:30', '16:00', 'ferry', '⛴️ Côn Đảo → Trần Đề'], [-1, '16:00', '18:30', 'bus', '🚐 Trần Đề → Cần Thơ'], [-1, '18:30', '21:00', 'buffer', 'Abend & Nacht in Cần Thơ'], [0, '06:30', '08:30', 'buffer', 'Cần Thơ Airport'], [0, '08:30', '10:40', 'flight', '✈️ Cần Thơ → Hanoi'], [0, '10:40', '11:40', 'buffer', 'Transfer Hanoi']],
+            note: 'Fähre täglich 13:30–16:00, ~2h Transfer, 1 Nacht Cần Thơ, morgens Flug (~40 €, Vietjet 08:30). Transferpreis geschätzt' },
+          { id: 'ferry_hcmc', slot: 'Fähre', shortLabel: 'Fähre HCMC', train: 'Fähre + Nacht in Saigon + Flug', dep: '12:00', arr: '10:15', durMin: 1335, cost: 40, bagFullPP: 8, bagSharedPP: 4, ferryExactPP: 36, ferryLabel: 'Fähre Côn Đảo → Saigon', depDayOffset: 1, preBufferMin: 90, postBufferMin: 60, mapLabel: '⛴️ Côn Đảo→Saigon→HAN',
             segs: [[-1, '10:30', '12:00', 'buffer', 'Ort → Hafen Bến Đầm'], [-1, '12:00', '17:15', 'ferry', '⛴️ Côn Đảo → Saigon'], [-1, '17:15', '21:00', 'buffer', 'Abend & Nacht in Saigon'], [0, '06:00', '08:05', 'buffer', 'Saigon Airport'], [0, '08:05', '10:15', 'flight', '✈️ Saigon → Hanoi'], [0, '10:15', '11:15', 'buffer', 'Transfer Hanoi']],
-            note: 'Fährt nur Di/Do/So 12:00 (Stand 03/2027), 1 Nacht Saigon, morgens Flug (~50 €, Uhrzeit Richtwert)' }
+            note: 'Fährt nur Di/Do/So 12:00 (Stand 03/2027), 1 Nacht Saigon, morgens Flug (~40 €, Uhrzeit Richtwert)' }
         ]
       },
       'condao->hlb': {
@@ -2207,7 +2211,7 @@
       });
       return {
         routeMode: m.id,
-        museumPick: 6,
+        museumPick: 7,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2294,9 +2298,9 @@
           Object.assign(merged.legChoice, { 'pek->hgh': 'z281', 'pk2->hgh': 'z281', 'sha->zjj': 'k71' });
           if ((merged.days.dat || 0) > 0) merged.legChoice['dat->pk2'] = 'mid';
         }
-        // Fähre nach und von Côn Đảo ist seit 28.12.2026 Standard
-        if ((parsed.museumPick || 0) < 6) Object.assign(merged.legChoice, { 'hkg->condao': 'ferry_trande', 'condao->han': 'ferry_fly' });
-        merged.museumPick = 6;
+        // Flüge über Saigon nach und von Côn Đảo sind Standard (vorher kurz die Fähre)
+        if ((parsed.museumPick || 0) < 7) Object.assign(merged.legChoice, { 'hkg->condao': 'via_sgn', 'condao->han': 'vj_dir' });
+        merged.museumPick = 7;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
@@ -3393,9 +3397,9 @@
       if (noteEl) {
         noteEl.classList.remove('hidden');
         if (isFam) {
-          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Hin- und Rückflug <strong>max. 800 €</strong>) → Peking (7 N.), Hangzhou (4), Shanghai (5), <strong>Zhangjiajie (3), Chongqing (4)</strong>, <strong>Shenzhen (5)</strong>, HKG (2) <em>(Datong und Longji optional, 0 T.)</em>, <strong>Nachtzüge</strong> Peking→Hangzhou und Shanghai→Zhangjiajie, jeweils am Vorabend → ab <strong>HKG</strong> → ✈️ Saigon, Nachtbus & ⛴️ Fähre Trần Đề → <strong>Côn Đảo (auf der Insel 24.09.–30.09.)</strong> → ⛴️ Fähre, Nacht in Cần Thơ & ✈️ Flug nach Hanoi → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ↩ <code>HAN→BER</code> (in den 800 € drin, ohne Insel-Risiko am Abflugtag!).<br><strong>Bali:</strong> <strong>optional (0 T.)</strong> per Button „+ Bali“. <strong>Essen:</strong> Markt-Streetfood auf Côn Đảo (~35–50k VND), Seafood ist dort deutlich teurer.<br><strong>Datong:</strong> <strong>optional (0 T.)</strong> per Button „+ Datong“, 1 Nacht als Ausflug aus der Peking-Zeit.`;
+          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Hin- und Rückflug <strong>max. 800 €</strong>) → Peking (7 N.), Hangzhou (4), Shanghai (5), <strong>Zhangjiajie (3), Chongqing (4)</strong>, <strong>Shenzhen (5)</strong>, HKG (2) <em>(Datong und Longji optional, 0 T.)</em>, <strong>Nachtzüge</strong> Peking→Hangzhou und Shanghai→Zhangjiajie, jeweils am Vorabend → ab <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (<strong>~157 € + Koffer</strong>, 1 Nacht in Saigon) → <strong>Côn Đảo (auf der Insel 24.09.–01.10.)</strong> → ✈️ <code>VCS→SGN→HAN</code> (~102 € + Koffer) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ↩ <code>HAN→BER</code> (in den 800 € drin, ohne Insel-Risiko am Abflugtag!).<br><strong>Bali:</strong> <strong>optional (0 T.)</strong> per Button „+ Bali“. <strong>Essen:</strong> Markt-Streetfood auf Côn Đảo (~35–50k VND), Seafood ist dort deutlich teurer.<br><strong>Datong:</strong> <strong>optional (0 T.)</strong> per Button „+ Datong“, 1 Nacht als Ausflug aus der Peking-Zeit.`;
         } else if (isAlt) {
-          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (~165 €) → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
+          noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (~157 €) → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#007aff;">Google Flights ↗</a>`;
         } else {
           noteEl.innerHTML = `<strong>Standard (26.08.–11.10., 45 N.):</strong> 🛫 <code>BER→HKG</code> (Qatar <strong>639/640 €</strong> inkl. ≥20 kg) → Zug bis <strong>PEK</strong> → ✈️ <code>PEK→SGN/HAN→VCS</code> → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Sa Pa, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional!`;
         }
@@ -3417,14 +3421,15 @@
         alerts.push({ color: over ? '#ff3b30' : '#34c759', text: `Festland-China: ${mainland} Nächte. Visumfrei höchstens 30 Tage, Ausreise vom Festland spätestens 23.09.` });
         if ((state.days.dat || 0) > 0) alerts.push({ color: '#ff9500', text: `Datong ab ${fmtDateShort(sched.schedule.dat.start)}: Tickets für Yungang-Grotten und Hängendes Kloster sind begrenzt, vorab buchen.` });
         const cdIn = sched.activeLegs.find(l => l.key === 'hkg->condao'), cdOut = sched.activeLegs.find(l => l.key === 'condao->han');
-        if (cdIn && cdOut && (cdIn.selected.segs || cdOut.selected.segs)) {
+        if (cdIn && cdOut) {
+          const byFerry = cdIn.ferryExactPP > 0 || cdOut.ferryExactPP > 0;
           const x = sched.schedule.condao;
-          alerts.push({ color: '#ff9500', text: `Côn Đảo per Fähre: auf der Insel ${fmtDateShort(addDays(x.start, cdIn.selected.arrDayOffset || 0))} bis ${fmtDateShort(addDays(x.end, -(cdOut.selected.depDayOffset || 0)))} Fährzeiten Stand 12/2026, hängen von Tide und Wetter ab.` });
+          alerts.push({ color: '#ff9500', text: `Côn Đảo ${byFerry ? 'per Fähre' : 'per Flug über Saigon'}: auf der Insel ${fmtDateShort(addDays(x.start, cdIn.selected.arrDayOffset || 0))} bis ${fmtDateShort(addDays(x.end, -(cdOut.selected.depDayOffset || 0)))} ${byFerry ? 'Fährzeiten Stand 12/2026, hängen von Tide und Wetter ab.' : 'Getrennte Tickets, Flugzeiten Stand 12/2026 vor dem Buchen prüfen.'}` });
         }
         alerts.push({ color: '#34c759', text: 'Côn Đảo zuerst → sicherer Rückflug ab Hanoi (HAN→BER, 11.10., kein Propellerflug am Abflugtag!) & besseres Insel-Wetter Ende Sept.' });
       }
       if (isAlt) {
-        alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Vietnam: HKG→SGN→VCS (~165 € + Koffer HKG→SGN), VCS→HAN (~80 €, VNA via SGN zuverlässiger als C909).' });
+        alerts.push({ color: '#34c759', text: 'Qatar Airways 740 € inkl. ≥20 kg Aufgabegepäck. Vietnam: HKG→SGN→VCS (~157 € + Koffer HKG→SGN), VCS→SGN→HAN (~102 € + Koffer).' });
         alerts.push({ color: '#ff9500', text: 'Rückflug QR 983 (HAN→DOH) startet früh (~08:45) → Hotel-Abfahrt ~05:45, aber Ankunft BER am selben Abend (~20:00–20:35, nur ~3,5h in Doha).' });
       }
       alerts.push({ color: '#007aff', text: `Reine China-Zugzeit: ${fmtDur(sched.chinaRailMin)} (live nach gewählten Zügen).` });
@@ -3994,7 +3999,7 @@
             <div class="flex items-baseline justify-between gap-2">
               <div class="min-w-0">
                 <div class="font-semibold">✈️/⛴️ HKG → Côn Đảo</div>
-                <div class="text-[10.5px] opacity-60">Flug vs. Fähre inkl. Koffer (Fähre: Ankunft erst am Folgetag)</div>
+                <div class="text-[10.5px] opacity-60">Flug vs. Fähre inkl. Koffer (Ankunft jeweils erst am Folgetag)</div>
               </div>
               <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(curTot))}</div>
             </div>
@@ -4020,7 +4025,7 @@
             <div class="flex items-baseline justify-between gap-2">
               <div class="min-w-0">
                 <div class="font-semibold">✈️/⛴️ Côn Đảo → Hanoi</div>
-                <div class="text-[10.5px] opacity-60">Fähre + ~50 € Flug (Richtwert), Abfahrt schon am Vortag</div>
+                <div class="text-[10.5px] opacity-60">Fähre + ~40 € Flug (Richtwert), Abfahrt schon am Vortag</div>
               </div>
               <div class="font-bold tabular-nums shrink-0">${fmtEur(budget.r(curTot))}</div>
             </div>
@@ -4697,8 +4702,8 @@
       state.shuttleChoices = { ...DEFAULT_SHUTTLE_CHOICES };
       state.parentsSupport = cloneParentsSupport();
       if (LEG_CATALOG['hlb->spa']) state.legChoice['hlb->spa'] = 'night';
-      if (LEG_CATALOG['hkg->condao']) state.legChoice['hkg->condao'] = 'ferry_trande';
-      if (LEG_CATALOG['condao->han']) state.legChoice['condao->han'] = 'ferry_fly';
+      if (LEG_CATALOG['hkg->condao']) state.legChoice['hkg->condao'] = 'via_sgn';
+      if (LEG_CATALOG['condao->han']) state.legChoice['condao->han'] = 'vj_dir';
       if (LEG_CATALOG['pk2->hgh']) state.legChoice['pk2->hgh'] = 'z281';
       if (LEG_CATALOG['pek->hgh']) state.legChoice['pek->hgh'] = 'z281';
       if (LEG_CATALOG['sha->zjj']) state.legChoice['sha->zjj'] = 'k71';
