@@ -493,6 +493,12 @@
       <svg class="w-4 h-4" style="color:#5856d6;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
       <span id="map-style-lbl">Karte</span>
     </button>
+
+    <button id="btn-map-saved" class="liquid-pill rounded-2xl w-11 h-11 flex flex-col items-center justify-center active:scale-95 transition cursor-pointer text-[9.5px] font-bold leading-none gap-0.5"
+            title="Google-Merkliste ein- oder ausblenden" aria-label="Google-Merkliste ein- oder ausblenden" aria-pressed="false">
+      <svg class="w-4 h-4" style="color:#af52de;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Ideen</span>
+    </button>
   </div>
 
   <!-- FLOATING LIQUID GLASS POI DETAIL CARD (Opens when tapping ANY Pin on Map — ZERO Text Clutter!) -->
@@ -511,6 +517,7 @@
         </div>
         <div id="poi-title" class="font-bold text-[14px] mt-1 leading-snug"></div>
         <p id="poi-tip" class="opacity-80 mt-0.5 leading-snug"></p>
+        <a id="poi-link" class="hidden inline-block mt-1.5 font-bold" style="color:#007aff;" target="_blank" rel="noopener noreferrer">In Google Maps öffnen</a>
       </div>
       <button id="btn-close-poi" class="w-7 h-7 rounded-full liquid-card flex items-center justify-center shrink-0 font-bold opacity-70 cursor-pointer">✕</button>
     </div>
@@ -723,6 +730,7 @@
             </div>
           </div>
           <div id="detail-activities" class="space-y-1.5"></div>
+          <div id="detail-saved" class="mt-3"></div>
         </div>
 
         <!-- Interactive Next Leg / Train Selector -->
@@ -1377,6 +1385,58 @@
           { id: 'sgn-ind', title: '🏛️ Independence Palace & Bunker (60er-Technik)', must: false, effort: 0.4, time: 'Vorm.', cost: 2, tip: 'Originale Funk-, Telefon- & Kommandozentrale im Tiefbunker in D1', lat: 10.7770, lon: 106.6953 }
         ]
       }
+    ];
+
+    // Google-Maps-Merkliste (Export 27.12.2026): nur Orte, die oben noch keinen Pin haben.
+    // Reine Ideen: zählen nicht in Budget, Zeitplan oder Auslastung. Lage ungefähr, genau ist der Maps-Link.
+    const SAVED_PLACES = [
+      {"stop": "ckg", "country": "china", "title": "Deyi World", "tip": "Einkaufs- und Ausgehkomplex am Jiefangbei-Platz.", "km": 1, "lat": 29.5539, "lon": 106.5755, "url": "https://www.google.com/maps/place/Deyi+World+Unit+B/data=!4m2!3m1!1s0x36933485f87fe0bb:0xa0c0f19780a636cd"},
+      {"stop": "pek", "country": "china", "title": "Ming-Gräber", "tip": "Kaisergräber nördlich von Peking, UNESCO-Welterbe.", "km": 40, "lat": 40.25, "lon": 116.2209, "url": "https://www.google.com/maps/place/Ming+Dynasty+Tombs/data=!4m2!3m1!1s0x35f0eff0657f970d:0x2169f3326d8086a7"},
+      {"stop": "", "country": "china", "title": "„Tiananmen“ (Pin bei Xi’an)", "tip": "Pin liegt bei Xi’an, nicht am Tor in Peking. Vorher prüfen, was gemeint war.", "km": null, "lat": 34.1735, "lon": 108.8764, "url": "https://www.google.com/maps/place/Tiananmen/data=!4m2!3m1!1s0x36637698dc4374d9:0x6928cb83a148399a"},
+      {"stop": "pek", "country": "china", "title": "Lehr-Botanischer Garten Peking", "tip": "Botanischer Garten im Süden der Stadt; Zugang nicht geprüft.", "km": 6, "lat": 39.875, "lon": 116.4364, "url": "https://www.google.com/maps/place/Beijing+Teaching+Botanical+Garden+%EF%BC%88Northwest+Gate%EF%BC%89/data=!4m2!3m1!1s0x35f1b2a47282e701:0x4ee80670fd2f9a3d"},
+      {"stop": "pek", "country": "china", "title": "National Art Museum of China", "tip": "Nationales Kunstmuseum, nahe der Verbotenen Stadt.", "km": 1, "lat": 39.9253, "lon": 116.409, "url": "https://www.google.com/maps/place/National+Art+Museum+of+China/data=!4m2!3m1!1s0x35f052d7e9f038f3:0x9cc27d6701119a2c"},
+      {"stop": "pek", "country": "china", "title": "Jingshan-Park", "tip": "Hügel direkt hinter der Verbotenen Stadt mit Blick über die Palastdächer.", "km": 1, "lat": 39.9256, "lon": 116.3939, "url": "https://www.google.com/maps/place/Jingshan+Park/data=!4m2!3m1!1s0x35f052e0cf4da489:0x95549f0b9c7f635b"},
+      {"stop": "hgh", "country": "china", "title": "Neun Bäche im Nebelwald", "tip": "Wanderweg mit Bächen südlich vom Westsee, nahe den Teefeldern.", "km": 6, "lat": 30.203, "lon": 120.1201, "url": "https://www.google.com/maps/place/Nine+Creeks+in+Misty+Forest/data=!4m2!3m1!1s0x344b7d045e610505:0xf103078bde23e70a"},
+      {"stop": "hgh", "country": "china", "title": "Qingshan-See", "tip": "Seengebiet westlich von Hangzhou (Lin’an).", "km": 36, "lat": 30.2373, "lon": 119.7724, "url": "https://www.google.com/maps/place/Qingshanhu+Scenic+Area/data=!4m2!3m1!1s0x344b0b592525abc7:0xa608743aa5f6c0cd"},
+      {"stop": "sha", "country": "china", "title": "Zhongshu-Buchhandlung", "tip": "Buchhandlung, bekannt für ihre Innenarchitektur.", "km": 4, "lat": 31.2384, "lon": 121.4363, "url": "https://www.google.com/maps/place/Zhongshu+Bookstore/data=!4m2!3m1!1s0x35b26fe6681ec8cf:0x6c6fd58cb679fb3a"},
+      {"stop": "pek", "country": "china", "title": "Gubei Water Town (Wtown)", "tip": "Nachgebaute Wasserstadt am Mauerabschnitt Simatai; Tagesausflug.", "km": 109, "lat": 40.6512, "lon": 117.275, "url": "https://www.google.com/maps/place/Beijing+Wtown/data=!4m2!3m1!1s0x35f41bfa12cd7bf5:0x1ac5dac14d4f36cb"},
+      {"stop": "pek", "country": "china", "title": "Chengde: Kaiserliche Sommerresidenz", "tip": "Palast- und Parkanlage der Qing-Kaiser, UNESCO-Welterbe; weiter Ausflug.", "km": 175, "lat": 40.9948, "lon": 117.9352, "url": "https://www.google.com/maps/place/Chengde+Mountain+Resort/data=!4m2!3m1!1s0x35f5078d483b4389:0xd4bf876c33c8d9c0"},
+      {"stop": "pek", "country": "china", "title": "Yuanmingyuan (Alter Sommerpalast)", "tip": "Ruinen und Park des alten Sommerpalasts im Nordwesten.", "km": 11, "lat": 39.9987, "lon": 116.3246, "url": "https://www.google.com/maps/place/Yuanmingyuan+Park/data=!4m2!3m1!1s0x35f056a75a2bd8d3:0xf09f95ad33241d4c"},
+      {"stop": "pek", "country": "china", "title": "Wulan Butong", "tip": "Grasland in der Inneren Mongolei; liegt weit abseits der Route.", "km": 293, "lat": 42.4849, "lon": 117.2777, "url": "https://www.google.com/maps/place/Wulan+Butong+Tourist+Attraction/data=!4m2!3m1!1s0x5e1c5ce78243d4b1:0x39a3764befa2b1b7"},
+      {"stop": "sha", "country": "china", "title": "Wasserdorf Zhouzhuang", "tip": "Altes Kanaldorf westlich von Shanghai; Tagesausflug.", "km": 61, "lat": 31.1263, "lon": 120.8452, "url": "https://www.google.com/maps/place/Zhouzhuang+Ancient+Town+%EF%BC%88Northeast+Gate%EF%BC%89/data=!4m2!3m1!1s0x35b303d3ee057eb5:0xd754f58b44911277"},
+      {"stop": "sha", "country": "china", "title": "Haihuo Workshop No.3", "tip": "Aus der Merkliste; was es dort genau gibt, ist nicht geprüft.", "km": 7, "lat": 31.2819, "lon": 121.4389, "url": "https://www.google.com/maps/place/Haihuo+Workshop+No.3/data=!4m2!3m1!1s0x35b26e22115e69a3:0x69d3bf8a03a81f4f"},
+      {"stop": "sha", "country": "china", "title": "Ritong-Lagerhaus C2-3", "tip": "Logistiklager aus der Merkliste; Besuchszweck und Zugang nicht geprüft.", "km": 18, "lat": 31.3699, "lon": 121.563, "url": "https://www.google.com/maps/place/Ritong+International+Logistics+(Shanghai)+Co.,Ltd.+C2-3+Warehouse/data=!4m2!3m1!1s0x35b20b3e55e11359:0x28053116ae4a9063"},
+      {"stop": "ckg", "country": "china", "title": "Luohan-Tempel", "tip": "Buddhistischer Tempel mitten in der Innenstadt, nahe Hongyadong.", "km": 1, "lat": 29.5599, "lon": 106.5819, "url": "https://www.google.com/maps/place/Luohan+Temple/data=!4m2!3m1!1s0x36933480a089c195:0xbdd668026fabc6a3"},
+      {"stop": "ckg", "country": "china", "title": "Sui Yue Zhi Wei Wei Cha", "tip": "Teelokal laut Name; Angebot und Zeiten nicht geprüft.", "km": 3, "lat": 29.5702, "lon": 106.5524, "url": "https://www.google.com/maps/place/Sui+Yue+Zhi+Wei+Wei+Cha/data=!4m2!3m1!1s0x36933358d296b285:0x9ef37b978ba44e2b"},
+      {"stop": "gln", "country": "china", "title": "Yulong-Brücke", "tip": "Alte Steinbrücke bei Yangshuo, Start vieler Floßfahrten.", "km": 108, "lat": 24.8057, "lon": 110.3095, "url": "https://www.google.com/maps/place/Yulong+Bridge/data=!4m2!3m1!1s0x36a507e0dc87eb61:0xef4c2b77bd34537a"},
+      {"stop": "gln", "country": "china", "title": "Anleger Jinlong-Brücke", "tip": "Floß-Anleger am Yulong-Fluss bei Yangshuo.", "km": 108, "lat": 24.8169, "lon": 110.3944, "url": "https://www.google.com/maps/place/Jinlong+Bridge+Wharf/data=!4m2!3m1!1s0x36a5a8ec24dc3aad:0xce993346359e1041"},
+      {"stop": "hgh", "country": "china", "title": "Xin’anjiang-Stausee (Qiandao-See)", "tip": "Tausend-Insel-See, rund 140 km südwestlich von Hangzhou.", "km": 139, "lat": 29.5953, "lon": 118.9213, "url": "https://www.google.com/maps/place/Xin'anjiang+Reservoir/data=!4m2!3m1!1s0x3449f130f12616f5:0x5b5df1aaecc07b18"},
+      {"stop": "szx", "country": "china", "title": "„Summer Palace“ (Guangzhou)", "tip": "Pin liegt in Guangzhou, nicht am Sommerpalast in Peking. Vermutlich ein anderer Ort, vorher prüfen.", "km": 103, "lat": 23.1225, "lon": 113.2734, "url": "https://www.google.com/maps/place/Summer+Palace/data=!4m2!3m1!1s0x3402f8c7b9c38f3f:0x45d9b1774c04a132"},
+      {"stop": "zjj", "country": "china", "title": "Xianqiao-Höhle", "tip": "Liegt in Zentral-Hunan, weit östlich von Zhangjiajie; nicht geprüft.", "km": 193, "lat": 28.2193, "lon": 111.9994, "url": "https://www.google.com/maps/place/Xianqiao+Cave/data=!4m2!3m1!1s0x369e7bd4a910eab3:0x4c99b999d604b44a"},
+      {"stop": "", "country": "china", "title": "Wuhan", "tip": "Millionenstadt am Jangtse; liegt nicht auf der Route.", "km": null, "lat": 30.5725, "lon": 114.2792, "url": "https://www.google.com/maps/place/Wuhan/data=!4m2!3m1!1s0x342eaef8dd85f26f:0x39c2c9ac6c582210"},
+      {"stop": "", "country": "china", "title": "Terrakotta-Armee (Xi’an)", "tip": "Museum am Grab des ersten Kaisers; Xi’an liegt nicht auf der Route.", "km": null, "lat": 34.3904, "lon": 109.2862, "url": "https://www.google.com/maps/place/Emperor+Qinshihuang's+Mausoleum+Site+Museum/data=!4m2!3m1!1s0x3664a72d821403a3:0xc3e33e74e9e33fc7"},
+      {"stop": "hgh", "country": "china", "title": "Lingshan-Höhle", "tip": "Höhlen- und Landschaftsgebiet südwestlich der Stadt.", "km": 18, "lat": 30.1152, "lon": 120.0363, "url": "https://www.google.com/maps/place/Lingshandong+Scenic+Area/data=!4m2!3m1!1s0x344b78ec69aefd67:0x88c7ec183e1358fd"},
+      {"stop": "pek", "country": "china", "title": "Tempel der Weißen Wolke", "tip": "Daoistischer Tempel im Westen der Innenstadt.", "km": 6, "lat": 39.8995, "lon": 116.3438, "url": "https://www.google.com/maps/place/White+Cloud+Temple/data=!4m2!3m1!1s0x35f04df40dee166f:0xa2c8929364cd6b56"},
+      {"stop": "sha", "country": "china", "title": "Jadebuddha-Tempel", "tip": "Buddhistischer Tempel mit zwei Jadebuddhas.", "km": 3, "lat": 31.2413, "lon": 121.4451, "url": "https://www.google.com/maps/place/Jade+Buddha+Temple/data=!4m2!3m1!1s0x35b26fdf8cf76b63:0x766a68ec082d9a98"},
+      {"stop": "sha", "country": "china", "title": "China Art Museum", "tip": "Großes Kunstmuseum; Pin liegt im Zentrum, das Haus ist als Expo-Pavillon in Pudong bekannt. Vorher prüfen.", "km": 0, "lat": 31.2311, "lon": 121.4709, "url": "https://www.google.com/maps/place/China+Art+Museum/data=!4m2!3m1!1s0x35b2706af0ce3b71:0x81e9dfbbf68d5eb3"},
+      {"stop": "hgh", "country": "china", "title": "Museum für Traditionelle Chinesische Medizin", "tip": "Fachmuseum in Hangzhou; Öffnungszeiten nicht geprüft.", "km": 8, "lat": 30.1777, "lon": 120.1482, "url": "https://www.google.com/maps/place/Zhejiang+Traditional+Chinese+Medicine+Museum/data=!4m2!3m1!1s0x344b7d8ff7c6c5ab:0x3beb412601dad84b"},
+      {"stop": "hgh", "country": "china", "title": "Botanischer Garten Hangzhou", "tip": "Garten zwischen Westsee und Lingyin-Tempel.", "km": 2, "lat": 30.2554, "lon": 120.1242, "url": "https://www.google.com/maps/place/Hangzhou+Botanical+Garden/data=!4m2!3m1!1s0x344b62dd3310cfdb:0x3313e71617dea57e"},
+      {"stop": "hgh", "country": "china", "title": "Yongfu-Tempel", "tip": "Bekannt ist der Yongfu-Tempel neben Lingyin; der gespeicherte Pin liegt weiter westlich. Vorher prüfen.", "km": 12, "lat": 30.2887, "lon": 120.0311, "url": "https://www.google.com/maps/place/Yongfu+Temple/data=!4m2!3m1!1s0x344b64e57763f811:0xcaa3cf2be05b4473"},
+      {"stop": "szx", "country": "china", "title": "Baomo-Garten", "tip": "Klassischer Garten im Süden von Guangzhou (Panyu).", "km": 87, "lat": 22.8954, "lon": 113.294, "url": "https://www.google.com/maps/place/Baomo+Garden/data=!4m2!3m1!1s0x34024de72444ca71:0x7758042a79e667d2"},
+      {"stop": "szx", "country": "china", "title": "Yingde", "tip": "Karst- und Teeregion nördlich von Guangzhou.", "km": 193, "lat": 24.1833, "lon": 113.4125, "url": "https://www.google.com/maps/place/Yingde/data=!4m2!3m1!1s0x341ce045dc2ab413:0x8ede9ee66e787b2b"},
+      {"stop": "", "country": "china", "title": "Boundary Island (Hainan)", "tip": "Insel vor Südost-Hainan; Strand und Schnorcheln.", "km": null, "lat": 18.5768, "lon": 110.2015, "url": "https://www.google.com/maps/place/Boundary+Island/data=!4m2!3m1!1s0x31507ba5a331d5e7:0x4e88380723faac14"},
+      {"stop": "", "country": "china", "title": "Wuzhizhou (Hainan)", "tip": "Insel bei Sanya; Strand und Tauchen.", "km": null, "lat": 18.3125, "lon": 109.766, "url": "https://www.google.com/maps/place/Wuzhizhou/data=!4m2!3m1!1s0x315abaac8f3c6653:0x7133279fc2e60b07"},
+      {"stop": "", "country": "china", "title": "Sanya (Hainan)", "tip": "Badeort im Süden von Hainan.", "km": null, "lat": 18.234, "lon": 109.5078, "url": "https://www.google.com/maps/place/Sanya/data=!4m2!3m1!1s0x31454b9749b5a7fd:0x2b5c98d228242117"},
+      {"stop": "", "country": "china", "title": "Weizhou Dao", "tip": "Vulkaninsel vor Beihai; früher im Plan, am 14.12.2026 ersetzt.", "km": null, "lat": 21.0431, "lon": 109.1139, "url": "https://www.google.com/maps/place/Weizhou+Island/data=!4m2!3m1!1s0x314d140d7e33cf47:0x5c26e5f58daf7a43"},
+      {"stop": "szx", "country": "china", "title": "Lianhuashan-Park", "tip": "Stadtpark in Futian mit Aussicht auf die Skyline.", "km": 1, "lat": 22.5535, "lon": 114.0575, "url": "https://www.google.com/maps/place/Lianhuashan+Park/data=!4m2!3m1!1s0x3403f473b276927d:0xb583aba8f8122753"},
+      {"stop": "condao", "country": "vietnam", "title": "Đầm-Tre-Bucht", "tip": "Bucht im Nordosten der Hauptinsel von Côn Đảo.", "km": 9, "lat": 8.749, "lon": 106.6573, "url": "https://www.google.com/maps/place/V%E1%BB%8Bnh+%C4%90%E1%BA%A7m+Tre/data=!4m2!3m1!1s0x3198ac40ddc552ef:0x5fcd1b969685dd19"},
+      {"stop": "", "country": "vietnam", "title": "Hòn Mun (Nha Trang)", "tip": "Insel mit Meeresschutzgebiet; Schnorcheln und Tauchen.", "km": null, "lat": 12.1667, "lon": 109.307, "url": "https://www.google.com/maps/place/Hon+Mun/data=!4m2!3m1!1s0x317063b8a8351145:0xb29d53e91916d3af"},
+      {"stop": "", "country": "vietnam", "title": "Hòn Vông (Phú Quốc)", "tip": "Kleine Insel im An-Thới-Archipel südlich von Phú Quốc.", "km": null, "lat": 9.8819, "lon": 103.9547, "url": "https://www.google.com/maps/place/Hon+Vong+island/data=!4m2!3m1!1s0x31a7bf2eabe7bcf5:0x92b5db9afe758b49"},
+      {"stop": "", "country": "vietnam", "title": "Starfish Beach (Phú Quốc)", "tip": "Seestern-Strand im Norden von Phú Quốc.", "km": null, "lat": 10.372, "lon": 103.9373, "url": "https://www.google.com/maps/place/Starfish+Beach/data=!4m2!3m1!1s0x310821c7634bd795:0xe9b0b8cd7488842f"},
+      {"stop": "", "country": "vietnam", "title": "Kim Quy (Phú Quốc)", "tip": "Kleine Insel im An-Thới-Archipel südlich von Phú Quốc.", "km": null, "lat": 9.9201, "lon": 103.9804, "url": "https://www.google.com/maps/place/Kim+Quy+island/data=!4m2!3m1!1s0x31a7be5f0d5a52bd:0x16aa392a3e49434c"},
+      {"stop": "han", "country": "vietnam", "title": "Ba-Vì-Nationalpark", "tip": "Bergwald westlich von Hanoi; Tagesausflug.", "km": 56, "lat": 21.063, "lon": 105.3163, "url": "https://www.google.com/maps/place/Ba+Vi+National+Park/data=!4m2!3m1!1s0x313461542bb47287:0xfc1784f698c57611"},
+      {"stop": "hlb", "country": "vietnam", "title": "Cô-Tô-Insel", "tip": "Badeinsel östlich der Hạ-Long-Bucht; eigene Fähre nötig.", "km": 80, "lat": 20.9831, "lon": 107.7591, "url": "https://www.google.com/maps/place/%C4%90%E1%BA%A3o+C%C3%B4+T%C3%B4/data=!4m2!3m1!1s0x314b741c16138269:0xe232acc58a8c4a03"},
+      {"stop": "", "country": "vietnam", "title": "Chàm-Inseln (Hội An)", "tip": "Inselgruppe vor Hội An, Biosphärenreservat.", "km": null, "lat": 15.9412, "lon": 108.4799, "url": "https://www.google.com/maps/place/Cham+Islands/data=!4m2!3m1!1s0x31426da8c0c58939:0x9ba2c3cff0f65060"}
     ];
 
     const BUDGET_LIMIT_PP = 2500;
@@ -2778,6 +2838,31 @@
       map.flyToBounds(L.latLngBounds(pts), { ...getMapPadding(), maxZoom: 13.2, duration: 0.75 });
     }
 
+    // Merkliste als eigene Kartenebene (standardmäßig aus)
+    const savedLayer = L.layerGroup();
+    SAVED_PLACES.forEach(p => {
+      const m = L.marker([p.lat, p.lon], {
+        title: p.title,
+        icon: L.divIcon({
+          className: 'leaflet-div-icon',
+          html: '<div class="poi-dot-marker" style="background:#af52de;"><span style="width:7px;height:7px;border-radius:2px;background:#fff;display:block;"></span></div>'
+        })
+      }).addTo(savedLayer);
+      m.on('click', (e) => { L.DomEvent.stopPropagation(e); openSavedCard(p); });
+    });
+    function setSavedVisible(on) {
+      if (on) map.addLayer(savedLayer); else map.removeLayer(savedLayer);
+      const b = document.getElementById('btn-map-saved');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.boxShadow = on ? 'inset 0 0 0 2px #af52de' : '';
+    }
+    document.getElementById('btn-map-saved').addEventListener('click', () => {
+      const on = !map.hasLayer(savedLayer);
+      setSavedVisible(on);
+      if (!on && selectedPoi && selectedPoi.type === 'saved') closePoiCard();
+      showLimitToast(on ? `${SAVED_PLACES.length} Ideen aus der Merkliste an` : 'Ideen ausgeblendet');
+    });
+
     function updateZoomLayers() {
       const z = map.getZoom();
       const showDetail = z >= 8.8;
@@ -2941,6 +3026,7 @@
     }
 
     function openActivityCard(stop, act) {
+      document.getElementById('poi-link').classList.add('hidden');
       selectedPoi = { type: 'act', stopId: stop.id, actId: act.id };
       const card = document.getElementById('poi-popup-card');
       const pw = document.getElementById('poi-photo-wrap');
@@ -2964,6 +3050,7 @@
     }
 
     function openSleepCard(stop) {
+      document.getElementById('poi-link').classList.add('hidden');
       selectedPoi = { type: 'sleep', stopId: stop.id };
       document.getElementById('poi-photo').src = stop.photo;
       document.getElementById('poi-photo-wrap').classList.remove('hidden');
@@ -2980,6 +3067,7 @@
     }
 
     function openHubCard(stop, hub) {
+      document.getElementById('poi-link').classList.add('hidden');
       selectedPoi = { type: 'hub', stopId: stop.id };
       document.getElementById('poi-photo-wrap').classList.add('hidden');
       const card = document.getElementById('poi-popup-card');
@@ -2995,6 +3083,24 @@
       document.getElementById('poi-action-row').classList.add('hidden');
       positionPoiCard();
       card.classList.remove('hidden');
+    }
+
+    function openSavedCard(p) {
+      selectedPoi = { type: 'saved' };
+      const stop = STOPS_MASTER.find(s => s.id === p.stop);
+      document.getElementById('poi-photo-wrap').classList.add('hidden');
+      const badge = document.getElementById('poi-badge');
+      badge.textContent = 'Merkliste';
+      badge.style.cssText = 'background:rgba(175,82,222,0.18);color:#8e3bb8;';
+      document.getElementById('poi-meta').textContent = stop ? `${stop.shortName} · ~${p.km} km Luftlinie` : 'Abseits der Route';
+      document.getElementById('poi-title').textContent = p.title;
+      document.getElementById('poi-tip').textContent = p.tip;
+      const link = document.getElementById('poi-link');
+      link.href = p.url;
+      link.classList.remove('hidden');
+      document.getElementById('poi-action-row').classList.add('hidden');
+      positionPoiCard();
+      document.getElementById('poi-popup-card').classList.remove('hidden');
     }
 
     function closePoiCard() {
@@ -3457,6 +3563,29 @@
           if (window.innerWidth < 1024) sheetEl.style.height = '140px';
           map.flyTo([act.lat, act.lon], 13.5, { duration: 0.65 });
           setTimeout(() => openActivityCard(stop, act), 320);
+        });
+      });
+
+      // Ideen aus der Merkliste für diesen Stopp
+      const saved = SAVED_PLACES.filter(p => p.stop === stop.id);
+      const savedEl = document.getElementById('detail-saved');
+      savedEl.innerHTML = saved.length ? `
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Ideen aus deiner Merkliste (nicht eingeplant)</div>
+        <div class="space-y-1.5">${saved.map((p, i) => `
+          <div class="liquid-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="font-bold text-xs">${p.title}</div>
+              <div class="text-[11px] opacity-70">${p.tip}</div>
+            </div>
+            <button data-saved-focus="${i}" class="px-2 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer" style="background:rgba(175,82,222,0.14);color:#8e3bb8;">Pin</button>
+          </div>`).join('')}</div>` : '';
+      savedEl.querySelectorAll('[data-saved-focus]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = saved[Number(btn.getAttribute('data-saved-focus'))];
+          if (window.innerWidth < 1024) sheetEl.style.height = '140px';
+          setSavedVisible(true);
+          map.flyTo([p.lat, p.lon], 12.5, { duration: 0.65 });
+          setTimeout(() => openSavedCard(p), 320);
         });
       });
 
