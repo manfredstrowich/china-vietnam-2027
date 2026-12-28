@@ -2130,27 +2130,24 @@
     // Gilt nur in der 48-Nächte-Route; rates = [günstig, Basis, teuer] p. P./Nacht, Basis = teurerer Fall von 4 und 5 Personen.
     const PEK_STAY = {
       rates: [18.7, 22.5, 25], p4: '18,70 €', p5: '22,50 €', rooms: '2 bzw. 3 Zimmer à 262 € für 7 Nächte',
-      name: 'Huatong New Business Hotel', nameZh: '华通新商务酒店(北京三里屯工体店)', note: '8,5',
-      address: 'No. 1 Gongti North Road, Chaoyang, Peking (Nähe Sanlitun)',
-      info: 'Zimmer mit Fenster und eigenem Bad, Doppelbett oder zwei Einzelbetten. Metro Workers’ Stadium und Dongsi Shitiao.',
-      lat: 39.93493, lon: 116.43822, url: 'https://us.trip.com/hotels/detail/?cityId=1&hotelId=1372503'
+      area: 'Nähe Sanlitun', note: '8,5',
+      info: 'Zimmer mit Fenster und eigenem Bad, Doppelbett oder zwei Einzelbetten.',
+      lat: 39.9352, lon: 116.4492
     };
     const GROUP_STAYS = {
       pek: PEK_STAY,
       pk2: PEK_STAY,
       hgh: {
         rates: [17.8, 21.4, 24], p4: '17,80 €', p5: '21,40 €', rooms: '2 bzw. 3 Zimmer à 107 € für 3 Nächte (4 Nächte noch nicht abgefragt)',
-        name: 'Longjing Xinqing Inn', nameZh: '杭州西湖珑璟心情民宿', note: '9,8',
-        address: 'No. 11 Siyanjing, Hupao Road, Xihu, Hangzhou',
-        info: 'Zimmer mit zwei Doppelbetten, eigenem Bad und Frühstück für 2. Nah an Hupao-Park und Teefeldern. Fenster vor dem Buchen prüfen.',
-        lat: 30.22002, lon: 120.12942, url: 'https://us.trip.com/hotels/detail/?cityId=17&hotelId=2304833'
+        area: 'Westsee-Südseite, nah an den Teefeldern', note: '9,8',
+        info: 'Zimmer mit zwei Doppelbetten, eigenem Bad und Frühstück für 2. Fenster vor dem Buchen prüfen.',
+        lat: 30.2320, lon: 120.1180
       },
       sha: {
         rates: [18.5, 23.2, 29], p4: '23,20 €', p5: '18,50 €', rooms: 'ganze Wohnung 463 € für 5 Nächte',
-        name: 'Last Night Homestay („Marx Apartment“)', nameZh: '昨夜民宿(上海南京西路店)', note: '9,7, erst 87 Bewertungen',
-        address: 'No. 53, Lane 1081, Nanjing West Road, Jing’an, Shanghai',
-        info: 'Zwei Schlafzimmer und Wohnzimmer mit je einem Doppelbett, aber nur ein Bad. Metro West Nanjing Road.',
-        lat: 31.22957, lon: 121.45302, url: 'https://us.trip.com/hotels/detail/?cityId=2&hotelId=135854693'
+        area: 'Jing’an, Nähe West Nanjing Road', note: '9,7',
+        info: 'Zwei Schlafzimmer und Wohnzimmer mit je einem Doppelbett, aber nur ein Bad.',
+        lat: 31.2291, lon: 121.4494
       }
     };
     const GROUP_NEEDS = '4 Personen: 1 Doppelzimmer + 1 Zimmer mit zwei Betten. 5 Personen: 2 Doppelzimmer + 1 Einzelzimmer. Private Zimmer, möglichst eigenes Bad, gute Lage.';
@@ -2158,7 +2155,7 @@
     function hotelRates(s) { const g = groupStay(s); return g ? g.rates : [s.hotelLowPP, s.hotelPerNightPP, s.hotelHighPP]; }
     function sleepOf(s) {
       const g = groupStay(s);
-      return g ? { title: g.name, priceLabel: `~${g.rates[1].toLocaleString('de-DE', { minimumFractionDigits: 2 })} € p. P./N. (4–5 Pers., Trip.com)`, reason: `${g.address}. ${g.info} Vorschlag, nicht gebucht.`, lat: g.lat, lon: g.lon, radiusM: 250 } : s.sleepZone;
+      return g ? { title: g.area, priceLabel: `~${g.rates[1].toLocaleString('de-DE', { minimumFractionDigits: 2 })} € p. P./N. (4–5 Pers., Trip.com)`, reason: `${g.info} Vorschlag, nicht gebucht. Lage nur ungefähr.`, lat: g.lat, lon: g.lon, radiusM: 1200 } : s.sleepZone;
     }
 
     const DEFAULT_MODE = 'aktuell';
@@ -3682,13 +3679,11 @@
       const grpHtml = grp ? `
         <div class="liquid-card rounded-2xl px-3 py-2.5 mb-2 text-xs leading-relaxed" data-group-stay>
           <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1">Unterkunft für 4–5 Personen</div>
-          <div class="font-bold">${grp.name} · Note ${grp.note}</div>
-          <div class="opacity-75">${grp.nameZh}</div>
-          <div>${grp.address}</div>
+          <div class="font-bold">${grp.area} · Note ${grp.note}</div>
           <div class="mt-1"><strong>Zu viert ${grp.p4} · zu fünft ${grp.p5}</strong> p. P./Nacht (${grp.rooms})</div>
           <div class="mt-1">${grp.info}</div>
           <div class="mt-1 opacity-75">Anforderung: ${GROUP_NEEDS}</div>
-          <div class="mt-1 opacity-75">Stand 28.12.2026, nicht gebucht. <a href="${grp.url}" target="_blank" rel="noopener" style="color:#007aff;font-weight:700;">Bei Trip.com prüfen</a></div>
+          <div class="mt-1 opacity-75">Stand 28.12.2026, nicht gebucht.</div>
         </div>` : '';
       stayEl.innerHTML = grpHtml + (stays.length ? `
         <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Mögliche Wohnviertel</div>
