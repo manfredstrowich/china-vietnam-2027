@@ -1050,7 +1050,7 @@
           { id: 'zjj-whip', title: 'Forest Park Tag 2: Golden Whip', must: true, effort: 1.0, time: 'Ganztags', cost: 0, tip: 'Im Parkticket inkl.; Affen am Flussweg', lat: 29.3220, lon: 110.4480 , photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg') },
           { id: 'zjj-tianmen', title: 'Tianmen Mountain & Himmelstor', must: true, effort: 0.75, time: 'Ganztags', cost: 45, tip: 'Seilbahn, 999 Stufen & Klippen-Glasweg', lat: 29.0510, lon: 110.4790 , photo: wmImg('Tianmen_Mountain_38303-Zhangjiajie_(48757565201).jpg') },
           { id: 'zjj-glass', title: 'Grand Canyon Glasbrücke (Route B)', must: true, effort: 0.5, time: 'Nachm.', cost: 25, tip: '178 RMB (~25 €) – Pflicht-Ticket für Bungee & Zipline (1×/Tag), Pass nötig, nicht Route A! Vorab buchen.', lat: 29.3990, lon: 110.6950, linkedOption: 'glassBridge' , photo: wmImg('Glass_Bridge_in_Zhangjiajie_China.jpg') },
-          { id: 'zjj-bungee', title: '🪂 Bungee-Jumping (260 m, Glasbrücke)', must: true, effort: 0.25, time: 'Nachm.', cost: 279, tip: '1.998 RMB (~279 €, Bungy China, inkl. GoPro-Video; Drohne +199 RMB). Park Route B extra! Limit: 16–65 J., 40–90 kg.', lat: 29.3990, lon: 110.6950, photo: wmImg('Glass_Bridge_in_Zhangjiajie_China.jpg') },
+          { id: 'zjj-bungee', title: '🪂 Bungee-Jumping (260 m, Glasbrücke)', must: false, effort: 0.25, time: 'Nachm.', cost: 279, tip: '1.998 RMB (~279 €, Bungy China, inkl. GoPro-Video; Drohne +199 RMB). Park Route B extra! Limit: 16–65 J., 40–90 kg.', lat: 29.3990, lon: 110.6950, photo: wmImg('Glass_Bridge_in_Zhangjiajie_China.jpg') },
           { id: 'zjj-zipline', title: '🪢 Canyon-Zipline (358 m)', must: true, effort: 0.15, time: 'Nachm.', cost: 7, tip: '50 RMB (~7 €) vor Ort (od. „5 aus 7“-Kombi ~210–298 RMB). Park Route B nötig! Limit: 30–80 kg (teils bis 90 kg, vorab prüfen).', lat: 29.3990, lon: 110.6950, photo: wmImg('Glass_Bridge_in_Zhangjiajie_China.jpg') },
           { id: 'zjj-mhist', title: '🏛️ Zhangjiajie Museum (Geologie & Tujia)', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Entstehung der Sandsteinpfeiler & Tujia-Geschichte (0 €, top bei Regen)', lat: 29.1195, lon: 110.4835 , photo: wmImg('1_tianzishan_wulingyuan_zhangjiajie_2012.jpg') },
           { id: 'zjj-cave', title: '🕳️ Huanglong-Höhle (Untergrund-Bootsfahrt)', must: false, effort: 0.5, time: 'Nachm.', cost: 15, tip: 'Gigantische Karsthöhle mit beleuchtetem Untergrundfluss nahe Wulingyuan', lat: 29.3620, lon: 110.6010 }
@@ -2219,7 +2219,7 @@
       });
       return {
         routeMode: m.id,
-        museumPick: 10,
+        museumPick: 11,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2322,7 +2322,9 @@
         if ((parsed.museumPick || 0) < 9) [['pek', 'pek-mplan'], ['sha', 'sha-mplan'], ['hgh', 'hgh-mart']].forEach(([stopId, actId]) => { merged.activeActs[stopId][actId] = false; });
         // Unitree-Laden optional, Shanghai war zu voll
         if ((parsed.museumPick || 0) < 10) merged.activeActs.sha['sha-unitree'] = false;
-        merged.museumPick = 10;
+        // Bungee optional (279 €)
+        if ((parsed.museumPick || 0) < 11) merged.activeActs.zjj['zjj-bungee'] = false;
+        merged.museumPick = 11;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
