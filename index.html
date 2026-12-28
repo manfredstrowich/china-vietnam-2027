@@ -718,6 +718,7 @@
           </div>
           <span class="text-xs font-bold shrink-0" style="color:#007aff;">Pin</span>
         </button>
+        <div id="detail-stay"></div>
 
         <!-- Clean Scannable Activities List -->
         <div>
@@ -2862,6 +2863,63 @@
       map.flyToBounds(L.latLngBounds(pts), { ...getMapPadding(), maxZoom: 13.2, duration: 0.75 });
     }
 
+    // Mögliche Wohnviertel (Auswahl vom 28.12.2026): nur Orientierung, ändern weder Budget noch Route.
+    const STAY_AREAS = [
+      { stops: ['pek', 'pk2'], city: 'Peking', title: 'Wangfujing', tip: 'Einkaufsstraße, zu Fuß zur Verbotenen Stadt.', lat: 39.9115, lon: 116.4052, radiusM: 700 },
+      { stops: ['pek', 'pk2'], city: 'Peking', title: 'Qianmen', tip: 'Altstadt südlich vom Tian’anmen, nah am Himmelstempel.', lat: 39.8965, lon: 116.3925, radiusM: 700 },
+      { stops: ['pek', 'pk2'], city: 'Peking', title: 'Sanlitun', tip: 'Ausgehviertel mit Bars und Läden, weiter weg von der Altstadt.', lat: 39.9352, lon: 116.4492, radiusM: 800 },
+      { stops: ['pek', 'pk2'], city: 'Peking', title: 'Hutongs am Shichahai', tip: 'Alte Gassen rund um die Seen.', lat: 39.9365, lon: 116.3880, radiusM: 900 },
+      { stops: [], city: 'Xi’an', title: 'Xi’an: am Glockenturm', tip: 'Mitten in der Altstadt innerhalb der Stadtmauer. Xi’an liegt nicht auf der aktuellen Route.', lat: 34.2610, lon: 108.9423, radiusM: 900 },
+      { stops: ['sha'], city: 'Shanghai', title: 'People’s Square', tip: 'Zentraler Platz und Metro-Knoten, Stadtplanungsmuseum vor Ort.', lat: 31.2338, lon: 121.4725, radiusM: 600 },
+      { stops: ['sha'], city: 'Shanghai', title: 'East Nanjing Road', tip: 'Fußgänger- und Einkaufsstraße zwischen People’s Square und Bund.', lat: 31.2375, lon: 121.4805, radiusM: 500 },
+      { stops: ['sha'], city: 'Shanghai', title: 'The Bund', tip: 'Uferpromenade mit Blick auf die Skyline.', lat: 31.2380, lon: 121.4875, radiusM: 550 },
+      { stops: ['sha'], city: 'Shanghai', title: 'Lujiazui', tip: 'Hochhausviertel in Pudong, gegenüber vom Bund.', lat: 31.2385, lon: 121.4990, radiusM: 750 },
+      { stops: ['sha'], city: 'Shanghai', title: 'Pudong', tip: 'Großer Bezirk östlich vom Fluss. Kreis zeigt nur den stadtnahen Teil, Metro-Nähe prüfen.', lat: 31.2300, lon: 121.5250, radiusM: 1700 },
+      { stops: ['ckg'], city: 'Chongqing', title: 'Jiefangbei', tip: 'Zentrum der Halbinsel mit Läden und Essen.', lat: 29.5590, lon: 106.5745, radiusM: 550 },
+      { stops: ['ckg'], city: 'Chongqing', title: 'Hongyadong', tip: 'Bei den beleuchteten Stelzenhäusern am Fluss, abends sehr voll.', lat: 29.5650, lon: 106.5765, radiusM: 350 }
+    ];
+    function openStayCard(a) {
+      selectedPoi = { type: 'stay' };
+      document.getElementById('poi-link').classList.add('hidden');
+      document.getElementById('poi-photo-wrap').classList.add('hidden');
+      const badge = document.getElementById('poi-badge');
+      badge.textContent = 'Mögliches Wohnviertel';
+      badge.style.cssText = 'background:rgba(0,150,136,0.16);color:#00796b;';
+      document.getElementById('poi-meta').textContent = a.city;
+      document.getElementById('poi-title').textContent = a.title;
+      document.getElementById('poi-tip').textContent = a.tip;
+      document.getElementById('poi-action-row').classList.add('hidden');
+      positionPoiCard();
+      document.getElementById('poi-popup-card').classList.remove('hidden');
+    }
+    function renderStayAreas() {
+      STAY_AREAS.forEach(a => {
+        const c = L.circle([a.lat, a.lon], { radius: a.radiusM, color: '#009688', weight: 2, fillColor: '#009688', fillOpacity: 0.14 }).addTo(detailLayer);
+        const m = L.marker([a.lat, a.lon], {
+          title: a.title,
+          icon: L.divIcon({
+            className: 'leaflet-div-icon',
+            html: `<div style="transform:translate(-50%,-50%);width:max-content;font-size:10px;font-weight:800;color:#fff;background:#00796b;border:1.5px solid #fff;padding:2px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,0.25);">${a.title.replace('Xi’an: am ', '')}</div>`
+          })
+        }).addTo(detailLayer);
+        [c, m].forEach(x => x.on('click', (e) => { L.DomEvent.stopPropagation(e); openStayCard(a); }));
+        // Orte ohne Stopp (Xi’an) bekommen in der Übersicht einen eigenen kleinen Punkt
+        if (!a.stops.length) {
+          L.marker([a.lat, a.lon], {
+            title: a.title,
+            icon: L.divIcon({
+              className: 'leaflet-div-icon',
+              html: `<div style="transform:translate(-50%,-50%);width:max-content;font-size:11px;font-weight:800;color:#fff;background:#00796b;border:1.5px solid #fff;padding:3px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,0.25);">${a.city} · Wohnviertel</div>`
+            })
+          }).addTo(overviewLayer).on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            map.flyTo([a.lat - (window.innerWidth < 1024 ? 0.02 : 0), a.lon], 13, { duration: 0.65 });
+            setTimeout(() => openStayCard(a), 320);
+          });
+        }
+      });
+    }
+
     // Merkliste als eigene Kartenebene (standardmäßig aus)
     const savedLayer = L.layerGroup();
     SAVED_PLACES.forEach(p => {
@@ -2972,6 +3030,8 @@
           selectStopAndShowPhoto(s.id, true);
         });
       });
+
+      renderStayAreas();
 
       // 3. Detail Layer (Sleep Zones + Clean Circular POI Pins — ZERO Overlapping Text!)
       getOrderedStops().forEach(s => {
@@ -3558,6 +3618,21 @@
 
       document.getElementById('detail-sleep-area').textContent = stop.sleepZone.title;
       document.getElementById('detail-sleep-cost').textContent = stop.sleepZone.priceLabel;
+
+      // Mögliche Wohnviertel für diesen Stopp
+      const stays = STAY_AREAS.filter(a => a.stops.includes(stop.id));
+      const stayEl = document.getElementById('detail-stay');
+      stayEl.innerHTML = stays.length ? `
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-65 mb-1.5">Mögliche Wohnviertel</div>
+        <div class="flex flex-wrap gap-1.5">${stays.map((a, i) => `<button data-stay-focus="${i}" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer" style="background:rgba(0,150,136,0.14);color:#00695c;">${a.title}</button>`).join('')}</div>` : '';
+      stayEl.querySelectorAll('[data-stay-focus]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = stays[Number(btn.getAttribute('data-stay-focus'))];
+          if (window.innerWidth < 1024) sheetEl.style.height = '140px';
+          map.flyTo([a.lat - (window.innerWidth < 1024 ? 0.02 : 0), a.lon], 13, { duration: 0.65 });
+          setTimeout(() => openStayCard(a), 320);
+        });
+      });
 
       const actContainer = document.getElementById('detail-activities');
       actContainer.innerHTML = stop.activities.map(a => {
