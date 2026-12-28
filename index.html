@@ -522,7 +522,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
 :root{--aus:cubic-bezier(.22,1,.36,1)}
 .liquid-seg-bg:has(#tab-route){position:relative}
 #sheet .liquid-seg-bg:has(#tab-route) button{border-color:transparent!important;box-shadow:none!important;transition:color .3s}
-.reiter-strich{position:absolute;left:0;bottom:-1px;width:25%;height:3px;background:var(--blau);transition:transform .45s var(--aus);pointer-events:none}
+.reiter-strich{position:absolute;left:0;bottom:-1px;width:20%;height:3px;background:var(--blau);transition:transform .45s var(--aus);pointer-events:none}
 /* Menü fährt heraus, statt zu verschwinden */
 #sheet{transition:height .34s var(--aus),transform .5s var(--aus),visibility 0s}
 body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;transition:transform .45s var(--aus),visibility 0s .45s}
@@ -562,6 +562,50 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
 .hinweis .unten{top:5px}
 @keyframes zeile{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+
+/* ===== Reiter Tage ===== */
+:root{--orange:#D95319}
+#tab-tage{font-size:15px;padding:10px 0;color:var(--tinte);opacity:1}
+#tab-tage.liquid-seg-active{background:none;color:var(--blau)}
+@media(max-width:1023px){#sheet .liquid-seg-bg:has(#tab-route) button{font-size:13px;white-space:nowrap}}
+.tg-orte{display:flex;flex-wrap:wrap;gap:6px}
+.tg-ort{border:1px solid var(--kante);background:var(--blatt);padding:7px 10px;font-size:14px;min-height:40px;cursor:pointer;color:var(--tinte)}
+.tg-ort small{font-family:Consolas,monospace;color:var(--leise);margin-left:4px;font-size:13px}
+.tg-ort.an{background:var(--flaeche);box-shadow:inset 4px 0 0 var(--blau)}
+.tg-knoepfe{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+.tg-knoepfe button{color:var(--blau);font-weight:600;font-size:15px;min-height:44px;cursor:pointer}
+.tg-meldung{font-size:14px;line-height:1.45;padding:10px 12px;background:var(--flaeche);box-shadow:inset 4px 0 0 var(--blau)}
+.tg-meldung input{width:100%;margin-top:8px;padding:8px;border:1px solid var(--kante);font-family:Consolas,monospace;font-size:13px;background:var(--blatt)}
+.tag{border-top:1px solid var(--kante);padding:12px 0 6px}
+.tag-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tag-kopf b{font-size:19px;font-weight:600}
+.tag-kopf span{font-size:14px;color:var(--leise);white-space:nowrap}
+.tag-kopf .voll,.tg-warn{color:var(--rot)!important}
+.tag-balken{height:4px;background:var(--flaeche);margin:6px 0}.tag-balken i{display:block;height:100%;background:var(--blau);transition:width .4s var(--aus)}
+.tag-balken i.voll{background:var(--rot)}
+.tag-weg{font-size:14px;color:var(--leise);line-height:1.4}
+.tg-slot{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;border-top:1px solid var(--raster);padding:4px 0}
+.tg-slot>span{font-size:14px;color:var(--leise);padding-top:11px}
+.tg-punkt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px}
+.tg-punkt button{text-align:left;font-size:15px;font-weight:600;line-height:1.25;color:var(--tinte);cursor:pointer}
+.tg-punkt small{display:block;font-size:13px;font-weight:400;color:var(--leise);margin-top:2px;line-height:1.35}
+.tg-wahl{appearance:none;background:none;border:0;color:var(--blau);font-size:14px;font-weight:600;min-height:44px;cursor:pointer;max-width:112px;font-family:inherit}
+.tg-wahl option,.tg-wahl optgroup{color:var(--tinte);background:#fff;font-weight:400}
+.tg-punkt .tg-wahl{text-align:right}
+/* Pins: kräftig auf der hellen Karte */
+.city-pill-marker{background:var(--tinte);border:2px solid #fff;color:#fff;box-shadow:0 1px 5px rgba(27,34,40,.45)!important}
+.city-pill-marker.selected{background:var(--blau);border-color:#fff}
+.city-pill-marker .city-num{background:#fff!important;color:var(--tinte)}
+.city-pill-marker span:last-child:not(.city-num){color:#fff!important}
+.poi-dot-marker,.hub-pin-marker,.sleep-pin-marker{border:2.5px solid #fff;box-shadow:0 1px 5px rgba(27,34,40,.6)!important}
+.poi-dot-marker.pflicht{background:var(--rot)}
+.poi-dot-marker.gewaehlt{background:var(--orange)}
+.poi-dot-marker.idee{background:#fff;border-color:var(--orange);width:20px;height:20px}
+.poi-dot-marker.idee span{background:var(--orange)!important}
+.poi-dot-marker.selected-poi{box-shadow:0 0 0 5px rgba(23,113,145,.4),0 1px 5px rgba(27,34,40,.6)!important}
+.hub-pin-marker{background:var(--tinte)}
+.pin-farbe{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:2.5px solid var(--orange);box-sizing:border-box}
+.pin-farbe.pflicht{background:var(--rot);border-color:var(--rot)}.pin-farbe.gewaehlt{background:var(--orange)}
 </style>
 </head>
 <body>
@@ -685,7 +729,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       <button id="btn-close-poi" class="w-7 h-7 rounded-full liquid-card flex items-center justify-center shrink-0 font-bold opacity-70 cursor-pointer">✕</button>
     </div>
     <div id="poi-action-row" class="mt-2.5 pt-2 border-t border-black/10 flex items-center justify-between">
-      <span class="font-semibold opacity-80">In Tagesplan aufnehmen</span>
+      <span class="font-semibold opacity-80">Diesen Punkt einplanen</span>
       <label class="ios-switch">
         <input id="poi-toggle-cb" type="checkbox" />
         <span class="ios-slider"></span>
@@ -707,8 +751,9 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
 
     <!-- Header + iOS Segmented Control -->
     <div class="px-3.5 pt-1 lg:pt-3.5 pb-2.5 shrink-0 space-y-2">
-      <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-4 text-[11.5px] font-semibold">
+      <div class="liquid-seg-bg rounded-2xl p-1 grid grid-cols-5 text-[11.5px] font-semibold">
         <button id="tab-route" class="py-1.5 rounded-xl transition cursor-pointer">Route</button>
+        <button id="tab-tage" class="py-1.5 rounded-xl transition cursor-pointer">Tage</button>
         <button id="tab-timeline" class="py-1.5 rounded-xl transition cursor-pointer">Zeitachse</button>
         <button id="tab-stop" class="py-1.5 rounded-xl transition cursor-pointer">Ort &amp; Foto</button>
         <button id="tab-budget" class="py-1.5 rounded-xl transition cursor-pointer">Budget</button>
@@ -754,6 +799,8 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       </div>
 
       <!-- TAB 1B: GRAPHICAL 24H TIMELINE (ZEITACHSE) -->
+      <div id="view-tage" class="hidden space-y-3"></div>
+
       <div id="view-timeline" class="hidden space-y-3">
         <div class="liquid-card rounded-2xl p-3 space-y-2">
           <div class="flex items-baseline justify-between gap-2">
@@ -3218,7 +3265,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         title: p.title,
         icon: L.divIcon({
           className: 'leaflet-div-icon',
-          html: '<div class="poi-dot-marker" style="background:#5c6268;"><span style="width:7px;height:7px;border-radius:2px;background:#fff;display:block;"></span></div>'
+          html: '<div class="poi-dot-marker" style="background:#00875a;"><span style="width:7px;height:7px;border-radius:2px;background:#fff;display:block;"></span></div>'
         })
       }).addTo(savedLayer);
       m.on('click', (e) => { L.DomEvent.stopPropagation(e); openSavedCard(p); });
@@ -3382,14 +3429,13 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         s.activities.forEach(a => {
           const isAct = !!state.activeActs[s.id][a.id];
           const isPoiSel = selectedPoi && selectedPoi.type === 'act' && selectedPoi.actId === a.id;
-          const bg = a.must ? (s.country === 'china' ? '#1b2228' : '#00875a') : '#5c6268';
-          const dot = a.must
+          const dot = a.must && isAct
             ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
             : `<span style="width:7px;height:7px;border-radius:999px;background:#fff;display:block;"></span>`;
           const am = L.marker([a.lat, a.lon], {
             icon: L.divIcon({
               className: 'leaflet-div-icon',
-              html: `<div class="poi-dot-marker ${isPoiSel ? 'selected-poi' : ''}" style="background:${bg};opacity:${isZero ? 0.35 : (isAct ? 1 : 0.38)};">${dot}</div>`
+              html: `<div class="poi-dot-marker ${isAct ? (a.must ? 'pflicht' : 'gewaehlt') : 'idee'} ${isPoiSel ? 'selected-poi' : ''}" style="opacity:${isZero ? 0.6 : 1};">${dot}</div>`
             })
           }).addTo(detailLayer);
           am.on('click', (e) => {
@@ -4194,9 +4240,9 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       };
       const pf = stop.activities.filter(a => a.must), op = stop.activities.filter(a => !a.must);
       const gew = op.filter(a => state.activeActs[stop.id][a.id]), rest = op.filter(a => !state.activeActs[stop.id][a.id]);
-      const gruppe = (t, l) => l.length ? `<div class="akt-kopf"><span>${t}</span><small>${l.length}</small></div><div class="akt-gruppe">${l.map(zeile).join('')}</div>` : '';
+      const gruppe = (t, l) => l.length ? `<div class="akt-kopf"><span><i class="pin-farbe ${t === 'Pflicht' ? 'pflicht' : 'gewaehlt'}"></i>${t}</span><small>${l.length}</small></div><div class="akt-gruppe">${l.map(zeile).join('')}</div>` : '';
       const offen = window.__mehrOffen === stop.id;
-      actContainer.innerHTML = gruppe('Pflicht', pf) + gruppe('Dazu gewählt', gew) + (rest.length ? `<details class="mehr" ${offen ? 'open' : ''}><summary>${rest.length} weitere Ideen</summary><div class="akt-gruppe">${rest.map(zeile).join('')}</div></details>` : '');
+      actContainer.innerHTML = gruppe('Pflicht', pf) + gruppe('Dazu gewählt', gew) + (rest.length ? `<details class="mehr" ${offen ? 'open' : ''}><summary><i class="pin-farbe"></i>${rest.length} weitere Ideen</summary><div class="akt-gruppe">${rest.map(zeile).join('')}</div></details>` : '');
       const mehrEl = actContainer.querySelector('details.mehr');
       if (mehrEl) mehrEl.addEventListener('toggle', () => { window.__mehrOffen = mehrEl.open ? stop.id : null; });
 
@@ -5005,7 +5051,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
     }
 
     function renderTabs() {
-      ['route', 'timeline', 'stop', 'budget'].forEach(t => {
+      ['route', 'tage', 'timeline', 'stop', 'budget'].forEach(t => {
         const isAct = state.activeTab === t;
         document.getElementById(`tab-${t}`).className = `py-1.5 rounded-xl transition cursor-pointer ${isAct ? 'liquid-seg-active' : 'opacity-70'}`;
         document.getElementById(`view-${t}`).classList.toggle('hidden', !isAct);
@@ -5020,6 +5066,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       renderTimelineView(sched);
       renderStopsList(sched);
       renderStopDetail(sched);
+      renderTage(sched);
       renderBudgetPanel(sched, budget);
       renderTabs();
       renderMapOverlays();
@@ -5047,7 +5094,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       setTimeout(() => openSleepCard(stop), 320);
     });
 
-    ['route', 'timeline', 'stop', 'budget'].forEach(t => {
+    ['route', 'tage', 'timeline', 'stop', 'budget'].forEach(t => {
       document.getElementById(`tab-${t}`).addEventListener('click', () => { state.activeTab = t; saveState(); renderTabs(); });
     });
     document.getElementById('timeline-strip-btn').addEventListener('click', () => { state.activeTab = 'timeline'; saveState(); renderTabs(); });
@@ -5335,6 +5382,184 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
     });
     menueZu(!!klapp.menue); karteZu(!!klapp.karte);
 
+    // ===== Reiter „Tage“: was mache ich wann? =====
+    // state.plan = { aktivitaet: { i: Tag im Ort (0 = Ankunft), s: 'G' | 'V' | 'N' | 'A' } }
+    const TG_SLOTS = { G: 'Ganztags', V: 'Vormittag', N: 'Nachmittag', A: 'Abend' };
+    const TG_ZEIT = { V: [480, 720], N: [720, 1080], A: [1080, 1260] };
+    const TG_ZU = { 'hkg-typhoon': [4], 'hkg-mplus': [1], 'szx-quake': [1], 'szx-mocape': [1], 'szx-msci': [1], 'szx-ind': [1], 'szx-gz': [0, 6], 'ckg-old': [1], 'ckg-msci': [1], 'ckg-mplan': [1], 'sha-mastro': [1], 'sha-msci': [1], 'sha-mplan': [3], 'sha-mwest': [1], 'sha-mpost': [1, 2, 5], 'sha-factory': [0, 6], 'pek-xiaomi': [0, 6], 'pek-rail': [1], 'han-daoscare': [2] };
+    const TG_WOHL_ZU = { 'pek-forb': [1], 'pek-hist': [1], 'hgh-mtea': [1] }; // Allgemeinwissen, nicht geprüft
+    const TG_FEST = { 'szx-led': { tage: [5, 6], text: 'läuft nur Fr und Sa' }, 'ckg-light': { tage: [6], daten: ['2027-09-15'], text: 'läuft nur Sa und am Mondfest (15.09.)' } };
+    const TG_STD = 13; // 1 Tag Aufwand = 13 Stunden (8 bis 21 Uhr), wie bei der Auslastung
+    let tgRueck = null, tgMeldung = '', tgLink = '', tgImport = null, tgListeAuf = true;
+
+    const tgPlan = () => (state.plan && typeof state.plan === 'object' ? state.plan : (state.plan = {}));
+    const tgOrte = () => getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
+    const tgAktive = s => s.activities.filter(a => state.activeActs[s.id][a.id]);
+    const tgSlot = a => (a.effort >= 0.7 || /Ganztags|Tage/.test(a.time) ? 'G' : /abend|Nacht|Uhr|:30/i.test(a.time) && !/Nachm/.test(a.time) ? 'A' : /Vorm|orgens|Früh/.test(a.time) ? 'V' : 'N');
+    const tgStd = min => (min / 60).toFixed(1).replace('.', ',').replace(',0', '');
+
+    function tgTage(sched) {
+      const byKey = Object.fromEntries(buildDailyTimeline(sched).days.map(d => [d.key, d]));
+      return Object.fromEntries(tgOrte().map(s => {
+        const st = sched.schedule[s.id], tage = [];
+        for (let i = 0; i <= st.nights; i++) {
+          const datum = addDays(st.start, i), rec = byKey[dateKey(datum)];
+          if (!rec) continue;
+          let segs = rec.onsiteSegs || [];
+          const wechsel = rec.fromStop && rec.fromStop !== rec.stop;
+          if (wechsel && rec.fromStop === s) segs = segs.filter(g => g.endMin <= Math.min(...rec.events.map(e => e.startMin)));
+          else if (rec.stop !== s) segs = [];
+          else if (wechsel) segs = segs.filter(g => g.startMin >= Math.max(...rec.events.map(e => e.endMin)));
+          const frei = Object.fromEntries(Object.entries(TG_ZEIT).map(([k, [a, b]]) => [k, segs.reduce((m, g) => m + Math.max(0, Math.min(b, g.endMin) - Math.max(a, g.startMin)), 0)]));
+          const min = frei.V + frei.N + frei.A;
+          if (min < 60) continue;
+          const weg = rec.events.filter(e => e.kind !== 'buffer');
+          tage.push({ i, datum, key: rec.key, frei, min, weg: weg.map(e => `${e.startMin ? 'ab ' + fmtHM(e.startMin) : 'bis ' + fmtHM(e.endMin)} ${ohneEmoji(e.label)}`).join(' · ') });
+        }
+        return [s.id, tage];
+      }));
+    }
+    const tgGeht = (t, k) => (k === 'G' ? t.min >= 480 : t.frei[k] >= (k === 'A' ? 60 : 90));
+    const tgPlatz = (a, tage) => { const p = tgPlan()[a.id]; return p && TG_SLOTS[p.s] && tage.some(t => t.i === p.i) ? p : null; };
+    function tgWarnung(a, t, k) {
+      const wd = t.datum.getDay(), f = TG_FEST[a.id];
+      if (f && !f.tage.includes(wd) && !(f.daten || []).includes(t.key)) return f.text;
+      if ((TG_ZU[a.id] || []).includes(wd)) return `${WEEKDAYS_DE[wd]} geschlossen`;
+      if ((TG_WOHL_ZU[a.id] || []).includes(wd)) return `${WEEKDAYS_DE[wd]} vermutlich geschlossen, vorher prüfen`;
+      return tgGeht(t, k) ? '' : 'dann bist du unterwegs';
+    }
+    const tgLast = (s, tage, t) => tgAktive(s).filter(a => (tgPlatz(a, tage) || {}).i === t.i).reduce((m, a) => m + a.effort * TG_STD * 60, 0);
+
+    // Vorschlag: feste Termine zuerst, dann große Brocken; nah beieinander Liegendes auf denselben Tag
+    function tgVorschlag(orte) {
+      const alle = tgTage(computeSchedule()), plan = tgPlan(); let neu = 0, rest = 0;
+      const km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lon - b.lon) * 111 * Math.cos(a.lat * Math.PI / 180));
+      orte.forEach(s => {
+        const tage = alle[s.id], offen = tgAktive(s).filter(a => !tgPlatz(a, tage));
+        const rang = a => (TG_FEST[a.id] ? 100 : 0) + (tgSlot(a) === 'G' ? 50 : 0) + (TG_ZU[a.id] || TG_WOHL_ZU[a.id] ? 0.3 : 0) + a.effort;
+        offen.sort((a, b) => rang(b) - rang(a)).forEach(a => {
+          const wunsch = tgSlot(a), brauch = a.effort * TG_STD * 60; let best = null;
+          tage.forEach(t => {
+            const da = tgAktive(s).filter(x => (tgPlatz(x, tage) || {}).i === t.i), last = tgLast(s, tage, t);
+            if (last + brauch > t.min * 1.08) return;
+            (wunsch === 'G' ? ['G'] : wunsch === 'A' ? ['A'] : ['V', 'N']).forEach(k => {
+              if (tgWarnung(a, t, k)) return;
+              const hier = da.filter(x => plan[x.id].s === k);
+              if (k === 'G' && da.some(x => plan[x.id].s !== 'A')) return;
+              if (k !== 'A' && k !== 'G' && da.some(x => plan[x.id].s === 'G')) return;
+              const zeit = k === 'G' ? t.min : t.frei[k], voll = (hier.reduce((m, x) => m + x.effort, 0) * TG_STD * 60 + brauch) / zeit;
+              const preis = (k !== wunsch ? 0.6 : 0) + hier.length * 0.4 + Math.max(0, voll - 1.1) * 2 + (da.length ? Math.min(...da.map(x => km(a, x)), 40) / 8 : 0.5) + (last + brauch > t.min * 0.92 ? 0.5 : 0);
+              if (!best || preis < best.preis) best = { preis, i: t.i, s: k };
+            });
+          });
+          if (best) { plan[a.id] = { i: best.i, s: best.s }; neu++; } else rest++;
+        });
+      });
+      tgMeldung = `${neu} ${neu === 1 ? 'Punkt' : 'Punkte'} eingeplant.` + (rest ? ` ${rest} ${rest === 1 ? 'passt' : 'passen'} zeitlich nicht rein und ${rest === 1 ? 'bleibt' : 'bleiben'} in der Liste.` : '');
+    }
+
+    // Übertragen: Plan steckt im Link hinter dem #, er wird nirgends gespeichert
+    const tgStrom = async (bytes, strom) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(strom)).arrayBuffer());
+    async function tgLinkBauen() {
+      const nurDa = o => Object.fromEntries(Object.entries(o).filter(([, w]) => w));
+      const p = { v: 1, m: state.routeMode, d: nurDa(state.days), r: nurDa(state.rest), a: STOPS_MASTER.flatMap(s => tgAktive(s).map(a => a.id)), p: tgPlan(), l: state.legChoice, c: state.costTiers, s: state.shuttleChoices, g: state.groupSize };
+      const z = await tgStrom(new TextEncoder().encode(JSON.stringify(p)), new CompressionStream('deflate-raw'));
+      return location.href.split(/[?#]/)[0] + '#plan=' + btoa(String.fromCharCode(...z)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    async function tgLinkLesen() {
+      const m = location.hash.match(/^#plan=([\w-]+)$/); if (!m) return;
+      history.replaceState(null, '', location.pathname + location.search);
+      try {
+        const roh = Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+        const p = JSON.parse(new TextDecoder().decode(await tgStrom(roh, new DecompressionStream('deflate-raw'))));
+        if (p.v !== 1 || !ROUTE_MODES[p.m]) throw 0;
+        tgImport = p;
+      } catch (e) { tgMeldung = 'Der Link ist unvollständig oder beschädigt. Kopiere ihn noch einmal komplett.'; }
+      state.activeTab = 'tage'; renderAll();
+    }
+    function tgUebernehmen(p) {
+      const n = createDefaultState(p.m), zahl = w => Math.max(0, Math.min(30, Math.round(Number(w)) || 0));
+      const wahl = (ziel, q) => Object.keys(ziel).forEach(k => { if (q && typeof q[k] === 'string' && /^[\w-]+$/.test(q[k])) ziel[k] = q[k]; });
+      const aktiv = new Set(Array.isArray(p.a) ? p.a : []);
+      STOPS_MASTER.forEach(s => {
+        n.days[s.id] = zahl((p.d || {})[s.id]); n.rest[s.id] = zahl((p.r || {})[s.id]);
+        s.activities.forEach(a => { n.activeActs[s.id][a.id] = aktiv.has(a.id); });
+      });
+      n.plan = {};
+      STOPS_MASTER.flatMap(s => s.activities).forEach(a => { const q = (p.p || {})[a.id]; if (q && TG_SLOTS[q.s]) n.plan[a.id] = { i: zahl(q.i), s: q.s }; });
+      Object.keys(n.legChoice).forEach(k => { const w = (p.l || {})[k]; if (LEG_CATALOG[k].options.some(o => o.id === w)) n.legChoice[k] = w; });
+      wahl(n.costTiers, p.c); wahl(n.shuttleChoices, p.s);
+      if ([4, 5, '5e'].includes(p.g)) n.groupSize = p.g;
+      SB_OPTIONS_MASTER.forEach(o => { if (o.linkedActivity) n.options[o.id] = !!n.activeActs[o.linkedActivity.stopId][o.linkedActivity.actId]; });
+      Object.assign(n, { modeCache: state.modeCache, parentsSupport: state.parentsSupport, budgetLimitPP: state.budgetLimitPP, activeTab: 'tage' });
+      tgRueck = JSON.stringify(state); state = n; saveState(); state = loadState();
+    }
+
+    function renderTage(sched) {
+      const el = document.getElementById('view-tage'), alle = tgTage(sched), orte = tgOrte();
+      if (!orte.length) { el.innerHTML = '<div class="tag-weg">Noch kein Ort mit Nächten in der Route.</div>'; return; }
+      const s = orte.find(o => o.id === state.selectedStopId) || orte[0], tage = alle[s.id], aktive = tgAktive(s);
+      const offen = aktive.filter(a => !tgPlatz(a, tage)), ideen = s.activities.filter(a => !state.activeActs[s.id][a.id]);
+      const tagName = t => fmtDateShort(t.datum), name = a => ohneEmoji(a.title);
+      const ziele = (a, p) => tage.map(t => `<optgroup label="${tagName(t)}">${Object.entries(TG_SLOTS).filter(([k]) => tgGeht(t, k)).map(([k, w]) => `<option value="${t.i}|${k}"${p && p.i === t.i && p.s === k ? ' disabled' : ''}>${tagName(t)} ${w}${tgWarnung(a, t, k) ? ' (zu)' : ''}</option>`).join('')}</optgroup>`).join('');
+      const zeile = (a, t, p) => {
+        const w = t ? tgWarnung(a, t, p.s) : '';
+        return `<div class="tg-punkt"><button type="button" data-tg-zeig="${a.id}">${name(a)}<small>~${tgStd(a.effort * TG_STD * 60)} Std.${TG_FEST[a.id] && !w ? ', ' + TG_FEST[a.id].text : ''}</small>${w ? `<small class="tg-warn">${w}</small>` : ''}</button>
+          <select class="tg-wahl" data-tg-setz="${a.id}" aria-label="${name(a)} ${p ? 'verschieben' : 'einplanen'}"><option value="" selected>${p ? 'Verschieben' : 'Einplanen'}</option>${p ? '<option value="raus">Nicht verplant</option>' : ''}${ziele(a, p)}</select></div>`;
+      };
+      const plus = (t, k) => `<select class="tg-wahl" data-tg-plus="${t.i}|${k}" aria-label="${tagName(t)} ${TG_SLOTS[k]}: Punkt hinzufügen"><option value="" selected>+ Punkt</option>${[['Noch nicht verplant', offen], ['Weitere Ideen', ideen]].filter(([, l]) => l.length).map(([g, l]) => `<optgroup label="${g}">${l.map(a => `<option value="${a.id}">${name(a)}${tgWarnung(a, t, k) ? ' (zu)' : ''}</option>`).join('')}</optgroup>`).join('')}</select>`;
+      const tag = t => {
+        const hier = aktive.map(a => [a, tgPlatz(a, tage)]).filter(([, p]) => p && p.i === t.i), last = tgLast(s, tage, t), voll = last > t.min * 1.08;
+        const slot = k => {
+          const l = hier.filter(([, p]) => p.s === k), geht = tgGeht(t, k);
+          if (!l.length && 'VN'.includes(k) && hier.some(([, p]) => p.s === 'G')) return '';
+          if (!l.length && (k === 'G' || !geht)) return k === 'G' ? '' : `<div class="tg-slot"><span>${TG_SLOTS[k]}</span><div class="tag-weg" style="padding:11px 0">unterwegs</div></div>`;
+          return `<div class="tg-slot"><span>${TG_SLOTS[k]}</span><div>${l.map(([a, p]) => zeile(a, t, p)).join('')}${geht && k !== 'G' ? plus(t, k) : ''}</div></div>`;
+        };
+        return `<div class="tag"><div class="tag-kopf"><b>${tagName(t)}</b><span class="${voll ? 'voll' : ''}">${hier.length ? `${tgStd(last)} von ${tgStd(t.min)} Std.${voll ? ', zu voll' : ''}` : `frei, ${tgStd(t.min)} Std.`}</span></div>
+          <div class="tag-balken"><i class="${voll ? 'voll' : ''}" style="width:${Math.min(100, last / t.min * 100)}%"></i></div>${t.weg ? `<div class="tag-weg">${t.weg}</div>` : ''}${Object.keys(TG_SLOTS).map(slot).join('')}</div>`;
+      };
+      el.innerHTML = `${tgImport ? `<div class="tg-meldung">Der Link enthält einen Reiseplan. Übernimmst du ihn, ersetzt er Route, Auswahl und Tagesplan auf diesem Gerät.<div class="tg-knoepfe"><button type="button" data-tg="ja">Übernehmen</button><button type="button" data-tg="nein">Verwerfen</button></div></div>` : ''}
+        <div class="tg-orte">${orte.map(o => { const l = tgAktive(o); return `<button type="button" class="tg-ort ${o === s ? 'an' : ''}" data-tg-ort="${o.id}" aria-pressed="${o === s}">${o.shortName}<small>${l.filter(a => tgPlatz(a, alle[o.id])).length}/${l.length}</small></button>`; }).join('')}</div>
+        <div class="tg-knoepfe"><button type="button" data-tg="ort">Vorschlag für ${s.shortName}</button><button type="button" data-tg="alle">Vorschlag für alle Orte</button><button type="button" data-tg="leer">${s.shortName} leeren</button><button type="button" data-tg="link">Aufs Handy übertragen</button>${tgRueck ? '<button type="button" data-tg="rueck">Rückgängig</button>' : ''}</div>
+        ${tgMeldung ? `<div class="tg-meldung" role="status">${tgMeldung}${tgLink ? '<input readonly aria-label="Link zum Übertragen">' : ''}</div>` : ''}
+        ${offen.length ? `<details class="mehr" data-tg-liste ${tgListeAuf ? 'open' : ''}><summary>${offen.length} noch nicht verplant</summary><div>${offen.map(a => zeile(a)).join('')}</div></details>` : ''}
+        <div>${tage.map(tag).join('')}</div>`;
+      const feld = el.querySelector('.tg-meldung input'); if (feld) { feld.value = tgLink; feld.addEventListener('focus', () => feld.select()); }
+    }
+    {
+      const el = document.getElementById('view-tage');
+      const neu = ganz => { saveState(); if (ganz) renderAll(); else renderTage(computeSchedule()); };
+      const merke = () => { tgRueck = JSON.stringify(state); tgMeldung = tgLink = ''; };
+      const ort = () => tgOrte().find(o => o.id === state.selectedStopId) || tgOrte()[0];
+      el.addEventListener('click', async e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.tgOrt) { state.selectedStopId = b.dataset.tgOrt; tgMeldung = tgLink = ''; neu(true); zoomToStop(state.selectedStopId); return; }
+        if (b.dataset.tgZeig) { const s = ort(), a = s.activities.find(x => x.id === b.dataset.tgZeig); if (window.innerWidth < 1024) sheetEl.style.height = '140px'; map.flyTo([a.lat, a.lon], 13.5, { duration: 0.65 }); setTimeout(() => openActivityCard(s, a), 320); return; }
+        const was = b.dataset.tg;
+        if (was === 'ort' || was === 'alle') { merke(); tgVorschlag(was === 'ort' ? [ort()] : tgOrte()); neu(); }
+        if (was === 'leer') { merke(); ort().activities.forEach(a => { delete tgPlan()[a.id]; }); neu(); }
+        if (was === 'rueck') { state = { ...JSON.parse(tgRueck), activeTab: 'tage', selectedStopId: state.selectedStopId }; tgRueck = null; tgMeldung = tgLink = ''; neu(true); }
+        if (was === 'ja') { const p = tgImport; tgImport = null; tgUebernehmen(p); tgMeldung = 'Plan übernommen.'; neu(true); }
+        if (was === 'nein') { tgImport = null; neu(); }
+        if (was === 'link') {
+          try {
+            tgLink = await tgLinkBauen();
+            tgMeldung = await navigator.clipboard.writeText(tgLink).then(() => 'Link kopiert. Schick ihn dir selbst und öffne ihn auf dem anderen Gerät.', () => 'Kopiere diesen Link und öffne ihn auf dem anderen Gerät.');
+          } catch (x) { tgLink = ''; tgMeldung = 'Dieser Browser kann den Link nicht erstellen. Probier es mit einem aktuellen Chrome, Edge, Firefox oder Safari.'; }
+          neu();
+        }
+      });
+      el.addEventListener('change', e => {
+        const d = e.target.dataset, w = e.target.value; if (!w) return;
+        merke();
+        if (d.tgSetz) { if (w === 'raus') delete tgPlan()[d.tgSetz]; else { const [i, k] = w.split('|'); tgPlan()[d.tgSetz] = { i: Number(i), s: k }; } neu(); }
+        if (d.tgPlus) { const [i, k] = d.tgPlus.split('|'), s = ort(); tgPlan()[w] = { i: Number(i), s: k }; if (state.activeActs[s.id][w]) neu(); else { toggleActivity(s.id, w); } }
+      });
+      el.addEventListener('toggle', e => { if (e.target.matches('[data-tg-liste]')) tgListeAuf = e.target.open; }, true);
+    }
+    window.addEventListener('hashchange', tgLinkLesen);
+
     // ===== Bewegungen aus den Ilmer-Erklärvideos =====
     const RUHIG = window.matchMedia('(prefers-reduced-motion: reduce)');
     const AUS = 'cubic-bezier(0.22,1,0.36,1)';
@@ -5345,7 +5570,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
     const spaeter = new IntersectionObserver(es => { let i = 0; es.forEach(e => { if (e.isIntersecting) { spaeter.unobserve(e.target); erscheine(e.target, i++); } }); }, { root: scrollEl });
     function auftritt(view) {
       spaeter.disconnect();
-      const teile = view.id === 'view-route' ? [...listeEl.children] : [...view.children].flatMap(k => { const z = [...k.querySelectorAll('.akt, #tl-gantt-list > div, [id$="-list"] > *')]; return z.length ? [k.firstElementChild, ...z] : [k]; });
+      const teile = view.id === 'view-route' ? [...listeEl.children] : [...view.children].flatMap(k => { const z = [...k.querySelectorAll('.akt, .tag, #tl-gantt-list > div, [id$="-list"] > *')]; return z.length ? [k.firstElementChild, ...z] : [k]; });
       teile.filter(t => t && t.getClientRects().length).forEach(t => spaeter.observe(t));
     }
 
@@ -5356,8 +5581,8 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
     const basisRenderTabs = renderTabs;
     renderTabs = function () {
       basisRenderTabs();
-      const t = state.activeTab, ansicht = t + (t === 'stop' ? state.selectedStopId : '');
-      strichEl.style.transform = `translateX(${['route', 'timeline', 'stop', 'budget'].indexOf(t) * 100}%)`;
+      const t = state.activeTab, ansicht = t + (t === 'stop' || t === 'tage' ? state.selectedStopId : '');
+      strichEl.style.transform = `translateX(${['route', 'tage', 'timeline', 'stop', 'budget'].indexOf(t) * 100}%)`;
       if (ansicht === letzteAnsicht) return;
       letzteAnsicht = ansicht;
       scrollEl.scrollTop = 0;
@@ -5482,6 +5707,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
 
     // Initial boot
     renderAll();
+    tgLinkLesen();
 
     setTimeout(() => fitOverview(true), 80);
   </script>
