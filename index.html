@@ -452,6 +452,12 @@ button,input{font-family:inherit}
 .akt-t{font-weight:600;font-size:15px;line-height:1.25;text-wrap:balance}
 .akt-m{font-size:13px;color:var(--leise);margin-top:2px}
 .akt label{cursor:pointer;min-width:0}
+.akt .akt-zeit{display:none}
+.akt{row-gap:6px}
+.akt>input{grid-area:1/1}.akt>.akt-bild{grid-area:1/2}.akt>label{grid-area:1/3}.akt>.akt-pin{grid-area:1/4}
+.akt-w{grid-area:2/2/3/-1;font-size:14px;line-height:1.45;color:var(--tinte);text-wrap:pretty}
+.akt:not(:has(input:checked)) .akt-w{color:var(--leise)}
+#poi-warum:empty{display:none}
 .akt-pin{min-width:44px;min-height:44px;color:var(--blau);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .akt-pin svg{width:20px;height:20px}
 details.mehr>summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:600;font-size:15px;color:var(--blau);min-height:44px}
@@ -511,6 +517,51 @@ summary.leg-kopf{cursor:pointer}.leg-kopf::-webkit-details-marker{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{content:""}
 #tl-summary-chips span{background:var(--flaeche)!important;color:var(--tinte)!important}
+
+/* ===== Bewegungen aus den Ilmer-Erklärvideos ===== */
+:root{--aus:cubic-bezier(.22,1,.36,1)}
+.liquid-seg-bg:has(#tab-route){position:relative}
+#sheet .liquid-seg-bg:has(#tab-route) button{border-color:transparent!important;box-shadow:none!important;transition:color .3s}
+.reiter-strich{position:absolute;left:0;bottom:-1px;width:25%;height:3px;background:var(--blau);transition:transform .45s var(--aus);pointer-events:none}
+/* Menü fährt heraus, statt zu verschwinden */
+#sheet{transition:height .34s var(--aus),transform .5s var(--aus),visibility 0s}
+body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;transition:transform .45s var(--aus),visibility 0s .45s}
+@media(max-width:1023px){body.menue-zu #sheet{transform:translateY(102%)}}
+.fixed.top-3,#poi-popup-card{transition:left .5s var(--aus)}
+.fixed.right-3.top-16>*:not(#btn-karte-zu){transition:opacity .35s,transform .45s var(--aus),visibility 0s}
+.knoepfe-zu>*:not(#btn-karte-zu){display:flex!important;opacity:0;transform:translateY(-22px);visibility:hidden;transition:opacity .25s,transform .35s var(--aus),visibility 0s .35s!important}
+@keyframes auftritt{from{opacity:0;transform:translateY(14px)}}
+#alerts-drawer:not(.hidden),#poi-popup-card:not(.hidden){animation:auftritt .45s var(--aus)}
+/* Zeitstreifen klappt beim Scrollen weg */
+#timeline-strip-btn{overflow:hidden;max-height:60px;transition:max-height .4s var(--aus),opacity .25s}
+#sheet.gescrollt #timeline-strip-btn{max-height:0;opacity:0;margin-top:0!important}
+/* Route: Band, Linie, Abblassen */
+#view-route{position:relative}
+.gleitband{position:absolute;left:0;right:0;top:0;height:0;background:var(--flaeche);box-shadow:inset 4px 0 0 var(--blau);pointer-events:none;transition:transform .4s var(--aus),height .4s var(--aus)}
+#stops-list{position:relative}
+#sheet #stops-list>.stop-row,#sheet #stops-list>.stop-row.ring-2{background:none!important;box-shadow:none!important}
+#stops-list>.stop-row>div:nth-child(2),#stops-list>.stop-row.ring-2>div:nth-child(2){display:none}
+#stops-list>*{--l:var(--kante);transition:opacity .35s}
+#stops-list>.vorbei{--l:var(--blau)}
+#stops-list>.stop-row::before{background:var(--l);transition:background-color .35s}
+#stops-list>.leg-connector::before{background:repeating-linear-gradient(var(--l) 0 6px,transparent 6px 11px)}
+#stops-list>.stop-row::after,#stops-list>.stop-row.ring-2::after{background:var(--blatt);border-color:var(--l);transition:background-color .35s,border-color .35s,transform .4s var(--aus)}
+#stops-list>.stop-row.fokus::after{background:var(--blau);border-color:var(--blau);transform:scale(1.25)}
+#stops-list.laeuft>*:not(.fokus){opacity:.45}
+.stop-row img{transition:transform .5s var(--aus)}.stop-row.fokus img{transform:scale(1.08)}
+/* Führungslinie auf der Karte */
+.hinweis{position:absolute;pointer-events:none}
+.hinweis svg{position:absolute;overflow:visible;left:0;top:0;width:1px;height:1px}
+.hinweis path{fill:none;stroke:var(--tinte);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:zeichnen .6s var(--aus) forwards}
+@keyframes zeichnen{to{stroke-dashoffset:0}}
+.hinweis div{position:absolute;width:212px;font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;color:var(--tinte);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
+.hinweis span{display:block;font-size:14px;line-height:1.35;opacity:0;animation:zeile .5s var(--aus) forwards}
+.hinweis .oben,.hinweis .unten{background:rgba(255,255,255,.93);padding:3px 8px;box-sizing:border-box}
+.hinweis .unten:empty{display:none}
+.hinweis .oben{bottom:4px}.hinweis .oben span{font-size:18px;font-weight:600}
+.hinweis .unten{top:5px}
+@keyframes zeile{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -627,6 +678,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
           <span id="poi-meta" class="opacity-70 tabular-nums font-medium"></span>
         </div>
         <div id="poi-title" class="font-bold text-[14px] mt-1 leading-snug"></div>
+        <div id="poi-warum" style="font-size:15px;line-height:1.45;color:var(--tinte);margin:4px 0"></div>
         <p id="poi-tip" class="opacity-80 mt-0.5 leading-snug"></p>
         <a id="poi-link" class="hidden inline-block mt-1.5 font-bold" style="color:#177191;" target="_blank" rel="noopener noreferrer">In Google Maps öffnen</a>
       </div>
@@ -1315,7 +1367,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
           { id: 'sha-bund', title: 'The Bund, Pudong & Maglev', must: true, effort: 0.5, time: 'Abends', cost: 7, tip: 'Beleuchtete Skyline & 430 km/h Zug', lat: 31.2400, lon: 121.4905 , photo: wmImg('Shanghai_maglev_train.jpg') },
           { id: 'sha-ffc', title: 'French Concession & Yu Garden', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Platanen-Alleen, Cafés & Altstadt', lat: 31.2130, lon: 121.4620 , photo: wmImg('Yu_Garden,_Shanghai_(38043432695).jpg') },
           { id: 'sha-aurora', title: '🗝️ Escape Room AURORA (Fantasy, Englisch)', must: false, effort: 0.35, time: 'Abends', cost: 40, tip: 'Viel Rätseln, kein Horror; ab 4 Personen, 100–115 Min. Metro Zhongshan Park', lat: 31.2191, lon: 121.4222 },
-          { id: 'sha-mastro', title: '🏛️ Shanghai Astronomy Museum (Weltraum!)', must: true, effort: 0.75, time: 'Ganztags', cost: 4, tip: 'Größtes Planetarium der Welt! Mondproben & Tiangong-Raumstation (Metro 16)', lat: 30.9165, lon: 121.9235 , photo: wmImg('Shanghai_Astronomy_Museum_5.jpg') },
+          { id: 'sha-mastro', title: '🏛️ Shanghai Astronomy Museum (Weltraum!)', must: true, effort: 0.75, time: 'Ganztags', cost: 4, tip: 'Größtes Astronomiemuseum der Welt! Mondproben & Tiangong-Raumstation (Metro 16)', lat: 30.9165, lon: 121.9235 , photo: wmImg('Shanghai_Astronomy_Museum_5.jpg') },
           { id: 'sha-mhist', title: '🏛️ Shanghai Museum (Geschichte & Kunst)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Weltklasse Bronzen, Jade, Porzellan & Kalligrafie (0 €, vorab buchen)', lat: 31.2283, lon: 121.4755 , photo: wmImg('Shanghai_Museum_exterior_1.jpg') },
           { id: 'sha-mpsa', title: '🏛️ Power Station of Art (Moderne Kunst)', must: false, effort: 0.35, time: 'Nachm.', cost: 4, tip: 'Zeitgenössische Kunst in altem Kraftwerk am Huangpu-Fluss', lat: 31.2005, lon: 121.4985 , photo: wmImg('Interior_of_Power_Station_of_Art.jpg') },
           { id: 'sha-auto', title: 'Auto Museum + Robotaxi (Backup)', must: false, effort: 0.5, time: 'Nachm.', cost: 10, tip: 'Falls WeChat-Slot voll ist', lat: 31.2810, lon: 121.1890 , photo: wmImg('Shanghai_Automobile_Museum.jpg') },
@@ -3075,7 +3127,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
 
     function getMapPadding() {
       const isDesktop = window.innerWidth >= 1024;
-      const sheetH = Math.min(window.innerHeight * 0.46, document.getElementById('sheet').getBoundingClientRect().height || 260);
+      const sheetH = document.body.classList.contains('menue-zu') ? 0 : Math.min(window.innerHeight * 0.46, document.getElementById('sheet').getBoundingClientRect().height || 260);
       return isDesktop
         ? { paddingTopLeft: [(parseInt(getComputedStyle(document.body).getPropertyValue('--sw')) || 445), 70], paddingBottomRight: [60, 40] }
         : { paddingTopLeft: [24, 72], paddingBottomRight: [54, Math.round(sheetH + 24)] };
@@ -3126,7 +3178,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
       badge.style.cssText = 'background:rgba(23,113,145,0.16);color:#177191;';
       document.getElementById('poi-meta').textContent = a.city;
       document.getElementById('poi-title').textContent = a.title;
-      document.getElementById('poi-tip').textContent = a.tip;
+      document.getElementById('poi-tip').textContent = a.tip; document.getElementById('poi-warum').textContent = '';
       document.getElementById('poi-action-row').classList.add('hidden');
       positionPoiCard();
       document.getElementById('poi-popup-card').classList.remove('hidden');
@@ -3234,22 +3286,22 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
         if (leg.mode === 'rail') {
           const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
           L.polyline(pts, { color: '#ffffff', weight: 6.5, opacity: 0.9 }).addTo(routeLayer);
-          L.polyline(pts, { color: '#1b2228', weight: 3.4, opacity: 0.92 }).addTo(routeLayer);
+          L.polyline(pts, { color: '#b2b8bc', weight: 3.4, opacity: 0.92 }).addTo(routeLayer);
         } else if (leg.mode === 'flight') {
           if (leg.viaStopId && byIdMap[leg.viaStopId]) {
             const via = byIdMap[leg.viaStopId];
-            L.polyline([[leg.from.lat, leg.from.lon], [via.lat, via.lon]], { color: '#177191', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
-            L.polyline([[via.lat, via.lon], [leg.to.lat, leg.to.lon]], { color: '#177191', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            L.polyline([[leg.from.lat, leg.from.lon], [via.lat, via.lon]], { color: '#b2b8bc', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            L.polyline([[via.lat, via.lon], [leg.to.lat, leg.to.lon]], { color: '#b2b8bc', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
             addFlightPill((leg.from.lat + via.lat) / 2, (leg.from.lon + via.lon) / 2 + 1.8, '✈️ via HKG (200 €)');
           } else {
             const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
-            L.polyline(pts, { color: '#177191', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
+            L.polyline(pts, { color: '#b2b8bc', weight: 2.8, dashArray: '7, 7', opacity: 0.9 }).addTo(routeLayer);
             if (leg.mapLabel) addFlightPill(leg.from.lat * 0.7 + leg.to.lat * 0.3, leg.from.lon * 0.7 + leg.to.lon * 0.3, leg.mapLabel);
           }
         } else {
           const pts = [[leg.from.lat, leg.from.lon], [leg.to.lat, leg.to.lon]];
           L.polyline(pts, { color: '#ffffff', weight: 5, opacity: 0.9 }).addTo(routeLayer);
-          L.polyline(pts, { color: '#00875a', weight: 2.8, opacity: 0.92 }).addTo(routeLayer);
+          L.polyline(pts, { color: '#b2b8bc', weight: 2.8, opacity: 0.92 }).addTo(routeLayer);
         }
       });
       // Return shuttle back to Hanoi Airport when ending at HLB or SPA after visiting Hanoi
@@ -3257,7 +3309,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
       const lastAct = actOrdered[actOrdered.length - 1];
       if (lastAct && (lastAct.id === 'hlb' || lastAct.id === 'spa') && (state.days.han || 0) > 0) {
         const han = byIdMap.han;
-        L.polyline([[lastAct.lat, lastAct.lon], [han.lat, han.lon]], { color: '#00875a', weight: 2.4, dashArray: '5, 6', opacity: 0.85 }).addTo(routeLayer);
+        L.polyline([[lastAct.lat, lastAct.lon], [han.lat, han.lon]], { color: '#b2b8bc', weight: 2.4, dashArray: '5, 6', opacity: 0.85 }).addTo(routeLayer);
       }
 
       // 2. Overview City Pills (Clean, Zero Activity Clutter!)
@@ -3351,10 +3403,222 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
     }
 
     // Floating POI Liquid Glass Mini-Card
+    // Was man dort macht und warum es spannend ist (ein kurzer Text je Aktivität)
+    const WARUM = {
+      "hkg-peak": "Du siehst vom Berg auf Hochhäuser und Hafen und fährst danach mit der alten Fähre mitten durch die Skyline.",
+      "hkg-kowloon": "Du läufst durch enge Marktstraßen und isst an Ständen. Hier erlebst du den dichten Alltag der Stadt statt Fassaden.",
+      "hkg-central": "Du fährst oben in der alten Doppeldecker-Tram und nimmst die Rolltreppen den Hang hinauf. Koloniale Reste stehen direkt neben Banktürmen.",
+      "hkg-cat": "Du trinkst etwas zwischen rund 30 geretteten Katzen. Eine ruhige Pause für dich als Katzenfan.",
+      "hkg-shop": "Du stöberst nach Modellen, die es nur in China gibt.",
+      "hkg-peng": "Du fährst mit der Fähre auf eine autofreie Insel mit Katzengarten. Der ruhige Gegenpol zur Hochhausstadt.",
+      "hkg-mhist": "Du gehst durch die Geschichte Hongkongs bis zur Rückgabe an China. Das hilft dir, die heutige politische Lage zu verstehen.",
+      "hkg-mspace": "Du siehst Raumfahrt zum Ausprobieren und Filme in der Kuppel. Nett bei Regen, aber Shanghai ist dafür deutlich stärker.",
+      "hkg-mplus": "Du siehst moderne Kunst, Design und Architektur aus Asien. Spannend ist auch das Gebäude direkt am Wasser.",
+      "hkg-mcity": "Du siehst an Modellen, wie Hongkong auf so wenig Platz wächst. Eine gute Ergänzung zu Shenzhens Stadtgeschichte.",
+      "hkg-typhoon": "Du stehst im Windkanal bei rund 120 km/h und spürst, was ein Taifun anrichtet. Der Naturgewalten-Simulator, den du dir gewünscht hast.",
+      "hkg-hkma": "Du schaust gratis aus dem 55. Stock und lernst nebenbei, wie Hongkongs Währung funktioniert.",
+      "hkg-nanlian": "Du gehst durch einen klassischen Garten mit Holzkloster, mitten zwischen Wohntürmen. Passt zu deiner Suche nach Zen-Orten.",
+      "hkg-tszshan": "Du besuchst ein modernes Kloster im Grünen mit riesiger Guanyin-Statue. Dank Anmeldung bleibt es ruhig genug zum Abschalten.",
+      "szx-hqb": "Du läufst durch Etagen voller Chips, Sensoren und Platinen. Hier siehst du, woher die Bauteile für Roboter und Prototypen kommen.",
+      "szx-drone": "Du bestellst einen Kaffee und eine Drohne bringt ihn zur Station. Automatisierte Lieferung, die hier schon Alltag ist.",
+      "szx-byd": "Du fährst rund 20 Minuten fahrerlos über Industrieparks und an der BYD-Zentrale vorbei. Spannend als Bahntechnik, aber weit draußen.",
+      "szx-robo": "Du lässt dich von einem Auto ohne Fahrer durch die Stadt bringen. Automatisierung zum Mitfahren statt nur zum Anschauen.",
+      "szx-dji": "Du siehst neue Drohnen und Kameras beim Hersteller aus der eigenen Stadt.",
+      "szx-nio": "Du schaust zu, wie eine Station den Autoakku in rund drei Minuten vollautomatisch tauscht. Spannend als kleiner, getakteter Prozess.",
+      "szx-lianhua": "Du steigst auf den Hügel und siehst die Skyline von Futian. Früher standen hier Dörfer, heute siehst du, was daraus wurde.",
+      "szx-led": "Dutzende Hochhäuser werden zu einer gemeinsamen Leinwand. Vom Gipfel des Parks siehst du die ganze Show auf einmal.",
+      "szx-quake": "Du erlebst im Rüttelraum ein Erdbeben und suchst im Rauch den Fluchtweg. Der Katastrophen-Simulator, den du dir gewünscht hast.",
+      "szx-mocape": "Du siehst, wie aus Dörfern in wenigen Jahrzehnten eine Millionenstadt wurde. Genau das Thema, das du so spannend fandest.",
+      "szx-mhist": "Du siehst Alltag, Handel und Volkskultur aus der Zeit vor den Hochhäusern. Der ältere Teil von Shenzhens Geschichte.",
+      "szx-msci": "Du probierst Exponate zu KI, Robotik und Raumfahrt selbst aus. Viele deiner Interessen unter einem spektakulären Dach.",
+      "szx-cat": "Du machst in einem kleinen lokalen Café Pause bei Katzen. Gut nach langen Metrofahrten.",
+      "szx-shop": "Du lässt dir günstig eine Brille machen und gehst zum Friseur. Das ist praktisch und zeigt nebenbei echten Alltag.",
+      "szx-gz": "Du besuchst eine Katzenanlage mit sehr vielen Tieren. Wegen der Kritik am Tierschutz vorher gut überlegen.",
+      "szx-ind": "Du siehst prämiertes Design und Technik aus Shenzhen. Zeigt, wie aus der Werkbank eine Entwicklerstadt wurde.",
+      "szx-inno": "Du siehst Roboter und KI-Geräte für den Alltag aus der Nähe, ohne eine Firmentour zu buchen.",
+      "szx-fairy": "Du spazierst durch einen großen botanischen Garten zu einem aktiven Tempel. Natur und Ruhe als Ausgleich zur Techstadt.",
+      "szx-gzpalace": "Was der Pin genau zeigt, ist nicht geklärt. Erst prüfen, bevor du dafür nach Guangzhou fährst.",
+      "szx-baomo": "Du gehst durch einen Garten mit Teichen, Brücken und Pavillons im südchinesischen Stil. Schön, aber ein weiter Weg.",
+      "szx-yingde": "Du siehst Karstberge und Teefelder in einer der bekannten Schwarztee-Gegenden Chinas. Reizvoll für Tee, aber zu weit für einen Tag.",
+      "gln-pingan": "Du schaust morgens über Reisterrassen, die sich den ganzen Berg hinaufziehen. Von Hand gebaute Landschaft statt Kulisse.",
+      "gln-dazhai": "Du wanderst auf dem Kamm zwischen Bergdörfern mit Blick auf die Terrassen. Natur und echtes Dorfleben zusammen.",
+      "gln-raft": "Du gleitest auf dem Floß zwischen steilen Karstbergen hindurch. Die Landschaft, die man von chinesischen Tuschebildern kennt.",
+      "gln-dorf": "Du isst Bambusreis und regionale Küche in einem Holzhaus. So lernst du die Kultur der Yao und Zhuang kennen.",
+      "gln-sunrise": "Du gehst früh ein paar Minuten zum Aussichtspunkt und siehst, wie Licht und Nebel über die Terrassen ziehen.",
+      "gln-mhist": "Du siehst Ming-Porzellan und die Kultur der Minderheiten in Guangxi. Guter Hintergrund, bevor du in die Dörfer fährst.",
+      "gln-reed": "Du läufst durch eine bunt beleuchtete Tropfsteinhöhle. Eindrucksvolle Geologie, aber deutlich inszeniert.",
+      "gln-yulong": "Du stehst auf einer alten Steinbrücke und schaust auf Fluss und Karstberge. Ruhiger Start für eine Floßfahrt.",
+      "gln-jinlong": "Du steigst hier aufs Bambusfloß und treibst den Yulong hinunter.",
+      "ckg-hong": "Du siehst nachts die leuchtenden Stelzenhäuser am Steilufer. Hier zeigt sich, wie die Stadt in Etagen übereinander gebaut ist.",
+      "ckg-liziba": "Du siehst eine Bahn mitten durch ein Wohnhaus fahren und kannst selbst mitfahren. So löst eine Bergstadt ihr Platzproblem.",
+      "ckg-cable": "Du schwebst über den Jangtse zwischen den Hochhäusern hindurch. Früher war das ein normaler Arbeitsweg.",
+      "ckg-hotpot": "Du kochst Fleisch und Gemüse am Tisch in scharfer Brühe. In dieser Stadt gehört das zum Alltag.",
+      "ckg-old": "Du gehst durch alte Gassen und siehst im Museum, wie der Drei-Schluchten-Damm die Region verändert hat. Geschichte und Politik an einem Tag.",
+      "ckg-dazu": "Du siehst buddhistische Geschichten, die vor Jahrhunderten in den Fels gehauen wurden. Stark für Geschichte und Zen.",
+      "ckg-wulong": "Du läufst am Grund einer Schlucht unter drei riesigen Felsbrücken hindurch. Gewaltige Natur als Pause von der Großstadt.",
+      "ckg-msci": "Du probierst Physik und Verkehrstechnik selbst aus. Macht Spaß, aber das Museum in Shenzhen ist neuer.",
+      "ckg-mind": "Du stehst in einem alten Stahlwerk und siehst, wie Chinas Schwerindustrie anfing. Passt gut zu deinem Blick für Stahl und Fertigung.",
+      "ckg-mplan": "Du siehst die ganze Bergstadt als beleuchtetes Modell. Danach verstehst du, warum Straßen hier auf mehreren Ebenen liegen.",
+      "ckg-huayan": "Du besuchst ein Chan-Kloster am Stadtrand, die chinesische Wurzel des Zen. Ruhiger als die Tempel im Zentrum.",
+      "ckg-1949": "Du sitzt auf Rängen, die sich mit der Bühne drehen, und siehst das Ende des Bürgerkriegs. Spannend auch, weil es Chinas offizielle Sicht zeigt.",
+      "ckg-ronghui": "Du sitzt in warmen Becken im Freien, sogar in einem im Hotpot-Stil. Erholung mitten in der Stadt.",
+      "ckg-beibei": "Du badest in heißen Quellen in einem Park am Fluss. Die traditionellere und grünere Wahl der beiden Thermen.",
+      "ckg-deyi": "Du gehst am Jiefangbei einkaufen, essen und abends aus. Praktisch, weil es mitten im Zentrum liegt.",
+      "ckg-luohan": "Du trittst aus der Einkaufsstraße in einen alten Tempel mit vielen Luohan-Figuren. Der Gegensatz macht ihn spannend.",
+      "ckg-weicha": "Dem Namen nach ein Teelokal. Was es dort genau gibt, ist noch nicht geprüft.",
+      "ckg-light": "Drohnen formen Bilder über dem Fluss, dahinter leuchtet die Bergstadt. Such dir früh einen Platz am Ufer.",
+      "zjj-avatar": "Du stehst zwischen Hunderten hohen Sandsteinsäulen, die an Avatar erinnern. Die spektakulärste Natur deiner China-Route.",
+      "zjj-whip": "Du wanderst flach am Bach entlang und siehst die Felsen von unten. Unterwegs begegnen dir oft wilde Affen.",
+      "zjj-tianmen": "Du fährst mit der langen Seilbahn hoch und steigst 999 Stufen zu einem riesigen Felsloch. Dazu kommen Glaswege an der Klippe.",
+      "zjj-glass": "Du läufst über eine Glasbrücke hoch über der Schlucht. Nervenkitzel und zugleich der Zugang zur Zipline.",
+      "zjj-bungee": "Du springst rund 260 Meter über der Schlucht ab. Das Extremste auf der Liste, aber auch das Teuerste.",
+      "zjj-zipline": "Du saust am Seil über den Canyon. Viel Abenteuer für wenig Geld, wenn du schon an der Glasbrücke bist.",
+      "zjj-mhist": "Du erfährst, wie die Felssäulen entstanden sind und wie die Tujia leben. Guter Plan bei Regen.",
+      "zjj-cave": "Du gehst durch eine riesige Höhle und fährst ein Stück mit dem Boot unter der Erde. Gut bei schlechtem Wetter.",
+      "zjj-xianqiao": "Eine Höhle aus deiner Merkliste, die weit weg von Zhangjiajie liegt. Was es dort gibt, ist nicht geprüft.",
+      "frg-waterfall": "Du siehst einen Wasserfall mitten durch die alte Stadt stürzen, abends voll beleuchtet.",
+      "frg-town": "Du gehst früh durch Gassen und über Stege zwischen Tujia-Pfahlhäusern. Morgens wirkt der Ort am echtesten.",
+      "frg-mhist": "Du siehst eine über tausend Jahre alte Bronzesäule mit einem Vertrag. Sie erzählt, wie hier früher Macht geteilt wurde.",
+      "wxv-cliff": "Du siehst Häuser, die an der Felswand hängen und abends leuchten. Schön anzusehen, aber neu gebaut und keine echte Altstadt.",
+      "wxv-canyon": "Du läufst morgens durch die Schlucht an Wasserfällen vorbei. Der natürlichere Teil des Tals.",
+      "wxv-raft": "Du fährst mit dem Boot durch die Schlucht und gehst über einen Glassteg. Abenteuer, wenn das Wetter passt.",
+      "wxv-sanqing": "Du wanderst auf Wegen am Fels zwischen Granitsäulen, einem heiligen Berg der Daoisten. Natur und Religion zusammen.",
+      "wxv-mhist": "Du siehst Porzellan und Regionalgeschichte aus Jiangxi. Lohnt sich als Lückenfüller nahe dem Bahnhof.",
+      "hgh-tea": "Du gehst durch die Teefelder und probierst Longjing direkt beim Bauern. Tee dort, wo er wächst, statt im Laden.",
+      "hgh-zen": "Du besuchst früh zwei Waldtempel und isst vegetarisch in der Tempelküche. Einer der wichtigsten Orte des Chan-Buddhismus.",
+      "hgh-lake": "Du läufst abends über den alten Damm im See und siehst die Pagode im Sonnenuntergang. China, wie es in Gedichten vorkommt.",
+      "hgh-hema": "Du siehst im Supermarkt Einkäufe an Förderbändern unter der Decke fahren. Logistik, die man sonst nie zu Gesicht bekommt.",
+      "hgh-ali": "Du siehst das Viertel, in dem Firmen wie Unitree und DeepSeek sitzen. Meist aber nur von außen.",
+      "hgh-cat": "Du trinkst Kaffee mit rund 20 Katzen, nicht weit vom Westsee.",
+      "hgh-shop": "Du schaust nach China-Modellen und bist danach direkt am See.",
+      "hgh-mhist": "Du siehst 7.000 Jahre Geschichte, von der Jade der Liangzhu-Kultur bis zur Song-Zeit. Stark, wenn du tiefer einsteigen willst.",
+      "hgh-mtea": "Du erfährst, wie Tee angebaut wird und was er mit Zen zu tun hat. Direkt daneben liegen die Teefelder.",
+      "hgh-mart": "Du siehst Kunst aus der Region in einem Bau am Westsee. Gut bei Regen.",
+      "hgh-msci": "Du probierst Robotik, KI und Raumfahrt aus. Kein Muss, weil Shenzhen dasselbe größer bietet.",
+      "hgh-mlow": "Du siehst an Versuchen zum Mitmachen, wie Energie und Klimaschutz im Alltag funktionieren.",
+      "hgh-msilk": "Du siehst alte Webstühle und wie aus Fäden Muster werden. Frühe Automatisierung und Handelsgeschichte in einem.",
+      "hgh-yongfu": "Du steigst durch den Wald zu zwei stillen Tempeln und trinkst dort Tee. Ruhiger als Lingyin nebenan.",
+      "hgh-guo": "Du sitzt in einem alten Privatgarten mit Blick auf den Westsee. Klein, still und typisch für Gelehrtengärten.",
+      "hgh-hupao": "Du gehst durch den Waldpark zur Quelle, deren Wasser als ideal für Longjing-Tee gilt.",
+      "hgh-yunqi": "Du spazierst durch hohen, dichten Bambus. Einer der ruhigsten Wege der Stadt, gut zum Abschalten.",
+      "hgh-jiuxi": "Du wanderst an kleinen Bächen entlang zwischen Teefeldern und Wald. Echte Natur, ohne die Stadt zu verlassen.",
+      "hgh-jingshan": "Du besuchst ein Bergkloster, dessen Teezeremonie die japanische mitgeprägt hat. Zen und Tee an ihrem Ursprung.",
+      "hgh-qingshan": "Du kommst an einem ruhigen See im Grünen zur Ruhe. Nur nötig, wenn dir der Westsee zu voll ist.",
+      "hgh-qiandao": "Du siehst einen Stausee mit über tausend Inseln, die früher Berggipfel waren. Unter Wasser liegen versunkene Städte.",
+      "hgh-lingshan": "Du besuchst eine Höhle und die Landschaft drumherum. Mehr ist dazu noch nicht geprüft.",
+      "hgh-mtcm": "Du siehst, wie traditionelle chinesische Medizin entstanden ist und welche Kräuter sie nutzt.",
+      "hgh-botan": "Du spazierst zwischen Westsee und Lingyin durchs Grüne. Passt gut als Weg zum Tempel.",
+      "sha-unitree": "Du siehst Laufroboter und Roboterhunde live beim Hersteller. Gratis, aber Robotik bekommst du auch in Shenzhen.",
+      "sha-factory": "Du siehst ein Stahlwerk oder eine Autofabrik im Betrieb. Produktion in chinesischer Größe, die man sonst nur aus Büchern kennt.",
+      "sha-bund": "Du siehst alte Kolonialbauten auf der einen und Wolkenkratzer auf der anderen Flussseite. Dazu fährst du mit der Magnetschwebebahn.",
+      "sha-ffc": "Du läufst unter Platanen durch das frühere französische Viertel und in einen alten Garten. Kolonialgeschichte zum Durchlaufen.",
+      "sha-aurora": "Ihr löst als Gruppe viele Rätsel in einer Fantasywelt. Der Raum ohne Horror, falls es kein Grusel sein soll.",
+      "sha-mastro": "Du gehst durch das größte Astronomiemuseum der Welt, mit Meteoriten und Raumstation. Der beste Ort der Route für deine Weltraumbegeisterung.",
+      "sha-mhist": "Du siehst alte Bronzen, Jade und Porzellan auf Spitzenniveau. Chinas Geschichte in Dingen, die Menschen wirklich benutzt haben.",
+      "sha-mpsa": "Du siehst zeitgenössische Kunst in einem früheren Kraftwerk. Die Industriehalle ist der halbe Besuch.",
+      "sha-auto": "Du siehst Autogeschichte und fährst danach fahrerlos. Der Ersatz, falls die Fabriktour nicht klappt.",
+      "sha-cat": "Du machst Pause bei Katzen, nicht weit von deiner Unterkunft.",
+      "sha-shop": "Du lässt dir eine Brille machen und gehst zum Friseur, falls es in Shenzhen nicht klappt.",
+      "sha-msci": "Du probierst Technik und Naturwissenschaft selbst aus. Ähnlich wie in Shenzhen, deshalb nur eine Reserve.",
+      "sha-mplan": "Du siehst Shanghai als riesiges Stadtmodell. Gut, wenn dich Stadtplanung nach Chongqing und Shenzhen noch reizt.",
+      "sha-mwest": "Du siehst Werke aus dem Centre Pompidou in Paris. Für dich eher zweite Wahl, weil es europäische Kunst ist.",
+      "sha-mpost": "Du siehst, wie Briefe früher und heute automatisch sortiert werden. Ein kleines Museum für Logistikfans.",
+      "sha-suzhou": "Du gehst durch klassische Gelehrtengärten, in denen jeder Blick geplant ist. Das traditionelle China, nur eine kurze Zugfahrt entfernt.",
+      "sha-qiuxia": "Du sitzt in einem 500 Jahre alten Garten am Stadtrand. Weniger voll als der Yu-Garten.",
+      "sha-qushui": "Du verbringst Stunden in einem sehr ruhigen Badehaus mit Sauna, Becken und Buffet. Schön, aber das teuerste Bad der Liste.",
+      "sha-newstar": "Du schwitzt bei fast 100 Grad und springst danach ins Kaltbecken. Kommt der deutschen Sauna am nächsten.",
+      "sha-zhongshu": "Du stöberst in einem Laden, dessen Bücherwände wie ein Bühnenbild wirken. Kurz und schön zum Reinschauen.",
+      "sha-zhouzhuang": "Du gehst über alte Steinbrücken und fährst Boot auf Kanälen. Ein echtes altes Dorf, tagsüber aber oft voll.",
+      "sha-haihuo": "Ein Ort aus deiner Merkliste. Was es dort gibt, ist noch nicht geprüft.",
+      "sha-ritong": "Ein Logistiklager aus deiner Merkliste. Ob man hineinkommt, ist nicht geklärt.",
+      "sha-jade": "Du siehst zwei Buddhas aus Jade in einem aktiven Tempel. Ein stiller Moment mitten in der Stadt.",
+      "sha-mart": "Du siehst chinesische Kunst in großem Umfang. Erst prüfen, wo das Haus wirklich steht.",
+      "sha-light": "Du siehst vom Bund aus, wie beide Ufer leuchten. Kostet nichts und ist Shanghais bekanntester Anblick.",
+      "pek-forb": "Du läufst durch den Palast, von dem aus Kaiser fast 500 Jahre lang China regierten. Mit Glück triffst du die Palastkatzen.",
+      "pek-wall": "Du gehst auf der Mauer über bewaldete Bergkämme. Hier spürst du die Größe des Bauwerks mit weniger Gedränge.",
+      "pek-temple": "Du siehst morgens Einheimische beim Tai-Chi und läufst danach durch alte Gassen. Geschichte und echter Alltag nebeneinander.",
+      "pek-hist": "Du gehst von der Frühzeit bis zur Volksrepublik. Spannend auch, weil du siehst, wie der Staat seine Geschichte erzählt.",
+      "pek-mplan": "Du stehst auf Glas über einem Modell der ganzen Stadt. Hier erkennst du, wie Peking um den Palast herum geplant ist.",
+      "pek-noah": "Ihr spielt euch durch eine gruselige Filmkulisse, die zu den besten Räumen der Welt zählt. Besonders, aber auch teuer.",
+      "pek-msci": "Du siehst eine Raumkapsel, Roboter und alte chinesische Erfindungen. Gut für Raumfahrtfans, falls Zeit bleibt.",
+      "pek-m798": "Du läufst durch alte Fabrikhallen voller Galerien. Spannend ist die Geschichte: Ingenieure aus der DDR haben das Werk geplant.",
+      "pek-mcap": "Du siehst Buddhastatuen und den Alltag im alten Peking. Ruhiger als das Nationalmuseum.",
+      "pek-xiaomi": "Du siehst mit Losglück, wie Roboter fast allein Autos bauen. Moderne Fertigung aus nächster Nähe.",
+      "pek-shop": "Du bummelst durch Sanlitun und isst danach Peking-Ente. Ein entspannter Abend ohne Programm.",
+      "pek-planet": "Du siehst Sternenshows in zwei Kuppeln. Schön für den Weltraum, aber Shanghai ist eine Klasse größer.",
+      "pek-buaa": "Du stehst neben echten Kampfjets und Raumfahrttechnik auf einem Uni-Campus.",
+      "pek-civav": "Du gehst durch Maos frühere Regierungsmaschine und kannst einen Flugsimulator buchen. Technik und Politik zugleich.",
+      "pek-rail": "Du sitzt im Simulator eines Schnellzugs. Passt gut, weil du mit genau solchen Zügen durchs Land fährst.",
+      "pek-auto": "Du siehst an Modellen, wie eine Autofabrik läuft, und fährst im Simulator.",
+      "pek-chengde": "Du besuchst die Sommerresidenz der Kaiser und einen Tempel nach dem Vorbild des Potala. Kaiserliche Politik in Stein.",
+      "pek-dajue": "Du sitzt unter uralten Bäumen in einem stillen Tempel am Berghang. Gut zum Runterkommen nach dem Zentrum.",
+      "pek-tanzhe": "Du gehst durch ein großes Bergkloster und einen Wald aus Pagoden. Es gilt als älter als die Stadt selbst.",
+      "pek-no9": "Du wechselst einen halben Tag zwischen heißen Becken, Sauna und Buffet. So verbringen viele Pekinger ihren freien Abend.",
+      "pek-shuiguo": "Du entspannst in Becken und Salzsauna. Die ruhigere Wahl direkt neben No. 9.",
+      "pek-ming": "Du gehst durch die Gräber der Ming-Kaiser in einem stillen Bergtal. Die Fortsetzung zur Verbotenen Stadt.",
+      "pek-botlehr": "Du siehst Pflanzen in einem Lehrgarten. Ob Besucher hineinkommen, ist noch nicht geprüft.",
+      "pek-namoc": "Du siehst chinesische Kunst des 20. Jahrhunderts, nicht weit von der Verbotenen Stadt.",
+      "pek-jingshan": "Du steigst kurz hinauf und siehst die ganze Verbotene Stadt von oben. Der beste Blick auf den Palastplan.",
+      "pek-gubei": "Du läufst abends durch eine Wasserstadt unterhalb der Mauer. Hübsch, aber nachgebaut statt echt alt.",
+      "pek-yuanming": "Du gehst durch die Ruinen des Palasts, den britische und französische Truppen 1860 zerstörten. Wichtig, um Chinas Blick auf den Westen zu verstehen.",
+      "pek-wulan": "Du siehst weites Grasland in der Inneren Mongolei. Eine ganz andere Landschaft, aber zu weit für diese Route.",
+      "pek-baiyun": "Du siehst Daoisten in einem lebendigen Tempel. Eine gute Ergänzung zu den vielen buddhistischen Orten.",
+      "dat-yungang": "Du stehst vor riesigen Buddhas, die vor rund 1.500 Jahren in den Fels gehauen wurden. Eines der stärksten alten Ziele Chinas.",
+      "dat-kloster": "Du siehst ein Kloster, das auf Holzstützen an der Felswand hängt. Alte Baukunst, die unmöglich aussieht.",
+      "han-old": "Du läufst durch enge Gassen und trinkst Kaffee mit Eicreme. Der lebendige Kern der Stadt, am besten ohne Plan.",
+      "han-hoalo": "Du siehst das Gefängnis der Kolonialzeit und des Vietnamkriegs. Spannend, weil du den Krieg aus vietnamesischer Sicht erlebst.",
+      "han-train": "Du siehst einen Zug dicht an Häusern und Cafés vorbeifahren und isst dich danach durch die Garküchen.",
+      "han-methno": "Du siehst, wie Vietnams 54 Volksgruppen leben, mit echten Häusern im Garten. Gute Vorbereitung auf Sa Pa.",
+      "han-lit": "Du gehst durch Vietnams erste Universität mit ihren stillen Höfen und danach an den Westsee.",
+      "han-puppet": "Du siehst Puppen auf einer Wasserbühne tanzen, eine alte Kunst aus den Reisfeldern. Kurz und typisch vietnamesisch.",
+      "han-mil": "Du siehst Jets, Panzer und Flugabwehr aus Vietnams Kriegen. Militärgeschichte aus der Sicht des Landes.",
+      "han-daoscare": "Du badest in heißem Kräuterwasser nach einem Rezept der Roten Dao. Erholsam und zugleich echte Tradition.",
+      "han-huongsen": "Du sitzt im Kräuterdampf und bekommst eine Druckmassage. Eher lokal als touristisch.",
+      "han-bavi": "Du wanderst durch Bergwald mit überwachsenen Ruinen aus der Kolonialzeit. Natur nahe der Großstadt.",
+      "spa-trek": "Du wanderst mit Guide durch Reisterrassen und Bergdörfer. Landschaft und Alltag statt Aussichtsplattform.",
+      "spa-cat": "Du gehst zu Fuß in ein Dorf der Hmong mit Wasserfall. Leicht erreichbar, dafür auch touristisch.",
+      "spa-town": "Du schlenderst über den Markt, um den See und zur Steinkirche. Gut zum Ankommen nach der langen Fahrt.",
+      "spa-fansi": "Du schwebst mit der Seilbahn auf den höchsten Berg Vietnams. Nur bei klarer Sicht das Geld wert.",
+      "spa-taphin": "Du besuchst ein Dorf der Roten Dao und badest in Kräutern. Ruhiger als Cát Cát.",
+      "hlb-boat": "Du fährst zwischen Kalkfelsen hindurch und paddelst mit dem Kajak in stille Buchten. Das Naturhighlight im Norden.",
+      "hlb-park": "Du wanderst durch den Dschungel auf einen Gipfel und siehst ein Krankenhaus in einer Höhle aus dem Vietnamkrieg.",
+      "hlb-yentu": "Du steigst durch Bambuswald zu Pagoden, wo Vietnams eigene Zen-Schule entstand. Wandern und Zen in einem.",
+      "hlb-moto": "Du fährst um die Insel und siehst vom alten Fort den Sonnenuntergang über der Bucht. Geht auch mit Fahrer statt Roller.",
+      "hlb-chill": "Du badest an kleinen Stränden, die du zu Fuß erreichst. Ein freier Tag ohne Kosten.",
+      "hlb-mhist": "Du siehst in einem schwarzen Glasbau, wie Kohle und Bucht die Region geprägt haben.",
+      "hlb-tea": "Du siehst Teehügel im Norden, fern der üblichen Routen. Nur lohnend, wenn du für Tee zwei Stunden fahren willst.",
+      "hlb-plan": "Du siehst an Modellen, wie die Küste rund um die Bucht wachsen soll. Lohnt sich nur zusammen mit dem Museum nebenan.",
+      "hlb-coto": "Du badest auf einer ruhigen Insel weit draußen. Schön, aber Côn Đảo bietet dir das schon.",
+      "cd-snorkel": "Du schnorchelst an Riffen und hast Chancen auf Schildkröten. Der Hauptgrund für die Insel.",
+      "cd-beach": "Du liegst in stillen Buchten mit klarem Wasser und kaum Menschen. Natur statt Hotelstrand, so wie du es magst.",
+      "cd-ongdung": "Du gehst durch den Dschungel und schnorchelst direkt vom Ufer. Wandern und Riff ohne teure Bootstour.",
+      "cd-prison": "Du siehst die Zellen, in denen Kolonialmacht und Kriegsregime Gefangene hielten. Ein bedrückender Teil der Geschichte Vietnams.",
+      "cd-relax": "Du hast nichts vor außer Strand, Essen und Sonnenuntergang. Die Erholung nach vier Wochen Großstadt.",
+      "cd-turtle-night": "Du siehst mit Rangern, wie kleine Schildkröten schlüpfen und ins Meer laufen. Selten, und deine Reisezeit liegt noch in der Schlupfsaison.",
+      "cd-damtre": "Du kommst in eine abgelegene Bucht im Nationalpark. Für Leute, die es noch stiller mögen.",
+      "bali-jemeluk": "Du schnorchelst direkt vom Strand, oft mit Schildkröten. Einfacher geht Schnorcheln kaum.",
+      "bali-lipah": "Du läufst zu ruhigen Stränden und schnorchelst gleich vorm Ufer. Gut für Tage ohne Plan.",
+      "bali-wreck": "Du schnorchelst über einem kleinen Wrack, das nur wenige Meter vor dem Ufer liegt.",
+      "bali-tulamben": "Du siehst ein großes Schiffswrack aus dem Zweiten Weltkrieg, das zum Riff geworden ist. Geschichte unter Wasser.",
+      "bali-jukung": "Du fährst im Auslegerboot zu vier Riffen. An einem Vormittag siehst du so viel wie sonst in mehreren Tagen.",
+      "bali-relax": "Du verbringst die Tage zwischen Strand und einfachem, günstigem Essen. Erholung zum Schluss.",
+      "bali-tirta": "Du gehst über Trittsteine durch einen königlichen Wassergarten. Schöner Kulturausflug weg vom Strand.",
+      "bali-lembongan": "Du kannst mit Mantarochen schnorcheln und mehrere Strände erkunden. Der Reiz sind die großen Tiere.",
+      "bali-gili": "Du wohnst auf einer autofreien Insel und schnorchelst mit guten Chancen auf Schildkröten.",
+      "sgn-war": "Du siehst Fotos und Kriegsgerät aus dem Vietnamkrieg aus vietnamesischer Sicht. Hart, aber wichtig für das Verständnis.",
+      "sgn-tea": "Du trinkst Lotustee in einem traditionellen Teehaus. Das Gegenstück zum Longjing in Hangzhou.",
+      "sgn-city": "Du läufst von Kolonialbauten bis ins chinesische Viertel und isst unterwegs. Saigon im Schnelldurchlauf.",
+      "sgn-cuchi": "Du kriechst durch Tunnel, in denen Kämpfer im Krieg gelebt haben. Geschichte, die du körperlich spürst.",
+      "sgn-mart": "Du siehst vietnamesische Lackkunst in einer alten Kolonialvilla. Schon das Haus lohnt den Besuch.",
+      "sgn-cat": "Du machst mitten in der Stadt Pause bei über 30 Katzen.",
+      "sgn-nui": "Du besuchst einen heiligen Berg und den bunten Tempel der Cao Dai, einer eigenen vietnamesischen Religion.",
+      "sgn-ind": "Du gehst durch den Palast, in dem 1975 der Krieg endete, und in den Bunker mit alter Funktechnik. Politik und Technik zugleich."
+    };
+
     function positionPoiCard() {
       const card = document.getElementById('poi-popup-card');
       if (window.innerWidth < 1024) {
-        const sh = document.getElementById('sheet').getBoundingClientRect().height;
+        const sh = document.body.classList.contains('menue-zu') ? 0 : document.getElementById('sheet').getBoundingClientRect().height;
         card.style.bottom = `${Math.min(window.innerHeight - 190, sh + 16)}px`;
       } else {
         card.style.bottom = '20px';
@@ -3380,6 +3644,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
       document.getElementById('poi-meta').textContent = `${stop.shortName} · ${act.effort.toString().replace('.', ',')} T. · ${act.time} · ${act.cost > 0 ? '~' + act.cost + ' €' : '0 €'}`;
       document.getElementById('poi-title').textContent = act.title;
       document.getElementById('poi-tip').textContent = act.tip;
+      document.getElementById('poi-warum').textContent = WARUM[act.id] || '';
       document.getElementById('poi-action-row').classList.remove('hidden');
       document.getElementById('poi-toggle-cb').checked = !!state.activeActs[stop.id][act.id];
       positionPoiCard();
@@ -3388,6 +3653,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
     }
 
     function openSleepCard(stop) {
+      document.getElementById('poi-warum').textContent = '';
       document.getElementById('poi-link').classList.add('hidden');
       selectedPoi = { type: 'sleep', stopId: stop.id };
       document.getElementById('poi-photo').src = stop.photo;
@@ -3405,6 +3671,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
     }
 
     function openHubCard(stop, hub) {
+      document.getElementById('poi-warum').textContent = '';
       document.getElementById('poi-link').classList.add('hidden');
       selectedPoi = { type: 'hub', stopId: stop.id };
       document.getElementById('poi-photo-wrap').classList.add('hidden');
@@ -3424,6 +3691,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
     }
 
     function openSavedCard(p) {
+      document.getElementById('poi-warum').textContent = '';
       selectedPoi = { type: 'saved' };
       const stop = STOPS_MASTER.find(s => s.id === p.stop);
       if (p.photo) document.getElementById('poi-photo').src = p.photo;
@@ -3921,6 +4189,7 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
           <span class="akt-zeit">${a.time}</span>
           ${a.photo ? `<img class="akt-bild" src="${a.photo.replace('width=900', 'width=480')}" alt="" loading="lazy" />` : `<span class="akt-bild">${aktSymbol(a.title)}</span>`}
           <label for="cb-${a.id}"><div class="akt-t">${ohneEmoji(a.title)}</div><div class="akt-m">${a.time} · ${a.effort.toString().replace('.', ',')} Tage · ${kosten}</div></label>
+          <div class="akt-w">${WARUM[a.id] || ''}</div>
           <button class="akt-pin" data-act-focus="${a.id}" aria-label="Auf Karte zeigen" title="Auf Karte zeigen">${SYM.pin}</button></div>`;
       };
       const pf = stop.activities.filter(a => a.must), op = stop.activities.filter(a => !a.must);
@@ -5060,11 +5329,156 @@ details.mehr.umbau>summary::after,details.mehr.umbau[open]>summary::after{conten
       const setze = auf => { box.classList.toggle('klapp-zu', !auf); t.setAttribute('aria-expanded', String(auf)); };
       t.setAttribute('role', 'button'); t.tabIndex = 0;
       setze(k in klapp ? klapp[k] : 'auf' in t.dataset);
-      const um = () => { const auf = box.classList.contains('klapp-zu'); setze(auf); klappMerken(k, auf); };
+      const um = () => { const auf = !(box.klappAuf ?? !box.classList.contains('klapp-zu')); box.klappAuf = auf; klappMerken(k, auf); klappe(box, auf, setze); };
       t.addEventListener('click', um);
       t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); um(); } });
     });
     menueZu(!!klapp.menue); karteZu(!!klapp.karte);
+
+    // ===== Bewegungen aus den Ilmer-Erklärvideos =====
+    const RUHIG = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const AUS = 'cubic-bezier(0.22,1,0.36,1)';
+    const scrollEl = document.getElementById('sheet-scroll'), listeEl = document.getElementById('stops-list');
+    const erscheine = (el, i = 0) => { if (!RUHIG.matches) el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 45 * i, easing: AUS, fill: 'backwards' }); };
+
+    // Zeilen kommen gestaffelt, spätere erst beim Hinscrollen
+    const spaeter = new IntersectionObserver(es => { let i = 0; es.forEach(e => { if (e.isIntersecting) { spaeter.unobserve(e.target); erscheine(e.target, i++); } }); }, { root: scrollEl });
+    function auftritt(view) {
+      spaeter.disconnect();
+      const teile = view.id === 'view-route' ? [...listeEl.children] : [...view.children].flatMap(k => { const z = [...k.querySelectorAll('.akt, #tl-gantt-list > div, [id$="-list"] > *')]; return z.length ? [k.firstElementChild, ...z] : [k]; });
+      teile.filter(t => t && t.getClientRects().length).forEach(t => spaeter.observe(t));
+    }
+
+    // Reiter: Strich gleitet, Inhalt tritt auf
+    const strichEl = document.createElement('div'); strichEl.className = 'reiter-strich';
+    document.getElementById('tab-route').parentElement.append(strichEl);
+    let letzteAnsicht = '';
+    const basisRenderTabs = renderTabs;
+    renderTabs = function () {
+      basisRenderTabs();
+      const t = state.activeTab, ansicht = t + (t === 'stop' ? state.selectedStopId : '');
+      strichEl.style.transform = `translateX(${['route', 'timeline', 'stop', 'budget'].indexOf(t) * 100}%)`;
+      if (ansicht === letzteAnsicht) return;
+      letzteAnsicht = ansicht;
+      scrollEl.scrollTop = 0;
+      auftritt(document.getElementById(`view-${t}`));
+      if (t === 'budget') zaehle(0);
+      filmStand();
+    };
+
+    // Klappen: Höhe läuft, Inhalt folgt
+    function klappe(box, auf, setze) {
+      if (RUHIG.matches) { setze(auf); return; }
+      const nr = box.klappNr = (box.klappNr || 0) + 1;
+      const h0 = box.offsetHeight;
+      box.getAnimations().forEach(a => a.cancel());
+      setze(auf); const h1 = box.offsetHeight;
+      if (!auf) setze(true);
+      box.style.overflow = 'hidden';
+      box.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: auf ? 420 : 320, easing: AUS });
+      if (auf) [...box.children].slice(1).flatMap(k => k.children.length > 1 && k.children.length < 30 ? [...k.children] : [k]).slice(0, 14).forEach((k, i) => erscheine(k, i));
+      setTimeout(() => { if (box.klappNr !== nr) return; box.style.overflow = ''; if (!auf) setze(false); }, auf ? 420 : 310);
+    }
+    document.getElementById('sheet').addEventListener('click', e => {
+      const kopf = e.target.closest('summary'); if (!kopf) return;
+      e.preventDefault();
+      const d = kopf.parentElement; if (d.dataset.laeuft) return;
+      d.dataset.laeuft = '1'; setTimeout(() => { delete d.dataset.laeuft; }, 330);
+      klappe(d, !d.open, auf => { d.open = auf; });
+    });
+
+    // Gesamtbudget zählt hoch
+    let budgetAlt = 0, zaehlLauf = 0;
+    function zaehle(von) {
+      const el = document.getElementById('budget-grand-total'), ziel = Number(el.textContent.replace(/[^\d]/g, '')), lauf = ++zaehlLauf;
+      budgetAlt = ziel; if (RUHIG.matches || von === ziel) return;
+      const t0 = performance.now(), schritt = t => {
+        if (lauf !== zaehlLauf) return;
+        const x = Math.min(1, (t - t0) / 700); el.textContent = fmtEur(Math.round(von + (ziel - von) * (1 - Math.pow(1 - x, 4))));
+        if (x < 1) requestAnimationFrame(schritt);
+      };
+      requestAnimationFrame(schritt);
+    }
+
+    // Route: Band, Abblassen, wachsende Linie, Führungslinie
+    const band = document.createElement('div'); band.className = 'gleitband'; document.getElementById('view-route').prepend(band);
+    const filmLayer = L.layerGroup().addTo(map);
+    let filmLinien = [], filmP = 0, filmZiel = 0, filmLauf = 0, fokusId = '', hinweisM = null, ruheT = 0;
+    const filmStops = () => getOrderedStops().filter(s => (state.days[s.id] || 0) > 0);
+    function filmZeichne() { filmLinien.forEach(l => { const f = Math.max(0, Math.min(1, filmP - l.i)); l.linie.setLatLngs(f > 0 ? [l.a, [l.a[0] + (l.b[0] - l.a[0]) * f, l.a[1] + (l.b[1] - l.a[1]) * f]] : []); }); }
+    function filmFahre() {
+      cancelAnimationFrame(filmLauf);
+      if (RUHIG.matches) { filmP = filmZiel; filmZeichne(); return; }
+      let vorher = performance.now();
+      const bild = t => {
+        const d = filmZiel - filmP, dt = Math.min(50, t - vorher); vorher = t;
+        filmP = Math.abs(d) < 0.004 ? filmZiel : filmP + d * (1 - Math.exp(-dt / 190));
+        filmZeichne(); if (filmP !== filmZiel) filmLauf = requestAnimationFrame(bild);
+      };
+      filmLauf = requestAnimationFrame(bild);
+    }
+    function filmBaue() {
+      const ids = filmStops().map(s => s.id);
+      filmLayer.clearLayers(); hinweisM = null; fokusId = '';
+      filmLinien = getActiveLegs().filter(l => ids.includes(l.from.id)).map(l => ({
+        i: ids.indexOf(l.from.id), a: [l.from.lat, l.from.lon], b: [l.to.lat, l.to.lon],
+        linie: L.polyline([], { color: '#177191', weight: 3.6, interactive: false, dashArray: l.mode === 'flight' ? '7, 7' : null }).addTo(filmLayer)
+      }));
+      filmZeichne();
+    }
+    function hinweis(s) {
+      if (hinweisM) { filmLayer.removeLayer(hinweisM); hinweisM = null; }
+      if (!s || map.getZoom() >= 8.8) return;
+      const pkt = map.latLngToContainerPoint([s.lat, s.lon]), links = pkt.x + 290 > map.getSize().x, r = links ? -1 : 1, hoch = pkt.y > 170 ? -1 : 1;
+      const dx = 34 * r, dy = 52 * hoch, x = Math.max(8 - pkt.x, links ? dx - 212 : dx), st = computeSchedule().schedule[s.id];
+      const zeilen = s.activities.filter(a => a.must && state.activeActs[s.id][a.id]).slice(0, 3).map(a => ohneEmoji(a.title).split(/[:(&+]/)[0].replace(/ Tag \d$/, '').trim()).filter((z, i, l) => l.indexOf(z) === i);
+      const text = (z, i) => `<span style="animation-delay:${(0.25 + 0.09 * i).toFixed(2)}s;text-align:${links ? 'right' : 'left'}">${z}</span>`;
+      hinweisM = L.marker([s.lat, s.lon], { interactive: false, zIndexOffset: 900, icon: L.divIcon({ className: 'leaflet-div-icon', iconSize: [0, 0], html:
+        `<div class="hinweis"><svg><path pathLength="1" d="M0 ${16 * hoch}L${dx} ${dy}H${links ? x : x + 212}"/></svg><div class="oben" style="left:${x}px;bottom:${-dy + 4}px">${text(`${s.shortName}, ${fmtDate(st.start)}–${fmtDate(st.end)}`, 0)}</div><div class="unten" style="left:${x}px;top:${dy + 5}px">${zeilen.map((z, i) => text(z, i + 1)).join('')}</div></div>` }) }).addTo(filmLayer);
+    }
+    function filmStand(sofort) {
+      const stops = filmStops(), reihen = [...listeEl.querySelectorAll(':scope > .stop-row')];
+      const aktiv = state.activeTab === 'route' && reihen.length;
+      const weg = scrollEl.scrollTop, max = scrollEl.scrollHeight - scrollEl.clientHeight;
+      let n = 0;
+      if (aktiv) {
+        const r0 = scrollEl.getBoundingClientRect(), y = r0.top + (max > 0 ? Math.min(1, weg / max) : 0) * r0.height;
+        reihen.forEach((r, i) => { if (r.getBoundingClientRect().top <= y) n = i; });
+        const f = reihen[n];
+        if (sofort) band.style.transition = 'none';
+        band.style.transform = `translateY(${f.offsetTop + listeEl.offsetTop}px)`; band.style.height = f.offsetHeight + 'px';
+        if (sofort) { void band.offsetHeight; band.style.transition = ''; }
+        let da = false;
+        [...listeEl.children].forEach(k => { if (k === f) da = true; k.classList.toggle('fokus', k === f || k === f.nextElementSibling); k.classList.toggle('vorbei', !da || k === f); });
+      }
+      const film = aktiv && weg > 6, ziel = film ? n : stops.length;
+      if (ziel !== filmZiel || filmP !== filmZiel) { filmZiel = ziel; filmFahre(); }
+      const id = film && stops[n] ? stops[n].id : '';
+      if (id !== fokusId) { fokusId = id; hinweis(stops.find(s => s.id === id)); }
+    }
+    let scrollBild = 0;
+    scrollEl.addEventListener('scroll', () => {
+      if (scrollBild) return;
+      scrollBild = requestAnimationFrame(() => {
+        scrollBild = 0;
+        const y = scrollEl.scrollTop, sheet = document.getElementById('sheet');
+        if (y > 60) sheet.classList.add('gescrollt'); else if (y < 20) sheet.classList.remove('gescrollt');
+        if (state.activeTab === 'stop' && !RUHIG.matches) document.getElementById('detail-carousel').style.transform = `translateY(${Math.min(60, y * 0.3)}px)`;
+        if (state.activeTab === 'route') {
+          filmStand();
+          listeEl.classList.toggle('laeuft', y > 6); clearTimeout(ruheT); ruheT = setTimeout(() => listeEl.classList.remove('laeuft'), 1100);
+        }
+      });
+    }, { passive: true });
+    new ResizeObserver(() => filmStand(true)).observe(listeEl);
+    map.on('zoomend', () => { const id = fokusId; hinweis(filmStops().find(s => s.id === id)); });
+
+    const basisRenderAll = renderAll;
+    renderAll = function () {
+      const alt = budgetAlt;
+      basisRenderAll(); filmBaue(); filmStand(true);
+      if (state.activeTab === 'budget' && alt && letzteAnsicht === 'budget') zaehle(alt);
+    };
 
     // Initial boot
     renderAll();
