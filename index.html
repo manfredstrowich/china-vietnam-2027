@@ -1576,8 +1576,8 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           { id: 'han-old', title: 'Old Quarter & Egg Coffee', must: true, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Cafe Giang am Hoan-Kiem-See', lat: 21.0288, lon: 105.8525 , photo: wmImg('Egg_Coffee_at_Cafe_Giảng,_Hà_Nội,_Vietnam.jpg') },
           { id: 'han-hoalo', title: '🏛️ Hoa-Lo-Gefängnis (Geschichte)', must: true, effort: 0.5, time: 'Nachm.', cost: 2, tip: 'Kolonial- & Vietnamkriegs-Ausstellung', lat: 21.0253, lon: 105.8465 , photo: wmImg('Hoa_Lo_Prison_(Maison_Centrale),_Hanoi_(6923115824).jpg') },
           { id: 'han-train', title: 'Train Street & Streetfood', must: true, effort: 0.25, time: 'Abends', cost: 5, tip: 'Bún Chả, Phở & Zugzeiten checken', lat: 21.0298, lon: 105.8442 , photo: wmImg('Hanoi_Train_Street_(20231225b)_(53489076293).jpg') },
-          { id: 'han-methno', title: '🏛️ Vietnam Museum of Ethnology (Kultur)', must: false, effort: 0.4, time: 'Vorm.', cost: 2, tip: '54 Ethnien, Architektur & Kulturgeschichte Vietnams (~40k VND)', lat: 21.0405, lon: 105.7988 , photo: wmImg('Exterior_view_-_Vietnam_Museum_of_Ethnology_-_Hanoi,_Vietnam_-_DSC03432.JPG') },
-          { id: 'han-lit', title: 'Literaturtempel & Westsee', must: false, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Historische Anlage von 1070', lat: 21.0285, lon: 105.8355 , photo: wmImg('Hanoi_Temple_of_Literature.jpg') },
+          { id: 'han-methno', title: '🏛️ Vietnam Museum of Ethnology (Kultur)', must: true, effort: 0.4, time: 'Vorm.', cost: 2, tip: '54 Ethnien, Architektur & Kulturgeschichte Vietnams (40k VND, 8:30–17:30, Mo zu)', lat: 21.0405, lon: 105.7988 , photo: wmImg('Exterior_view_-_Vietnam_Museum_of_Ethnology_-_Hanoi,_Vietnam_-_DSC03432.JPG') },
+          { id: 'han-lit', title: 'Literaturtempel & Westsee', must: true, effort: 0.5, time: 'Vorm.', cost: 3, tip: 'Historische Anlage von 1070', lat: 21.0285, lon: 105.8355 , photo: wmImg('Hanoi_Temple_of_Literature.jpg') },
           { id: 'han-puppet', title: 'Wasserpuppentheater', must: false, effort: 0.25, time: 'Abends', cost: 6, tip: 'Direkt am Hoan-Kiem-See', lat: 21.0316, lon: 105.8535 , photo: wmImg('Water_Puppet_Theatre_Vietnam(2).jpg') },
           { id: 'han-mil', title: '✈️ Vietnam Military History Museum (Neubau)', must: false, effort: 0.5, time: 'Vorm.', cost: 2, tip: 'Riesiger Neubau (2024): MiG-Jets, Panzer & Luftabwehr (40k VND; Mo/Fr Gruppen)', lat: 21.0033, lon: 105.7525, photo: wmImg('Bảo tàng Lịch sử Quân sự Việt Nam, 12-01-2025.jpg') },
           { id: 'han-daoscare', title: '🌿 Dao’s Care (Red-Dao-Kräuterbad & Massage)', must: false, effort: 0.25, time: 'Nachm.', cost: 7, tip: 'Sozialunternehmen (351 Hoàng Hoa Thám, Ba Đình & Tây Hồ): echtes Kräuterbad ~180k VND (20 Min.), Di zu (Pin: Gebiet)', lat: 21.0412, lon: 105.8178 },
@@ -2515,7 +2515,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       });
       return {
         routeMode: m.id,
-        museumPick: 20,
+        museumPick: 21,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2659,7 +2659,9 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           merged.activeActs.sha['sha-factory'] = false;
           merged.options.factoryTour = false;
         }
-        merged.museumPick = 20;
+        // Literaturtempel & Ethnologiemuseum in Hanoi sind seit 29.12.2026 Pflicht
+        if ((parsed.museumPick || 0) < 21) Object.assign(merged.activeActs.han, { 'han-lit': true, 'han-methno': true });
+        merged.museumPick = 21;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
@@ -5485,7 +5487,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
     // state.plan = { aktivitaet: { i: Tag im Ort (0 = Ankunft), s: 'G' | 'V' | 'N' | 'A' } }
     const TG_SLOTS = { G: 'Ganztags', V: 'Vormittag', N: 'Nachmittag', A: 'Abend' };
     const TG_ZEIT = { V: [480, 720], N: [720, 1080], A: [1080, 1260] };
-    const TG_ZU = { 'hkg-typhoon': [4], 'hkg-mplus': [1], 'szx-quake': [1], 'szx-mocape': [1], 'szx-msci': [1], 'szx-ind': [1], 'szx-gz': [0, 6], 'ckg-old': [1], 'ckg-msci': [1], 'ckg-mplan': [1], 'sha-mastro': [1], 'sha-msci': [1], 'sha-mplan': [3], 'sha-mwest': [1], 'sha-mpost': [1, 2, 5], 'sha-factory': [0, 6], 'pek-xiaomi': [0, 6], 'pek-rail': [1], 'han-daoscare': [2] };
+    const TG_ZU = { 'hkg-typhoon': [4], 'hkg-mplus': [1], 'szx-quake': [1], 'szx-mocape': [1], 'szx-msci': [1], 'szx-ind': [1], 'szx-gz': [0, 6], 'ckg-old': [1], 'ckg-msci': [1], 'ckg-mplan': [1], 'sha-mastro': [1], 'sha-msci': [1], 'sha-mplan': [3], 'sha-mwest': [1], 'sha-mpost': [1, 2, 5], 'sha-factory': [0, 6], 'pek-xiaomi': [0, 6], 'pek-rail': [1], 'han-daoscare': [2], 'han-methno': [1] };
     const TG_WOHL_ZU = { 'pek-forb': [1], 'pek-hist': [1], 'hgh-mtea': [1] }; // Allgemeinwissen, nicht geprüft
     const TG_FEST = { 'yso-moon': { tage: [], daten: ['2027-09-15'], text: 'ist nur am 15.09.' }, 'szx-led': { tage: [5, 6], text: 'läuft nur Fr und Sa' }, 'ckg-light': { tage: [6], daten: ['2027-09-15'], text: 'läuft nur Sa und am Mondfest (15.09.)' } };
     const TG_STD = 13; // 1 Tag Aufwand = 13 Stunden (8 bis 21 Uhr), wie bei der Auslastung
