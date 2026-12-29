@@ -1443,7 +1443,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         hubs: [{ name: 'Shanghai Hongqiao HSR', lat: 31.1940, lon: 121.3200, kind: 'rail' }],
         activities: [
           { id: 'sha-unitree', title: 'Unitree Robotics Flagship (0 €)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Jiuguang 2F: Humanoide G1/R1 & Go2 live', lat: 31.2245, lon: 121.4465 , photo: wmImg('220_MNACTEC_(Terrassa),_exposició_temporal_Robots,_Diablo,_RB_Summit_i_Unitree_A1.jpg') },
-          { id: 'sha-factory', title: 'Factory Tour: Baosteel / SAIC VW', must: true, effort: 0.75, time: 'Vorm.', cost: 15, tip: 'Mo–Fr per WeChat (Reisepass!)', lat: 31.4150, lon: 121.4650, linkedOption: 'factoryTour' , photo: wmImg('Comau_robotics.jpg') },
+          { id: 'sha-factory', title: 'Factory Tour: Baosteel / SAIC VW', must: false, effort: 0.75, time: 'Vorm.', cost: 15, tip: 'Nur wenn die Buchung klappt: Mo–Fr per WeChat (Reisepass!), im aktuellen Plan Mo 06.09. vormittags. Baosteel bestätigte Anfang 2024 per Anruf', lat: 31.4150, lon: 121.4650, linkedOption: 'factoryTour' , photo: wmImg('Comau_robotics.jpg') },
           { id: 'sha-bund', title: 'The Bund, Pudong & Maglev', must: true, effort: 0.5, time: 'Abends', cost: 7, tip: 'Beleuchtete Skyline & 430 km/h Zug', lat: 31.2400, lon: 121.4905 , photo: wmImg('Shanghai_maglev_train.jpg') },
           { id: 'sha-ffc', title: 'French Concession & Yu Garden', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Platanen-Alleen, Cafés & Altstadt', lat: 31.2130, lon: 121.4620 , photo: wmImg('Yu_Garden,_Shanghai_(38043432695).jpg') },
           { id: 'sha-aurora', title: '🗝️ Escape Room AURORA (Fantasy, Englisch)', must: false, effort: 0.35, time: 'Abends', cost: 40, tip: 'Viel Rätseln, kein Horror; ab 4 Personen, 100–115 Min. Metro Zhongshan Park', lat: 31.2191, lon: 121.4222 },
@@ -1756,7 +1756,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       { id: 'glassBridge', group: 'extra', label: 'Glasbrücke Zhangjiajie (Route B)', desc: 'Synchron mit Aktivität · Pflicht für Bungee & Zipline', defaultOn: true, linkedActivity: { stopId: 'zjj', actId: 'zjj-glass' } },
       { id: 'turtleNight', group: 'extra', label: 'Côn Đảo: Nacht-Schildkröten-Tour (Bảy Cạnh)', desc: 'Ranger-Camp mit Baby-Schildkröten (Sept./Okt.)', defaultOn: false, linkedActivity: { stopId: 'condao', actId: 'cd-turtle-night' } },
       { id: 'szxGuided', group: 'extra', label: 'Shenzhen: Guided Tech-Tour', desc: 'GYG/Klook statt DIY', costPP: 55, stopId: 'szx', defaultOn: false },
-      { id: 'factoryTour', group: 'extra', label: 'Factory Tour Shanghai (WeChat)', desc: 'Baosteel / SAIC VW DIY', defaultOn: true, linkedActivity: { stopId: 'sha', actId: 'sha-factory' } }
+      { id: 'factoryTour', group: 'extra', label: 'Factory Tour Shanghai (WeChat)', desc: 'Baosteel / SAIC VW DIY', defaultOn: false, linkedActivity: { stopId: 'sha', actId: 'sha-factory' } }
     ];
 
     const DEFAULT_COST_TIERS = {
@@ -2515,7 +2515,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       });
       return {
         routeMode: m.id,
-        museumPick: 19,
+        museumPick: 20,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2654,7 +2654,12 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           if (modeId === 'aktuell') merged.rest.szx = 0;
           if (merged.modeCache.aktuell && merged.modeCache.aktuell.rest) merged.modeCache.aktuell.rest.szx = 0;
         }
-        merged.museumPick = 19;
+        // Fabriktour Shanghai optional (29.12.2026): Buchung unsicher, Ersatz in Deutschland möglich
+        if ((parsed.museumPick || 0) < 20) {
+          merged.activeActs.sha['sha-factory'] = false;
+          merged.options.factoryTour = false;
+        }
+        merged.museumPick = 20;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
@@ -4050,7 +4055,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         alerts.push({ color: '#5c6268', text: 'Bali aktiv (optional): +33 € Visum/Levy (bis 59 €) + Transfer DPS↔Amed (~44 € RT p. P.) werden automatisch dazugerechnet.' });
       }
       const shaSched = sched.schedule.sha;
-      if (shaSched.nights > 0) {
+      if (shaSched.nights > 0 && state.activeActs.sha['sha-factory']) {
         if (shaSched.weekdaysCount >= 2) alerts.push({ color: '#00875a', text: `Shanghai: ${shaSched.weekdaysCount} Werktage (Mo–Fr) für Factory Tours.` });
         else { hasWarn = true; alerts.push({ color: '#5c6268', text: `Shanghai fast nur am Wochenende — Factory Tours nur Mo–Fr!` }); }
       }
