@@ -1084,11 +1084,12 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         longHaulNote: 'Langstrecke: dein Ziel 800 €, zuletzt gefunden 891 € (BER→PEK · HAN→BER)',
         firstStopId: 'pek',
         exitLabel: 'HKG→VCS',
-        order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'szx', 'hkg', 'condao', 'han', 'hlb', 'spa', 'sgn', 'bali'],
-        defaultDays: { pek: 7, dat: 0, pk2: 0, hgh: 4, sha: 5, wxv: 0, frg: 0, zjj: 3, ckg: 4, gln: 0, szx: 5, hkg: 2, han: 4, hlb: 3, spa: 3, condao: 8, sgn: 0, bali: 0 },
-        defaultRest: { pek: 1, sha: 1, ckg: 0, szx: 1, han: 1, condao: 2 },
+        order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'yso', 'szx', 'hkg', 'condao', 'hlb', 'spa', 'han', 'sgn', 'bali'],
+        // Nachtzug-Nächte zählen zum Abfahrtsort: Peking 5 + 1, Shanghai 3 + 1
+        defaultDays: { pek: 6, dat: 0, pk2: 0, hgh: 4, sha: 4, wxv: 0, frg: 0, zjj: 3, ckg: 3, gln: 0, yso: 3, szx: 5, hkg: 2, condao: 8, hlb: 5, spa: 0, han: 5, sgn: 0, bali: 0 },
+        defaultRest: { pek: 1, sha: 0, ckg: 0, yso: 1, szx: 1, han: 1, hlb: 1, condao: 2 },
         // Tagestrips gelten nur in dieser Route als Standard
-        defaultActs: ['hgh-jingshan', 'sha-suzhou', 'ckg-wulong'],
+        defaultActs: ['hgh-jingshan'],
         legs: {
           'hkg->han': {
             mode: 'flight', cost: 70, bagFullPP: 37, bagSharedPP: 18.5, mapLabel: '✈️ HKG→HAN (max. 70 €)', fromHub: 'HKG Airport', toHub: 'Hanoi (HAN)',
@@ -1245,6 +1246,30 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           { id: 'gln-jinlong', title: '🛶 Anleger Jinlong-Brücke', must: false, effort: 0.5, time: 'Nachm.', cost: 20, tip: 'Floß-Anleger am Yulong-Fluss bei Yangshuo. ~108 km vom Zentrum. Kosten grob geschätzt.', lat: 24.8169, lon: 110.3944, url: 'https://www.google.com/maps/place/Jinlong+Bridge+Wharf/data=!4m2!3m1!1s0x36a5a8ec24dc3aad:0xce993346359e1041', far: true, photo: wmImg('Yangshuo Yulong He 2012.09.30 09-10-15.jpg') },
         ]
       },
+      {
+        id: 'yso', name: 'Yangshuo', shortName: 'Yangshuo', country: 'china',
+        lat: 24.7815, lon: 110.4920,
+        photo: wmImg('Yangshuo Yulong River.JPG'),
+        whyTags: ['Floß auf dem Yulong', 'Karstberge', 'Chillen am Fluss'],
+        defaultDays: 0, defaultRest: 0, minDays: 0, maxDays: 6, transferDeduction: 0.4,
+        hotelPerNightPP: 7.6, hotelLowPP: 7, hotelHighPP: 16.9, transferPP: 5, foodPerDayPP: 10, localTransportPerDayPP: 3,
+        sleepZone: {
+          title: 'Am oberen Yulong-Fluss',
+          priceLabel: '~7 € p. P./N. (Booking.com, 29.12.2026)',
+          reason: 'Ruhig zwischen Fluss und Karstbergen statt im Ortskern. Bad, Zimmertyp und Storno vor dem Buchen prüfen. Lage nur ungefähr.',
+          lat: 24.8169, lon: 110.3944, radiusM: 3500
+        },
+        nextLeg: { mode: 'rail', to: 'szx', label: 'Schnellzug → Shenzhen', duration: '2h 43m', cost: 34 },
+        hubs: [{ name: 'Bahnhof Yangshuo (~1h Bus zum Ort)', lat: 24.9636, lon: 110.5634, kind: 'rail' }],
+        activities: [
+          { id: 'yso-raft', title: '🛶 Floßfahrt auf dem Yulong', must: true, effort: 0.5, time: 'Vorm.', cost: 22, tip: 'Ca. 80–90 Min., rund 320 CNY pro Floß für zwei (Reiseportal, Stand 12/2026). Karte zeigt den Anleger Jinlong-Brücke.', lat: 24.8169, lon: 110.3944, photo: wmImg('Man_on_Raft_Yangshuo_(12051725226).jpg') },
+          { id: 'yso-laozhai', title: '🌿 Laozhai-Berg bei Xingping (Sonnenuntergang)', must: true, effort: 0.5, time: 'Nachm.', cost: 3, tip: 'Ca. 220 Höhenmeter, Eintritt frei, steil: feste Schuhe und Stirnlampe. 3 € für den Bus sind geschätzt. Karte zeigt den Anleger Xingping.', lat: 24.9191, lon: 110.5215, photo: wmImg('River valley and karst peaks near Xingping, Yangshuo.jpg') },
+          { id: 'yso-chill', title: '🌿 Chillen am Fluss mit Aussicht', must: true, effort: 0.5, time: 'Flexibel', cost: 0, tip: 'Nichts planen: Zimmer am Fluss, Tee, Karstberge', lat: 24.8100, lon: 110.4050, photo: wmImg('Yangshuo Yulong River.JPG') },
+          { id: 'yso-moon', title: '🎆 Event: Mondfest am Fluss', must: true, effort: 0.1, time: 'Mi 15.09., abends', cost: 0, tip: 'Vollmond über den Karstbergen. Feiertag: Zimmer und Züge früh buchen. Programm vor Ort nicht geprüft.', lat: 24.7815, lon: 110.4920, photo: wmImg('1 aerial yangshuo panorama 2017.jpg') },
+          { id: 'yso-rad', title: '🌿 Radtour am Yulong-Fluss', must: false, effort: 0.4, time: 'Nachm.', cost: 5, tip: 'Flache Wege zwischen Feldern und Dörfern. Leihpreis grob geschätzt.', lat: 24.7950, lon: 110.4300, photo: wmImg('Li River bend among karst hills near Yangshuo.jpg') }
+        ]
+      },
+
       {
         id: 'ckg', name: 'Chongqing', shortName: 'Chongqing', country: 'china',
         lat: 29.5630, lon: 106.5770,
@@ -1585,7 +1610,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         id: 'hlb', name: 'Hạ Long / Cát Bà', shortName: 'Hạ Long', country: 'vietnam',
         lat: 20.7600, lon: 107.0300,
         photo: wmImg('Ha_Long_Bay,_Vietnam.jpg'),
-        whyTags: ['Lan Ha Kajak-Tour', 'Cát Bà Dschungel', '2 N. ab Hanoi'],
+        whyTags: ['Lan Ha Kajak-Tour', 'Cát Bà Dschungel', 'Karst-Inseln'],
         defaultDays: 2, defaultRest: 0, minDays: 0, maxDays: 8, transferDeduction: 0.4,
         hotelPerNightPP: 7.3, hotelLowPP: 5.5, hotelHighPP: 22, transferPP: 10, foodPerDayPP: 8.5, localTransportPerDayPP: 3,
         sleepZone: {
@@ -1892,7 +1917,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         bufferNote: 'G-Zug ab Beijing South (~4,5–7h, 601–748 CNY) ODER Nachtzug Z281 Hard Sleeper ab Beijing Fengtai (331,5–351 CNY ≈ 48 €, spart 1 Hotelnacht!)',
         options: [
           { id: 'mid', slot: 'Tag', shortLabel: 'G-Zug (Tag)', train: 'G-Zug (~4,5–7h)', dep: '10:00', arr: '15:00', durMin: 300, cost: 93, note: '601–748 CNY · 12306 Direktpreis, schnellen Zug wählen' },
-          { id: 'z281', slot: 'Nacht', shortLabel: 'Nachtzug Z281', train: 'Z281 Hard Sleeper (~48 €)', dep: '19:10', arr: '10:36', durMin: 926, cost: 48, saveHotelStop: 'pk2', fromHub: 'Beijing Fengtai', toHub: 'Hangzhou', preBufferMin: 60, postBufferMin: 35, note: '331,5–351 CNY (Hard Sleeper, 12306) · spart ~45 € Ticket + 1 Hotelnacht!', recommended: true }
+          { id: 'z281', slot: 'Nacht', shortLabel: 'Nachtzug Z281', train: 'Z281 Hard Sleeper (~49 €)', dep: '19:10', arr: '10:36', durMin: 926, cost: 49, saveHotelStop: 'pk2', fromHub: 'Beijing Fengtai', toHub: 'Hangzhou', preBufferMin: 60, postBufferMin: 35, note: '331,5–351 CNY (Hard Sleeper, 12306) · spart ~45 € Ticket + 1 Hotelnacht!', recommended: true }
         ]
       },
       'pek->hgh': {
@@ -1901,7 +1926,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         bufferNote: 'G-Zug ab Beijing South (~4,5–7h, 601–748 CNY) ODER Nachtzug Z281 Hard Sleeper ab Beijing Fengtai (331,5–351 CNY ≈ 48 €, spart 1 Hotelnacht!)',
         options: [
           { id: 'mid', slot: 'Tag', shortLabel: 'G-Zug (Tag)', train: 'G-Zug (~4,5–7h)', dep: '10:00', arr: '15:00', durMin: 300, cost: 93, note: '601–748 CNY · 12306 Direktpreis (ohne Datong direkt ab Peking)' },
-          { id: 'z281', slot: 'Nacht', shortLabel: 'Nachtzug Z281', train: 'Z281 Hard Sleeper (~48 €)', dep: '19:10', arr: '10:36', durMin: 926, cost: 48, saveHotelStop: 'pek', fromHub: 'Beijing Fengtai', toHub: 'Hangzhou', preBufferMin: 60, postBufferMin: 35, note: '331,5–351 CNY (Hard Sleeper, 12306) · spart ~45 € Ticket + 1 Hotelnacht!', recommended: true }
+          { id: 'z281', slot: 'Nacht', shortLabel: 'Nachtzug Z281', train: 'Z281 Hard Sleeper (~49 €)', dep: '19:10', arr: '10:36', durMin: 926, cost: 49, saveHotelStop: 'pek', fromHub: 'Beijing Fengtai', toHub: 'Hangzhou', preBufferMin: 60, postBufferMin: 35, note: '331,5–351 CNY (Hard Sleeper, 12306) · spart ~45 € Ticket + 1 Hotelnacht!', recommended: true }
         ]
       },
       'sha->zjj': {
@@ -2204,11 +2229,13 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         ]
       },
       'condao->hlb': {
-        mode: 'flight', cost: 80, shuttlePP: 15, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ VCS→HAN + Shuttle Cát Bà',
-        fromHub: 'Côn Đảo (VCS)', toHub: 'Cát Bà (via HAN)',
-        preBufferMin: 100, postBufferMin: 180,
-        bufferNote: 'Flug VCS→HAN (~80 €) + ~2,5h Shuttle nach Cát Bà (~15 €)',
-        options: [{ id: 'vna', slot: 'Tag', train: 'VCS→HAN + Bus', dep: '10:00', arr: '15:30', durMin: 330, note: 'Falls Hanoi 0 N.: direkter Weitertransfer', recommended: true }]
+        mode: 'flight', cost: 95, shuttlePP: 15, bagFullPP: 8, bagSharedPP: 4, mapLabel: '✈️ VCS→SGN→HPH (~95 €)',
+        fromHub: 'Côn Đảo (VCS)', toHub: 'Cát Bà über Hải Phòng (HPH)',
+        preBufferMin: 90, postBufferMin: 270,
+        bufferNote: 'Vietnam Airlines VCS→SGN (55 €, Stand 28.12.2026) + Flug SGN→HPH (35–40 €, Richtwert), getrennte Tickets. Danach Bus + Fähre nach Cát Bà.',
+        options: [{ id: 'hph', slot: 'Flug', shortLabel: 'Flug via SGN', train: 'Vietnam Airlines + Flug nach Hải Phòng', dep: '07:50', arr: '14:00', durMin: 370, cost: 95,
+          segs: [[0, '06:20', '07:50', 'buffer', 'Ort → Flughafen Côn Đảo'], [0, '07:50', '08:55', 'flight', '✈️ Côn Đảo → Saigon (Vietnam Airlines)'], [0, '08:55', '12:00', 'buffer', 'Umstieg Saigon, Koffer neu aufgeben'], [0, '12:00', '14:00', 'flight', '✈️ Saigon → Hải Phòng (Uhrzeit Richtwert)'], [0, '14:00', '15:30', 'buffer', 'Flughafen Hải Phòng'], [0, '15:30', '18:30', 'bus', '🚐 Bus + Fähre → Cát Bà (Ankunft ca.)']],
+          note: 'Saigon→Hải Phòng für 2027 noch nicht geprüft: bis ca. 15:00 landen, letzter Bus mit Fähre 15:30', recommended: true }]
       },
       'condao->spa': {
         mode: 'flight', cost: 80, shuttlePP: 14, bagFullPP: 0, bagSharedPP: 0, mapLabel: '✈️ VCS→HAN + Bus Sa Pa',
@@ -2316,7 +2343,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         bufferNote: '50m ab Wulingyuan + 50m Metro Jiefangbei',
         options: [
           { id: 'early', slot: 'Früh', train: 'G2452', dep: '07:30', arr: '10:50', durMin: 200, note: 'Direkt nach Chongqing West (Trip.com 2026)' },
-          { id: 'noon', slot: 'Mittag', train: 'G3764', dep: '12:07', arr: '14:59', durMin: 172, note: 'Direkt nach Chongqing East · Abend Hongyadong', recommended: true }
+          { id: 'noon', slot: 'Mittag', train: 'G3764', dep: '12:07', arr: '14:59', durMin: 172, cost: 28, note: 'Direkt nach Chongqing East · Abend Hongyadong', recommended: true }
         ]
       },
       'ckg->szx': {
@@ -2325,7 +2352,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         preBufferMin: 55, postBufferMin: 45,
         bufferNote: '4 Paare tgl. · 2. Kl. CNY 576,5–647,5 (~80–90 €, 12306) · Alt.: Nonstop-Flug ~2h (168×/Wo.)',
         options: [
-          { id: 'early', slot: 'Früh', train: 'G-Zug (~6h 30m)', dep: '06:58', arr: '13:30', durMin: 392, note: 'Direkt · 2. Kl. ~80–90 € (12306 Richtwert 07/2026)', recommended: true },
+          { id: 'early', slot: 'Früh', train: 'G-Zug (~7h 15m)', dep: '06:51', arr: '14:04', durMin: 433, cost: 79, note: 'Direkt · Trip.com, Januar 2027 als Richtwert', recommended: true },
           { id: 'mid', slot: 'Mittag', train: 'G-Zug (~7h 15m)', dep: '11:30', arr: '18:45', durMin: 435, note: 'Direkt · ganzer Tag in Shenzhen am nächsten Tag' },
           { id: 'fly', slot: 'Flug', train: 'Nonstop CKG→SZX', dep: '14:00', arr: '16:00', durMin: 120, note: '168×/Wo. · inkl. Airport-Transfer ca. ~4h Tür-zu-Tür' }
         ]
@@ -2345,6 +2372,25 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         bufferNote: '60m Check-in + ~2h Shuttle nach Longji',
         options: [
           { id: 'mid', slot: 'Vorm.', train: 'G-Zug (~4–4,7h)', dep: '09:30', arr: '13:50', durMin: 260, note: 'Fahrplan 2026: 197–273 CNY · genaue Zugnr. in 12306 prüfen', recommended: true }
+        ]
+      },
+      'ckg->yso': {
+        mode: 'rail', cost: 48, fromHub: 'Chongqing West', toHub: 'Bahnhof Yangshuo',
+        preBufferMin: 60, postBufferMin: 75,
+        bufferNote: '60m Check-in + ~1h Bus zum Ort (ca. 20 CNY). Preise Trip.com, Januar 2027 als Richtwert',
+        options: [
+          { id: 'early', slot: 'Früh', train: 'G-Zug (~4h 30m)', dep: '06:51', arr: '11:23', durMin: 272, cost: 48, note: 'Direkt · Mittag schon am Fluss', recommended: true },
+          { id: 'mid', slot: 'Vorm.', train: 'G-Zug (~5h)', dep: '10:16', arr: '15:16', durMin: 300, cost: 48, note: 'Direkt · ausschlafen (46–48 €)' }
+        ]
+      },
+      'yso->szx': {
+        mode: 'rail', cost: 34, fromHub: 'Bahnhof Yangshuo', toHub: 'Shenzhen North',
+        preBufferMin: 105, postBufferMin: 45,
+        bufferNote: '~1h Bus zum Bahnhof (letzter Bus 19:30) + Check-in. Preise Trip.com, Januar 2027 als Richtwert',
+        options: [
+          { id: 'eve', slot: 'Abend', train: 'G-Zug (~2h 45m)', dep: '20:04', arr: '22:47', durMin: 163, cost: 34, preBufferMin: 125, note: 'Direkt · letzter Tag bis ~18 Uhr frei', recommended: true },
+          { id: 'mid', slot: 'Mittag', train: 'G-Zug (~2h 40m)', dep: '11:25', arr: '14:04', durMin: 159, cost: 35, note: 'Direkt · 33–37 €' },
+          { id: 'aft', slot: 'Nachm.', train: 'G-Zug (~2h 50m)', dep: '14:25', arr: '17:16', durMin: 171, cost: 35, note: 'Direkt · 33–37 €' }
         ]
       },
       'gln->szx': {
@@ -2393,7 +2439,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
     const PEK_STAY = {
       rates: { 4: 18.7, 5: 22.5, '5e': 18.7, hi: 25 }, p4: '18,70 €', p5: '22,50 €', rooms: '2 bzw. 3 Zimmer à 262 € für 7 Nächte',
       area: 'Nähe Sanlitun', note: '8,5',
-      info: 'Zimmer mit Fenster und eigenem Bad, Doppelbett oder zwei Einzelbetten.',
+      info: 'Zimmer mit Fenster und eigenem Bad, Doppelbett oder zwei Einzelbetten. Preis für 7 Nächte abgefragt, jetzt sind es 5 Hotelnächte.',
       lat: 39.9352, lon: 116.4492
     };
     const GROUP_STAYS = {
@@ -2402,13 +2448,13 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       hgh: {
         rates: { 4: 19.4, 5: 23.2, '5e': 19.4, hi: 24 }, p4: '19,40 €', p5: '23,20 €', rooms: '2 bzw. 3 Zimmer à 155 € für 4 Nächte',
         area: 'Westsee-Südseite, nah an den Teefeldern', note: '9,8',
-        info: 'Zwei Buchungen im selben Haus: 31.08. Gartenzimmer (48 €), 01.–04.09. „Selected Room (2 Beds)“ (107 €). Ein Zimmerwechsel, Frühstück dabei. Ohne Wechsel 190 €.',
+        info: 'Frühstück dabei, evtl. ein Zimmerwechsel. Preis für 31.08.–04.09. abgefragt, für den neuen Zeitraum 30.08.–03.09. noch nicht geprüft.',
         lat: 30.2320, lon: 120.1180
       },
       sha: {
         rates: { 4: 23.2, 5: 18.5, '5e': 18.5, hi: 29 }, p4: '23,20 €', p5: '18,50 €', rooms: 'ganze Wohnung 463 € für 5 Nächte',
         area: 'Jing’an, Nähe West Nanjing Road', note: '9,7',
-        info: 'Zwei Schlafzimmer und Wohnzimmer mit je einem Doppelbett, aber nur ein Bad.',
+        info: 'Zwei Schlafzimmer und Wohnzimmer mit je einem Doppelbett, aber nur ein Bad. Preis für 5 Nächte abgefragt, jetzt sind es 3 Hotelnächte.',
         lat: 31.2291, lon: 121.4494
       }
     };
@@ -2446,7 +2492,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
 
     function isDefaultAct(a, m) { return a.must || (m.defaultActs || []).includes(a.id); }
     function tripIds() {
-      const ids = ['pek-chengde', ...ROUTE_MODES.aktuell.defaultActs];
+      const ids = ['pek-chengde', 'sha-suzhou', 'ckg-wulong', ...ROUTE_MODES.aktuell.defaultActs];
       return STOPS_MASTER.flatMap(s => s.activities.filter(a => ids.includes(a.id)).map(a => [s.id, a.id]));
     }
     function createDefaultState(modeId = 'standard') {
@@ -2467,7 +2513,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       });
       return {
         routeMode: m.id,
-        museumPick: 16,
+        museumPick: 17,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2585,7 +2631,20 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         if ((parsed.museumPick || 0) < 14) merged.activeActs.szx['szx-nanshan'] = true;
         if ((parsed.museumPick || 0) < 15) merged.activeActs.szx['szx-gangxia'] = true;
         if ((parsed.museumPick || 0) < 16) Object.assign(merged.activeActs.szx, { 'szx-bambu': true, 'szx-bay': true, 'szx-nantou': true, 'szx-octloft': true });
-        merged.museumPick = 16;
+        // Neue Route mit Yangshuo, ohne Sa Pa (29.12.2026): Tage einmalig auf den neuen Standard setzen
+        if ((parsed.museumPick || 0) < 17) {
+          const neu = createDefaultState('aktuell'), c = merged.modeCache.aktuell;
+          if (modeId === 'aktuell') {
+            merged.days = { ...neu.days }; merged.rest = { ...neu.rest };
+            merged.activeActs.ckg['ckg-wulong'] = false; merged.activeActs.sha['sha-suzhou'] = false;
+            delete merged.borrowed;
+          }
+          if (c) {
+            c.days = { ...neu.days }; c.rest = { ...neu.rest };
+            if (c.trips) c.trips = c.trips.filter(id => !['ckg-wulong', 'sha-suzhou'].includes(id));
+          }
+        }
+        merged.museumPick = 17;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
@@ -3503,6 +3562,11 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       "szx-gzpalace": "Was der Pin genau zeigt, ist nicht geklärt. Erst prüfen, bevor du dafür nach Guangzhou fährst.",
       "szx-baomo": "Du gehst durch einen Garten mit Teichen, Brücken und Pavillons im südchinesischen Stil. Schön, aber ein weiter Weg.",
       "szx-yingde": "Du siehst Karstberge und Teefelder in einer der bekannten Schwarztee-Gegenden Chinas. Reizvoll für Tee, aber zu weit für einen Tag.",
+      "yso-raft": "Du gleitest auf dem Floß zwischen steilen Karstbergen hindurch. Die Landschaft, die man von chinesischen Tuschebildern kennt.",
+      "yso-laozhai": "Du steigst kurz und steil hinauf und siehst die Flussschleife des Li im Abendlicht.",
+      "yso-chill": "Du machst nichts außer Aussicht genießen. Die Pause zwischen Chongqing und Shenzhen.",
+      "yso-moon": "Du siehst den Vollmond über Fluss und Karstbergen, genau am Mondfest.",
+      "yso-rad": "Du rollst flach am Fluss entlang durch Felder und Dörfer, in deinem Tempo.",
       "gln-pingan": "Du schaust morgens über Reisterrassen, die sich den ganzen Berg hinaufziehen. Von Hand gebaute Landschaft statt Kulisse.",
       "gln-dazhai": "Du wanderst auf dem Kamm zwischen Bergdörfern mit Blick auf die Terrassen. Natur und echtes Dorfleben zusammen.",
       "gln-raft": "Du gleitest auf dem Floß zwischen steilen Karstbergen hindurch. Die Landschaft, die man von chinesischen Tuschebildern kennt.",
@@ -3631,7 +3695,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       "han-old": "Du läufst durch enge Gassen und trinkst Kaffee mit Eicreme. Der lebendige Kern der Stadt, am besten ohne Plan.",
       "han-hoalo": "Du siehst das Gefängnis der Kolonialzeit und des Vietnamkriegs. Spannend, weil du den Krieg aus vietnamesischer Sicht erlebst.",
       "han-train": "Du siehst einen Zug dicht an Häusern und Cafés vorbeifahren und isst dich danach durch die Garküchen.",
-      "han-methno": "Du siehst, wie Vietnams 54 Volksgruppen leben, mit echten Häusern im Garten. Gute Vorbereitung auf Sa Pa.",
+      "han-methno": "Du siehst, wie Vietnams 54 Volksgruppen leben, mit echten Häusern im Garten. So verstehst du die Bergvölker im Norden besser.",
       "han-lit": "Du gehst durch Vietnams erste Universität mit ihren stillen Höfen und danach an den Westsee.",
       "han-puppet": "Du siehst Puppen auf einer Wasserbühne tanzen, eine alte Kunst aus den Reisfeldern. Kurz und typisch vietnamesisch.",
       "han-mil": "Du siehst Jets, Panzer und Flugabwehr aus Vietnams Kriegen. Militärgeschichte aus der Sicht des Landes.",
@@ -3914,7 +3978,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       if (noteEl) {
         noteEl.classList.remove('hidden');
         if (isFam) {
-          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Hin- und Rückflug <strong>max. 800 €</strong>) → Peking (7 N.), Hangzhou (4), Shanghai (5), <strong>Zhangjiajie (3), Chongqing (4)</strong>, <strong>Shenzhen (5)</strong>, HKG (2) <em>(Datong und Longji optional, 0 T.)</em>, <strong>Nachtzüge</strong> Peking→Hangzhou und Shanghai→Zhangjiajie, jeweils am Vorabend → ab <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (<strong>~157 € + Koffer</strong>, 1 Nacht in Saigon) → <strong>Côn Đảo (auf der Insel 24.09.–01.10.)</strong> → ✈️ <code>VCS→SGN→HAN</code> (~102 € + Koffer) → <strong>Hanoi, Hạ Long, Sa Pa</strong> → ↩ <code>HAN→BER</code> (in den 800 € drin, ohne Insel-Risiko am Abflugtag!).<br><strong>Bali:</strong> <strong>optional (0 T.)</strong> per Button „+ Bali“. <strong>Essen:</strong> Markt-Streetfood auf Côn Đảo (~35–50k VND), Seafood ist dort deutlich teurer.<br><strong>Datong:</strong> <strong>optional (0 T.)</strong> per Button „+ Datong“, 1 Nacht als Ausflug aus der Peking-Zeit.`;
+          noteEl.innerHTML = `<strong>Aktueller Plan (23.08.–11.10., 48 N.):</strong> 🛫 <code>BER→PEK</code> (Hin- und Rückflug <strong>max. 800 €</strong>) → Peking (5 N.), Hangzhou (4), Shanghai (3), Zhangjiajie (3), Chongqing (3), <strong>Yangshuo (3, Mondfest)</strong>, Shenzhen (5), HKG (2). Dazu <strong>2 Nachtzüge</strong>: Peking→Hangzhou und Shanghai→Zhangjiajie. Ab <strong>HKG</strong> ✈️ <code>HKG→SGN→VCS</code> (~157 € + Koffer, 1 Nacht in Saigon) → <strong>Côn Đảo (auf der Insel 24.09.–01.10.)</strong> → ✈️ <code>VCS→SGN→HPH</code> (~95 € + Koffer, Richtwert) → <strong>Cát Bà (5)</strong> → <strong>Hanoi (5)</strong> → ↩ <code>HAN→BER</code> (in den 800 € drin).<br><strong>Optional (0 T.):</strong> Datong, Longji, Sa Pa und Bali per Button.`;
         } else if (isAlt) {
           noteEl.innerHTML = `<strong>Alt-Route (30.08.–11.10., 41 N.):</strong> 🛫 <code>BER→PKX</code> (Qatar <strong>740 €</strong> inkl. ≥20 kg) → Zug bis <strong>HKG</strong> → ✈️ <code>HKG→SGN→VCS</code> (~157 €) → <strong>Côn Đảo</strong> → ✈️ <code>VCS→HAN</code> → Hanoi, Hạ Long → ↩ <code>HAN→BER</code>. Bali optional! <a href="${m.flightLink}" target="_blank" rel="noopener" class="font-bold underline" style="color:#177191;">Google Flights ↗</a>`;
         } else {
@@ -3937,7 +4001,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         if (over) hasWarn = true;
         alerts.push({ color: over ? '#1b2228' : '#00875a', text: `Festland-China: ${mainland} Nächte. Visumfrei höchstens 30 Tage, Ausreise vom Festland spätestens 23.09.` });
         if ((state.days.dat || 0) > 0) alerts.push({ color: '#5c6268', text: `Datong ab ${fmtDateShort(sched.schedule.dat.start)}: Tickets für Yungang-Grotten und Hängendes Kloster sind begrenzt, vorab buchen.` });
-        const cdIn = sched.activeLegs.find(l => l.key === 'hkg->condao'), cdOut = sched.activeLegs.find(l => l.key === 'condao->han');
+        const cdIn = sched.activeLegs.find(l => l.key === 'hkg->condao'), cdOut = sched.activeLegs.find(l => l.key === 'condao->han' || l.key === 'condao->hlb');
         if (cdIn && cdOut) {
           const byFerry = cdIn.ferryExactPP > 0 || cdOut.ferryExactPP > 0;
           const x = sched.schedule.condao;
@@ -3967,7 +4031,8 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         alerts.push({ color: '#177191', text: 'Côn-Đảo-Spartipp: Fähre Trần Đề ↔ Côn Đảo (~363k VND ≈ 13 €, 2h 15m) ist viel günstiger als ATR-Flug (~70–89 €), kostet aber 1 Reisetag.' });
       }
       if ((state.days.han || 0) > 0 && ((state.days.hlb || 0) > 0 || (state.days.spa || 0) > 0)) {
-        alerts.push({ color: '#177191', text: 'Nordvietnam ab Hanoi (~40–75 € gesamt): Cát Bà Kombi Bus+Fähre (~150 km, 3–3,5h, ~20–45 € RT) · Sa Pa Bus/Van (~310–320 km, 5,5–6,5h, ~20–36 € RT; Nachtzug ~35–50 €). Spartipp: direkter Nachtbus Sa Pa↔Cát Bà spart 1 Fahrt + 1 Hotelnacht!' });
+        if (sched.activeLegs.some(l => l.key === 'condao->hlb')) alerts.push({ color: '#5c6268', text: 'Cát Bà über Hải Phòng: Flug Saigon→Hải Phòng für 2027 noch nicht geprüft. Bis ca. 15:00 landen, letzter Bus mit Fähre laut 12go 15:30. Danach Bus + Fähre nach Hanoi (3–3,5h, ~9–20 €).' });
+        else alerts.push({ color: '#177191', text: 'Nordvietnam ab Hanoi (~40–75 € gesamt): Cát Bà Kombi Bus+Fähre (~150 km, 3–3,5h, ~20–45 € RT) · Sa Pa Bus/Van (~310–320 km, 5,5–6,5h, ~20–36 € RT; Nachtzug ~35–50 €). Spartipp: direkter Nachtbus Sa Pa↔Cát Bà spart 1 Fahrt + 1 Hotelnacht!' });
       }
       if (sched.schedule.bali && sched.schedule.bali.nights > 0) {
         alerts.push({ color: '#5c6268', text: 'Bali aktiv (optional): +33 € Visum/Levy (bis 59 €) + Transfer DPS↔Amed (~44 € RT p. P.) werden automatisch dazugerechnet.' });
@@ -5300,7 +5365,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       renderAll();
       fitOverview(false);
       showLimitToast(targetMode === 'aktuell'
-        ? 'Aktueller Plan geladen: Peking → HKG → HAN → Côn Đảo (48 N.)'
+        ? 'Aktueller Plan geladen: Peking → Yangshuo → Côn Đảo → Hanoi (48 N.)'
         : targetMode === 'alt_pek'
         ? 'Alt-Route geladen: PEK → HKG → HAN → Côn Đảo (41 N.)'
         : 'Standard geladen: HKG → PEK → HAN → Côn Đảo (45 N.)');
@@ -5405,7 +5470,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
     const TG_ZEIT = { V: [480, 720], N: [720, 1080], A: [1080, 1260] };
     const TG_ZU = { 'hkg-typhoon': [4], 'hkg-mplus': [1], 'szx-quake': [1], 'szx-mocape': [1], 'szx-msci': [1], 'szx-ind': [1], 'szx-gz': [0, 6], 'ckg-old': [1], 'ckg-msci': [1], 'ckg-mplan': [1], 'sha-mastro': [1], 'sha-msci': [1], 'sha-mplan': [3], 'sha-mwest': [1], 'sha-mpost': [1, 2, 5], 'sha-factory': [0, 6], 'pek-xiaomi': [0, 6], 'pek-rail': [1], 'han-daoscare': [2] };
     const TG_WOHL_ZU = { 'pek-forb': [1], 'pek-hist': [1], 'hgh-mtea': [1] }; // Allgemeinwissen, nicht geprüft
-    const TG_FEST = { 'szx-led': { tage: [5, 6], text: 'läuft nur Fr und Sa' }, 'ckg-light': { tage: [6], daten: ['2027-09-15'], text: 'läuft nur Sa und am Mondfest (15.09.)' } };
+    const TG_FEST = { 'yso-moon': { tage: [], daten: ['2027-09-15'], text: 'ist nur am 15.09.' }, 'szx-led': { tage: [5, 6], text: 'läuft nur Fr und Sa' }, 'ckg-light': { tage: [6], daten: ['2027-09-15'], text: 'läuft nur Sa und am Mondfest (15.09.)' } };
     const TG_STD = 13; // 1 Tag Aufwand = 13 Stunden (8 bis 21 Uhr), wie bei der Auslastung
     let tgRueck = null, tgMeldung = '', tgLink = '', tgImport = null, tgListeAuf = true;
 
