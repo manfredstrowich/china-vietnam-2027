@@ -1087,7 +1087,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         order: ['pek', 'dat', 'pk2', 'hgh', 'sha', 'wxv', 'frg', 'zjj', 'ckg', 'gln', 'yso', 'szx', 'hkg', 'condao', 'hlb', 'spa', 'han', 'sgn', 'bali'],
         // Nachtzug-Nächte zählen zum Abfahrtsort: Peking 5 + 1, Shanghai 3 + 1
         defaultDays: { pek: 6, dat: 0, pk2: 0, hgh: 4, sha: 4, wxv: 0, frg: 0, zjj: 3, ckg: 3, gln: 0, yso: 3, szx: 5, hkg: 2, condao: 8, hlb: 5, spa: 0, han: 5, sgn: 0, bali: 0 },
-        defaultRest: { pek: 1, sha: 0, ckg: 0, yso: 1, szx: 1, han: 1, hlb: 1, condao: 2 },
+        defaultRest: { pek: 1, sha: 0, ckg: 0, yso: 1, szx: 0, han: 1, hlb: 1, condao: 2 },
         // Tagestrips gelten nur in dieser Route als Standard
         defaultActs: ['hgh-jingshan'],
         legs: {
@@ -1193,14 +1193,14 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           { id: 'szx-hqb', title: 'Huaqiangbei Elektronikmarkt', must: true, effort: 0.75, time: 'Vorm.', cost: 0, tip: 'SEG Market: SMD, Sensoren, LiDAR & PCBs', lat: 22.5465, lon: 114.0865 , photo: wmImg('SZ_深圳_Shenzhen_福田_Futian_華強北_Huaqiang_North_振華路_Zhenhua_Road_night_March_2024_R12S_07.jpg') },
           { id: 'szx-drone', title: 'Meituan-Drohnen (Talent Park)', must: true, effort: 0.25, time: 'Nachm.', cost: 5, tip: 'Kaffee direkt an Landestation bestellen', lat: 22.5150, lon: 113.9480 , photo: wmImg('DJI_Mavic_3.jpg') },
           { id: 'szx-byd', title: 'BYD SkyShuttle (Pingshan)', must: false, effort: 0.5, time: 'Vorm.', cost: 2, tip: 'Fahrerlose Hochbahn, ~20 Min. Fahrt; Anfahrt Metro 14 ~45 Min. je Weg', lat: 22.6910, lon: 114.3460 , photo: wmImg('SZ_Shenzhen_Futian_皇崗口岸站_Huanggang_Checkpoint_Station_night_August_2024_R12S_05.jpg') },
-          { id: 'szx-robo', title: 'Robotaxis (Apollo Go / Pony.ai)', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Nanshan/Qianhai + fahrerlose Metro 12', lat: 22.5300, lon: 113.9020 , photo: wmImg('GAC-Toyota_bZ4X-fac_Robotaxi_(front).jpg') },
-          { id: 'szx-nanshan', title: 'Nanshan District (Tech- & Zukunftsviertel)', must: true, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'MixC Shenzhen Bay, Nantou Ancient City, OCT Loft & Tech-Park-Campus; perfekt kombinierbar mit Talent Park (Drohnen), Robotaxis & INNO100', lat: 22.5333, lon: 113.9304 },
+          { id: 'szx-robo', title: 'Robotaxis (Apollo Go / Pony.ai)', must: false, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Einfach als normale Fahrt nutzen, kein eigener Programmpunkt. Buchung braucht teils eine chinesische Handynummer. Nanshan/Qianhai, dazu fahrerlose Metro 12', lat: 22.5300, lon: 113.9020 , photo: wmImg('GAC-Toyota_bZ4X-fac_Robotaxi_(front).jpg') },
+          { id: 'szx-nanshan', title: 'Nanshan District (Tech- & Zukunftsviertel)', must: false, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'MixC Shenzhen Bay, Nantou Ancient City, OCT Loft & Tech-Park-Campus; perfekt kombinierbar mit Talent Park (Drohnen), Robotaxis & INNO100', lat: 22.5333, lon: 113.9304 },
           { id: 'szx-gangxia', title: '🌃 Cyberpunk-Walk: Gangxia North & Gemdale-Gasse', must: true, effort: 0.25, time: 'Abends', cost: 0, tip: 'Futian CBD: Metro-Hub „Eye of Shenzhen“ (Linien 2/10/11/14, kostenloses Atrium), Glastunnel der Linie 14, dazu bei Nacht die neonbeleuchtete Gasse neben dem Gemdale Center & One Avenue / Festival Avenue', lat: 22.5408, lon: 114.0689 },
           { id: 'szx-bambu', title: '🖨️ Bambu Lab Flagship Store (3D-Druck)', must: true, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Weltweit erster Offline-Store von Bambu Lab in der Shenzhen Bay MixC (Zone B / neben Talent Park). Live-Drucker & großes CyberBrick-City-Diorama, Eintritt frei. Metro: Houhai (Linien 2/11/13) oder Talent Park (Linie 13, Exit B1)', lat: 22.5185, lon: 113.9413 },
           { id: 'szx-bay', title: '🌊 Shenzhen Bay Park & Uferpromenade', must: true, effort: 0.25, time: 'Nachm.', cost: 0, tip: '15 km Küstenpark mit Radweg (Meituan-Leihrad), Mangroven-Plattformen & Blick rüber nach Hongkong. Gut kombinierbar mit Talent Park & MixC', lat: 22.5159, lon: 113.9454 },
           { id: 'szx-nantou', title: '🏮 Nantou Ancient City (Altstadt Nanshan)', must: true, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Seltener historischer Siedlungskern mit sanierten Gassen, kleinen Museen, Cafés & Streetfood – guter Kontrast zu den Tech-Campussen. Eintritt frei', lat: 22.5458, lon: 113.9155 },
           { id: 'szx-octloft', title: '🎨 OCT-LOFT Creative Culture Park', must: true, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Umgebaute 80er-Fabriken mit Design-Studios, Galerien (u. a. OCAT) & Specialty-Coffee. Am lebendigsten Do–So; Nord- und Südzone per Brücke verbunden', lat: 22.5420, lon: 113.9878 },
-          { id: 'szx-dji', title: 'DJI Flagship Store', must: true, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Drohnen & Kameras ansehen (OCT Harbour)', lat: 22.5240, lon: 113.9880 , photo: wmImg('DJI_Mavic_2_Pro_mit_Hasselblad_Kamera.jpg') },
+          { id: 'szx-dji', title: 'DJI Flagship Store', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Drohnen & Kameras ansehen (OCT Harbour)', lat: 22.5240, lon: 113.9880 , photo: wmImg('DJI_Mavic_2_Pro_mit_Hasselblad_Kamera.jpg') },
           { id: 'szx-nio', title: '🔋 NIO Power Swap (Akkuwechsel)', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: '3-Min.-Akkuwechsel live; genaue Station vor Ort suchen', lat: 22.5240, lon: 113.9880 },
           { id: 'szx-lianhua', title: '🌇 Lianhuashan-Park: Skyline vom Gipfel', must: true, effort: 0.25, time: 'Abends', cost: 0, tip: 'Metro 7 Bagualing → Huaxin (Ri. Shenda Lihu), Metro 3 → Children’s Palace 少年宫 (Ri. Fubao), Ausgang F1, ~450 m zum Südtor, 10–15 Min. bergauf. Bis oben ~40–50 Min.; letzte Metro 3 zurück ~23:11', lat: 22.5535, lon: 114.0575, photo: wmImg('Lianhuashan Garden.jpg') },
           { id: 'szx-led', title: '🎆 Event: Lichtshow Civic Center', must: true, effort: 0.25, time: 'Fr/Sa 19:30, 20:30, 21:30', cost: 0, tip: 'Im aktuellen Plan: Fr 17.09. oder Sa 18.09., am besten vom Gipfel des Lianhuashan-Parks. War 2026 zeitweise pausiert, vorher prüfen', lat: 22.5435, lon: 114.0595 , photo: wmImg('SZ_深圳_Shenzhen_福田_Futian_night_民田路_Mintian_Road_Nov_2017_IX1_11.jpg') },
@@ -2515,7 +2515,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       });
       return {
         routeMode: m.id,
-        museumPick: 18,
+        museumPick: 19,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2648,7 +2648,13 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         }
         // Ciqikou + Museum sind seit 29.12.2026 optional (Chongqing hat nur noch 3 Nächte)
         if ((parsed.museumPick || 0) < 18) merged.activeActs.ckg['ckg-old'] = false;
-        merged.museumPick = 18;
+        // Shenzhen entzerrt (29.12.2026): drei Punkte optional, im aktuellen Plan kein Leer-Tag
+        if ((parsed.museumPick || 0) < 19) {
+          ['szx-robo', 'szx-nanshan', 'szx-dji'].forEach(id => { merged.activeActs.szx[id] = false; });
+          if (modeId === 'aktuell') merged.rest.szx = 0;
+          if (merged.modeCache.aktuell && merged.modeCache.aktuell.rest) merged.modeCache.aktuell.rest.szx = 0;
+        }
+        merged.museumPick = 19;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
