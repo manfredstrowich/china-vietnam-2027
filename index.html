@@ -1195,6 +1195,10 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           { id: 'szx-robo', title: 'Robotaxis (Apollo Go / Pony.ai)', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Nanshan/Qianhai + fahrerlose Metro 12', lat: 22.5300, lon: 113.9020 , photo: wmImg('GAC-Toyota_bZ4X-fac_Robotaxi_(front).jpg') },
           { id: 'szx-nanshan', title: 'Nanshan District (Tech- & Zukunftsviertel)', must: true, effort: 0.5, time: 'Nachm.', cost: 0, tip: 'MixC Shenzhen Bay, Nantou Ancient City, OCT Loft & Tech-Park-Campus; perfekt kombinierbar mit Talent Park (Drohnen), Robotaxis & INNO100', lat: 22.5333, lon: 113.9304 },
           { id: 'szx-gangxia', title: '🌃 Cyberpunk-Walk: Gangxia North & Gemdale-Gasse', must: true, effort: 0.25, time: 'Abends', cost: 0, tip: 'Futian CBD: Metro-Hub „Eye of Shenzhen“ (Linien 2/10/11/14, kostenloses Atrium), Glastunnel der Linie 14, dazu bei Nacht die neonbeleuchtete Gasse neben dem Gemdale Center & One Avenue / Festival Avenue', lat: 22.5408, lon: 114.0689 },
+          { id: 'szx-bambu', title: '🖨️ Bambu Lab Flagship Store (3D-Druck)', must: true, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Weltweit erster Offline-Store von Bambu Lab in der Shenzhen Bay MixC (Zone B / neben Talent Park). Live-Drucker & großes CyberBrick-City-Diorama, Eintritt frei. Metro: Houhai (Linien 2/11/13) oder Talent Park (Linie 13, Exit B1)', lat: 22.5185, lon: 113.9413 },
+          { id: 'szx-bay', title: '🌊 Shenzhen Bay Park & Uferpromenade', must: true, effort: 0.25, time: 'Nachm.', cost: 0, tip: '15 km Küstenpark mit Radweg (Meituan-Leihrad), Mangroven-Plattformen & Blick rüber nach Hongkong. Gut kombinierbar mit Talent Park & MixC', lat: 22.5159, lon: 113.9454 },
+          { id: 'szx-nantou', title: '🏮 Nantou Ancient City (Altstadt Nanshan)', must: true, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Seltener historischer Siedlungskern mit sanierten Gassen, kleinen Museen, Cafés & Streetfood – guter Kontrast zu den Tech-Campussen. Eintritt frei', lat: 22.5458, lon: 113.9155 },
+          { id: 'szx-octloft', title: '🎨 OCT-LOFT Creative Culture Park', must: true, effort: 0.35, time: 'Nachm.', cost: 0, tip: 'Umgebaute 80er-Fabriken mit Design-Studios, Galerien (u. a. OCAT) & Specialty-Coffee. Am lebendigsten Do–So; Nord- und Südzone per Brücke verbunden', lat: 22.5420, lon: 113.9878 },
           { id: 'szx-dji', title: 'DJI Flagship Store', must: true, effort: 0.25, time: 'Nachm.', cost: 0, tip: 'Drohnen & Kameras ansehen (OCT Harbour)', lat: 22.5240, lon: 113.9880 , photo: wmImg('DJI_Mavic_2_Pro_mit_Hasselblad_Kamera.jpg') },
           { id: 'szx-nio', title: '🔋 NIO Power Swap (Akkuwechsel)', must: false, effort: 0.25, time: 'Nachm.', cost: 0, tip: '3-Min.-Akkuwechsel live; genaue Station vor Ort suchen', lat: 22.5240, lon: 113.9880 },
           { id: 'szx-lianhua', title: '🌇 Lianhuashan-Park: Skyline vom Gipfel', must: true, effort: 0.25, time: 'Abends', cost: 0, tip: 'Metro 7 Bagualing → Huaxin (Ri. Shenda Lihu), Metro 3 → Children’s Palace 少年宫 (Ri. Fubao), Ausgang F1, ~450 m zum Südtor, 10–15 Min. bergauf. Bis oben ~40–50 Min.; letzte Metro 3 zurück ~23:11', lat: 22.5535, lon: 114.0575, photo: wmImg('Lianhuashan Garden.jpg') },
@@ -2463,7 +2467,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       });
       return {
         routeMode: m.id,
-        museumPick: 15,
+        museumPick: 16,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2580,7 +2584,8 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
         if ((parsed.museumPick || 0) < 13) Object.assign(merged.activeActs.szx, { 'szx-byd': false, 'szx-lianhua': true });
         if ((parsed.museumPick || 0) < 14) merged.activeActs.szx['szx-nanshan'] = true;
         if ((parsed.museumPick || 0) < 15) merged.activeActs.szx['szx-gangxia'] = true;
-        merged.museumPick = 15;
+        if ((parsed.museumPick || 0) < 16) Object.assign(merged.activeActs.szx, { 'szx-bambu': true, 'szx-bay': true, 'szx-nantou': true, 'szx-octloft': true });
+        merged.museumPick = 16;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
@@ -3477,6 +3482,10 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       "szx-robo": "Du lässt dich von einem Auto ohne Fahrer durch die Stadt bringen. Automatisierung zum Mitfahren statt nur zum Anschauen.",
       "szx-nanshan": "Du erkundest Shenzhens modernes Tech-Viertel mit Hochhaus-Campus, Altstadt Nantou und Buchtpromenade. Hier liegen auch Drohnen-Lieferung, Robotaxis und der Robotik-Showroom.",
       "szx-gangxia": "Du gehst durch den riesigen Metro-Hub mit der Spiralkuppel „Eye of Shenzhen“ und gleich nebenan durch die engen Neon-Gassen und Pixel-Fassaden im Futian CBD.",
+      "szx-bambu": "Du schaust dir im weltweit ersten Bambu-Lab-Store Live-3D-Drucker und ein riesiges CyberBrick-Stadtmodell an.",
+      "szx-bay": "Du spazierst oder radelst an der langen Küstenpromenade mit Mangroven und Blick bis nach Hongkong.",
+      "szx-nantou": "Du läufst durch die ältesten Gassen der Stadt mit kleinen Museen, Cafés und Streetfood – ein ruhiger Gegenpol zu den Tech-Türmen.",
+      "szx-octloft": "Du bummelst durch umgebaute 80er-Fabriken voller Design-Studios, Galerien und guter Cafés.",
       "szx-dji": "Du siehst neue Drohnen und Kameras beim Hersteller aus der eigenen Stadt.",
       "szx-nio": "Du schaust zu, wie eine Station den Autoakku in rund drei Minuten vollautomatisch tauscht. Spannend als kleiner, getakteter Prozess.",
       "szx-lianhua": "Du steigst auf den Hügel und siehst die Skyline von Futian. Früher standen hier Dörfer, heute siehst du, was daraus wurde.",
