@@ -1295,7 +1295,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           { id: 'ckg-liziba', title: 'Liziba: Bahn fährt durchs Hochhaus', must: true, effort: 0.35, time: 'Vorm.', cost: 1, tip: 'Metro-Linie 2; Aussichtsplattform gegenüber', lat: 29.5530, lon: 106.5330, photo: wmImg('Liziba Station 20180430 162756.jpg') },
           { id: 'ckg-cable', title: 'Jangtse-Seilbahn', must: true, effort: 0.25, time: 'Nachm.', cost: 4, tip: 'Preis geschätzt (nicht geprüft); früh hin, lange Schlangen', lat: 29.5570, lon: 106.5850, photo: wmImg('Chongqing Changjiang Cableway 20180430 114902.jpg') },
           { id: 'ckg-hotpot', title: 'Chongqing-Hotpot', must: true, effort: 0.25, time: 'Abends', cost: 8, tip: 'Aufschlag zum normalen Essensbudget; „weila“ = wenig scharf', lat: 29.5580, lon: 106.5760, photo: wmImg('Chongqing Hot Pot.jpg') },
-          { id: 'ckg-old', title: 'Altstadt Ciqikou & Drei-Schluchten-Museum', must: true, effort: 0.6, time: 'Vorm.', cost: 0, tip: 'Museum montags zu, vorab reservieren', lat: 29.5790, lon: 106.4480, photo: wmImg('20070923 chongqing panorama.jpg') },
+          { id: 'ckg-old', title: 'Altstadt Ciqikou & Drei-Schluchten-Museum', must: false, effort: 0.6, time: 'Vorm.', cost: 0, tip: 'Museum montags zu, vorab reservieren', lat: 29.5790, lon: 106.4480, photo: wmImg('20070923 chongqing panorama.jpg') },
           { id: 'ckg-dazu', title: 'Dazu-Felsskulpturen (UNESCO)', must: false, effort: 1.0, time: 'Ganztags', cost: 32, tip: 'Kombiticket 140 CNY + Anfahrt ~12 € (geschätzt)', lat: 29.7500, lon: 105.7950, photo: wmImg('Dazu Stone Carving.jpg') },
           { id: 'ckg-wulong', title: 'Wulong: Drei Naturbrücken', must: false, effort: 1.0, time: 'Ganztags', cost: 32, tip: 'Tagestrip: Zug Chongqing Ost → Wulong Süd ~35–60 Min., dann Bus. Zug 50–104 CNY hin & zurück, Eintritt ~125 CNY. Braucht einen ganzen Tag, im aktuellen Plan mit 3 Nächten kaum Platz', lat: 29.4330, lon: 107.7990, photo: wmImg('20070923 chongqing panorama.jpg') },
           { id: 'ckg-msci', title: '🔬 Chongqing Science & Tech Museum (0 €)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Physik, Transport & Alltagstechnik interaktiv in Jiangbeizui (Mo zu, Pass)', lat: 29.5718, lon: 106.5785, photo: wmImg('CQ Science Museum.JPG') },
@@ -2515,7 +2515,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       });
       return {
         routeMode: m.id,
-        museumPick: 17,
+        museumPick: 18,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2646,7 +2646,9 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
             if (c.trips) c.trips = c.trips.filter(id => !['ckg-wulong', 'sha-suzhou'].includes(id));
           }
         }
-        merged.museumPick = 17;
+        // Ciqikou + Museum sind seit 29.12.2026 optional (Chongqing hat nur noch 3 Nächte)
+        if ((parsed.museumPick || 0) < 18) merged.activeActs.ckg['ckg-old'] = false;
+        merged.museumPick = 18;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
