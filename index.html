@@ -1445,6 +1445,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           { id: 'sha-unitree', title: 'Unitree Robotics Flagship (0 €)', must: false, effort: 0.5, time: 'Vorm.', cost: 0, tip: 'Jiuguang 2F: Humanoide G1/R1 & Go2 live', lat: 31.2245, lon: 121.4465 , photo: wmImg('220_MNACTEC_(Terrassa),_exposició_temporal_Robots,_Diablo,_RB_Summit_i_Unitree_A1.jpg') },
           { id: 'sha-factory', title: 'Factory Tour: Baosteel / SAIC VW', must: false, effort: 0.75, time: 'Vorm.', cost: 15, tip: 'Baosteel laut Reiseportal nur Di–Sa, So & Mo zu; Buchung per WeChat (Reisepass!). Keine englische Tour gefunden', lat: 31.4150, lon: 121.4650, linkedOption: 'factoryTour' , photo: wmImg('Comau_robotics.jpg') },
           { id: 'sha-bund', title: 'The Bund, Pudong & Maglev', must: true, effort: 0.5, time: 'Abends', cost: 7, tip: 'Beleuchtete Skyline & 430 km/h Zug', lat: 31.2400, lon: 121.4905 , photo: wmImg('Shanghai_maglev_train.jpg') },
+          { id: 'sha-bier', title: '🍺 Deutsches Bier & deutsches Restaurant', must: true, effort: 0.2, time: 'Abends', cost: 20, tip: 'z. B. Paulaner Wirtshaus Binjiang (2967 Binjiang Ave, hausgebrautes Bier & Bund-Blick, Mo–So 11–1 Uhr) oder Zeitgeist in Jing’an (537 Haifang Rd, nahe Wohnzone). Aufschlag zum Essensbudget grob geschätzt; Öffnungszeiten vorab prüfen, Pin: Paulaner Binjiang (ungefähr)', lat: 31.2392, lon: 121.4955 },
           { id: 'sha-ffc', title: 'French Concession & Yu Garden', must: true, effort: 0.5, time: 'Nachm.', cost: 5, tip: 'Platanen-Alleen, Cafés & Altstadt', lat: 31.2130, lon: 121.4620 , photo: wmImg('Yu_Garden,_Shanghai_(38043432695).jpg') },
           { id: 'sha-aurora', title: '🗝️ Escape Room AURORA (Fantasy, Englisch)', must: false, effort: 0.35, time: 'Abends', cost: 40, tip: 'Viel Rätseln, kein Horror; ab 4 Personen, 100–115 Min. Metro Zhongshan Park', lat: 31.2191, lon: 121.4222 },
           { id: 'sha-mastro', title: '🏛️ Shanghai Astronomy Museum (Weltraum!)', must: true, effort: 0.75, time: 'Ganztags', cost: 4, tip: 'Fast ein ganzer Tag (Metro 16 bis Dishui Lake). Mo zu, Sa bis 20 Uhr; Tickets 7 Tage vorher ab 9:30 Uhr', lat: 30.9165, lon: 121.9235 , photo: wmImg('Shanghai_Astronomy_Museum_5.jpg') },
@@ -2515,7 +2516,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       });
       return {
         routeMode: m.id,
-        museumPick: 24,
+        museumPick: 25,
         modeCache: {},
         days, rest, activeActs, options, legChoice,
         costTiers: { ...DEFAULT_COST_TIERS },
@@ -2676,7 +2677,9 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
           Object.assign(merged.activeActs.sha, { 'sha-mastro': true, 'sha-factory': false });
           merged.options.factoryTour = false;
         }
-        merged.museumPick = 24;
+        // Deutsches Bier & deutsches Restaurant in Shanghai seit 30.12.2026 Pflicht
+        if ((parsed.museumPick || 0) < 25) merged.activeActs.sha['sha-bier'] = true;
+        merged.museumPick = 25;
         merged.options.simpleRooms = merged.costTiers.hotels === 'low';
         merged.options.streetfood = merged.costTiers.food === 'low';
         if (merged.shuttleChoices.hlbSpa && LEG_CATALOG['hlb->spa']) merged.legChoice['hlb->spa'] = merged.shuttleChoices.hlbSpa;
@@ -3672,6 +3675,7 @@ body.menue-zu #sheet{display:flex;transform:translateX(-102%);visibility:hidden;
       "sha-unitree": "Du siehst Laufroboter und Roboterhunde live beim Hersteller. Gratis, aber Robotik bekommst du auch in Shenzhen.",
       "sha-factory": "Du siehst ein Stahlwerk oder eine Autofabrik im Betrieb. Produktion in chinesischer Größe, die man sonst nur aus Büchern kennt.",
       "sha-bund": "Du siehst alte Kolonialbauten auf der einen und Wolkenkratzer auf der anderen Flussseite. Dazu fährst du mit der Magnetschwebebahn.",
+      "sha-bier": "Du trinkst frisch gezapftes deutsches Bier und isst Hausmannskost wie Haxe oder Schnitzel – im Paulaner direkt mit Blick auf den Bund oder im Zeitgeist nahe deiner Unterkunft.",
       "sha-ffc": "Du läufst unter Platanen durch das frühere französische Viertel und in einen alten Garten. Kolonialgeschichte zum Durchlaufen.",
       "sha-aurora": "Ihr löst als Gruppe viele Rätsel in einer Fantasywelt. Der Raum ohne Horror, falls es kein Grusel sein soll.",
       "sha-mastro": "Du gehst durch das größte Astronomiemuseum der Welt, mit Meteoriten und Raumstation. Der stärkste Weltraum-Ort der Route, kostet aber fast einen ganzen Tag.",
